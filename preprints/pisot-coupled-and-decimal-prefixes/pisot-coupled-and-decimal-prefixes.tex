@@ -1,0 +1,1399 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Full and truncated index prefixes in integer and Pisot numeration},
+pdfauthor={Nikita Maximilian Grimm},pdfkeywords={leading digits, Pisot numeration,
+Zeckendorf representation, Franel numbers, slicing, shrinking targets}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Index prefixes in integer and Pisot numeration]{Full and truncated index prefixes in
+integer and Pisot numeration}
+\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\date{}
+\begin{document}
+\begin{abstract}
+For the return counts of a two-vertex walk, the Zeckendorf representation of the
+index is a full prefix in every five sufficiently late trials on each branch,
+at every positive multiplier. Four consecutive failures occur infinitely often
+for a dense \(G_\delta\) set of multipliers. For the binary Catalan numbers,
+ternary balanced multinomials, binary Franel numbers of orders four and nine,
+and quaternary central binomial coefficients, deleting the last index digit
+gives growing hit counts in polynomial windows at every multiplier. For the
+full words the multipliers with zero lower logarithmic hit frequency have
+Hausdorff dimension zero. In decimal, Zeckendorf and Tribonacci notation,
+infinitely many central binomial and Catalan numbers share at least three quarters
+of the index digits up to a bounded additive loss. We also classify all
+quadratic index prefixes effectively in Pisot recurrence numeration. The
+Tribonacci square classification involves an irrational rotation. For each
+fixed \(d\ge2\) the large \(n\) whose full Zeckendorf word is a prefix of
+that of the Lucas power \(L_n^d\) are exactly
+\(L_{3j}-1\) and \(L_{3j}\).
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Full and shortened index words}\label{sec:intro}
+
+Let \([n]\) be the digit word of a positive integer \(n\), written from its
+most significant digit with no leading zeros. Given positive integer counts
+\(U_n\) and a multiplier \(g>0\), a \emph{full hit} occurs when the word of
+\(\lfloor gU_n\rfloor\) begins with all of \([n]\). A hit after \(m\)
+deletions uses the word left by removing \(m\) digits at the right of
+\([n]\). We require this word to be nonempty. We count distinct indices.
+For instance the binary Catalan number \(C_5=42=(101010)_2\) begins with
+the full word \((101)_2\) of \(5\). The problem is to control such
+occurrences at arbitrarily large indices.
+
+Alongside the usual integer radix \(b\), we use increasing positive integer
+weights \(G_0=1<G_1<\cdots\). The greedy expansion takes as many copies of
+the greatest available weight as the remaining integer permits, and continues
+at smaller weights. The Zeckendorf weights are \(G_j=F_{j+2}\), with
+\(F_0=0,F_1=1\). Their words are binary with no consecutive ones.
+The Tribonacci weights start \(1,2,4\) and thereafter each weight is the
+sum of its three predecessors. Their words have no three consecutive ones.
+Write \(\phi=(1+\sqrt5)/2\).
+
+\subsection{A full Zeckendorf prefix in five trials}
+Consider closed paths of length \(n\) on two vertices, with the initial
+vertex specified. The first vertex has loops of displacements \(1,-1\),
+the second has one loop of displacement zero, and each directed edge between
+the vertices has displacement zero. The total number of closed paths of
+displacement zero is
+\begin{equation}\label{eq:walk}
+ V_n=[z^0]\operatorname{tr}\!\left(
+ \begin{pmatrix}z+z^{-1}&1\\1&1\end{pmatrix}^{\!n}\right).
+\end{equation}
+The trial labeled \(j\) tests all indices \(n\) with suffix length
+\(2n-j\ge0\), meaning that the remaining \(2n-j\) digits after the
+index word are unrestricted. Only indices within bounded distance of
+\((gC)^{2/3}\phi^{2j/3}\) can succeed at large \(j\). The constant \(C\)
+is evaluated in Section~\ref{sec:walk}. A branch is one of the three
+residue classes of \(j\) modulo three.
+
+\begin{theorem}[Return walk]\label{th:walk}
+For every \(g>0\), each branch has a full Zeckendorf hit for
+\(\lfloor gV_n\rfloor\) in every five consecutive sufficiently late trials.
+In particular the number of full hits through \(Y\) is
+\(\gg_g\log Y\), and for every \(D>\phi^{10}\) every sufficiently late
+interval \([X,DX]\) contains a hit. On each specified branch a dense
+\(G_\delta\) set of multipliers has infinitely many runs of four consecutive
+failures. For the marked count \(nV_n\), whose paths also carry a choice
+of one of their \(n\) time positions, every sufficiently late trial gives
+a full hit, for every \(g>0\).
+\end{theorem}
+
+The proof keeps both real embeddings of a Fibonacci digit word. A failed
+trial restricts the resulting pair of real coordinates to a strip. Four
+successive transitions cannot stay in the strip. Three transitions do fit,
+and the trace fibers of the Fibonacci integers realize an interior example.
+This last step turns a finite carry computation into a sharp statement
+about actual digit words.
+
+\subsection{Five classical sequences}
+Write \(C_n=(n+1)^{-1}\binom{2n}{n}\), \(M_n=(3n)!/(n!)^3\),
+\(F_r(n)=\sum_{j=0}^n\binom nj^r\), and \(B_n=\binom{2n}{n}\).
+For an integer radix let \(H_g(Y)\) count the full hits at \(n\le Y\).
+The scale \(g=1\) always refers to the original integer sequence.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Index words for the five positive-entropy examples.
+After one deletion the window exponent is \(\rho_0=e/(e-1)\).
+For full words the last column gives the number of coordinates
+used in the slicing estimate.}\label{tab:five}
+\begin{tabular}{@{}lrrrrccr@{}}
+\toprule
+Count & \(b\) & \(B\) & \(e\) & \(p\) & Full success arc & \(\rho_0\) & Coordinates\\
+\midrule
+Catalan \(C_n\) &2&4&5&\(5/2\)&\((9/20,17/20)\)&\(5/4\)&3\\
+Multinomial \(M_n\) &3&3&2&2&\((1/9,11/18)\)&2&2\\
+Franel \(F_4(n)\)&2&4&5&\(5/2\)&\((9/40,5/8)\)&\(5/4\)&3\\
+Franel \(F_9(n)\)&2&2&5&5&\((16/45,5/9)\)&\(5/4\)&3\\
+Binomial \(B_n\)&4&16&3&\(3/2\)&\((1/12,3/4)\)&\(3/2\)&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Classical sequences]\label{th:five}
+For each row of Table~\ref{tab:five}, each \(g>0\), and every
+\(\epsilon>0\), the number of hits after one deletion in
+\([X,X^{\rho_0+\epsilon}]\) tends to infinity with \(X\).
+For full words,
+\[
+  \dim_H\{g>0:\liminf_{Y\to\infty}H_g(Y)/\log Y=0\}=0.
+\]
+For each \(\rho>1\), the set of multipliers giving boundedly many full hits
+in infinitely many \([X,X^\rho]\), with \(X\to\infty\), has Hausdorff
+dimension at most \(1/\rho\). The bound on the hit count may depend on \(g\).
+\end{theorem}
+
+Here \(p\) comes from the power \(n^{1-p}\) in the asymptotic count,
+\(\tau=b^{1/p}\), and \(B=\tau^e\) is integral. The scalar map
+\(x\mapsto Bx\bmod1\) has a positive-entropy survivor for the full success
+arc in each row \cite{prefix}. A single multiplier nevertheless constrains
+the starting phases on every branch to the same line. In
+Section~\ref{sec:coupled} we bound the number of digit rectangles that can
+meet a translate of that line, even when some of the time blocks contain hits.
+The full-word infinitude problem at \(g=1\) remains open in all five rows.
+
+\subsection{Nonaligned exponential growth}
+A different argument applies when the exponential growth rate and the
+numeration base have incommensurable logarithms. Approximating the log rate
+by a lower convergent produces a local minimum of a phase. On either side
+there is a crossing in the opposite direction. Together they control the
+effect of carrying on the leading digits of the index.
+
+\begin{theorem}[Three quarters of the index]\label{th:quarter}
+Suppose \(U_n=C a^n n^{1-p}(1+O(n^{-1}))\) are positive integers, with
+\(C,p>0\) and \(a>1\). In integer radix \(b\), if \(\log_b a\) is irrational,
+infinitely many \(n\) share at least \(\tfrac34\log_b n-O(1)\) leading digits
+with \(U_n\). The same result, with \(\log_\beta\), holds in a Pisot system
+as defined below whose padded greedy language is closed under taking prefixes
+and appending zeros, provided \(\log_\beta a\) is irrational. Both statements
+hold for each fixed positive multiplier. In particular they apply to \(B_n\),
+\(C_n\), \(M_n\) and every fixed \(F_r(n)\), \(r\ge2\), in decimal,
+Zeckendorf and Tribonacci notation.
+\end{theorem}
+
+\subsection{Exact polynomial and exponential families}
+Throughout, a \emph{Pisot system} has increasing integer weights as above
+satisfying the recurrence given by the minimal polynomial of a real algebraic
+integer \(\beta>1\) of degree at least two, all of whose other conjugates have
+modulus less than one. Write \(L_t=\operatorname{Tr}_{\mathbb Q(\beta)/\mathbb Q}
+(\beta^t)\). The next classifications require only the Pisot system
+hypothesis.
+
+\begin{theorem}[Polynomial and exponential classifications]\label{th:classification}
+For every integer-valued rational quadratic polynomial \(P\) with positive
+leading coefficient, all hits of \([n]\) in \([P(n)]\) in a Pisot system
+can be classified effectively. The possible large suffix lengths on each
+of finitely many candidate families are specified by residue classes,
+possibly restricted by the sign of \(\cos(t\theta)\) for an irrational \(\theta/\pi\). For monic
+integer-valued polynomials of degree \(d\ge2\) the same conclusion holds
+at suffix lengths divisible by \(d-1\).
+
+In Tribonacci notation, for every fixed integer \(c\), the eventual full
+hits for \(n^2+c\) are \(L_t+1\) for all \(t\) and \(L_t\) for exactly the
+\(t\) with \(\cos(t\arg\alpha)>0\), where \(\alpha\) is a nonreal conjugate
+of the Tribonacci root. The count through \(Y\) is
+\(\tfrac32\log_\beta Y+O((\log Y)^{1-\delta})\) for some effective
+\(\delta>0\).
+
+In Zeckendorf notation, for each fixed \(d\ge2\) the large full index hits
+for \(L_n^d\), now with \(L_n\) the classical Lucas numbers, are exactly
+\[
+                     n=L_{3j}-1,\qquad n=L_{3j}.
+\]
+Their count through \(Y\) is \(\tfrac23\log_\phi Y+O_d(1)\).
+\end{theorem}
+
+\section{Prefix cylinders and the return walk}\label{sec:walk}
+
+\subsection{Two embeddings of a digit word}
+
+Let \(K=\mathbb Q(\beta)\). Nonsingularity of the trace pairing gives
+\(\lambda\in K\) with \(G_j=\operatorname{Tr}(\lambda\beta^j)\) for the
+first \([K:\mathbb Q]\) indices and hence, by the recurrence, for all
+\(j\). Its principal value is positive since the weights grow and the
+remaining terms in the trace decay. Put
+\(r=\max_{\sigma\ne\mathrm{id}}|\sigma\beta|<1\).
+The ratios \(G_{j+1}/G_j\) are bounded, so greedy digits have a common
+bound. In this section suppose the padded greedy language is closed
+under taking prefixes and appending zeros. The forbidden patterns for
+the Fibonacci and Tribonacci languages are proved in
+Section~\ref{sec:traceexamples}.
+
+For a greedy word for \(u\), let \(z_u=\sum d_j\beta^j\in\mathbb Z[\beta]\), \(t_u=\lambda z_u\)
+at the distinguished place, and \(S_m(u)=\operatorname{Tr}(\lambda\beta^m z_u)\). Define
+\(z_0=t_0=S_m(0)=0\). All smaller conjugates of \(z_u\) are uniformly bounded by the digit bound
+and a geometric sum. Thus \(t_u=u+O(1)\) and \(S_m(u)=\beta^m t_u+O(r^m)\), uniformly in
+\(u,m\), where \(r<1\) is the largest smaller conjugate modulus.
+
+The integers with prefix word \([u]_G\) and suffix length \(m\) form exactly
+\([S_m(u),S_m(u+1))\cap\mathbb Z\) for \(u\ge1\). Indeed at sufficient fixed padded width the greedy words
+are ordered by value. Truncating \(m\) digits leaves a padded greedy word and appending \(m\)
+zeros attains each new lower endpoint, even when \(u+1\) changes length. The initial values
+below \(G_m\) have zero padded prefix. To see that \(t_{u+1}>t_u\), observe that the limits of
+the ordered shifted endpoints are nondecreasing, and equality would imply \(z_{u+1}=z_u\),
+contradicting the different traces. In fact all nonzero differences of the \(t_u\) are uniformly
+separated from zero by the field norm and the bounded other conjugates. The same norm argument
+applies to any difference of two such differences.
+
+Suppose
+\[
+ U_n=C\beta^{hn}n^{1-p}(1-\gamma/n+O(n^{-2})),\qquad C,p>0,\quad h\in\mathbb Z_{>0}.
+\]
+With \(\tau=\beta^{1/p}\), trial \(j\) seeks a hit at suffix \(k=hn-j\) and an index near
+\(x=(gC)^{1/p}\tau^j\). Large \(j\) and \(n=x+O(1)\) give \(k>0\) and
+\begin{equation}\label{eq:trial}
+ gU_n/\beta^k=p x-(p-1)n-\gamma+O(1/n).
+\end{equation}
+For full prefixes we may use \(gU_n\) before flooring since both unscaled endpoints are
+integers. The normalized endpoints for suffix \(k\) are \(t_n,t_{n+1}\) up to
+\(O((r/\beta)^k)\). Conversely any actual hit of this trial at large \(n\) has
+\(gU_n/\beta^k=n+O(1)\) by these endpoints, hence \(x=n+O(1)\) by taking the positive \(p\)-th
+root. As \(j\) grows there are no bounded positive \(n\) with \(k\ge0\). In particular trial
+\(j\) tests the real number \(p x-\gamma\) against the intervals
+\begin{equation}\label{eq:bins}
+ [\,s_n,\ s_{n+1}+1-p\,],\qquad s_n=t_n+(p-1)n=p n+O(1).
+\end{equation}
+At distance at least \(C_0/n\) from both endpoints, membership gives a hit and nonmembership
+rules it out, for a sufficiently large constant \(C_0\) and candidates \(n=x+O(1)\). These
+bounds are uniform on compact positive multiplier intervals. A hit for a large trial is at
+\(n=x+O(1)\). Trials with distinct \(j\) yield distinct indices once they are large.
+
+If \(0<p<1\), fix \(0<2\epsilon<1-p\). With \(y=px-\gamma\), let \(n+1\) be the first positive
+index with \(s_{n+1}>y-\epsilon\). For large \(x\), \(n=x+O(1)\), \(s_n\le y-\epsilon\), and the
+upper edge \(s_{n+1}+1-p>y+\epsilon\). Thus every sufficiently large trial succeeds. In
+particular this gives at least \(p\log_\beta Y-O(1)\) full hits through \(Y\).
+
+\subsection{The gap at a failed trial}
+
+In Fibonacci numeration \(\psi=1-\phi=-1/\phi,\lambda=\phi^2/\sqrt5,\ \lambda'=-\psi^2/\sqrt5\).
+Write \(w_u=u-t_u=\lambda' z'_u\). Elementary geometric sums on alternating places give \(-1\le
+z'_u\le\phi\), so \(w_u\in W=[\lambda'\phi,-\lambda']\). For \(p=3/2\), \eqref{eq:bins} consists
+of successive intervals separated by gaps of length \(p-1\), since \(s_n\) increases. If trial
+\(j\) fails, for some \(u=x+O(1)\) the point \(p x-\gamma\) belongs to the closed gap
+\([s_u-(p-1),s_u]\) enlarged by \(O(1/x)\). Indeed all points away from those gaps are in an
+interval interior with the margin supplied by \eqref{eq:trial}. Put \(E=x-\gamma/p-t_u\). Then, writing
+\(\epsilon_0=10^{-5}\), every sufficiently late failure satisfies
+\begin{equation}\label{eq:strip}
+ w_u\in W,\qquad (w_u-1)/3-\epsilon_0\ \le E\le\ w_u/3+\epsilon_0.
+\end{equation}
+A point strictly inside the same two bounds with zero enlargement and a positive margin is a
+true failure for that trial for large \(x\), since it lies in the interior of a gap. This
+converse uses \eqref{eq:trial} and \eqref{eq:bins} for all possible indices, as established above.
+
+For the uniform eight-trial estimate assume \(-1/5\le\gamma\le-1/6\). A step \(j\mapsto j+3\) multiplies \(x\) by \(T=\phi^2\). Write \(S=\psi^2\),
+\(c=(T-1)\gamma/p\). On consecutive failed trials the two pairs of coordinates satisfy
+\begin{equation}\label{eq:carry}
+ E_1=T E+c-H,\qquad w_1=S w+H',\qquad H=\lambda(a+b\phi),\quad a,b\in\mathbb Z.
+\end{equation}
+Indeed \(a+b\phi=z_{u_1}-T z_u\), and the second equation is its conjugate with the appropriate
+factor. Let \(I=[(\min W-1)/3-\epsilon_0,\max W/3+\epsilon_0]\) and \(J=[-2(T-1)/15,-(T-1)/9]\),
+the allowed range of \(c\). From \eqref{eq:carry} one must have \(H\in T I+J-I,\ H'\in W-SW\).
+These intervals lie inside \((-3,3)\) and \((-1,1)\). Thus \(|a+b\phi|<3,\ |a+b\psi|<6\), giving
+\(|b|<5,\ |a|<11\). Checking the two interval bounds on this finite rectangle leaves exactly the
+three letters
+\[
+                 (a,b)=(-1,0),(0,0),(1,-1)
+\]
+in this order, indexed by \(0,1,2\).
+
+\subsection{Finite elimination of carries}
+
+All interval calculations take place in \(\mathbb Q(\sqrt5)\). For each word of letters start
+with \(W_0=W\) and propagate \(W_{i+1}=W\cap(S W_i+H_i')\). Empty intervals reject. Start the
+backward \(E\) interval at \(I\). At each position \(i\) intersect it with \([(\min
+W_i-1)/3-\epsilon_0,\max W_i/3+\epsilon_0]\). For \(i>0\) send this interval back by
+\(E\mapsto(E+H_{i-1}-J)/T\). Starting from the empty word and extending every retained word by
+all three letters, the counts at lengths \(1,\ldots,7\) are
+\[
+                          3,\ 6,\ 8,\ 8,\ 6,\ 3,\ 0 .
+\]
+Every actual consecutive failure word survives these outer tests. This proves the uniform
+eight-trial guarantee.
+
+The following detail specifies the arithmetic in this and the sharper
+certificate below. Store \(a+b\phi\) by its pair of rationals. Multiply
+using \(\phi^2=\phi+1\), and divide by multiplying the numerator and
+denominator by the conjugate of the denominator. Compare signs by writing
+\(2(a+b\phi)=(2a+b)+b\sqrt5\). For opposite signs of the two summands
+compare \((2a+b)^2\) with \(5b^2\). Thus the strict exclusions at an empty
+intersection are rational tests. The enlargement \(10^{-5}\) in
+\eqref{eq:strip} is retained in both certificates.
+
+\subsection{Five trials and the realization of four failures}
+
+For the stated walk, put \(f(v)=(v+1+\sqrt{(v-1)^2+4})/2\). The eigenvalue of largest modulus of the matrix in \eqref{eq:walk}
+near angle zero is \(f(2\cos t)\) with \(f(2)=T\). All eigenvalues have modulus strictly below
+\(T\) off zero in \([-\pi,\pi]\). Indeed both eigenvalue branches increase in \(v\in[-2,2]\),
+and the most negative eigenvalue is \((-1-\sqrt{13})/2\). If \(A=f'(2)=(1+1/\sqrt5)/2,\
+B=f''(2)=2/(5\sqrt5)\), then
+\[
+ \log(f(2\cos t)/T)=-a t^2+\big(b-a^2/2\big)t^4+O(t^6),\quad
+ a=A/T,\ b=(A/12+B/2)/T .
+\]
+Integrate the trace over \(dt/(2\pi)\). Away from a neighborhood of zero the bound is
+exponential. On the neighborhood the integrand is bounded by a Gaussian after scale \(t=y/\sqrt
+n\). For \(|y|\le n^{1/16}\) expansion gives the Gaussian times
+\(1+(b-a^2/2)y^4/n+O((y^6+y^8)/n^2)\). The remaining Gaussian tail is exponentially small in a
+positive power of \(n\). The fourth moment is \(3/(4a^2)\), so
+\[
+ V_n=\frac{T^n}{2\sqrt{\pi a n}}\left(1-\frac{\gamma}{n}+O(n^{-2})\right),
+ \qquad
+ \gamma=-\frac{3(b-a^2/2)}{4a^2}=\frac25-\frac{29}{80}\phi\in(-1/5,-1/6).
+\]
+Multiplication by \(n\) gives \(p=1/2\) for \(nV_n\), covered by \eqref{eq:bins}.
+
+At this exact \(\gamma\) we retain the dependence between \(E,w\) in \eqref{eq:strip}. For a
+fixed length-\(l\) word use \eqref{eq:carry} to write \(E_i=T^i E_0+e_i,\ w_i=S^i w_0+d_i\),
+with \(e_0=d_0=0\). Intersect the \(l+1\) constraints \(S^i w_0+d_i\in W\). The two bounds in
+\eqref{eq:strip} then give at each \(i\) a lower and upper affine function of \(w_0\) for
+\(E_0\). Require every lower to be at most every upper. Each comparison gives a half-line, the
+entire line, or the empty set for \(w_0\). Intersect these intervals. With the same
+\(\epsilon_0\) the counts at lengths \(1,2,3,4\) are \(3,3,2,0\). Thus every five trials on any
+branch have a literal success, and every \(D>T^5\) suffices in the multiplicative gap claim by
+\(n=x+O(1)\). Counting disjoint blocks of five on even a single branch gives \(\gg\log Y\).
+
+For sharpness take \((w_0,E_0)=(-275/1000,-387/1000)\) and use the three letters \(0,1,2\). All
+four states satisfy the strict original gap inequalities and the strict \(W\) constraints with
+slack \(>\epsilon_0\), as checked by substitution. These states can be realized to arbitrary
+accuracy at arbitrarily large indices. In fact for \(z=a+b\phi\) the index
+\(\operatorname{Tr}(\lambda z)=a+2b=u\). With \(u\) fixed the possible conjugate coordinates
+\(w=\lambda'(a+b\psi)\) form a translate of \((1/\sqrt5)\mathbb Z\) since
+\(\lambda'(\psi-2)=1/\sqrt5\). The closed window \(W\) has this exact width and contains the
+actual greedy coordinate. A candidate in its interior is therefore the greedy one. The actual
+\(w_u\) modulo \(1/\sqrt5\) follows an irrational rotation with increment \(\lambda'\) since
+\(\sqrt5\lambda'=-\psi^2\). Visits to any fixed interior subinterval have bounded gaps in \(u\)
+(finitely many translates of the subinterval cover the circle). Approximate \(w_0\) sufficiently
+closely by an actual \(w_u\). Propagate the three fixed letters by \(z\mapsto Tz+a+b\phi\). The
+resulting traces are positive integers for large \(u\). The conjugates stay in the interior, so
+each propagated element is their greedy digit element. Choose \(x=t_u+\gamma/p+E_0\). All four
+trials lie strictly in gaps and fail literally for sufficiently large \(u\).
+
+On any positive open interval of multipliers, the starting \(x=(gC)^{1/p}\tau^{3a+i}\) ranges
+over an interval of length tending to infinity. It contains interior choices of the preceding
+form since \(t_u=u+O(1)\) and the rotation visits have bounded gaps. The strict margins persist
+throughout an open subinterval, uniformly for large \(a\), by \eqref{eq:trial} on compact
+multiplier ranges. On each branch the union of all these subintervals at starts \(a\ge N\) is
+open dense. Intersect over \(N\), and if desired over the three branches. This proves the
+sharpness assertion. Sharpness for the particular multiplier \(g=1\) is a separate question.
+
+This proves Theorem~\ref{th:walk}. The generalized eight-trial
+bound applies to \(U_n=C\phi^{hn}n^{-1/2}(1-\gamma/n+O(n^{-2}))\)
+for every integer \(h>0\) and \(-1/5\le\gamma\le-1/6\):
+its proof used only the interval \(J\) for \(c\).
+
+\section{Resonant growth and a fixed number of deletions}\label{sec:transfer}
+
+\begin{theorem}[Pisot transfer]\label{th:transfer}
+
+Assume the prefix and zero closure hypotheses of Section~\ref{sec:walk}. In its resonant model \eqref{eq:trial} let \(p=P/Q>1\) in lowest terms, \(K=\mathbb
+Q(\beta)\), \(\tau=\beta^{Q/P}\), and \(d=[K(\tau):K]>1\). There exists a fixed number \(m\) of
+trailing index digits such that for every \(g>0,\epsilon>0\) the number of the resulting prefix
+hits in \([Y,Y^{d/(d-1)+\epsilon}]\) tends to infinity. The digit choice \(m\) can be made
+independent of \(g\).
+
+\end{theorem}
+
+Write \(T=\beta^Q=\tau^P\). At each trial use an integer \(n\) nearest \(x\). By
+\eqref{eq:trial}, \(gU_n/\beta^{hn-j}\) is within a fixed constant of \(n\). For all
+sufficiently large indices the bound depends only on \(p,\gamma\). If the trial fails for the
+\(m\)-digit shortening at this particular \(n\), then \(x\) is within a fixed constant of some
+\(\lambda\beta^m z_u\), independent of \(m\). Indeed the input boundaries are \(S_m(u)\), and
+the corresponding normalized output boundaries differ by \(O(r^m)\) as above. The nearest
+boundary causing the failure is at bounded distance. On successes one can always approximate
+\(x\) by such a boundary with error \(O(G_m+1)\), since the input suffix has value \(<G_m\). For
+times \(j=Pa+i,\ 0\le i<d\le P\), choose a digit element on each branch this way, yielding
+\(W_a\in\mathbb Z[\beta]^d\) with uniformly bounded nondistinguished coordinates, and in the
+principal embedding
+\[
+ W_a=cT^a(1,\tau,\dots,\tau^{d-1})+O_m(1),\qquad
+ c=(gC)^{1/p}/(\lambda\beta^m).
+\]
+If the chosen tests on a branch both fail at consecutive times, their difference \(z_{u'}-Tz_u\)
+has principal magnitude \(O((1+T)/(\lambda\beta^m))\). All other embeddings are bounded
+independently of \(m\). Its integer norm forces it to vanish once \(m\) is fixed sufficiently
+large. Thus each nonzero transition of \(W_a-TW_{a-1}\) requires a hit at one of the two times.
+
+We use the following sparse-transition lemma, also needed in the ordinary
+integer case. Normalize absolute values by the usual local degrees divided
+by \([K:\mathbb Q]\), so that the product formula holds.
+
+\begin{lemma}[Sparse transitions]\label{lem:trans}
+
+Let \(K\) be a number field with a distinguished real embedding,
+and let \(T\in\mathcal O_K\) satisfy \(T>1\) there and \(|\sigma T|<1\)
+at the other embeddings. This includes \(K=\mathbb Q\) and integer \(T>1\).
+Suppose \(v=(1,v_2,\ldots,v_d)\), \(d\ge2\), has real algebraic coordinates
+linearly independent over \(K\), and \(W_a\in\mathcal O_K^d\) has bounded
+coordinates at the other embeddings and \(W_a=cT^a v+O(1)\) at the
+distinguished embedding, for a fixed real \(c\ne0\). For every
+\(\eta>d/(d-1)\) the number of \(u<a\le\lfloor\eta u\rfloor\) with
+\(W_a\ne TW_{a-1}\) tends to infinity with \(u\).
+
+\end{lemma}
+
+\begin{proof}
+
+All possible
+transitions belong to a finite set by their bounded embeddings and discreteness. Suppose their
+number is bounded on infinitely many \([u,w]\), \(w=\lfloor\eta u\rfloor,\ \eta>d/(d-1)\). Pass
+to a subsequence fixing their values in order. Group positions separated by fixed gaps, choosing
+a subsequence so that other gaps grow. Telescoping gives
+\[
+ W_w=Y+\sum_{i=1}^s h_i P_i,\quad Y=T^{w-u}W_u,\quad P_i=T^{w-a_i}
+\]
+with fixed nonzero \(h_i\in\mathcal O_K^d\). Zero group contributions can be dropped, and the
+\(a_i>u\) have pairwise gaps tending to infinity. Let \(S\) consist of the infinite places and the finite places
+dividing \(T\). At the distinguished real place take the independent forms \(F_1,F_j-v_j F_1\
+(2\le j\le d),P_i\), where \(F=Y+\sum h_i P_i\) is a vector of forms in \(Z=(Y,P)\). Elsewhere
+use the coordinate forms. At the distinguished place the \(F\)-product is \(O(T^w)\) before the
+local exponent. At other places the coordinates \(W_u\) are bounded (integral at finite places).
+The factors from \(Y\) contribute at most a constant times \(T^{-d(w-u)/[K:\mathbb Q]}\) in
+their normalized product by the product formula. Every \(P_i\) is an \(S\)-unit and cancels
+across the places. Thus the total normalized product is
+\[
+ O\big(T^{(du-(d-1)w)/[K:\mathbb Q]}\big),
+\]
+a negative power of the height bound \(T^{O(w)}\). All coordinates are integral outside \(S\),
+so division by the product of the local vector norms gives the usual projective Subspace Theorem
+inequality. Apply the algebraic-local-coefficient Subspace Theorem to get a fixed nontrivial
+\(K\)-linear relation on an infinite subsequence (bounded projective height also gives this by
+finiteness). Equivalently one can work over a normal splitting extension by conjugating the
+coefficients at every place above the distinguished place so that their local images give the
+same fixed real \(v_j\). The other places use coordinates. Proper extension-linear subspaces
+intersect \(K^{d+s}\) in proper \(K\)-subspaces. See \cite[Section~2]{es} for the
+algebraic-coefficient theorem.
+
+Divide the relation at the principal place by \(T^w\). The \(P_i/T^w\) vanish, and \(Y/T^w\to c
+v\), so independence over \(K\) kills every \(Y\) coefficient. The remaining powers cannot
+satisfy a fixed nontrivial relation, by dividing by the largest power with nonzero coefficient
+and using the divergent exponent gaps. This proves that transition counts tend to infinity on
+those windows.
+
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:transfer}]
+Bounded actual hits could account for only boundedly many transitions because consecutive trials
+are eventually at distinct indices and each hit is adjacent to at most two transitions. Taking
+\(d/(d-1)<\eta<d/(d-1)+\epsilon\) and \(u=\log_T Y+O(1)\) with a fixed upward margin places all
+tested indices in the required physical window. This proves the transfer.
+\end{proof}
+
+\section{Coupled phase orbits for the classical counts}\label{sec:coupled}
+
+\subsection{From an asymptotic expansion to a circle orbit}
+
+Write the asymptotic as \(U_n=C b^{hn} n^{1-p}(1-\gamma/n+O(n^{-2}))\). Stirling's formula gives
+the Catalan and central binomial corrections \(9/8,1/8\). For the balanced ternary multinomial
+the log correction is \(1/36-3/12=-2/9\). For fixed Franel order \(a\), raising the central
+binomial summand at \(j=n/2+y\sqrt n\) to power \(a\) and integrating its relative correction
+\(a(-1/4+2y^2-4y^4/3)/n\) against the Gaussian of variance \(1/(4a)\) gives
+\(\gamma=(a-1)^2/(4a),\ p=(a+1)/2\). Uniform Stirling tails and the full expansion are given in
+\cite{mcintosh,prefix}. Put \(c=(gC)^{1/p}\), \(\tau=b^{1/p},\ B=\tau^e\), with \(e\) as in
+Table~\ref{tab:five}. The first \(r\) powers of \(\tau\), starting with \(1\), are linearly
+independent over \(\mathbb Q\) in these rows because \(\sqrt3\) has degree two, while
+\(4^{1/5},2^{1/5}\) generate the pure quintic field of \(2^{1/5}\) and \(16^{1/3}\) generates
+the pure cubic field of \(2^{1/3}\).
+
+The trial calculation for the integer radix is as follows. On branch \(i\) put
+\(x=cB^m\tau^i=c\tau^{em+i}\), try \(n=\lfloor x-\gamma/p\rfloor\) and suffix length
+\(k=hn-em-i\). For large \(m\), \(k\ge0\) and \(gU_n b^{-k}-n=p(x-n)-\gamma+O(x^{-1})\). Thus
+each trial with phase inside \(I=(\gamma/p,(\gamma+1)/p)\) by more than \(C_J B^{-m}\) gives a
+literal hit, uniformly for \(c\) on a positive compact \(J\). The inequalities are unchanged by
+flooring \(gU_n\). The continuous positions have successive ratios at least \(\tau>1\). Bounded
+changes to these positions give distinct integers for all large trials.
+
+Here and below \(I\) is an open arc modulo one, \(\{x\}\) denotes the
+fractional part, and a survivor for \(I\) avoids \(I\) at every nonnegative
+time under multiplication by \(B\). We use the convention
+\(\dim_H\varnothing=0\). At any compact interval of positive parameters
+the maps between \(c\) and \(g=c^p/C\) are bi-Lipschitz.
+
+\subsection{A uniform estimate for lines in two and three coordinates}
+
+We first count the admissible products of digit intervals near a fixed direction.\par\nopagebreak[4]
+\begin{lemma}[Digit cylinders near a line]\label{lem:tube}
+
+Let \(N\ge2,\ \varnothing\ne A\subset\{0,\ldots,N-1\}\), \(s=\log_N |A|\), \(r=2\) or \(3\). A
+cylinder of depth \(j\) of \(A^r\) specifies \(j\) digits in \(A\) in each of \(r\) coordinates,
+hence an axis-parallel closed cube of side \(N^{-j}\). If \(v\in\mathbb R^r\) has coordinates
+linearly independent over \(\mathbb Q\), the number of these cylinders within \(C N^{-j}\) of
+any affine line parallel to \(v\) is
+\begin{equation}\label{eq:tube}
+ O_{C,v,A,\epsilon}(N^{j(\max(rs-r+1,0)+\epsilon)})
+ \qquad(\epsilon>0).
+\end{equation}
+Distance can mean intersection with the enlarged tube. The constant is independent of the
+translate and depth.
+
+\end{lemma}
+
+\begin{proof}
+
+For a homogeneous iterated function system of ratio \(1/N\), exponential separation means that
+distinct depth-\(j\) compositions have translation vectors separated by at least \(N^{-Rj}\) on
+an infinite subsequence, for fixed \(R\). Shmerkin's one-dimensional theorem gives the
+\(L^q\)-dimension of the uniform \(l\)-map measure as \(\min(\log_N l,1)\) under this
+hypothesis. In dimension two the Corso--Shmerkin theorem for a one-point model gives
+\(D(q)=\log_N l\) if the system has exponential separation and \(D(q)<1+D_\pi(q)\) for every
+projection onto a line. Here \(D_\pi(q)\) denotes the dimension of the projected measure. If
+\(\mathcal D_j\) is the dyadic mesh of side \(2^{-j}\), the \(L^q\)-dimension is the limit of
+\(-\log\sum_{I\in\mathcal D_j}\mu(I)^q\) divided by \((q-1)j\log2\) in these homogeneous
+systems. The one-point models have a single environment and identical contractions at each step.
+Both inputs apply for each fixed \(q>1\). See \cite[Theorem~6.2 and Corollary~6.4]{shmerkin} and
+\cite[Definition~1.7 and Theorem~1.9]{corso}.
+
+For any irrational \(\theta\) there are arbitrarily large \(H=N^j\) such that \(|a+b\theta|\gg_N
+H^{-1}\) for all \((a,b)\ne0\) with \(|a|,|b|\le H\). Indeed take \(H\) the largest \(N\)-power
+strictly below the next convergent denominator \(q_{l+1}\). Best approximation gives
+\(\|b\theta\|\ge\|q_l\theta\|>1/(q_l+q_{l+1})\) for \(0<|b|<q_{l+1}\). The case \(b=0\) is
+immediate. Distinct digit words produce distinct base-\(N\) integers, so two independent digit
+measures projected with irrational coefficient ratio have exponential separation after division
+by \(N^j\).
+
+For \(r=2\) project perpendicular to \(v\). For \(r=3\) project the uniform threefold product
+measure to the plane perpendicular to \(v\). This system itself has exponential separation in
+the equivalent quotient coordinates \((x_2-v_2x_1/v_1,x_3-v_3x_1/v_1)\). The first coordinate
+separates at the good scales just proved unless the first two integer differences vanish, and
+then the last coordinate separates. Any scalar projection of the planar system has coefficient
+vector \(a\perp v,\ a\ne0\). Some pair of nonzero coefficients of \(a\) has irrational ratio,
+because otherwise \(a\) would be proportional to a rational relation. The scalar projected
+measure is therefore the convolution of a measure of \(L^q\)-dimension \(\min(2s,1)\) with the
+remaining one. Convolving with a probability cannot decrease this dimension, by Jensen's
+inequality on each mesh cell followed by summation over translated grids, whose \(q\)-sums
+differ by at most a fixed factor by bounded overlap. If its planar dimension were less than
+\(\min(3s,2)\), it would be strictly less than \(1+\min(2s,1)\). The planar theorem would force
+it to equal \(3s\), a contradiction. The upper bound \(\min(3s,2)\) follows from ambient
+dimension and the \( |A|^{3j}\) cylinders of diameter \(O(N^{-j})\) (use convexity for the mesh
+masses). Thus in either case the quotient dimension is \(\min(rs,r-1)\).
+
+A ball of radius \(N^{-j}\) in the quotient has mass at most
+\(O_\delta(N^{-j((1-1/q)D(q)-\delta)})\), by bounding each of its finitely many comparable mesh
+masses by the \(q\)-sum to power \(1/q\). Each counted symbolic product cylinder has mass \(
+|A|^{-rj}\) and projects inside a common enlarged ball. Sum over the disjoint symbolic
+cylinders, including when geometric boundaries touch. Letting \(q\) be sufficiently large and
+\(\delta\) sufficiently small proves \eqref{eq:tube}. This recovers the common-radix
+two-coordinate slicing estimate and gives the three-coordinate estimate without any irrational
+rotation of the underlying iterated function system.
+
+\end{proof}
+
+\subsection{Sparse successes and moving windows}
+
+Fix a block length \(L\), and take the base-\(B\) words of length \(L\) whose closed radix
+cylinders meet the compact set of phases avoiding \(I\) at times \(0,\ldots,L-1\). Identify them
+with an alphabet \(A\) in base \(N=B^L\), including both boundary codes if needed. Once the
+starting time is sufficiently large, a block with no trial success must belong to \(A\) on every
+tested branch. Indeed if a word outside \(A\) allowed such blocks arbitrarily late, pass to a
+convergent sequence of starting phases in its closed cylinder. Continuity of the circle map and
+the endpoint error tending to zero would put the limit in the finite survivor. The same
+conclusion for the closed nominal survivor needs no starting cutoff.
+
+Write \(v=(1,\tau,\ldots,\tau^{r-1})\) for the tested coordinates. On \(J\) the initial integer
+lifts of the vector \(cv\) take only finitely many values. Call a block bad if the joint digits
+fail to lie in \(A^r\). If among \(j\) blocks at most \(\eta j\) are bad, specify their
+positions and their full \(r\)-tuples of digits. Replacing all specified tuples by a fixed
+element of \(A^r\) changes the coordinate vector of the depth-\(j\) cylinders by a common
+translation for that specification. The new cylinders meet a translate of the same line. Formula
+\eqref{eq:tube} bounds their number, uniformly in this translation. The number of specifications
+is at most
+\[
+ \sum_{b\le\eta j}\binom jb N^{rb}\le \exp(j(H(\eta)+r\eta\log N+o(1)))
+\]
+for \(0<\eta<1/2\), with \(H(\eta)=-\eta\log\eta-(1-\eta)\log(1-\eta)\). Any one product
+cylinder restricts \(c\) to an interval of length \(O_J(N^{-j})\). An initially bounded number
+of blocks can freely be counted among the bad ones. At a multiplier with \(\liminf H_g(Y)/\log
+Y=0\), truncate to full blocks of times with all trials at most \(Y\). Their number is \((\log_B
+Y)/L+O_J(1)\). All but \(O(1)\) of the bad blocks require a success. By the distinctness of
+large trial indices, the number of bad blocks is therefore \(o(j)\) along a subsequence. For
+each fixed \(\eta\) the resulting covers are summed over all lengths \(j\) as geometric series
+in the Hausdorff test. Let \(\eta,\epsilon\downarrow0\). The dimension is at most
+\(v_*=\max(r\log_N|A|-r+1,0)\). The same bound holds for the upper box dimension of an entire
+closed survivor with a fixed starting level, by using all depths and zero bad blocks. For the
+sparse-frequency exceptional set only Hausdorff dimension is asserted.
+
+For windows from \(X\) to \(X^\rho\) choose \(u=\lceil\log_B X\rceil+O_J(1)\), \(w=\lfloor\rho
+u\rfloor-O_J(1)\) with fixed margins ensuring all trials lie in the window. At level \(u\) the
+integer lifts of \(B^u cv\) have \(O_J(B^u)\) possible values, since the vector traverses a line
+segment of that length and crosses only \(O_J(B^u)\) coordinate grid hyperplanes. There are
+\((w-u)/L+O(1)\) blocks, and for a fixed hit bound only boundedly many bad ones. The physical
+phase intervals have length \(O_J(B^{-w})\). The preceding count and summation over \(u\) give
+dimension at most \((1+(\rho-1)v_*)/\rho\). Exhaust the hit bound and positive parameter
+intervals countably. The change to \(g=c^p/C\) preserves all these local dimension bounds.
+
+\subsection{Finite word bounds}
+
+With \(D\) a common endpoint denominator, use surviving grid points as deterministic states and
+retained open cells as interval states. For a cell \(i\) its open image has cell successors
+\(Bi+t\bmod D,\ 0\le t<B\) and point successors \(Bi+t\bmod D,\ 1\le t<B\), retaining
+multiplicity and omitting nonsurviving states. A point \(i\) maps only to \(Bi\bmod D\) if
+surviving. A specified lifted path of \(L\) states fixes an interval or a point of width at most
+\(1/(DB^{L-1})\) (if the path ends in a point, its initial lifted preimage is unique). Such an
+interval meets at most \(B+2\) closed base-\(B\) cylinders of length \(L\), counting the two
+codes at the circle seam. Consequently \(|A|\le (B+2)\times\#\{\text{lifted paths}\}\). Starting
+all terminal counts at 1 and iterating the indicated finite sums \(L-1\) times gives the
+following integer bounds \(M\). In every row \(M^r<B^{(r-1)L}\), proving the dimension
+assertions of Theorem~\ref{th:five}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Bounds on the number of permitted words of length \(L\).
+The last three columns give certified empty depths for the simultaneous
+nominal survivor started on the indicated phase intervals.}\label{tab:words}
+\begin{tabular}{@{}lr r rrr@{}}
+\toprule
+Model & \(L\) & \(M\) & \([1,2]\) & \([10,11]\) & \([100,101]\)\\
+\midrule
+Catalan &19&41680896&2&2&2\\
+Multinomial &60&199680543244655&11&11&6\\
+Franel \(F_4\)&113&\(\mathcal M\)&2&3&4\\
+Franel \(F_9\)&33&3791188&2&4&4\\
+Binomial &18&276661682307072&2&1&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+In the third row
+\(\mathcal M=2226456990245752325128075419701523304194809382\).
+Explicitly, if \(u_i,v_i\) are the counts starting in a retained cell
+and at a retained point, extend them by zero on nonretained states of
+the same type. The simultaneous update at retained states is
+\[
+ u'_i=\sum_{t=0}^{B-1}u_{Bi+t}+\sum_{t=1}^{B-1}v_{Bi+t},
+ \qquad v'_i=v_{Bi},
+\]
+with indices modulo \(D\). After \(L-1\) updates, \(M=(B+2)\sum_i(u_i+v_i)\).
+
+For the finite-depth checks enclose \(\tau^i\) between consecutive
+multiples of \(2^{-150}\) by integer powering, allowing equality at the
+lower edge, and use the exact interval \([1,1]\) for \(i=0\). At time \(m\) write \([l,h]\) for the resulting enclosure of
+\(B^m\tau^i\). For \(I=(a,b)\) and an input interval \([u,v]\) retain its
+intersections with \([(z+b)/h,(z+1+a)/l]\) for all integers
+\(\lceil lu-1-a\rceil\le z\le\lfloor hv-b\rfloor\).
+Apply this to all branches at successive times starting at zero.
+An empty list certifies elimination. A search over bounded intervals of starting phases cannot
+cover all integer lifts reached after an unknown last hit. Indeed for any finite depth and all
+five systems there are arbitrarily large positive starting scales for which every branch avoids
+the hole for that depth. Take a short open interval close to zero whose first finitely many
+images all avoid the hole by a positive margin. The continuous line in the \(e\)-torus is dense
+by rational independence, and every tail is dense. Thus no finite depth eliminates the whole ray
+uniformly over its positive length. This observation and the dimension bounds leave the five
+specific unscaled infinitude questions open.
+
+\subsection{Deletion and rational unions of arcs}
+
+Suppose \(h\) is a positive integer and the sequence has an expansion \(U_n=C
+b^{hn}n^{1-p}(1-\gamma/n+O(n^{-2}))\), where \(p>1,\gamma\) are rational. Write
+\(\tau=b^{1/p}\), let \(e\) be the least positive integer with \(B=\tau^e\) integral, and assume
+\(e>1\). Its first \(e\) powers are rationally independent by the elementary degree computation
+below. The least \(m\) for which the survivor has zero entropy is computable. We describe the
+graph and prove that it gives growing counts at every multiplier.
+
+For \(q=b^m\), the rational success set is the union, modulo one, of the open arcs
+\begin{equation}\label{eq:arcs}
+ I_r=\left(\frac{(1-1/p)r+\gamma/p}{q},\
+           \frac{(1-1/p)r+\gamma/p}{q}+\frac1p\right),\qquad 0\le r<q.
+\end{equation}
+Take a common denominator \(D\) of all endpoints. Retain each open grid cell of width \(1/D\)
+outside the union, adding an edge from cell \(i\) to \(Bi+t\bmod D\) for \(0\le t<B\) whenever
+the target is retained. Include all parallel edges. The survivor has zero entropy exactly when
+no state has two outgoing edges whose heads can both return to that state. Evaluate this test
+for increasing \(m\) until it succeeds. At the returned depth the number of matches of \(\lfloor
+n/q\rfloor\) to \(\lfloor gU_n\rfloor\) tends to infinity in every \([Y,Y^{e/(e-1)+\epsilon}]\),
+for every \(\epsilon>0\).
+
+To compute the degree, write \(b=g_0^v\) with \(g_0\) an integer
+which is not a perfect power. Reduce \(v/p=u/e\) to lowest terms.
+Then \(\tau=g_0^{u/e}\). If \(f=[\mathbb Q(\tau):\mathbb Q]\),
+taking norms in \(\tau^e=g_0^u\) shows that \(e\mid fu\,v_\ell(g_0)\)
+at every prime divisor \(\ell\) of \(g_0\). The gcd of the valuations is
+one, so \(e\mid f\). The polynomial \(X^e-g_0^u\) gives \(f\le e\).
+
+Set \(x=(gC)^{1/p}\tau^j,\ j=hn-l\), and \(r=n\bmod q\). Testing suffix length \(l+m\) for the
+shortened index is the same as placing \(gU_n/b^l\) in \([n-r,n+q-r)\), since the endpoints of
+the unscaled inequalities are integers whenever \(l\ge0\). At bounded \(x-n\) Taylor expansion
+gives \(gU_n/b^l-n=p(x-n)-\gamma+O_q(1/n)\). Writing \(n=qv+r\) gives exactly \eqref{eq:arcs} in
+\(x/q\bmod1\). Conversely an admissible phase in any arc yields this bounded lift. Phases at
+distance \(\gg B^{-a}\) from every endpoint succeed at branch time \(a\), with the constant
+chosen sufficiently large on each compact multiplier interval. The collision of several
+endpoints only contributes more rational grid boundaries. Distinct trial indices for distinct
+large \(j\)'s follow from the limiting ratio \(\tau>1\) and bounded rounding errors (choose just
+one index per successful trial).
+
+For completeness, an infinite path in the retained-cell graph determines nested closed
+intervals, producing a survivor since the closures of retained cells avoid the open holes. Two
+internal return edges permit choosing two different equal-length return words and yield positive
+entropy by independent concatenation, since the digits of \(D x\) have at most two codings. If
+every cyclic component is a simple cycle, there are only polynomially many graph paths per
+length, because a path can change components only finitely often. Orbits that reach grid points
+contribute at most a linear factor in the path count because the earlier segment follows
+retained cells, the next endpoint choice has bounded multiplicity and subsequent dynamics on
+grid points are deterministic. Thus the closed survivor has zero entropy. Termination follows
+because for \(q>p-1\) the arcs overlap and leave one closed arc of length \((p-1)/(pq)\). For
+large \(q\) this is \(<1/(2B)\). On such an arc each point has at most one preimage within the
+arc. In particular every retained open cell has at most one internal incoming edge, precluding
+branching cyclic components. This last assertion also follows directly by looking at the
+preimages of a single interior point in the cell.
+
+It remains to treat trials close to the rational endpoints of \eqref{eq:arcs}. On each branch
+set \(x_a=(gC)^{1/p}\tau^rB^a/q\), now using \(0\le r<e\) as the branch index. In a nominally
+successful open grid cell any literal failure lies within \(O(B^{-a})\) of an endpoint. This
+also allows us to include every exact grid-point visit among the exceptional times, with zero
+rounding error. At the first such exceptional time
+\(a\), the nearest integer to \(Dx_a\) tracks multiplication by \(B\) up to \(2a-K\), for a
+sufficiently large fixed \(K\). Starting a new stretch at the next uncovered event builds
+\(O_\eta(1)\) such pieces in a window \([u,\lfloor\eta u\rfloor]\). At most \(H\) actual hit
+indices would leave \(O_{\eta,H}(1)\) pieces following retained paths on each branch. On each
+simple cycle continue its base-\(B\) digits periodically and let \(\theta_i\in[0,1]\) be the
+resulting fraction at state \(i\), so \(B\theta_i=t+\theta_{i'}\) on its internal edge labeled
+\(t\). With a common denominator \(A\) for all the periodic fractions of the graph, approximate
+\(ADx_a\) by \(A(\lfloor Dx_a\rfloor+\theta_i)\) on the cycle, and by \(A\) times the nearest
+integer at other positions. These integer approximations have bounded error and satisfy exact
+multiplication except for \(O_{\eta,H,D}(1)\) transitions per window, since each retained path
+changes components a bounded number of times. A disjoint unbounded family of such windows,
+filled in by rounding elsewhere, contradicts Lemma~\ref{lem:trans} with \(K=\mathbb Q,\ T=B\)
+for the \(e\) independent algebraic branch coordinates when \(\eta>e/(e-1)\). Choose \(\eta\)
+strictly below the target physical window exponent and take \(u=\log_B Y+O(1)\) with an upward
+margin so all candidates lie in that window. This proves the transfer.
+
+For Table~\ref{tab:five} the least depth passing the graph test is
+one in every row. At \(q=1,b\), mark a grid
+cell if its midpoint avoids every arc in \eqref{eq:arcs}. For each
+marked state \(i\), collect states from which \(i\) is reachable,
+starting with \(i\) and adding predecessors until the set stabilizes.
+Count the marked outgoing edges from \(i\) into this set, including
+multiplicities. The maximum count exceeds one at \(q=1\) and is at most
+one at \(q=b\) in each row. The corrections \(\gamma\), in table order,
+are \(9/8,2/9,9/16,16/9,1/8\). This completes
+Theorem~\ref{th:five}.
+
+For quaternary Catalan numbers the same test first passes at two
+deletions. Two decimal examples use ten-step symmetric walks. In
+dimension two take the four signed coordinate steps and six zero steps.
+In dimension one take the two signed unit steps and eight zero steps.
+At the origin the respective tuples \((B,p,\gamma,m)\) are
+\((10,2,-1/4,1)\) and \((100,3/2,-1/4,2)\). Their window exponents,
+with positive slack, are \(2\) and \(3/2\). To see the correction directly,
+the normalized characteristic function in dimension \(d=1,2\) is
+\(1-\frac15\sum_{j=1}^d(1-\cos t_j)\). It has modulus less than one
+off zero on the torus. Its logarithm has quadratic part
+\(-|t|^2/10\) and quartic part
+\(\sum_j t_j^4/120-|t|^4/200\).
+Integration after rescaling uses a centered Gaussian of covariance \(5I\).
+The quartic mean is \(75d/120-25d(d+2)/200=1/4\) for both \(d=1,2\).
+The error estimate follows by the expansion and Gaussian tail bound used
+for \eqref{eq:walk}.
+
+\section{Two crossings for nonaligned exponential growth}\label{sec:quarter}
+
+\begin{theorem}[Localized crossings]\label{th:local}
+
+Under the integer-radix hypotheses of Theorem~\ref{th:quarter},
+let \(A/Q\) be a lower convergent of \(\alpha=\log_b a\) with \(Q\) sufficiently large. Put
+
+\[
+ X=\frac{p}{(\alpha-A/Q)\log b},\qquad X\gg Q^2 .
+\]
+For every integer \(1\le M\le c_0Q\), where \(c_0>0\) is a sufficiently small fixed constant,
+there are at least \(M\) distinct hits with \(n=X(1+O(\sqrt{M/Q}))\). They share at least
+\(\log_b n-\tfrac12\log_b(MQ)-O(1)\) leading digits, with a common deletion depth \(m\) for that
+\(Q,M\). The constants depend only on the asymptotic and the radix.
+
+\end{theorem}
+
+\begin{proof}
+
+Put \(\delta=\alpha-A/Q\), and \(F(x)=\delta x-p\log_b x+\log_b C\). Its minimum occurs at
+\(X\), and, writing \(x=X(1+t)\),
+\begin{equation}\label{eq:cross}
+ F(x)-F(X)=\frac p{\log b}\big(t-\log(1+t)\big).
+\end{equation}
+For each \(\ell=1,\dots,M\) put \(\nu_\ell=\lfloor QF(X)\rfloor+\ell+1\) and solve
+\(Qj-As=\nu_\ell\) with integer \(j\), \(0\le s<Q\). The \(s\)'s are distinct, since \((A,Q)=1\)
+and \(M<Q\). The minimum of \(F(x)+As/Q-j\) is negative with absolute value in
+\((\ell/Q,(\ell+1)/Q]\).
+
+For \(n\equiv s\bmod Q\), use the integer \(k_n=A(n-s)/Q+j\), positive for large \(Q\) since
+throughout the range below \(k_n=\alpha n+O(\log n+1)\). Define the actual discrepancy
+\[
+ d_n=\log_b(U_n/n)-k_n=F(n)+As/Q-j+O(1/n).
+\]
+To see the stated bound for \(k_n\), the centered expression \(F(n)+As/Q-j\) is bounded there by
+\eqref{eq:cross}. Sample the progression nearest \(X\) and nearest \(X(1\pm K\sqrt{M/Q})\), with
+\(K\) fixed large and then \(c_0\) fixed small so \(K\sqrt{c_0}<1/2\). At the central point
+\eqref{eq:cross} changes by \(O(Q^2/X^2)=O(Q^{-2})\). At the two outer points the smooth
+discrepancy is positive by a fixed multiple of \(M/Q\) by \eqref{eq:cross} and
+\(t-\log(1+t)\asymp t^2\) on this range. Rounding each outer location to the progression changes
+\(t\) by \(O(Q/X)=O(1/Q)\), which has vanishing relative size compared with \(\sqrt{M/Q}\). The
+\(O(1/n)\) error is negligible at all three points. Thus the signed actual values are positive,
+negative, positive in that order.
+
+A zero immediately gives \(\lfloor U_n/b^{k_n+m}\rfloor=\lfloor n/b^m\rfloor\) for every
+admissible \(m\). Otherwise there is an adjacent pair \(n,n+Q\) crossing down through zero and
+one crossing up. Throughout the sampled interval \(|F'(x)|\ll\sqrt{M/Q}/X\). Consequently at
+either crossing both absolute discrepancies are at most the distance between the two signed
+values, bounded by \(O(\sqrt{MQ}/X)\), even if the asymptotic errors oscillate. In ordinary
+units \(y_n=U_n/b^{k_n}\) therefore satisfies \(|y_n-n|\le E=C_1\sqrt{MQ}\) at all four
+positions, where \(C_1\) can be chosen uniformly. The sign of \(y_n-n\) is that of \(d_n\).
+
+Take the least radix power \(W=b^m>4E+4\). If \(y_n>n\) and \(\lfloor y_n/W\rfloor\ne\lfloor
+n/W\rfloor\), the residue of \(n\) modulo \(W\) lies in \([W-E,W)\). If \(y_n<n\) and the floors
+differ, this residue lies in \([0,E)\). Hence two failures on the downcrossing force \(Q\bmod
+W\) into \((0,2E]\), while two failures on the upcrossing force it into \([W-2E,W)\). These
+regions are disjoint. At least one trial matches, with suffix exponent \(k_n+m\), and \(\lfloor
+n/W\rfloor>0\) for large \(Q\). Distinct residues give distinct hits. Since \(W\ll_b\sqrt{MQ}\),
+this proves the localized count. The usual lower convergents give \(0<\delta<Q^{-2}\) for
+arbitrarily large \(Q\). Choose \(M=1\) to obtain the three-quarter assertion.
+
+\end{proof}
+
+The rates of \(B_n,C_n,M_n,F_r(n)\) are \(4,4,27,2^r\), respectively,
+so all have irrational logarithm to base ten. The central trinomial
+coefficient \([z^n](1+z+z^2)^n\) and its square have rates \(3,9\)
+and the same conclusion by the one-dimensional return asymptotic
+\cite{wagner}. Replacing \(U_n\) by \(\lfloor gU_n\rfloor\) changes \(C\)
+to \(gC\) and preserves the relative \(O(1/n)\) error after a finite
+initial segment.
+
+\subsection{Moving greedy boundaries}
+
+For any prefix- and zero-closed system above, let \(U_n=C a^n n^{1-p}(1+O(n^{-1}))\) be positive
+integers, \(C,p>0,\ a>1\), with \(\log_\beta a\) irrational. The localized crossing conclusion
+of Theorem~\ref{th:local} holds with \(\log_\beta\) in place of \(\log_b\) and actual greedy
+leading digits. In particular, infinitely many \(n\) share at least \(\tfrac34\log_\beta
+n-O(1)\) leading digits with \(U_n\). Every ordinary integer exponential rate \(a>1\) satisfies
+the irrationality hypothesis, since \(\beta^v=a^u\) with \(u,v>0\) contradicts the modulus at a
+smaller embedding. This gives, in particular, the assertion for the central binomial
+coefficient, Catalan numbers, Franel sums and balanced multinomials written in Zeckendorf or
+Tribonacci notation.
+
+Use the same lower convergent, residues and brackets as in Theorem~\ref{th:local}, now testing
+\[
+ d_n=\log_\beta(U_n/(n+1/2))-k_n,\qquad y_n=U_n/\beta^{k_n}.
+\]
+The new center changes the log discrepancy by \(O(1/n)\). Both opposite crossings still exist
+with \(|y_n-(n+1/2)|\le E=C_1\sqrt{MQ}\). Deleting \(m\) digits from \(n\) gives a prefix \(u\)
+when \(S_m(u)\le n<S_m(u+1)\). The output trial shares this prefix if and only if \(y_n\) lies
+between \(S_{k_n+m}(u)/\beta^{k_n}\) and \(S_{k_n+m}(u+1)/\beta^{k_n}\), with the upper edge
+excluded. Both differ from the corresponding integer boundary by \(O(r^m)\) uniformly. Choose
+\(m\) with \(\beta^m\) a sufficiently large constant multiple of \(\sqrt{MQ}\) (rounded up to a
+power), so those errors are \(<1/4\). Equality \(y_n=n+1/2\) then succeeds. A failing positive
+trial puts \(n\) strictly below its upper integer boundary at distance at most \(E+1\). A
+failing negative trial puts \(n\) at or above its lower boundary at distance at most \(E+1\).
+Thus two failures on the downward crossing give a difference of integer boundaries strictly
+below \(Q\) at distance at most \(2E+2\). Two failures on the upward crossing give one strictly
+above \(Q\) with the same bound.
+
+Distinct differences of \(m\)-boundaries are separated by at least \(c\beta^m\) uniformly for
+large \(m\), since their difference is \(\operatorname{Tr}(\lambda\beta^m Z)\) for a signed sum
+of four digit elements \(Z\), with bounded smaller embeddings. A nonzero difference gives
+\(Z\ne0\). Its nonzero integer norm gives \(|Z|\gg1\) at the distinguished place. The trace is
+then \(\lambda\beta^m Z+O(r^m)\). With the constant chosen sufficiently large this contradicts
+the two opposite failures. This yields \(M\) distinct indices. The deletion length is
+\(m\le\tfrac12\log_\beta(MQ)+O(1)\), so the asserted prefix lengths follow since
+\(|[n]_G|=\log_\beta n+O(1)\).
+
+\section{Effective classification of polynomial prefixes}\label{sec:poly}
+
+Here \(G\) is any Pisot system and \(h=[\mathbb Q(\beta):\mathbb Q]\).
+The two closure assumptions of Section~\ref{sec:walk} are unnecessary here.
+A candidate \(n>0\) is tested only when \(P(n)>0\).
+Let \(\beta_0=\beta,\beta_1,\ldots,\beta_{h-1}\) denote the conjugates.
+
+\begin{theorem}[Classification by suffix length]\label{th:effective}
+
+Given an integer-valued rational quadratic \(P(n)=(A n^2+B n+C)/D\), where \(A,B,C,D\in\mathbb
+Z\) and \(A,D>0\), there is an effective complete classification of the hits. All sufficiently
+large hits have
+\[
+ k=t,\qquad n=(D L_t+s)/A
+\]
+with \(s\) in a computable finite set of integers. For each \(s\) the algorithm produces a
+finite partition of the large \(t\)'s into arithmetic progressions. On each progression it
+returns all \(t\), no \(t\), or precisely the \(t\) for which a specified sign of
+\(\cos(t\arg\alpha)\) holds, where \(\alpha,\bar\alpha\) are the nondistinguished conjugates of
+largest modulus. The cosine alternative occurs only for a nonreal pair. The cutoff for this
+description is effective, and direct finite checking completes the classification. For every
+integer-valued monic polynomial \(P\) of degree \(d\ge2\), the same conclusion holds for the
+hits with \(k=(d-1)t\), now with \(n=L_t+s\).
+
+In either case the number of the classified indices \(n\le Y\) is
+\[
+ \kappa\log Y+O((\log Y)^{1-\delta})
+\]
+with computable \(\delta>0\) and \(\kappa\log\beta\) a computable nonnegative rational.
+Infinitude is decidable and equivalent to \(\kappa>0\). With only all/none progressions the
+error is \(O(1)\). The quadratic result includes positive metallic recurrences
+\(G_{j+2}=mG_{j+1}+G_j\), \(m\ge1\) (for example \(G_1=m+1\)), and the negative unit recurrences
+\(G_{j+2}=mG_{j+1}-G_j\), \(m\ge3\) (for example \(G_1=m\)). For the Pell Ostrowski denominators
+take \(G_0=1,G_1=2,m=2\).
+
+\end{theorem}
+
+\subsection{Finite-state tests for candidates and cylinder endpoints}
+
+The trace pairing on \(K=\mathbb Q(\beta)\) is nonsingular. Solve for \(\lambda\in K\) by
+\(\operatorname{Tr}(\lambda\beta^j)=G_j\) for \(0\le j<h\). Recurrence gives this equality for
+all \(j\). In the distinguished embedding \(\lambda>0\) by growth, and
+\(G_j=\lambda\beta^j+O(r^j)\) for \(r=\max_{i>0}|\beta_i|<1\). Fix an integer \(M\) bounding the
+greedy digits by the ratios \(G_{j+1}/G_j\), using the trace formula after a finite cutoff. Let
+\(S_k(w)\) denote the value of a word shifted by \(k\) places. The difference
+\(S_k([n]_G)-\beta^k n\) is \(O(\beta^k)\) uniformly in \(n,k\), since in each smaller embedding
+both digit series before shifting are bounded by \(M/(1-|\beta_i|)\). A greedy suffix of \(k\)
+digits has value below \(G_k\). Consequently a hit gives \(P(n)=\beta^k(n+O(1))\). Dividing
+first by \(n\) shows \(\beta^k=a n^{d-1}(1+O(1/n))\), where \(a\) is the leading coefficient.
+For quadratics this yields \(n=(D/A)\beta^t+O(1)\). For monic aligned degrees it gives
+\(n=\beta^t+O(1)\). The trace error in \(L_t\) is bounded. Clearing denominators gives the
+claimed finite \(s\). These bounds are effective by geometric sums, rational enclosures of the
+roots and a leading-term bound for the fixed polynomial. Fix \(R\) large enough to pad every
+candidate to \(t+R\) digits for large \(t\).
+
+We record the automata details to specify an algorithm. For any fixed bound on signed integer
+letters, a deterministic finite automaton recognizes zero value \(\sum a_jG_j=0\). On a
+most-significant-first stream use Horner states \(z\in\mathbb Z[\beta]\), initially 0, next
+state \(\beta z+a\). Accept if \(\operatorname{Tr}(\lambda z)=0\) at the end. All
+nondistinguished conjugates of all prefixes are bounded by a fixed geometric sum. Thus for any
+accepting word the principal final \(z\) is bounded as well. If \(\ell\) letters remain, solving
+\(z_{\rm final}=\beta^\ell z_{\rm prefix}+\text{tail}\) bounds \(|z_{\rm prefix}|\)
+independently of \(\ell\). A box containing all such states is effectively finite by the inverse
+of the conjugate Vandermonde matrix on \(1,\beta,\ldots,\beta^{h-1}\). Send all out-of-box
+states to a rejecting sink. Differences of bounded words are tested on the same machine.
+
+The padded greedy language on digits \(0,\ldots,M\) is regular. Choose \(C_0\) such that the
+value of every \(l\)-digit word on this alphabet is below \(G_{l+C_0}\), using the trace
+estimate. The greedy word is the lexicographically greatest equal-valued word padded to width
+\(l+C_0\), since the greedy algorithm maximizes each digit subject to the remaining value, and
+its own remainder can be written using smaller places. A word \(w\) is padded greedy exactly when no lexicographically greater word of width \(l+C_0\) has the same value as \(0^{C_0}w\).
+Synchronized comparison, projection on one tape, complementation and the fixed prefix give the
+regular test. At any width \(l\) the padded greedy words represent exactly \([0,G_l)\cap\mathbb
+Z\), in increasing lexicographic order. In particular the integers represented by legal
+completions of a given prefix at a fixed total width form a consecutive interval, with both
+attained extrema included.
+
+To recognize the candidate \(n\), choose fixed integers \(E>0,h_i\) with
+\(\lambda\sum_{i=0}^{h-1} h_i\beta^i=E\), giving \(\sum_i h_iG_{t+i}=E L_t\). In the quadratic
+case use the zero automaton on \(EA n-D\sum_i h_iG_{t+i}-Es\), prescribing the signed
+corrections on fixed top positions and the units position \(G_0=1\). For the monic case set
+\(A=D=1\) in this test. Increase \(R\) to include all marker positions. Discard finitely many
+short lengths if markers overlap. Intersect with padded greediness. Each such word language has
+at most one word per length. Split it by final state \(q\) of a deterministic automaton for
+padded greediness. From \(q\), lexicographically first and last accepted suffixes of each
+possible length are recognized by regular languages by eliminating words admitting a smaller
+(respectively larger) accepted word of the same length by synchronous comparison and projection.
+Each extremal language also has at most one word per length. The leading zeros of the candidate
+are harmless since the completed word is itself tested for padded greediness and its prefix has
+positive value.
+
+A regular language with at most one word of any length is a finite union of singletons and
+expressions \(u v^j w\), \(j\ge0,\ |v|>0\), effectively. In its trimmed deterministic automaton
+a cyclic strongly connected component must be a simple cycle, since branching inside one gives
+two different same-length return walks by concatenating two returns in either order, chosen with
+different first symbols. A successful path cannot meet two cyclic components, since pumping
+their cycles by a common multiple of their lengths in either one gives different successful
+words of equal length (the exit time from the first changes). There are finitely many transient
+pieces. This also proves the stated decomposition effectively. For a related general result see
+\cite{shallit}.
+
+Taking common eventual residue classes of the lengths \(t+R\) and \(k=(d-1)t\) fixes existence
+of the candidate and both extrema, the state \(q\), and one repeated-word expression for each
+word. Empty completion classes contribute no hits. All steps use finite automata and integer
+arithmetic. Finite-state Pisot normalization in this generality was established by Frougny and
+Solomyak \cite{fs}.
+
+\subsection{Signs at the two attained endpoints}
+
+On a retained progression the digit polynomial of the candidate evaluated at any \(z=\beta_i\)
+is \(a_i z^t+b_i\), by summing the geometric series for \(u v^j w\). The coefficient of \(z^t\)
+incorporates the fixed padding offset. The two suffix words similarly have values \(c_i^\pm
+z^k+d_i^\pm\), since no conjugate is a root of unity. By concatenation both endpoints are
+explicitly of the form
+\[
+ E_t^\pm=\sum_i\lambda_i\big(a_i\beta_i^{dt}+(b_i+c_i^\pm)\beta_i^{(d-1)t}+d_i^\pm\big).
+\]
+Here \(\lambda_i\) is the image of \(\lambda\). The common principal leading term equals that of
+\(P(n)\), because \(E_t^\pm=\beta^k(n+O(1))\) and the candidate has the indicated leading
+asymptotic. The required conditions are \(P(n)-E_t^-\ge0\) and \(P(n)-E_t^+\le0\).
+
+For a quadratic field every difference after substituting \(n=(D L_t+s)/A\) or \(n=L_t+s\) is a
+finite sum of algebraic constants times real exponential rates to power \(t\). Split by parity
+and group equal absolute rates. The coefficient of the largest surviving rate gives the eventual
+sign. If all coefficients vanish the difference is identically zero on this progression.
+Coefficients, ties and a dominance cutoff are computable.
+
+Suppose \(h\ge3\). After the top term, the first possible term has the form
+\(H_\pm\beta^{(d-1)t}\) with effective real algebraic coefficient. When \(H_\pm=0\), direct
+binomial expansion gives, in the quadratic case,
+\[
+ (2D/A)\beta^t\sum_{i>0}\beta_i^t+O(1)
+\]
+and in the monic degree-\(d\) case
+\[
+ d\beta^{(d-1)t}\sum_{i>0}\beta_i^t+O(\beta^{(d-2)t}).
+\]
+All other terms in the expansion have lost at least two principal factors or are bounded
+endpoint conjugates. The leading coefficient in each displayed sum is positive.
+
+For clarity, the needed Pisot conjugate fact admits a short proof. If a product of integral
+powers of the conjugates is a root of unity, all exponents are equal. Otherwise invert if needed
+to have maximal exponent \(m>0\). A splitting-field automorphism sends the root carrying that
+exponent to \(\beta\). Factor the absolute value as \(|\operatorname{Norm}\beta|^m\) times
+nondistinguished factors \(|\beta_i|^{e_i-m}\), each at least one, and at least one strictly
+larger. This contradicts the root of unity. Thus conjugates of equal modulus must coincide up to
+complex conjugation, by using the exponents in \(\xi\bar\xi=\zeta\bar\zeta\). A nonreal
+\(\alpha\) has \(\alpha/\bar\alpha\) of infinite order. These facts are classical (Mignotte and
+Smyth), as discussed in \cite{zaimi}.
+
+For the largest smaller modulus \(r\), \(\beta r^{h-1}\ge|\operatorname{Norm}\beta|\ge1\), so
+\(\beta r>1\). A single real root of modulus \(r\) now decides the sign after parity refinement.
+A nonreal pair contributes \(2r^t\cos(t\theta)\), \(\theta=\arg\alpha\). The effective linear
+forms in logarithms theorem gives \(|\cos(t\theta)|\gg t^{-C}\) by applying it to
+\(t\log(\alpha/\bar\alpha)-j\log(-1)\) with the closest odd \(j=O(t)\), using the infinite order
+just proved and a consistent choice of arguments (odd multiples include changes by \(2\pi\)).
+All smaller conjugates and the remainder are exponentially smaller, yielding an effective
+eventual sign at each endpoint. Both inequalities test the same cosine, possibly with opposite
+requirements. See \cite{bw}.
+
+Every retained progression with a cosine condition has limiting relative density \(1/2\). For a
+quantitative error along \(t=t_0+mj\), the same logarithm bound gives \(\|l
+m\theta/(2\pi)\|\gg_m l^{-C'}\) for \(l\ge1\) (double the angle and use \(\alpha/\bar\alpha\)).
+A geometric sum bounds its first \(J\) normalized Weyl sums by \(O(l^{C'}/J)\).
+Erd\H{o}s--Tur\'an with cutoff \(\lfloor J^{1/(2C'+2)}\rfloor\) gives \(O(J^{-\delta})\)
+discrepancy for a computable \(\delta>0\). Finally \(t\le\log_\beta Y+O(1)\). Moving the cutoff
+by \(O(1)\) changes the count by \(O(1)\). Each hit determines its suffix length, precluding
+double counting. This proves the classification and count.
+
+\subsection{Fibonacci and Tribonacci trace indices}\label{sec:traceexamples}
+
+Use \(G_j=F_{j+2}\) for Fibonacci (\(\beta=\phi\)). Use \(G_0,G_1,G_2=1,2,4\) and
+\(G_{j+3}=G_{j+2}+G_{j+1}+G_j\) for Tribonacci. Fix integers \(d\ge2,c\). Among full index
+prefixes for \(n^d+c\) with suffix length \(k=(d-1)t\), Table~\ref{tab:traces} gives the
+eventual lists. For \(d=2\) these are complete lists without any length restriction.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All large indices for \(n^d+c\) at suffix length \((d-1)t\),
+for any fixed integer \(c\). In the last two rows \(\theta=\arg\alpha\).}
+\label{tab:traces}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+System & Degree & Indices and conditions\\
+\midrule
+Fibonacci&2&\(L_t\) if \(c+2(-1)^t\ge0\)\\
+Fibonacci&\(d\ge3\)&\(L_t\) if \(t\) is even\\
+Tribonacci&2&\(L_t+1\) for all \(t\), and \(L_t\) if \(\cos(t\theta)>0\)\\
+Tribonacci&\(d\ge3\)&\(L_t\) if \(\cos(t\theta)>0\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here \(\alpha\) is either nonreal conjugate of the Tribonacci root. In particular the complete
+Tribonacci square count is \(\tfrac32\log_\beta Y+O((\log Y)^{1-\delta})\). On every infinite arithmetic progression of parameters \(t\), irrational rotation gives both signs of \(\cos(t\theta)\) infinitely often. Thus the decision to include \(L_t\) does not become periodic in \(t\), even on a progression.
+
+The legal Fibonacci and Tribonacci words are respectively binary words without 11 and without
+111. Indeed by induction the strings of length \(j\), leading zeros allowed, enumerate
+\([0,G_j)\) in lexicographic order. Partition by the initial run of ones and the next zero,
+using the defining sums of successive weights, with the initial lengths checked directly.
+Appending zeros therefore preserves legality. For an index away from a length boundary the
+prefix cylinder after \(k\) suffix places is exactly \([S_k(n),S_k(n+1))\) in the integers,
+where \(S_k(n)=S_k([n]_G)\). Its width is at most \(G_k\) by the greedy tail bound. For each
+fixed finite corridor about \(L_t\) the word lengths equal \(t\) for all large \(t\), since
+\(G_{t-1}<L_t<G_t\) with both gaps growing.
+
+The Fibonacci word for \(L_t\) is 101 followed by zeros for \(t\ge3\), with length \(t\), by
+\(L_t=F_{t+1}+F_{t-1}\). For Tribonacci it is 1100011 followed by zeros for \(t\ge7\), since
+\(L_t=G_{t-1}+G_{t-2}+G_{t-6}+G_{t-7}\) holds for \(t=7,8,9\) then by recurrence. Thus for large
+\(t\),
+\[
+ S_k(L_t)=L_{dt},\quad S_k(L_t+1)=L_{dt}+G_k,\quad S_k(L_t+2)=L_{dt}+G_{k+1}.
+\]
+In Fibonacci \(\lambda=\phi^2/\sqrt5\) obeys \(1<\lambda<4/3,\ \lambda\phi<2\). In Tribonacci
+\(\lambda=\beta^3/(3\beta^2-2\beta-1)\) gives \(1<\lambda<4/3,\ 2<\lambda\beta<3\) (substitute
+\(1.839<\beta<1.840\) into the formula). For bounded \(s\le-1\) telescope the upper bounds on
+cylinder widths to get
+\[
+ (L_t+s)^d+c-S_k(L_t+s)\le(ds-s\lambda)\beta^k+o(\beta^k)<0.
+\]
+For \(s\ge2\), similarly \((L_t+s)^d+c-S_k(L_t+s+1)\ge(ds-(s+1)\lambda)\beta^k+o(\beta^k)>0\).
+Theorem~\ref{th:effective} bounds all the candidate offsets \(s\). For \(s=1\) the comparison is
+\(\lambda<d<\lambda\beta\), with no equality for these systems. Only the Tribonacci square
+qualifies. At \(s=0\) the upper edge holds and the lower sign is that of \(L_t^d+c-L_{dt}\). For
+Fibonacci and \(d=2\) this is exactly \(2(-1)^t+c\). For \(d\ge3\) it is
+\(d(-1)^t\phi^{(d-2)t}(1+o(1))\). In Tribonacci the leading signed pair is
+\(2d\beta^{(d-1)t}r^t\cos(t\arg\alpha)\), which dominates the remainder by the preceding
+logarithm bound. This gives every entry of the table. The Fibonacci square row specializes the
+Zeckendorf result of \cite[Section~7]{prefix}.
+
+The higher-degree statement fixes \(k\bmod(d-1)=0\). At other lengths the center involves
+\(\beta^{r/(d-1)}\beta^t\). The trace-based candidate automaton used here does not automatically
+handle such coefficients outside \(K\). General Ostrowski systems with longer partial-quotient
+periods are also outside these hypotheses.
+
+\subsection{Positive and negative metallic recurrences}
+
+For \(G_0=1,G_1=m\) and \(G_{j+2}=mG_{j+1}+\epsilon G_j\), take \(m\ge2\) if \(\epsilon=1\) and
+\(m\ge3\) if \(\epsilon=-1\). For every fixed integer \(c\), all sufficiently large hits for
+\(n^2+c\) are as follows:
+\[
+ \begin{array}{c|c}
+ \epsilon=1 & n=L_t,\quad c+2(-1)^t\ge0\\
+ \epsilon=-1 & n=L_t+1,\quad\text{every }t .
+ \end{array}
+\]
+For \(n^d+c,\ d\ge3\), among indices with suffix length \((d-1)t\), the positive recurrence has
+exactly \(L_t\) for even \(t\), and the negative recurrence has no sufficiently large hits.
+
+Let \(\alpha=-\epsilon/\beta\). Then
+\(G_j=(\beta^{j+1}-\alpha^{j+1})/(\beta-\alpha)=\lambda\beta^j+\lambda'\alpha^j\),
+\(\lambda+\lambda'=1\). For digits \(a_j\) of \(n=L_t+s\), set \(Z=\sum a_j\alpha^j\). The exact
+shifted word value satisfies \(S_k(n)=\beta^k n+\lambda'(\alpha^k-\beta^k) Z\). A necessary
+condition for a hit is \(0\le n^d+c-S_k(n)<G_k\). Uniformly for the already bounded offsets,
+\begin{equation}\label{eq:metal}
+ (n^d+c-S_k(n))/\beta^k=(d-1)s+\lambda' Z+o(1).
+\end{equation}
+
+For the positive recurrence, digits lie in \([0,m]\). The greedy words are characterized by the
+units digit \(<m\) and the rule that digit \(m\) away from the units must be followed
+immediately by 0. Indeed at each top weight \(G_j\) the slabs with top digit \(<m\) have all
+tails of value below \(G_j\), and the last slab with digit \(m\) has residual range
+\([0,G_{j-1})\) by the recurrence. Induction starts at \(G_0=1,G_1=m\). Summing positive and
+negative powers separately gives \(-1\le Z\le\beta\). Here \(q=\lambda'=1/(\beta^2+1)>0\), so
+\(q\beta<1,\lambda=1-q\). Formula \eqref{eq:metal} excludes \(s\le-1\) and \((d-1)s\ge2\) by
+strict margins. The only extra possibility is \(d=2,s=1\). For large \(t\), \(L_t=G_t+G_{t-2}\)
+by the root formula, hence \(L_t+1\) has these two high ones and a units digit 1, giving
+\(Z=1+o(1)\). This makes \eqref{eq:metal} tend to \(1+q>\lambda\). At \(s=0\) the shifted word
+is exactly \(L_{dt}\), and all legal \(k\)-place tails can follow the isolated high ones with
+trailing zeros. The cylinder is therefore \([L_{dt},L_{dt}+G_k)\). The upper edge holds for
+large \(t\), while the lower sign of \(L_t^d+c-L_{dt}\) is exactly as in the Fibonacci
+calculation with \(\alpha=-1/\beta\). This proves the positive case.
+
+In the negative recurrence set \(q=-\lambda'=1/(\beta^2-1)\), so \(\lambda=1+q,\
+\alpha=1/\beta\). All digits lie in \([0,m-1]\), and \(0\le Z\le
+Z_*=(m-1)\beta/(\beta-1)=\beta+1/(\beta-1)\). We have \(q(1+Z_*)<1\), since
+\(1+Z_*<\beta+2<\beta^2-1\) for \(\beta\ge(3+\sqrt5)/2\). Thus \eqref{eq:metal} excludes \(s<0\)
+and \((d-1)s\ge2\), the latter because \(2-qZ_*>\lambda\).
+
+For the two remaining candidates it is useful to spell out the greedy language. For every
+\(j\ge1\), \(G_j-1\) is the value of \((m-1)(m-2)^{j-1}\), by the recurrence (exponents on digit
+strings denote repetition). A length-\(j\) word is legal if and only if every suffix is
+lexicographically at most the corresponding such maximal word. To verify simultaneously by
+induction, admissible shorter words represent \([0,G_{j-1})\) in lex order. Slabs with top digit
+\(<m-1\) use all shorter words. The last slab has a shorter upper cutoff represented by
+\((m-2)^{j-1}\), a legal word by induction and the displayed value formula. This proves the
+criterion, the greedy ordering and the identity of the maximum. Equivalently the forbidden
+substrings are \((m-1)(m-2)^a(m-1)\) for \(a\ge0\). In particular, a prefix ending in a zero can
+take every legal suffix once its own proper endpoint constraint has reset (zero is strictly
+below \(m-2\)).
+
+For \(t\ge4\), \(L_t=G_t-G_{t-2}\). Starting with \(G_t-1\), subtract one at position \(t-2\)
+and add one at the units position. This gives the legal word
+\[
+ (m-1)(m-3)(m-2)^{t-3}(m-1).
+\]
+Thus \(Z\ge m-1\), so at \(s=0\) formula \eqref{eq:metal} is strictly negative for large \(t\).
+For \(L_t+1\), the final two digits \((m-2)(m-1)\) become \((m-1)0\) by \(mG_0=G_1\). This word
+is legal by the forbidden pattern criterion, and the last zero allows every legal suffix. For
+\(d=2,s=1\), formula \eqref{eq:metal} lies between \(1-qZ_*+o(1)>0\) and \(1+o(1)<\lambda\).
+Consequently the square plus \(c\) lies strictly inside the attained cylinder
+\([S_k(n),S_k(n)+G_k)\) for every large \(t\), as required.
+
+\section{Exponential trace sequences and Lucas powers}\label{sec:exp}
+
+Take \(K,\beta,G\) as in Section~\ref{sec:poly}. Suppose that on each
+residue class of a fixed modulus one has
+
+\[
+ U_n=c+\sum_{i=1}^l\operatorname{Tr}(\omega_i\beta^{h_i n}),\qquad
+ c\in\mathbb Q,\quad \omega_i\in K,\quad 0<h_1<\dots<h_l,\quad h_i\in\mathbb Z.
+\]
+The data may depend on the residue class. Suppose \(U_n\) is integral for large \(n\), and the
+leading coefficient \(\omega_l\) is positive at the distinguished real place on every class.
+
+\begin{theorem}[Exponential trace sequences]\label{th:exp}
+
+The greedy words of all positive \(n\) with \(U_n\) a positive integer for which \([U_n]_G\)
+begins with the full word \([n]_G\) form an effectively computable regular language having a
+uniformly bounded number of words at each length. Up to finitely many terms they consist of
+finitely many computable repeated-word families \(u v^j w\). Infinitude is decidable. The
+counting function is \(\kappa\log_\beta Y+O(1)\) with a computable nonnegative rational
+\(\kappa\).
+
+\end{theorem}
+
+\begin{proof}
+
+Choose a common denominator \(E\) with \(E c\) integral and
+\(E\omega_i/\lambda=\sum_{a=0}^{h-1}b_{ia}\beta^a\) with integral \(b_{ia}\), where
+\(h=[K:\mathbb Q]\). Thus \(EU_n=Ec G_0+\sum_{i,a}b_{ia}G_{h_i n+a}\). Pad the output word to
+\(h_l n+R\) places, with fixed \(R\) large enough to include the sparse signed markers and the
+greedy output word. The latter has length \(h_l n+O(1)\) since \(U_n\sim\omega_l\beta^{h_l n}\)
+and \(G_j\sim\lambda\beta^j\). The equality and greedy automata of Section~\ref{sec:poly} give
+one deterministic synchronous finite automaton on pairs of input and output letters which tests
+that the output is padded greedy and \(E\) times its value equals the sparse input value. Every
+sufficiently large \(n\) on the given progression has exactly one accepting output word. Indeed
+integrality after clearing \(E\) is also an effectively eventually periodic condition by the
+integer recurrence modulo \(E\), so its finite exceptions can be checked.
+
+For large \(n\) the input is a fixed top marker (including any chosen zero padding), then an
+alternating succession of positive-length zero runs and fixed marker blocks, ending with a units
+marker. Each variable length is \(a n+b\) with a fixed positive integer \(a\). Fix a tuple of
+automaton boundary states for these segments including the accepting final state. For each
+variable segment its feasible lengths form a unary regular language (project away all output
+digits), so they are effectively eventually periodic, by iteration on finitely many state
+subsets. Fixed marker segments have decidable feasibility. Therefore this tuple is feasible for
+an eventually periodic set of \(n\). Determinism on the pair and uniqueness of the output word
+force just one feasible tuple for every admissible large \(n\). Refine the progression so that
+this tuple is fixed.
+
+The output on each fixed marker is now fixed by uniqueness, since one can splice any same-state
+alternative in place. On each variable zero segment, the possible outputs between the given
+states, restricted to the arithmetic progression of its lengths, form a regular language with at
+most one word per length. Indeed, two at the same length splice into full words for the same
+\(n\). The elementary slender language decomposition of Section~\ref{sec:poly} and a further
+finite residue refinement give a fixed expression \(u v^j w\) for each such segment. In
+particular, through a number of top positions growing linearly with \(n\), the output agrees
+with a fixed infinite ultimately periodic word (the fixed top marker output followed by \(u
+vvv\cdots\) from the first zero run). The number of padded leading zeros is bounded, so the
+first nonzero in this fixed infinite word exists. Delete the common leading zeros. We have one
+infinite word \(W_r\) for each large residue class \(n=r\bmod M\), with effective linear lower
+bound on agreement. Length \(|[n]_G|\) is \(O(\log n)\). Thus eventually a hit is equivalent to
+\([n]_G\) being a prefix of \(W_r\).
+
+All finite prefixes of a fixed ultimately periodic word form a regular language. The restriction
+\(\operatorname{val}_G(w)\equiv r\bmod M\) is also regular. Read from the units place, tracking
+the modular sum and the eventually periodic recurrence state \(G_j,\dots,G_{j+h-1}\bmod M\).
+Reverse the language for most-significant-first order. Intersect with greedy words without
+leading zeros. The finite union over residues has at most \(M\) words of each length. On each
+separate residue it has at most one, so the slender decomposition applies there directly.
+Counting by length gives a rational multiple of the length cutoff with bounded error by
+effective eventual periodicity of lengths on each residue. The \(n\)-cutoff corresponds to
+length \(\log_\beta Y+O(1)\), and bounded multiplicity absorbs the difference. The finite
+exceptional indices are handled directly. This proves the theorem.
+
+\end{proof}
+
+The exponential class includes weights \(G_{hn+j}\) and their trace analogues. In the Fibonacci
+system it includes fixed integer polynomials in finitely many shifted Fibonacci and Lucas
+numbers of positive integral multiples of \(n\), whenever their value has positive exponential
+growth on each parity class. Indeed Binet's formulas, with \(\psi=-1/\phi\), give a Laurent
+polynomial in \(\phi^n\) on each parity. Conjugation pairs positive and negative exponents. It preserves the integer value for infinitely many \(n\), so the two
+Laurent polynomials agree coefficientwise (on the fixed parity, \(\psi^n=(-1)^n\phi^{-n}\)). The
+constant is rational. This yields exactly the trace form above, also for products with fixed
+shifts.
+
+\subsection{The two index words for Lucas powers}
+
+Let \(L_n=\phi^n+\psi^n\) be the classical Lucas numbers. Fix \(d\ge2\). For all sufficiently
+large \(n\), the Zeckendorf word of \(L_n^d\) begins with that of \(n\) exactly at
+\[
+                    n=L_{3j}-1,\qquad n=L_{3j}.
+\]
+The count through \(Y\) is \(\tfrac23\log_\phi Y+O_d(1)\). For \(d\ge3\) the same eventual list
+holds for \(L_n^d+c\) for every fixed integer \(c\).
+
+Indeed \(L_n^2-L_{2n}=2(-1)^n\), and for \(d\ge3\),
+\[
+ L_n^d-L_{dn}=d(-1)^n\phi^{(d-2)n}(1+o(1)).
+\]
+The difference is \(O_d(\phi^{(d-2)n})\). The word for \(L_t\) has length \(t\) and begins 101
+followed by zeros for \(t\ge3\). The value \(L_{dn}\) lies a distance comparable with
+\(\phi^{dn}\) from both boundaries of its word length, since
+\(F_{dn+1}/\phi^{dn}\to\phi/\sqrt5<1\) and \(F_{dn+2}/\phi^{dn}\to\phi^2/\sqrt5>1\). Thus the
+output also has length \(dn\). Write \(t=|[n]_G|\) and \(k=dn-t\). Then \(t=\log_\phi n+O(1)\).
+At length \(dn\), the boundary between the adjacent prefix cylinders for \(L_t-1\) and \(L_t\)
+is \(L_{dn}\) since shifting the word of \(L_t\) by \(k\) places gives exactly \(L_{dn}\). Both
+prefix words have length \(t\) for large \(t\). Every legal tail with first digit zero can
+follow either, so each cylinder has width at least \(F_{k+1}\gg\phi^{dn-t}\). The output
+deviation is smaller. Thus its first \(t\) digits give \(L_t\) on even \(n\) and \(L_t-1\) on
+odd \(n\). The condition on \(n\) itself now requires \(L_t\) even in both cases. The Lucas
+recurrence modulo 2 gives \(L_t\) even exactly for \(3\mid t\). Conversely both such integers
+have the asserted length and parity, so both give hits. This completes the proof of
+Theorem~\ref{th:classification}.
+
+\section{Earlier results and open questions}\label{sec:limits}
+
+The full-index problem, the ordinary-radix circle test and the
+Zeckendorf quadratic classification for Fibonacci weights were developed
+in \cite{prefix}. Shmerkin's Corollary~6.4 already gives the common-radix
+two-coordinate irrational-slice bound \cite{shmerkin}. The three-coordinate
+estimate here applies the higher-dimensional projection theorem
+of Corso and Shmerkin \cite{corso} to the quotient by a totally irrational
+line. The use of a translate-uniform estimate permits both a sparse set
+of successful blocks and a moving initial position in the prefix problem.
+In the Pisot proofs the finite automata have antecedents in \cite{fs,shallit}.
+The absolute Subspace Theorem \cite{es} supplies the arithmetic input to
+resonant transfer. Effective logarithmic forms \cite{bw} separate the
+rotating algebraic terms in the polynomial classification.
+
+For each row of Table~\ref{tab:five}, the full unscaled question is whether
+\(H_1(Y)\) tends to infinity. A dimension-zero exceptional set leaves
+this particular multiplier undecided. In the decimal, Fibonacci and
+Tribonacci applications of Theorem~\ref{th:quarter}, the optimal common
+fraction and the possibility of a bounded number of deletions remain open
+for the central binomial and Catalan numbers. Determining which other
+Zeckendorf return laws have a finite bound on consecutive failed trials
+would extend the explicit interval of corrections in Section~\ref{sec:walk}.
+For monic powers of degree greater than two the unresolved suffix residues
+can involve \(\beta^{1/(d-1)}\) outside the numeration field. Two separate
+questions in \cite{prefix} concern the infinitude of decimal
+nonpalindromic reversed-index prefixes of squares, and of
+simultaneous full binary index prefixes and suffixes of \(B_n\).
+
+The finite checks used the true digit words. There were 85 hits in
+8,994 marked and unmarked Zeckendorf walk tests. The five classical
+coupled graphs gave the bounds in Table~\ref{tab:words}, and the deletion
+calculation covered eight graph thresholds. A check of the decimal
+crossings found 46 literal matches at 48 crossing positions. For eight
+numeration systems, 468,024 exhaustive shifted-square tests agreed with
+the classification. Another 85,248 tests at aligned suffix lengths gave 4,652
+hits, and 8,945 Lucas-power tests gave 40 hits. The all-index conclusions
+use the proofs above.
+
+\begin{thebibliography}{99}
+\bibitem{bw}
+A. Baker and G. W\"ustholz,
+\href{https://geodesic.mathdoc.fr/item/JRAM_1993__442_153550/}{Logarithmic forms and group varieties},
+J. Reine Angew. Math. \textbf{442} (1993), 19--62.
+
+\bibitem{corso}
+E. Corso and P. Shmerkin,
+\href{https://arxiv.org/abs/2409.04608v1}{Dynamical self-similarity, \(L^q\)-dimensions and Furstenberg slicing in \(\mathbb R^d\)},
+arXiv:2409.04608v1 (2024).
+
+\bibitem{es}
+J.-H. Evertse and H. P. Schlickewei,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/98-absolute.pdf}{The absolute Subspace Theorem and linear equations with unknowns from a multiplicative group},
+in \emph{Number Theory in Progress}, vol.~1, de Gruyter, Berlin, 1999, 121--142.
+
+\bibitem{fs}
+C. Frougny and B. Solomyak,
+\href{https://doi.org/10.1017/CBO9780511662812.014}{On representation of integers in linear numeration systems},
+in \emph{Ergodic Theory of \(\mathbb Z^d\) Actions}, London Math. Soc.
+Lecture Note Ser., vol.~228, Cambridge Univ. Press, Cambridge, 1996, 345--368.
+
+\bibitem{prefix}
+N. M. Grimm,
+\href{https://nikitamgrimm.github.io/math/preprints/self-prefix-seven-bases/}{Full index prefixes in combinatorial sequences and simultaneous digit windows},
+preprint (2026).
+
+\bibitem{mcintosh}
+R. J. McIntosh,
+\href{https://doi.org/10.1006/jnth.1996.0072}{An asymptotic formula for binomial sums},
+J. Number Theory \textbf{58} (1996), 158--172.
+
+\bibitem{shallit}
+J. Shallit,
+\href{https://cs.uwaterloo.ca/research/tr/1991/32/ns.pdf}{Numeration systems, linear recurrences, and regular sets},
+Inform. and Comput. \textbf{113} (1994), 331--347.
+
+\bibitem{shmerkin}
+P. Shmerkin,
+\href{https://annals.math.princeton.edu/2019/189-2/p01}{On Furstenberg's intersection conjecture, self-similar measures, and the \(L^q\) norms of convolutions},
+Ann. of Math. (2) \textbf{189} (2019), 319--391.
+
+\bibitem{wagner}
+S. Wagner,
+\href{https://arxiv.org/abs/1205.5402v3}{Asymptotics of generalised trinomial coefficients},
+arXiv:1205.5402v3 (2012).
+
+\bibitem{zaimi}
+T. Za\"imi,
+\href{https://doi.org/10.2298/PIM1613281Z}{On the conjugates of certain algebraic integers},
+Publ. Inst. Math. (Beograd) (N.S.) \textbf{99(113)} (2016), 281--285.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1757 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fourier phase transitions for empty index-prefix
+windows},pdfauthor={Nikita Maximilian Grimm},pdfkeywords={leading digits, Fourier dimension,
+number fields, shrinking targets, absolute normality}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Fourier transitions for index prefixes]{Fourier phase transitions for empty index-prefix windows}
+\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\date{}
+\begin{document}
+\begin{abstract}
+For the binary Franel numbers of order three, the set of positive multipliers
+giving arbitrarily late empty full-index-prefix windows \([X,X^\rho]\)
+has positive Fourier dimension exactly for \(1<\rho<4/3\).
+Allowing boundedly many hits raises the threshold to \(3/2\).
+The same separation holds for ternary central trinomial squares and,
+in binary, for fixed-endpoint counts of centered planar walks with
+a power-of-two number of labeled steps whose differences generate the lattice. Shifted binary central binomial coefficients
+have threshold \(3/2\) for both sets, and binary Franel numbers of order
+five have empty-window threshold \(9/7\).
+On a simultaneous digit-window set in a degree-\(k\) number field,
+the Fourier threshold for \(c^d\) is \(kd/((k-1)d+1)\), with zero
+Fourier dimension at equality. For almost every polynomial with fixed
+nonconstant degrees, the sum of those degrees replaces \(d\).
+Nonpolynomial real analytic maps have positive Fourier dimension
+throughout the positive Hausdorff range. A congruence sieve handles
+the critical cases. Even in the zero-Fourier regime, monomial values
+that are absolutely normal under every nonzero real algebraic dilation
+have full exceptional Hausdorff dimension.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Empty windows and bounded counts}\label{sec:intro}
+
+Fix an integer radix \(b\ge2\) and an eventually positive integer sequence
+\(U=(U_n)\). At a hit the first digits of \(\lfloor gU_n\rfloor\) spell the
+entire base-\(b\) word for \(n\). Let \(H_g(X,\rho)\) count the hits at
+integers \(X\le n\le X^\rho\), with \(g>0,\ X>1,\ \rho>1\).
+We study two sets on the multiplier axis,
+\[
+ E_\rho=\{g:H_g(X,\rho)=0\ \text{for arbitrarily large }X\},
+ \qquad E_\rho^*=\{g:\liminf_{X\to\infty}H_g(X,\rho)<\infty\}.
+\]
+The bound defining \(E_\rho^*\) may depend on \(g\). As \(\rho\) increases,
+both sets decrease. For binary central binomial coefficients the exact
+Hausdorff dimension of both sets is \(3/\rho-2\) for \(1<\rho<3/2\)
+\cite{prefix}. Fourier dimension can distinguish the two conditions even
+when their Hausdorff dimensions agree.
+
+Write \(e(t)=\exp(2\pi it)\), \(\widehat\mu(\xi)=\int e(-\xi x)\,d\mu(x)\),
+and \(I_t(\mu)=\iint |x-y|^{-t}d\mu(x)d\mu(y)\). A finite measure is
+Rajchman if its transform tends to zero at infinity. The Fourier dimension
+of a set is the supremum of \(s\in[0,1]\) for which a nonzero finite positive
+measure carried by it satisfies \(\widehat\mu(\xi)=O((1+|\xi|)^{-s/2})\);
+the empty set has dimension zero. Our positive lower bounds give compactly
+supported probabilities. A zero statement below is stronger: every finite
+positive measure with polynomial Fourier decay assigns the set zero mass.
+Local statements apply in every nonempty open subinterval of the positive
+parameter axis, with restriction before taking an image.
+A regular gauge \(h:[1,\infty)\to(0,\infty)\) tends monotonically to zero
+eventually, has \(h(2t)\asymp h(t)\) at infinity and is bounded above and
+away from zero on compact intervals. Set \(L(\xi)=\log(e+|\xi|)\).
+
+Put \(F_r(n)=\sum_{j=0}^n\binom nj^r\) and
+\(T_n=[z^n](1+z+z^2)^n\). A planar walk in the following statement
+has a centered list of \(2^h\) labeled steps (\(h\ge1\)) in a rank-two
+lattice \(\Lambda\). The differences of steps generate \(\Lambda\).
+We take its \(n\)-step count from zero to any fixed \(z\in\Lambda\).
+Repeated steps count with their multiplicity. The shifted binomial notation
+means \(\binom{2n+s}{n+t}\) for fixed integers \(s,t\).
+
+\begin{theorem}[Physical multipliers]\label{th:physical}
+Table~\ref{tab:thresholds} gives local Fourier bounds for the actual
+counts. A pair \((l,u)\) denotes positivity for \(1<\rho<l\) and zero
+mass for every power-decaying measure for \(\rho\ge u\). A single
+number indicates \(l=u\). In every row both sets have local Hausdorff
+dimension \(k/\rho-(k-1)\) for \(1<\rho<k/(k-1)\), zero Hausdorff
+dimension at the endpoint and are empty above it. In each proved
+positive Fourier range the measure can have all energies below that
+Hausdorff dimension. For the shifted binomial row its Fourier dimension
+is also at least \(6/\rho-5\).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Fourier bounds for windows in combinatorial counts.
+Pairs give lower and upper cutoff bounds in that order.}\label{tab:thresholds}
+\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Radix & Count & \(k\) & \(E_\rho\) & \(E_\rho^*\)\\
+\midrule
+2 & Shifted central binomial & 3 & \(3/2\) & \(3/2\)\\
+2 & \(F_3\), planar walks & 2 & \(4/3\) & \(3/2\)\\
+3 & \(T_n^2\) & 2 & \(4/3\) & \(3/2\)\\
+2 & \(F_5\) & 3 & \(9/7\) & \((15/11,18/13)\)\\
+2 & \(F_7,\ F_4^2\) & 4 & \((32/25,40/31)\) & \((32/25,40/31)\)\\
+4 & \(F_4^2\) & 2 & \((16/9,20/11)\) & \((16/9,20/11)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(4/3\le\rho<3/2\) a binary planar walk admits a
+power-decaying probability on \(E_\rho^*\), and every such probability
+gives \(E_\rho\) mass zero. One short excursion during an otherwise
+unsuccessful orbit accounts for the bounded-count lower bound.
+For its upper bound one sieves over the possible transition patterns.
+For the whole empty-window set a separate square-residue sieve
+controls visits near a moving endpoint.
+For \(F_3,T_n^2,F_5\), strictly between the empty-window Fourier and
+Hausdorff cutoffs, the sharp gauge in the physical variable is divergence
+of \(\sum_{n\ge1}h(n)/n\), in the sense of Theorem~\ref{th:field} below.
+
+\subsection{Field line and change of variable}
+
+Let \(K\) be a degree-\(k\) number field, \(k\ge2\), with a distinguished
+real embedding. Identify its elements with their images there.
+Take any \(\mathbb Q\)-basis \(v_0,\ldots,v_{k-1}\) of \(K\), any
+integer \(B\ge2\), and \(D>0\). With \(\|x\|\) denoting distance to the
+nearest integer, define
+\begin{equation}\label{eq:target}
+ T_\rho(D)=\{c>0:\max_i\|B^u c v_i\|\le D B^{(1-\rho)u}
+                    \text{ for infinitely many }u\in\mathbb N\}.
+\end{equation}
+For the field-line results assume \(1<\rho<k/(k-1)\), and put
+\[
+ a=1-(k-1)\rho/k,\qquad s_\rho=ka/\rho,\qquad
+ r_j=\frac{kj}{(k-1)j+1}.
+\]
+The local Hausdorff dimension of \(T_\rho(D)\) is \(s_\rho\).
+For a map \(F\), write \(F_*\mu\) for the image measure.
+
+\begin{theorem}[Images of the field line]\label{th:field}
+For an integer \(d\ge2\) the Fourier dimension of the image of
+\(T_\rho(D)\) under \(c\mapsto c^d\) is positive exactly when
+\(\rho<r_d\). At \(\rho=r_d\) every power-decaying measure gives the
+image zero mass. For \(r_d<\rho<k/(k-1)\), including \(d=1\) in
+this last assertion, there is the following sharp alternative:
+\begin{enumerate}
+\item If \(\sum h(n)/n\) diverges, every open interval in the parameter
+contains a compact subset carrying a probability whose image has
+transform \(o(h(L(\xi)))\) and finite \(I_t\) for every \(0<t<s_\rho\).
+\item If the series converges, every finite positive measure satisfying
+\(\widehat\nu(\xi)=O(h(L(\xi)))\) gives the image zero mass.
+\end{enumerate}
+Every real polynomial of degree \(d\ge2\) has positive local Fourier
+dimension on the target for \(\rho<r_d\). If its nonconstant degrees form
+\(J_0\) with \(|J_0|\ge2\), the upper cutoff is at most \(r_S\),
+\(S=\sum_{j\in J_0}j\). For Lebesgue-almost every coefficient vector on
+that support it is exactly \(r_S\), with zero at equality.
+If \(F\) is smooth and polynomial on no open subinterval, its image
+of the target has positive local Fourier dimension throughout the range.
+In particular this applies to nonpolynomial real analytic functions
+and to \(c^\alpha\), \(\alpha\in\mathbb R\setminus\mathbb Z_{\ge0}\).
+For every such smooth map the local Fourier dimension is at least \(2s_\rho-1\), hence tends to
+one as \(\rho\downarrow1\).
+\end{theorem}
+
+In a fixed subcritical instance of the power-decay constructions the
+image probability also has finite energies of all orders \(0<t<s_\rho\).
+Under a divergent gauge one may require \(\widehat\mu=o(h\circ L)\)
+in the original coordinate on the same support. For generic polynomial
+coefficients the simultaneous positivity statement for all \(\rho,D\)
+and the all-energy statement for a fixed pair are distinguished in
+Section~\ref{sec:mixed}.
+
+\begin{theorem}[Normal monomial values]\label{th:normal}
+For every fixed \(d\ge2\) there is a compactly supported probability
+in \(T_\rho(D)\), locally and with every energy below \(s_\rho\), for
+which the fractional part of \(A c^d\) is absolutely normal almost surely simultaneously for
+every nonzero real algebraic \(A\). The support may have a common
+sequence of hits. For \(\rho>r_d\) the monomial image of that support
+carries no nonzero Rajchman measure. The absolutely normal monomial
+values have full local exceptional Hausdorff dimension \(s_\rho\).
+\end{theorem}
+
+\begin{theorem}[Critical binomial window]\label{th:critical}
+Take the unshifted binary \(\binom{2n}{n}\), \(\rho=3/2\),
+\(g=\sqrt\pi\,c^{3/2}\), and \(J_*(\xi)=1+\log^*(e+|\xi|)\),
+where \(\log^*\) counts natural logarithms needed to reach a number
+at most one. If \(\sum h(j)=\infty\), a probability on a compact
+subset of the critical empty-window set can attain
+\(o(h(J_*(\xi)))\) simultaneously in \(c\) and \(g\), locally in
+each interval. In particular it attains \(o(1/J_*(\xi))\) for one
+such choice. If \(\sum n h(n)<\infty\), every finite positive measure
+with transform \(O(h(L(\xi)))\) gives this set zero mass in either
+coordinate.
+\end{theorem}
+
+The distinction between the phase \(c\) and the multiplier \(g\)
+already matters for the simplest binomial row. For \(1<\rho<3/2\)
+the phase exceptional set has Fourier dimension zero and each
+divergent gauge in Theorem~\ref{th:field} is attainable there together
+with physical power decay. In the physical coordinate one obtains
+absolutely normal multipliers of exact empty-window exponent \(\rho\)
+in full exceptional dimension. Section~\ref{sec:critical} treats both
+this statement and the dimension-zero endpoint.
+
+
+Sections~\ref{sec:field}--\ref{sec:normal} prove the field-line results.
+The grid has \(N^k\) points per unit interval and a smoothing radius
+\(Q^{-\rho}\). Its integral traces produce obstructing frequencies for
+a monomial. Below the threshold, a large exponential sum in every
+grid direction would instead give an impossibly small algebraic norm.
+For a polynomial with several terms, the relevant lattice records
+the coordinates of the powers present. Sections~\ref{sec:prefix}--\ref{sec:critical}
+then determine which arithmetic targets are forced by an actual empty window.
+
+\section{Field grids for simultaneous digit windows}\label{sec:field}
+
+Write \(Q=B^u\) and \(s=s_\rho\). For a translated target at level \(u\),
+replace \(\|Qcv_i\|\) in \eqref{eq:target} by \(\|Qcv_i-\theta_{i,u}\|\).
+All constants below are uniform in the translation. We use integral
+coefficients both to generate points of the target and to cover the full
+target by short intervals.
+
+\subsection{Balanced units and trace coordinates}\label{sub:units}
+
+Index embeddings by \(\sigma\), counting both complex conjugates, with distinguished embedding
+\(\sigma_0\). In Minkowski space \(K_\infty\), the image of \(\mathcal O_K\) is a full
+lattice. For every \(H\ge1\) there is a unit \(U\) with \(U_0=\sigma_0(U)>0\) such that
+\begin{equation}\label{G1}
+ U_0\asymp H,\qquad |\sigma(U)|\asymp H^{-1/(k-1)}\quad(\sigma\ne\sigma_0).
+\end{equation}
+Indeed round the logarithmic vector \((\log H,-\log H/(k-1),\ldots)\) in the full unit lattice
+\cite[Ch.~I, \S7]{neukirch} of the product-formula hyperplane, identifying complex pairs with
+weight two. Doubling the lattice gives squares and fixes positivity; bounded distance gives
+\eqref{G1}. Constants depend only on the field.
+
+For any rational basis \(b_i\), let \(b_i^*\) denote its trace-dual basis. The embedding matrices satisfy
+\begin{equation}\label{G2}
+ \sum_i\sigma(b_i^*)\sigma_0(b_i)=\mathbf 1_{\sigma=\sigma_0}.
+\end{equation}
+This follows by inverting the trace pairing matrix (the embedding matrices have transposed
+product identity). In particular, given integers \(p_i=xb_i+O(\delta)\), the element
+\(z=\sum_i p_i b_i^*\) satisfies \(z_0=x+O(\delta)\), \(\sigma z=O(\delta)\) otherwise, with a
+fixed positive integer \(L_0\) clearing \(L_0z\) into \(\mathcal O_K\).
+
+Choose an integral basis \(\omega_0=1,\omega_1,\ldots,\omega_{k-1}\); 1 is primitive since
+\(\mathcal O_K\cap\mathbb Q=\mathbb Z\). Norms of algebraic integers imply
+\begin{equation}\label{G3}
+ \left|\sum h_i\omega_i\right|\gg (1+\max|h_i|)^{-(k-1)}
+ \quad(0\ne h\in\mathbb Z^k),\qquad
+ \max_{i>0}\|m\omega_i\|\gg |m|^{-1/(k-1)}\quad(0\ne m\in\mathbb Z).
+\end{equation}
+For the second bound use \eqref{G2} on \((m,\mathrm{nearest}(m\omega_i))\), then bound the
+norm of the resulting nonzero field element from below by a fixed constant. The first estimate
+also holds for any fixed rational basis after clearing denominators.
+
+Fix a compact positive interval \(J\). Let \(L_1\) be a positive integer clearing denominators
+of the \(v_i\). Choose \(U\) in \eqref{G1} with \(H=A Q^{(k-1)\rho/k}\), where \(A\) is a
+sufficiently large fixed constant. Put \(N=Q/(L_1 U_0)\asymp Q^a\), \(\epsilon=bQ^{-\rho}\)
+for sufficiently small \(b>0\). For \(|m_i|\ll_J N\) take centers
+\[
+                c_m=N^{-1}\sum_i m_i\omega_i.
+\]
+Then \(Qc_m v_j\) differs from the integer trace of \(L_1U(\sum_i m_i\omega_i)v_j\) by \(O_J(N
+H^{-1/(k-1)})=O_J(A^{-k/(k-1)}Q^{1-\rho})\). Increasing \(A\), then decreasing \(b\), puts
+each closed radius-\(\epsilon\) bump in the target at that level. The same construction
+realizes arbitrary translates \(\theta\in\mathbb R^k\) uniformly. In \(K_\infty\) form
+\(z_\theta=\sum_i\theta_i v_i^*\) componentwise, take a representative \(\zeta\) of
+\((L_1U)^{-1}z_\theta\) modulo \(\mathcal O_K\) in a fixed bounded parallelotope, and use
+\((\sum_i m_i\omega_i+\zeta_0)/N\). All conjugate coordinates of \(\zeta\) are bounded. The
+trace pairing of \(L_1U\zeta\) with \(v_i\) equals \(\theta_i\) modulo integers. Translation
+thus costs only a uniform constant in the preceding error estimate.
+
+There is also a converse grid cover for \emph{all} points of any one translated target in
+\(J\). If \(Qcv_i=p_i+\theta_i+O(Q^{1-\rho})\), use \eqref{G2} on the real vector
+\((p_i+\theta_i)\). The vector \(z_p+z_\theta\) in Minkowski space equals \(Qc+O(Q^{1-\rho})\)
+at \(\sigma_0\) and is \(O(Q^{1-\rho})\) elsewhere. Multiply by \(L_0/U\) to put the
+\(p\)-part in \(\mathcal O_K\); reduce the translated part modulo \(\mathcal O_K\) to a
+bounded \(\zeta\). Then
+\begin{equation}\label{G4}
+ c=(w_0+\zeta_0)/N'+O_J(Q^{-\rho}),\qquad
+ N'=L_0 Q/U_0\asymp Q^a,\qquad
+ w=\sum m_i\omega_i\in\mathcal O_K,\quad |m_i|\ll_J N'.
+\end{equation}
+The bounds on \(w\) follow at every embedding from \(Q^{1-\rho} H^{1/(k-1)}\asymp Q^a\) and
+from the real bound \(Q/U_0\asymp Q^a\), then inversion of the fixed embedding matrix. There
+are \(O_J(Q^{ka})\) bumps. This proves the dimension upper bound \(s=ka/\rho\), also for
+polynomially many prescribed translates per level.
+
+\subsection{Nested compact supports and their energies}\label{sub:measures}
+
+Choose nonnegative smooth unit-integral functions \(\phi,w\) supported in \((-1,1)\); let
+\(p_N(j)=w(j/N)/\sum_m w(m/N)\). Periodize the first grid direction, average all others, and
+smooth the centers:
+\begin{equation}\label{G5}
+ F_Q(x)=N^{-1}\sum_{m_0\in\mathbb Z}\sum_{m_1,\ldots,m_{k-1}}
+      \prod_{i>0}p_N(m_i)\,\epsilon^{-1}\phi((x-c_m)/\epsilon).
+\end{equation}
+Use the translated centers if specified. The mean on a period is one. In \(J\) weights are
+\(O(N^{-k})\); centers are separated by \(\gg_J N^{-k}\) by \eqref{G3}. The local \(L^1\) norm
+of the \(j\)-th derivative is \(O_{J,j}(\epsilon^{-j})\). For any smooth nonnegative \(\psi\)
+supported inside \(J\) and any smooth map \(F\) with \(F'\ne0\) on \(J\), put
+\(\Delta^F_Q=\widehat{F_*[\psi(F_Q-1)dx]}\). Shifted Riemann sums in \(m_0\) with the
+smoothing displacement fixed, and integration by parts in \(x\), respectively give
+\[
+ |\Delta_Q^F|\ll_\psi (1+|\xi|)/N,\qquad
+ |\widehat{F_*(\psi F_Qdx)}|\ll_{\psi,j} (|\xi|\epsilon)^{-j}.
+\]
+Testing at zero against arbitrary smooth test functions gives local weak convergence
+\(F_Q\,dx\to dx\). Ball masses for \(\psi F_Qdx\) are \(O_\psi(r+N^{-k})\) for
+\(r\ge\epsilon\) and \(O_\psi(rN^{-k}/\epsilon)\) for \(r\le\epsilon\). Integrating \(t
+r^{-t-1}\) over \(r<r_0\), and including the boundary term, bounds the short-distance
+\(t\)-energy by \(O_\psi(r_0^{1-t}+N^{-k}\epsilon^{-t})\) for \(0<t<s<1\). Weak convergence of
+products at fixed truncated kernel therefore gives \(I_t(\psi F_Qdx)\to I_t(\psi dx)\).
+
+Off the frequency band \([N^{1/2},Q^{\rho+1}]\) for \(|\xi|\), \(\Delta^F_Q/h(L(\xi))\to0\)
+uniformly, because the doubling condition bounds \(1/h(y)\) by a power of \(y\). On the band
+its supremum is \(O_\psi(1/h(u))\). Select levels \(u_j=R^j\) with an integer \(R\) satisfying
+\(Ra/2>\rho+1\). The bands belonging to these levels are eventually disjoint. Under divergence of \(\sum h(n)/n\),
+condensation gives \(\sum_j h(u_j)=\infty\). Replace \eqref{G5} at a stage by a convex
+combination over a finite block with weights \(h(u_j)/\sum h(u_j)\). At most one band
+contributes at a frequency, so starting sufficiently late and then making the sum of weights
+before normalization sufficiently large makes \(\sup|\Delta^F|/h(L)\) arbitrarily small. This
+works for any finite list of maps. For a power estimate, it suffices that
+\(\sup_\xi(1+|\xi|)^\delta|\Delta^F_Q|\to0\) individually. Such a norm stays small under the
+same averaging. Alternatively, single levels give a common sequence of hits when only power
+estimates are needed. Fixed arbitrary infinite subsequences of scales suffice in that version.
+
+Starting with a compactly supported smooth density of mass one, successively multiply by these
+masks using disjoint increasing blocks and summable errors. At step \(j\), require the
+Fourier-norm errors below \(2^{-j-3}/(1+h(1))\) and energy increases below \(2^{-j}\) for the
+first \(j\) of any sequence of orders increasing to \(s\). Energy of a convex mixture is at
+most the mixture of energies by positive definiteness of the Riesz kernel (a positive mixture
+of Gaussian kernels). Mass stays positive by the zero-frequency bound. Compactness gives a
+nonzero weak limit carried by the intersection of the nested supports, with at least one hit
+per block. Lower semicontinuity gives every subcritical energy. The Fourier tail is bounded by
+the summable tail of the chosen norm errors; every fixed smooth stage has rapid decay after a
+local diffeomorphism. This yields little-oh in the stated gauges and at the power norms
+enforced. A final normalization gives the probability. Images under a local diffeomorphism
+preserve finite energies on this compact interval. In particular the dimension upper bound in
+\eqref{G4} is attained as a supremum of energy exponents. Countably many exponents or maps
+with common valid interval and bounds can be added one at a time.
+
+\section{Cancellation on arithmetic progressions}\label{sec:cancellation}
+
+\subsection{Smooth changes of variable}\label{sub:smooth}
+
+For a fixed \(M>(\rho+1)/a\), the stable differencing estimate on a grid line is as follows.
+Suppose \(F^{(j)}\) is bounded away from zero on a slightly larger interval for
+\(j=2,\ldots,2+\lceil (M-3/2)/(3/4)\rceil\). For \(N^{1/2}\le|\xi|\le N^M\), uniformly in
+shifts and partial intervals, \(N^{-1}|\sum_n e(\xi F(n/N+s_0))|\ll N^{-\eta_M}\), with
+\(\eta_M=2^{-2-\lceil (M-3/2)/(3/4)\rceil}\). The second derivative test gives
+\(O(\sqrt{|\xi|}/N+|\xi|^{-1/2})\) up to \(N^{3/2}\). Above this, van der Corput differencing
+with shifts up to \(N^{1/4}\) reduces the power ceiling by \(3/4\) and halves the saving. The
+parameter becomes \(\xi j/N\) with modulus at least \(N^{1/2}\); the new phase is an average
+of the next derivative. The argument below makes the derivative estimates uniform over the shifts.
+Partial summation in \(m_0\) and averaging over displacements gives the same bound for the
+physical transform of \eqref{G5}. Together with the low and high frequency bounds in Section~\ref{sub:measures}, this gives the power norm there with any \(\delta\le a\eta_M/(2(\rho+1))\). If \(F\) is
+polynomial on no open interval, every set \(\{F^{(j)}\ne0\}\) is open dense; intersecting
+finitely many gives a subinterval with all required derivatives and \(F'\) bounded away from
+zero. This proves the positive assertion for nonpolynomial analytic maps and the indicated
+smooth class.
+
+For \(|\xi|\le N^{3/2}\) in this range, the second-derivative test with
+\(\lambda\asymp|\xi|/N^2\) bounds the normalized sum by
+\(O(\sqrt{|\xi|}/N+|\xi|^{-1/2})=O(N^{-1/4})\). To see the test for a phase \(G\) with
+\(\lambda\le|G''|\le K\lambda\), \(0<\lambda<1/4\), on an interval of length \(O(N)\),
+partition the range of its monotone derivative into distances below and above \(\sqrt\lambda\)
+from the integers. There are \(O_K(1+N\lambda)\) bad intervals of length
+\(O(\lambda^{-1/2})\). On each good interval the first derivative has distance at least
+\(\sqrt\lambda\) from the integers, and summation by parts with the monotone increments
+\(G(n+1)-G(n)\) gives \(O(\lambda^{-1/2})\). Indeed, for increments \(z\) in one translate of
+\([\theta,1-\theta]\), \(1/(e(z)-1)\) has supremum and total variation \(O(1/\theta)\), by
+integration of its derivative; discard the at most two endpoint terms. Thus the unnormalized
+bound is \(O_K(N\sqrt\lambda+1/\sqrt\lambda)\).
+
+For larger \(|\xi|\) apply van der Corput differencing with \(H=\lfloor N^{1/4}\rfloor\). The
+square of the normalized sum is at most a constant times \(H^{-1}\) plus the largest
+normalized difference sum, by applying Cauchy--Schwarz to the average of the \(H\) shifts of
+the sequence extended by zero. For shift \(1\le j<H\) the new parameter is
+\(|\xi|j/N\in[N^{1/2},N^{M-3/4}]\) and the new phase function is the average of \(F'\) over an
+interval of length \(j/N\). After finitely many differences its second derivative is an
+average of the corresponding higher derivative of \(F\). Each required derivative of \(F\) is
+of fixed nonzero sign and bounded above and away from zero on a slightly larger compact
+positive interval. This proves the asserted estimate by induction, halving the saving at each
+step until the upper power is at most \(3/2\).
+
+For the quantitative improvement where \(F''\ne0\), the modulus of coefficient \(b_m\) at
+frequency \(mN\) of \eqref{G5} is \(O_j((1+N\max_{i>0}\|m\omega_i\|)^{-j})\). This follows by
+finite differences of \(w(n/N)\); translation yields only a unit complex factor. By \eqref{G3}
+those \(m\) with maximum at most \(T/N\) have spacing \(\gg(N/T)^{k-1}\). Dyadic summation
+gives \(\sum_{m\in I}|b_m|\ll1+|I|/N^{k-1}\) for every interval. The integral with phase
+\(mNx-\xi F(x)\) is \(O_\psi(|\xi|^{-1/2})\) when \(|mN|\ll_J|\xi|\), by the monotone
+derivative test after removing the \(O(|\xi|^{-1/2})\) interval where its first derivative is
+below \(\sqrt{|\xi|}\). For \(|mN|>2\max |F'|\,|\xi|\) repeated integration by parts gives
+\(O_{\psi,j}(|mN|^{-j})\). The Fourier series thus yields
+\(O_\psi(|\xi|^{-1/2}(1+|\xi|/N^k))\) for \(|\xi|\ge1\). For \(0<t<s-1/2\), choose
+\(\kappa>0\) with \((t+1/2)(\rho+\kappa)<ka\), use this estimate up to \(Q^{\rho+\kappa}\),
+the low-frequency estimate below \(N^{1/2}\), and integrations by parts above the ceiling. The
+weighted norm of differences tends to zero as required. Polynomial decay implies almost-sure
+absolute normality by the elementary Weyl second-moment calculation in Section~\ref{sec:critical}.
+
+\subsection{Inverse Weyl estimate}\label{sub:weyl}
+
+We give the inverse form of Weyl's elementary estimate used below. Let \(d\ge2\) be fixed.
+Suppose a real degree-\(d\) polynomial with leading coefficient \(\alpha\) satisfies
+\[
+   \left|\sum_{n\in I\cap\mathbb Z}e(P(n))\right|>N^{1-\eta}
+\]
+on an interval \(I\) of length \(O(N)\). There is \(C_d\), independent of sufficiently small
+fixed \(\eta>0\), such that for all sufficiently large \(N\) there exists a positive integer
+\(q\le N^{C_d\eta}\) with \(\|q\alpha\|\le N^{-d+C_d\eta}\). Constants and cutoffs may depend
+on the bound on \(|I|/N\).
+
+Iterating the elementary difference identity for a squared interval sum, and Cauchy--Schwarz between iterations, gives
+\[
+ (|S|/N)^{2^{d-1}}\ll_d N^{-1}+
+ N^{-d}\sum_{1\le |h_i|\ll N,\ 1\le i\le d-1}
+       \min(N,\|d!\alpha h_1\cdots h_{d-1}\|^{-1}).
+\]
+At each step write the square as a sum over shifts \(h\) of correlations on the intersection
+interval. After \(j\) steps the normalized bound is \(O(1/N)\) plus \(O(N^{-j-1})\) times the
+sum of the absolute \(j\)-fold difference sums; squaring and Cauchy--Schwarz over \(O(N^j)\)
+shifts gives the next step. Zero shifts cost \(O(1/N)\). After \(d-1\) steps the inner sums
+are linear geometric sums with the slope displayed. Each nonzero product \(m\) occurs
+\(O_{d,\eta}(N^\eta)\) times: its ordered divisor count factors over prime powers, with local
+factor \(\binom{e+d-2}{d-2}\), hence is \(O_{d,\epsilon}(|m|^\epsilon)\) for every
+\(\epsilon>0\). For this last bound the local polynomial in \(e\) is \(\le p^{\epsilon e}\)
+for all sufficiently large primes and \(e\ge1\); the finite remaining primes contribute a
+fixed constant after absorbing a further arbitrarily small exponent.
+
+For \(B=2^{d-1}+6\), Dirichlet approximation followed by reducing the fraction gives coprime
+\(b,q\), \(1\le q\le N^{d-B\eta}\), \(|d!\alpha-b/q|\le 2/(qN^{d-B\eta})\), and the sharper
+\(|d!\alpha-b/q|\le 1/q^2\) by using the integer cutoff \(\lfloor N^{d-B\eta}\rfloor\). In
+each block of at most \(q/2\) consecutive positive integers the residues \(d!\alpha m\) have
+mutual distance at least \(1/(2q)\); use blocks of size one for \(q=1,2\). Therefore the sum
+of \(\min(N,\|d!\alpha m\|^{-1})\) on a block is \(O(N+q\log(2q))\). There are
+\(O_d(1+N^{d-1}/q)\) blocks. Inserting these bounds, if \(q>N^{B\eta}\), the normalized
+\(2^{d-1}\)-th power is
+\[
+ \ll_{d,\eta} N^{-1}+N^\eta\{1/q+\log(2q)/N+
+                          (N+q\log(2q))/N^d\}
+ <N^{-2^{d-1}\eta}
+\]
+for all sufficiently small fixed \(\eta\) and sufficiently large \(N\). This is a
+contradiction. Multiplication of \(q\) by \(d!\) and enlargement of \(B\) absorbs fixed
+constants and proves the inverse estimate.
+
+\paragraph{All coefficients.} For fixed \(d\) and all sufficiently small fixed \(\eta>0\), a
+phase \(\sum a_j n^j\) on a subinterval of \([-C N,C N]\) with sum exceeding \(N^{1-\eta}\)
+has an integer \(q\le N^{O_d(\eta)}\) with \(\|q a_j\|\le N^{-j+O_d(\eta)}\) for \emph{all}
+positive degrees \(j\). To derive this, take the small-denominator approximation to the
+leading coefficient from that proof. Remove its small error polynomial, whose exponential has
+total variation \(O(N^{O_d(\eta)})\), by partial summation, retaining a large partial sum.
+Split by the leading rational part's denominator \(q_1\); one progression still has a sum
+\(\ge N^{1-O_d(\eta)}\). Reparametrize \(n=q_1 z+r,\ 0\le r<q_1\), and apply induction to the
+remaining polynomial of degree \(d-1\), using the old upper bound \(O(N)\) for its interval
+length. The new coefficients are \(q_1^j\sum_{l\ge j}^{d-1}\binom lj r^{l-j}a_l\); triangular
+substitution in descending order with a common multiple of the denominators, incurring only
+factors \(N^{O_d(\eta)}\), gives the asserted accuracies for the original coefficients. The
+degree-one step is the geometric-sum estimate.
+
+\subsection{Polynomials below the monomial threshold}\label{sub:lowpoly}
+
+For a real polynomial \(P\) with leading term \(b_d x^d\), shrink
+the testing interval \(J\) so that \(P'\) is bounded away from zero,
+as needed for high-frequency integration by parts. This can be done
+in every open interval because the critical points are finite.
+Apply the inverse estimate on directions \(t e_0+e_i\),
+\(t=0,\ldots,d,\ i=1,\ldots,k-1\). Leading coefficients are \(b_d \xi (t+\omega_i)^d/N^d\),
+independent of the line, translation, and bump displacement. If every direction admits a large
+sum, multiply the denominators and interpolate the top two coefficients as polynomials in
+\(t\). Clearing fixed denominators gives integers \(p_j\) with
+\[
+ |q b_d \xi \omega_j/N^d-p_j|\le N^{-d+O_{d,k}(\eta)},\quad q\le N^{O_{d,k}(\eta)}.
+\]
+For \(|\xi|\ge N^{1/2}\), \(p_0\ne0\). Equation \eqref{G3} gives \(|p_0|\gg
+N^{d(k-1)-O(\eta)}\), hence \(|\xi|\gg N^{kd-O(\eta)}\). If \(\rho<r_d\), choose
+\(\kappa,\beta>0\) so \(Q^{\rho+\kappa}<N^{kd-\beta}\). For all frequencies in that middle
+band there is a good direction with all partial sums \(O(N^{1-\eta})\). The active box meets
+\(O(N^{k-1})\) lines there; the weight has supremum plus total variation \(O_\psi(N^{-k})\) on
+each. This gives \(O_\psi(N^{-\eta})\). The high and low bounds complete the proof of the
+polynomial lower bounds in Theorem~\ref{th:field}.
+
+\section{The monomial obstruction and its boundary}\label{sec:obstruction}
+
+\subsection{One trace frequency for a block of levels}\label{sub:gauge}
+
+At a homogeneous hit let \(z=\sum p_i v_i^*\), so \(L_0z\) is integral,
+\(z_0=Qc+O(Q^{1-\rho})\) and its other conjugates are \(O(Q^{1-\rho})\). Suppose \(\rho>r_d\),
+allowing \(d=1\). Choose
+\[
+ 0<d(k-(k-1)\rho)<\theta<\min(d,\rho).
+\]
+Choose \(\epsilon_1>0\) sufficiently small that
+\(\theta(1+\epsilon_1)<\rho\) and
+\((d+(d-\theta)/(k-1))(1+\epsilon_1)<d\rho\).
+For a block of levels \(V\le u\le W=\lfloor(1+\epsilon_1)V\rfloor\), select a \emph{single}
+unit from \eqref{G1} with \(H=B^{(d-\theta)W}\), and put \(A_V=L_0^d B^{dW}/U_0\asymp
+B^{\theta W}\). At any hit in this block \(Z=B^{W-u}L_0z\) is integral, so \(Z^d/U\) has
+integral trace. The two errors, between \(A_V c^d\) and its real embedding, and between
+that embedding and the trace, are bounded respectively by
+\[
+ O_J(B^{\theta W-\rho V}),\qquad
+ O_J(B^{(d+(d-\theta)/(k-1))W-d\rho V}).
+\]
+Both are exponentially small in \(V\), uniformly in \(u\). A periodized smooth bump majorizing
+\(\|A_V y\|\le\epsilon\) has constant coefficient \(O(\epsilon)\) and sum of absolute Fourier
+coefficients \(O(1)\), uniformly in \(\epsilon\). For a finite positive measure with transform
+\(O(h(L))\), the measure of the \emph{union} of all hit images from the block inside a fixed
+positive compact interval is consequently \(O_J(e^{-\gamma V}+h(V))\). Cover all sufficiently
+large levels by successive such blocks. Their starts grow geometrically with bounded ratios
+separated from one; condensation and Borel--Cantelli give the convergent-gauge converse. For
+the divergent-gauge construction apply Section~\ref{sub:measures} with \(F(c)=c^d\). This
+proves the sharp strict-supercritical law. In particular common-sequence supports constructed
+at fixed levels in this range have resonant frequencies tending to infinity with phases
+tending uniformly to zero modulo one, so their images carry no nonzero Rajchman measure. This
+last conclusion applies even to complex measures by evaluating their transforms also at any
+fixed frequency shift.
+
+\subsection{Congruences at equality}\label{sub:crt}
+
+Let \(d\ge2\), \(\rho=r_d\), and select a balanced unit with \(H=Q^{d-\rho}\). Write \(A=L_0^d
+Q^d/U_0\asymp Q^\rho\) and \(\alpha=(L_0z)^d/U\). This is an algebraic integer which, modulo
+every ideal, belongs to \(U^{-1}\) times the set of \(d\)-th powers. For \(y=c^d,\ c\in J\),
+its real embedding differs from \(Ay\) by \(O_J(AQ^{-\rho})=O_J(1)\). The other embeddings are
+\[
+ O_J(Q^{d(1-\rho)+(d-\rho)/(k-1)})=O_J(1).
+\]
+Let \(m_i=\operatorname{Tr}(\alpha\omega_i^*)\) be the integral-basis coordinates and \(v_i^\#=\sigma_0(\omega_i^*)\). Then
+\begin{equation}\label{G6}
+                   |m_i-A y v_i^\#|\le C_J.
+\end{equation}
+We use the full vector of bounded errors.
+
+Fix a prime \(\ell\mid d\). For a rational prime \(p\equiv1\bmod\ell\), the allowed residue
+vectors modulo \(p\) have density at most \(3/4\). Indeed the reduction \(\mathcal
+O_K/p\mathcal O_K\) maps onto a residue field of size \(q=p^f\); the image of the \(d\)-th
+powers there has size \(1+(q-1)/\gcd(q-1,d)\le(q+1)/2\). All fibers of the quotient have equal
+size, and multiplication by \(U^{-1}\) permutes residues. For \(r=\lceil C\log(u+2)\rceil\),
+choose \(r\) distinct such primes \(\le C_\ell(r+1)^2\), using the prime number theorem for
+the fixed reduced progression. Their product \(M\) satisfies \(2^r\le M\le
+\exp(O(r\log(r+1)))=Q^{o(1)}\). By the Chinese remainder theorem the permitted classes
+\(\mathcal R\subset(\mathbb Z/M)^k\) have density at most \((3/4)^r\).
+
+Take a nonnegative smooth compactly supported bump \(\Phi\) on \(\mathbb R^k\), at least one
+on \([-C_J,C_J]^k\), and sum its translates by the permitted integer vectors, periodically
+modulo \(M\). Its constant Fourier coefficient is \(O_J((3/4)^r)\); the coefficient at \(h/M\)
+has modulus \(\le C_{J,j}(1+|h|/M)^{-j}\), by integrating against \(\Phi\) and using
+\(|\mathcal R|\le M^k\). The absolute sum is \(O_J(M^k)\); the tail \(|h|>M^2\) is
+\(O_{J,j}(M^{2k-j})\) for \(j>k\). For \(0<|h|\le M^2\), \eqref{G3} for the rational basis
+\(v^\#\) gives
+\[
+             |A\,h\cdot v^\#/M|\gg Q^\rho M^{-(2k-1)}\ge Q^{\rho/2}
+\]
+eventually. Substituting \(Ayv^\#\) in the majorant and integrating against any finite
+positive measure with \(\widehat\nu(\xi)=O((1+|\xi|)^{-\delta})\), \eqref{G6} bounds the mass
+of the one-level image by
+\[
+ O_{J,j,\nu}\big((3/4)^r+M^k Q^{-\delta\rho/2}+M^{2k-j}\big).
+\]
+With \(C\) sufficiently large and fixed \(j>2k+3\), this is summable in \(u\). Borel--Cantelli
+and a countable compact exhaustion give zero mass at equality. This gives the monomial
+endpoint in Theorem~\ref{th:field}.
+
+\section{Polynomial images of translated grids}\label{sec:shift}
+
+\subsection{A uniform upper bound, including equality}\label{sub:sieve}
+
+\begin{proposition}\label{pr:upper}
+Allow at most \(\exp(o(u))\) translated targets at each level, with a
+uniform constant \(D\). For a degree-\(d\) polynomial \(P,\ d\ge2\),
+put \(S=d(d+1)/2\). If \(\rho\ge r_S\), the image of their limsup is
+null for every finite positive measure with power decay. In the homogeneous
+case one may take \(S\) to be the sum of the nonconstant degrees present
+when there are at least two such degrees.
+\end{proposition}
+\begin{proof}
+
+It suffices to treat equality. If \(\rho>r_S\), enlarge targets at the same levels to exponent
+\(r_S\), retaining their original translations. Write \(m=kd\), \(Q=B^u\). By the converse
+cover \eqref{G4}, each \(c\) lies within \(O(Q^{-\rho})\) of \((w_0+\zeta_0)/N\), with
+\(w\in\mathcal O_K\) having integral-basis coordinates \(O_J(N)\) and \(|\zeta_0|=O(1)\).
+Constants here include the difference between \(N\) and \(N'\) in that cover; use the precise
+\(N'\) for this argument and denote it by \(N\). Expanding \(P\), every \(y=P(c)\) in the
+layer satisfies
+\[
+ y=c_*+b x_0+\sum_{i=1}^{m-1}b_i x_i+O_J(\epsilon),\qquad \epsilon=Q^{-\rho},
+\]
+where \(x\) lists the integral-basis coordinates of \(w,w^2,\ldots,w^d\), indexed so \(x_0\)
+is the coefficient of 1 in \(w^d\). Set \(j_i\) equal to the degree of the corresponding
+power. Then \(|x_i|\ll_J N^{j_i}\), \(j_0=d\), and \(b\) is the leading coefficient of \(P\)
+times \(N^{-d}\). Crucially, modulo any positive integer \(M\) there are at most \(M^k\)
+possible vectors \(x\bmod M\): the \(k\) coordinates of \(w\bmod M\) determine all powers. No
+invertibility assumptions on \(b_i\) or the ring modulo \(M\) are needed.
+
+At equality \(\epsilon^{-1}\asymp N^{kS}\). Use in \(\mathbb R^m\) the lattice of vectors
+\[
+ \left(t/T,\ (N^{j_i}(t b_i/b-p_i))_{i>0}\right),\qquad
+ (t,p)\in\mathbb Z^m,\qquad T=|b|/\epsilon .
+\]
+Its determinant is \(N^{kS-d}/T\asymp1\) uniformly. Any such lattice vector of sup norm \(H\) gives, uniformly for the layer,
+\begin{equation}\label{T1}
+ \left|t(y-c_*)/b-(t x_0+\textstyle\sum_{i>0}p_i x_i)\right|\ll_J H.
+\end{equation}
+Take a finite positive measure with transform \(O((1+|\xi|)^{-\delta})\). The following
+choices of exponents may depend on \(\delta>0\). If there is a nonzero vector with \(H\le
+Q^{-\eta}\), then \(t\ne0\), since otherwise all \(p_i\) vanish. By \eqref{T1} the periodic
+bump majorant at frequency \(t/b\), allowing the translation \(c_*\), bounds the mass by
+\(O_J(Q^{-\eta}+N^{-d\delta})\).
+
+Otherwise Minkowski's second theorem for the unit cube \cite{cassels} gives \(m\) independent vectors of norm
+\(\le C Q^{(m-1)\eta}\le Q^\gamma\) for large \(u\), where \(\gamma=m\eta\). Indeed the
+product of successive minima is bounded in fixed dimension by a constant times the
+determinant, and the first \(m-1\) minima are all \(>Q^{-\eta}\). Let \(R\) be the integer
+matrix with their rows \((t_j,p_{j1},\ldots)\) and \(t=(t_1,\ldots,t_m)\). Take \(M=\lceil
+Q^{A\gamma}\rceil\), \(A>2m/(m-k)\) fixed. By \eqref{T1}, \(t(y-c_*)/b\) lies within \(W=C_J
+Q^\gamma\) in every coordinate of an integer vector \(Rx\) belonging modulo \(M\) to at most
+\(M^k\) classes. Periodize a smooth compactly supported bump \(\Phi(z/W)\) majorizing the box
+and sum its translates by those classes. The mean is \(O_J(W^m M^{k-m})\); the coefficient at
+\(h/M\) is bounded by
+\[
+ C_{J,n} W^m M^{k-m}(1+W|h|/M)^{-n}.
+\]
+Hence the absolute coefficient sum is \(O_J(M^k)\) for \(1\le W<M\), and the tail at
+\(|h|>M^2\) is \(O_{J,n}(M^{2m-n})\) for \(n>m\) (enlarging \(n\) if needed). For \(0<|h|\le
+M^2\), \(h\cdot t\ne0\). Indeed, otherwise \(|\sum h_j p_{ji}|\le m M^2 Q^\gamma N^{-j_i}<1\)
+for every \(i\) if \((2A+1)\gamma<a\). Thus \(h^TR=0\), impossible by independence. The
+nonconstant physical frequencies have modulus at least \(1/(|b|M)\gg N^d/M\). The one-layer
+mass is bounded by
+\[
+ O_{J,\nu,n}\left(W^m M^{k-m}+M^k(N^d/M)^{-\delta}+M^{2m-n}\right).
+\]
+Each term is a negative power of \(Q\) on choosing \(\eta>0\) sufficiently small in terms of
+\(a,d,k,\delta\), then \(n>2m\). This proves a bound exponential in \(-u\), uniformly in all shifts.
+Summation over levels and \(\exp(o(u))\) translates gives the asserted bound. For homogeneous
+targets the translate in the grid is zero. Keeping only the powers present replaces the total
+weight by \(S=\sum_{j\in J_0}j\) and the dimension by \(m=k|J_0|>k\).
+
+\end{proof}
+
+\subsection{A prescribed rational displacement}\label{sub:pulse}
+
+\begin{proposition}\label{pr:pulse}
+Fix \(d\ge2\), \(1\le j<d\), and a nonzero field element \(\beta\).
+For \(\rho<r_{d+j(d-j)}\) there exist a small fixed \(\lambda>0\) and
+translated targets with
+\[
+ \theta_{i,u}=\theta_{*,i}+L_1\operatorname{Tr}(\beta v_i)/M,\qquad
+ M=B^{\lfloor(d-j-\lambda)\log_B N\rfloor}.
+\]
+Write \(t_u=\log_B M\). Here \(\theta_*\) is any fixed rational vector and \(N\) is the inner-grid
+parameter of Section~\ref{sec:field}. Within these targets there are local
+compact supports of full exceptional Hausdorff dimension whose monomial
+images carry power-decaying probabilities with all subcritical energies.
+At each level all bump centers may receive the same further displacement of size \(O(Q^{-\rho})\), allowing
+a sufficiently large fixed target constant or a choice of small bump and
+shift constants for a prescribed target width.
+\end{proposition}
+\begin{proof}
+Put \(z_*=\sum_i\theta_{*,i}v_i^*\) and choose the bounded representative
+\(\zeta=(z_*/L_1+\beta/M)/U\bmod\mathcal O_K\).
+Its trace pairing after multiplication by \(L_1 U\) supplies the stated
+translation. For a fixed integer \(L'\) clearing denominators,
+\(L'M\zeta\) is integral. At each prime ideal over \(B\), its valuation
+eventually equals that of \(L'\beta\), since
+\(U L'M\zeta\equiv L'\beta\bmod M\mathcal O_K\)
+after choosing \(L'\) to clear \(z_*/L_1\) as well.
+All embeddings of \(\zeta\) are bounded. We give the coefficient argument
+for the full range of \(j\).
+
+A large middle-band sum for phase \((\xi/N^d)(w_0+\zeta_0+Nh)^d\), \(|h|\ll Q^{-\rho}\), gives
+near-integrality at every degree by the univariate inverse, directional interpolation and
+descending subtraction in Section~\ref{sub:coeff} below. With \(\Lambda=\xi/N^d\), after
+clearing the finitely many binomial factors and dual basis denominators this yields algebraic
+integers \(A_i\), \(0\le i\le j\), with real values \(L q\Lambda
+\zeta_0^i+O(N^{-d+i+C\eta}Q^\kappa)\) and other conjugates \(O(N^{-d+i+C\eta}Q^\kappa)\),
+\(q\le N^{C\eta}\). The bound at \(i=0\) has no \(Q^\kappa\) loss. Indeed for \(i\ge1\) the
+bump correction to the coefficient is \(O(q|\xi|Q^{-\rho}/N^{d-1})\) because \(\zeta_0\) is
+bounded and \(N|h|=o(1)\). Require \(|\xi|\le Q^{\rho+\kappa}\). Then for \(1\le i\le j\) all
+embeddings of a fixed-denominator multiple of \(M(A_i-\zeta A_{i-1})\) are
+\(O(MN^{-d+j+C\eta}Q^\kappa)=o(1)\) by choosing \(C\eta+\kappa/a<\lambda\). Integrality forces
+\(A_i=\zeta A_{i-1}\). Thus \(A_0\zeta^j\) is integral. Since valuations of a fixed multiple
+of \(M\zeta\) at primes over \(B\) are bounded, the integral ideal of \(A_0\) is divisible by
+\(M^j\mathcal O_K\) up to a fixed factor (read valuations prime by prime).
+Moreover \(A_0\ne0\): its distinguished main term has modulus
+\(Lq|\xi|/N^d\ge L N^{-d+1/2}\), whereas the error is
+\(O(N^{-d+C\eta})\) with \(C\eta<1/2\). The nonzero norm of
+\(A_0\) has modulus \(\gg M^{jk}\), forcing \(|\xi|\gg N^{dk-C'\eta}M^{jk}\) as \(k-1\)
+conjugates are \(O(N^{-d+C\eta})\). This contradicts the middle-band ceiling using the margin
+\(\rho<ak(d+j(d-j))\), on taking \(\lambda,\kappa,\eta\) successively small. The usual low and
+high frequency estimates give the assertion and the energies by Section~\ref{sub:measures}.
+
+\end{proof}
+
+\subsection{Residual quadratic shifts}\label{sub:residual}
+
+For shifts in a dense \(G_\delta\) set of real numbers \(b>0\), the Fourier cutoff
+for \((c+b)^2\) on \(T_\rho(D)\) equals \(r_3\), with zero at equality.
+The same residual set works for all \(\rho,D\).
+
+Fix \(D>0\), \(1<\rho<r_3\). At each sufficiently large level take the translated centers just
+constructed with \(\beta=1\). In any fixed bounded interval for the shift \(b\), allow all
+centers \((m_0+\zeta_0)/N\), \(m_0\in\mathbb Z\). Their spacing is \(1/N\to0\). The limsup of
+their open \(Q^{-10k}\)-neighborhoods is a dense \(G_\delta\) on the positive axis. Fix a
+\(b\) in it and the resulting infinite subsequence of levels. At each selected level use the
+\emph{homogeneous} mask for \(c\). In the expression for \((c+b)^2\), translating the \(m_0\)
+index by the corresponding integer \(O_b(N)\) gives exactly the translated square calculation
+above with an extra physical displacement of size \(Q^{-10k}\). The active indices still have
+size \(O_{b,J}(N)\), and the partial summation weight estimates are unchanged. The additional
+displacement is smaller than the original bump allowance up to a fixed factor. Thus the same
+power bound applies, using single levels along the chosen subsequence. This works on every
+compact positive interval since \(c+b>0\); the constants for choosing \(A,b_0\) in the
+homogeneous mask may depend on that interval. To make the Baire choice independent of these
+constants, take the intersection of the residual shift sets for a countable exhaustion by
+compact intervals for \(c\), with the constants chosen for each, and for a countable cofinal
+family of exponents increasing to \(r_3\) and target radii decreasing to zero. Monotonicity
+transfers positivity from a larger exponent and a smaller radius to any desired pair. The
+converse at and above \(r_3\) for this fixed polynomial follows from
+Proposition~\ref{pr:upper} with zero translates. The cofinal argument guarantees positive
+Fourier dimension; an all-subcritical-energy statement at an individual fixed \((\rho,D)\)
+follows for the corresponding residual set by the direct construction.
+
+\section{Almost all polynomials with prescribed degrees}\label{sec:mixed}
+
+\subsection{Simultaneous coefficient estimates}\label{sub:coeff}
+
+We prove the almost-everywhere part of Theorem~\ref{th:field}.
+Work on a bounded coefficient box with \(|b_d|\ge c_*>0\), for
+\(P(x)=b_0+\sum_{j\in J_0}b_j x^j\), \(d=\max J_0\).
+
+Suppose a middle-frequency weighted grid sum for some \(|h|\le \epsilon=b Q^{-\rho}\) (the
+bump displacement) has modulus \(>N^{-\eta}\). Use each of the fixed directions
+\((1,t_1,\ldots,t_{k-1})\), \(0\le t_i\le d\). There is a line in that direction with an
+unweighted partial sum exceeding \(N^{1-2\eta}\), by partial summation and the number
+\(O(N^{k-1})\) of lines. Use the intercept with first coordinate zero, whose remaining integer
+coordinates are \(O(N)\); the line parameter is in \([-C N,C N]\). Multiply the denominators
+from the inverse lemma on all directions. Write \(g_j=\xi P^{(j)}(h)/(j!N^j)\) for the
+homogeneous degree-\(j\) coefficient in the variable \(w_0=\sum m_i\omega_i\). Descend from
+\(d\) to 1. At degree \(j\) subtract all terms from larger degrees \(l\) using the
+approximations already obtained for \(q g_l\) times \emph{every} degree-\(l\) product of the
+\(\omega_i\); expanding the intercept contributes integer coefficients \(O(N^{l-j})\), and
+therefore a total error \(\ll N^{-j+O(\eta)}\). What remains approximates
+\(qg_j(1+\sum_{i>0}t_i\omega_i)^j\) by integers to that precision. Polynomial interpolation
+separately in the \(t_i\) on \(0,\ldots,d\) recovers each product of the \(\omega_i\) of total
+degree \(j\) (filling the degree using \(\omega_0=1\)), after clearing fixed denominators and
+multinomial coefficients. This starts without subtraction at degree \(d\). Consequently, for
+all \(j\in J_0\) and all \(i\),
+\begin{equation}\label{m1}
+ \|q \xi b_j\omega_i/N^j\|\ll N^{-j+C\eta} Q^\kappa,\qquad
+ 1\le q\le N^{C\eta},\qquad N^{1/2}\le|\xi|\le Q^{\rho+\kappa}.
+\end{equation}
+Indeed \(P^{(j)}(h)/j!-b_j=O(|h|)\) on the coefficient box; for \(j=d\) the loss \(Q^\kappa\)
+is unnecessary. The constants \(C\) depend on \(d,k\) and the fixed basis. Complex conjugation
+permits \(\xi>0\). Replacing \(\xi\) by its nearest integer \(n\) incurs only
+\(O(N^{-j+C\eta})\). The leading-degree estimate and \eqref{G3} imply \(n\gg N^{kd-C'\eta}\),
+as in Section~\ref{sub:lowpoly}, since \(b_d\) is bounded above and away from zero.
+
+Fix \(n,q\). Put \(\zeta=C''\eta+2\kappa/a\), absorbing constants for large \(Q\). If
+\eqref{m1} holds for degree \(j\), the integer nearest to \(qn b_j/N^j\) has its products with
+the \(\omega_i\) within \(O(N^{-j+\zeta})\) of integers. By the simultaneous bound \eqref{G3},
+distinct possibilities for this integer are separated by \(\gg N^{(j-\zeta)(k-1)}\). Its range
+has length \(O(q n/N^j)\); each admitted integer restricts \(b_j\) to an interval of length
+\(O(N^\zeta/(q n))\). Hence the permitted measure in the \(b_j\) coordinate is
+\[
+ \ll N^\zeta/(qn)+N^{-kj+k\zeta}
+ \ll N^{-kj+C'''(\eta+\kappa/a)}.
+\]
+The last inequality uses \(n\gg N^{kd-C'\eta}\). Multiplying coordinate volumes and summing
+over \(q,n\), the bad volume is \(O(N^{-\beta+C_4(\eta+\kappa/a)})\) if \(Q^{\rho+\kappa}\le
+N^{kS-\beta}\). Since \(\rho<r_S\) precisely when \(\rho<akS\), choose \(\beta>0\) with fixed
+slack, then \(\kappa,\eta>0\) small enough that this is \(O(N^{-\beta/2})\). These estimates
+sum over all \(u\). Outside a null set eventual cancellation is uniform for every frequency
+and displacement in the specified ranges: the excluded conditions \eqref{m1} are independent
+of the test function, and any one fixed test with finite norm only changes the eventual lower
+cutoff for the inverse implication. The high- and low-frequency estimates and nested
+construction in Section~\ref{sub:measures} apply on any smaller interval where \(P'\ne0\). The
+critical points of a nonconstant polynomial are finite. Exhaust the coefficient space and
+parameter intervals countably. A countable sequence of exponents increasing to \(r_S\) and
+radii decreasing to zero yields the simultaneous positivity assertion by monotonicity. For
+almost every quadratic shift, use invariance under nonzero output dilation and Fubini after
+the change \((a,b)\mapsto(a,2ab)\), \(a\ne0\). The additive output constant does not affect
+decay.
+
+\section{Absolute normality on the monomial image}\label{sec:normal}
+
+We record the only deeper input: the \(S\)-adic Subspace Theorem over a number field
+\cite{schlickewei,ef}. In the \(S\)-integer version, with independent linear forms at every
+place of \(S\) (containing the archimedean places), a product of their absolute values bounded
+by a fixed negative power of the multiplicative vector height places the nonzero vectors in
+finitely many proper linear subspaces. Absolute values are normalized by local degree. This
+follows also from the projective version since all coordinates are \(S\)-integers.
+
+It is enough to obtain a fixed power saving on the restricted frequencies \(\xi=A
+h(b^m-b^n)\), for fixed integers \(b\ge2,\ h\ne0\), fixed real algebraic \(A\ne0\), and integers \(m>n\ge0\). On a homogeneous level, failure of cancellation by \(N^{-\eta}\) for the \(c^d\)
+transform in the middle band gives, using only the leading-coefficient argument of
+Section~\ref{sub:lowpoly}, integers
+\[
+ 1\le q\le N^{C\eta},\qquad
+ \|q \xi\omega_i/N^d\|\le N^{-d+C\eta}\qquad(0\le i<k).
+\]
+The displacement of the bump does not affect leading coefficients. By trace duality, for fixed
+positive denominator-clearing \(L\) this gives a nonzero algebraic integer \(z\) with
+distinguished real value \(Lq\xi/N^d+O(N^{-d+C\eta})\) and other conjugates
+\(O(N^{-d+C\eta})\). Nonvanishing follows from \(|\xi|\ge N^{1/2}\) and small \(\eta\). Write
+\[
+ R_j=q U^d b^j/Q^d,\qquad \alpha=L L_1^d A h .
+\]
+Take a finite Galois extension of \(\mathbb Q\) containing \(K,A\) inside \(\mathbb C\) with
+the given real embedding of \(K\). At each archimedean place above that distinguished
+embedding use forms \(z-\alpha_v(R_m-R_n), R_m,R_n\), choosing a coefficient whose image in
+that embedding is the selected real value of \(\alpha\) (take its preimage under the chosen
+Galois embedding). At all remaining places in \(S\), use the three coordinate forms. Include
+all places over primes dividing \(bB\). The product of first-form values is
+\(O(N^{-d+C\eta})\), since at every archimedean place the applicable error or small conjugate
+has this bound, and \(z\) is integral. The product over \(S\) for either \(R_j\) is at most
+\(q\), because units and factors of \(bB\) are \(S\)-units. The vector height is
+\(O(Q^{C_0})\) uniformly in the middle band \(|\xi|\le Q^{\rho+\kappa}\); indeed
+\(b^m\ll_{A,h,b} Q^{\rho+\kappa}\), \eqref{G1} bounds every unit embedding and its inverse by
+powers of \(Q\), and all finite denominators divide \(Q^d\). Choose \(\eta\) sufficiently
+small. The product is a fixed negative power of the height, and the Subspace Theorem supplies
+finitely many proper subspaces.
+
+If infinitely many bad levels exist, pass to a subsequence where \(m-n\) tends to infinity or
+has a fixed positive value. In the first case, a relation among the last two coordinates alone
+cannot hold along a subsequence since their ratio is \(b^{m-n}\). Thus a fixed relation has
+the form \(z=c_1R_m+c_2R_n\). Divide by \(U^d\). The left side is a nonzero algebraic integer;
+at \emph{every} archimedean place the right side has modulus \(O(q(b^m+b^n)/Q^d)=o(1)\) on
+choosing \(\rho+\kappa+a C\eta<d\). Such a choice is possible since \(d\ge2>\rho\). The norm
+gives a contradiction. For fixed gap \(j\) use the two-variable Subspace Theorem on
+\((z,R_n)\), replacing the distinguished form by \(z-\alpha_v(b^j-1)R_n\). This gives \(z=c
+R_n\) on an infinite subsequence and the same contradiction. The subspace relations may have
+coefficients in the chosen extension; its degree is fixed, so the all-embedding norm
+contradiction applies unchanged.
+
+Consequently the middle-frequency bound holds for all sufficiently large levels on these
+specified frequencies. The low and high bounds are the unrestricted bounds of
+Section~\ref{sub:measures}. Write \(P_d(c)=c^d\). For each of the countably many frequency families this yields a
+weighted restricted Fourier norm of the difference tending to zero, with some positive weight
+exponent; include the first \(i\) families at stage \(i\) of either measure construction. This
+gives \(|\widehat{(P_d)_*\mu}(A h(b^m-b^n))|\ll_{A,h,b}(1+|b^m-b^n|)^{-\delta}\). Now the mean
+square of \(M^{-1}\sum_{m\le M}e(h b^m A c^d)\) is \(O_{A,h,b}(1/M)\), by expanding the square
+and summing the exponentially small off-diagonal terms. Chebyshev and Borel--Cantelli on
+scales \(\lfloor r^j\rfloor\), followed by interpolation and a countable choice
+\(r\downarrow1\), give convergence to zero almost everywhere. Intersect over the countable
+\(A,h,b\) and apply Weyl's criterion. The full-measure normal subset has local Hausdorff
+dimension \(s\) by the all-subcritical-energy conclusion. This proves Theorem~\ref{th:normal}.
+
+\section{From counts to bounded transitions}\label{sec:prefix}
+
+Suppose, for fixed \(b,p,h,C,\gamma\) with \(p>1,\ h\in\mathbb N,\ C>0\),
+\[
+ U_n=C b^{hn}n^{1-p}(1-\gamma/n+O(n^{-2})).
+\]
+Put \(c=(gC)^{1/p}\), \(\tau=b^{1/p}\); in our examples
+\(k=[\mathbb Q(\tau):\mathbb Q]\) and \(B=\tau^k\) is integral.
+A prefix of suffix length \(l\ge0\) means precisely
+\(n b^l\le gU_n<(n+1)b^l\), since the bounds are integers.
+Putting \(l=hn-j,\ x=c\tau^j\), we have \(gCb^j=x^p\).
+At a genuine hit, \(b^{-l}gU_n=n+y,\ 0\le y<1\); taking the
+\(p\)-th root first gives \(x/n=1+O(1/n)\). Expansion for bounded
+\(x-n\) gives
+\begin{equation}\label{eq:prefix}
+ b^{-l}gU_n-n=p(x-n)-\gamma+O(x^{-1}),\qquad
+ x=n+(\gamma+y)/p+O(n^{-1})\quad\text{at a hit}.
+\end{equation}
+In the forward direction choose \(n=\lfloor x-\gamma/p\rfloor\);
+\(l\ge0\) eventually. Every phase inside the open arc
+\(I=(\gamma/p,(\gamma+1)/p)\pmod1\) farther than \(K/x\) from
+its endpoints succeeds, for fixed sufficiently large \(K\).
+The \(k\) branches \(j=km+i\) have trial positions
+\(x=c B^m\tau^i\), \(0\le i<k\). Distinct trial positions grow
+geometrically and produce distinct integers for large \(m\).
+Uniformly in a compact interval of \(c>0\), all trials with
+\(u=\lceil\log_B X\rceil+O(1)\le m\le w=\lfloor\rho u\rfloor-O(1)\)
+lie in the requested window for suitably fixed margins.
+Conversely, taking \(X=C_0B^u\) with \(C_0\) large enough,
+every possible hit has \(u\le m\le\lfloor\rho u\rfloor+O(1)\).
+
+\subsection{Asymptotic parameters}
+For fixed integer shifts, the expansion
+\((n+s)!/n!=n^s(1+s(s+1)/(2n)+O_s(n^{-2}))\) follows by a
+finite product or its reciprocal. Using it at the three factorials
+with Stirling's formula gives
+\[
+ \binom{2n+s}{n+t}=\frac{2^s4^n}{\sqrt{\pi n}}
+ (1-\gamma/n+O_{s,t}(n^{-2})),\qquad
+ \gamma=\frac18+\frac{(s-2t)^2+s}{4}.
+\]
+The integer in the last numerator is even. Thus the hole is
+\((1/12,3/4)\) translated by \(M/3\) for some integer \(M\);
+this translation commutes with multiplication by four. The phase
+\(M/3\) itself has positive distance from the closed translated hole.
+Putting all \(k=3\) target coordinates within \(D Q^{1-\rho}\) of it
+makes \([C_0 Q,(C_0 Q)^\rho]\) literally empty for sufficiently small
+fixed \(D\), by propagation through the possible branch times and
+\eqref{eq:prefix}. Section~\ref{sub:smooth} applies to the physical
+map \(c^{3/2}/C\), giving positivity and the bound \(2s_\rho-1\).
+
+For completeness the parameters for planar walks follow from Fourier
+inversion in a lattice basis. For a uniform labeled step \(S\), put
+\(\phi(t)=\mathbb E e^{it\cdot S}\), \(\Sigma=\mathbb E SS^\top\).
+The difference hypothesis makes \(\Sigma\) positive definite and
+\(|\phi|<1\) off zero on the Fourier torus by equality in the
+triangle inequality. Divide the count at \(z\) by the number of labels
+to the power \(n\) and integrate \(e^{-it\cdot z}\phi(t)^n\)
+against normalized Haar measure. Off a fixed neighborhood of zero
+the integral is exponentially small. Put \(t=y/\sqrt n\),
+\(M_j=\mathbb E(y\cdot S)^j,\ A=y\cdot z+M_3/6\).
+Expanding the logarithm through degree five and then the exponential
+on \(|y|\le n^{1/24}\), the integrand divided by \(e^{-M_2/2}\)
+has constant term 1, odd terms at orders \(n^{-1/2},n^{-3/2}\),
+and relative \(n^{-1}\)-coefficient \((M_4-3M_2^2)/24-A^2/2\).
+The remainder is \(O(n^{-2}(1+|y|^{M}))\) for fixed \(M\);
+the remainder outside that ball is a Gaussian tail since
+\(|\phi(t)|\le e^{-c_1|t|^2}\) near zero. In particular in
+dimension two \(p=2\),
+\(C=\operatorname{covol}(\Lambda)/(2\pi\sqrt{\det\Sigma})\)
+in Euclidean coordinates. The Gaussian mean of the displayed
+coefficient, with covariance \(\Sigma^{-1}\), is \(-\gamma\);
+in a lattice basis all its moments are rational. For the
+one-dimensional step law uniform on \(\{-1,0,1\}\) at zero this
+calculation gives variance \(2/3\) and \(\gamma=3/16\).
+Squaring yields \(T_n^2=3\cdot9^n(1-3/(8n)+O(n^{-2}))/(4\pi n)\);
+see also \cite{wagner}.
+
+For \(F_r\) the central summand with \(y=(j-n/2)/\sqrt n\) is the
+\(r\)-th power of
+\[
+ 2^n\sqrt{2/(\pi n)}\,e^{-2y^2}
+ \left(1+(-1/4+2y^2-4y^4/3)/n+
+ O((1+|y|^{12})/n^2)\right).
+\]
+This is Stirling's expansion uniformly for
+\(|y|\le\sqrt{K\log n}\). Outside, the pointwise binomial tail bound
+\(2^{-n}\binom nj\le e^{-2y^2}\) follows by the exponential moment
+bound \(\cosh(t/2)\le e^{t^2/8}\). Choose \(K\) sufficiently large.
+Poisson summation for a Gaussian times a polynomial on the shifted
+mesh \(n^{-1/2}\mathbb Z\) replaces its sum by \(\sqrt n\)
+times its integral with exponential relative-scale error (the
+nonzero Fourier terms have Gaussian tails). Taking the second and
+fourth moments of the centered Gaussian of variance \(1/(4r)\) gives
+\[
+ F_r(n)=\frac{(2/\pi)^{(r-1)/2}}{\sqrt r}\,
+ 2^{rn} n^{-(r-1)/2}\left(1-\frac{(r-1)^2}{4rn}+O_r(n^{-2})\right).
+\]
+This case of McIntosh's expansion \cite{mcintosh} gives
+\((p,\gamma)=(2,1/3),(3,4/5),(4,9/7)\) for \(r=3,5,7\).
+Squaring \(F_4\) gives \((4,9/8)\). For \(b=2\) and these
+integer \(p\), \(B=2,k=p\) by Eisenstein. For \(T_n^2\) take
+\(B=3,k=2\); for \(F_4^2\) in base four take \(B=2,k=2\).
+For the shifted binomial family \(B=4\), and
+\(\mathbb Q(\sqrt[3]4)=\mathbb Q(\sqrt[3]2)\) has degree three.
+
+\subsection{Finite graphs and integer approximants}
+Take a denominator \(D_0\) of the hole endpoints. Retain the cells
+\([i/D_0,(i+1)/D_0)\) whose interiors are outside \(I\). Put
+\(V_m=\lfloor D_0x_m\rfloor\); then \(V_{m+1}=BV_m+t\),
+\(0\le t<B\). Retained edges are \(i\to Bi+t\bmod D_0\)
+with both endpoints retained. Here are the cyclic components,
+listed in cyclic order; repeated encodings at circle endpoints
+are included.
+\[
+\begin{array}{c|c|l}
+ I & (B,D_0)&\text{cyclic cell indices}\\ \hline
+ (1/12,3/4)&(4,12)&(0),(11)\\
+ (1/6,2/3)&(2,6)&(0),(5)\\
+ (4/15,3/5)&(2,15)&(0),(14)\\
+ (3/16,11/16)&(3,16)&(0),(15)\\
+ (9/28,4/7)&(2,28)&(0),(4,8,16),(27)\\
+ (9/32,17/32)&(2,32)&(0),(2,4,8,17),(31)
+\end{array}
+\]
+One direct finite calculation is to form \(R_0(i)=\{i\}\),
+\(R_{n+1}(i)=R_n(i)\cup\{Bj+t\bmod D_0:j\in R_n(i),
+0\le t<B,\ Bj+t\bmod D_0\ \text{retained}\}\).
+The mutually reachable members of \(R_{D_0}(i)\) give each
+displayed component, omitting singletons without a loop; each member
+has exactly one internal edge. Shifting the first row by \(M/3\)
+permutes its cells. For a rational planar semicircle take \(D_0\)
+even; among the two possible predecessors of any target cell there
+is exactly one retained cell, so each cyclic component is simple.
+
+On a failed trial in a nonretained cell at time \(a\),
+\(\|D_0x_a\|\ll B^{-a}\) by \eqref{eq:prefix}. Nearest integers
+to \(D_0x_m\) then multiply exactly by \(B\) through
+\(\min(w,2a-K_0)\) for a fixed \(K_0\). Starting at the first
+uncovered such time greedily covers all of them by \(O_\rho(1)\)
+intervals. Remove these intervals and at most \(H\) successes.
+The remaining runs traverse retained components and change component
+at most \(D_0-1\) times per run. On a cyclic component let
+\(\theta_i\) be the base-\(B\) fraction of the periodic edge-word
+starting at \(i\), allowing \(1\) for the constant maximal digit.
+Then \(\theta_{i'}=B\theta_i-t\) on the internal edge.
+Choose a common denominator \(A\) for all these fractions. There
+use \(A(V_m+\theta_i)\), elsewhere \(A\) times the nearest integer
+to \(D_0x_m\). The resulting vector \(W_m\) on all branches satisfies
+\[
+ W_m=AD_0cB^m(1,\tau,\ldots,\tau^{k-1})+O(1).
+\]
+Its changes \(W_{m+1}-BW_m\) belong to a fixed finite alphabet and
+vanish outside \(O_{\rho,H,D_0}(1)\) edges. Telescoping to \(w\)
+and dividing by \(B^{w-u}\) puts \(AD_0c\) in a translated
+target at \(Q=B^u\), with error \(O(B^{u-w})=O(Q^{1-\rho})\).
+For fixed \(H\) there are polynomially many lists of positions and
+values, hence polynomially many translations. Countable exhaustion
+in \(H\) and the phase interval costs nothing in upper bounds.
+Equation~\eqref{G4} gives the Hausdorff upper bounds, and
+Proposition~\ref{pr:upper} gives the bounded-count Fourier upper
+bounds for integer \(p\). At the Hausdorff endpoint monotonicity
+and the dimensions for smaller \(\rho\) give zero.
+
+
+\begin{lemma}\label{lem:transitions}
+Let \(B\ge2,\ d\ge2\) be integers, let \(v_1,\ldots,v_d\) be
+positive real algebraic numbers linearly independent over \(\mathbb Q\),
+and fix \(c\ne0\). If \(W_m\in\mathbb Z^d\) satisfies
+\(W_m=cB^m v+O(1)\) coordinatewise, then for every \(\eta>d/(d-1)\),
+\[
+ \#\{u<m\le\lfloor\eta u\rfloor:W_m\ne BW_{m-1}\}\longrightarrow\infty .
+\]
+\end{lemma}
+\begin{proof}
+Suppose the counts stay bounded along a subsequence and let
+\(w=\lfloor\eta u\rfloor\). Each transition vector \(W_m-BW_{m-1}\)
+belongs to a fixed finite set. Pass to a subsequence fixing the
+number and ordered values of the nonzero transitions. Each gap
+between successive transition times can in turn be held constant
+or made to tend to infinity. Group times separated by constant
+gaps and write \(a_i\) for the last time of each resulting group.
+Telescoping yields
+\[
+ W_w=Y+\sum_{i=1}^s h_i P_i,\qquad
+ Y=B^{w-u}W_u,\qquad P_i=B^{w-a_i}.
+\]
+The vectors \(h_i\) are fixed integers: contributions from earlier
+times of a group are multiplied by fixed nonnegative powers of \(B\).
+Discard zero group contributions. The remaining \(a_i\)'s are ordered
+with pairwise gaps tending to infinity.
+
+We use the \(S\)-adic Subspace Theorem in its integer-product form
+\cite{schlickewei}. For \(m\ge2\) independent algebraic linear forms
+in \(m\) variables at each place of a finite set \(S\) containing
+the real place, integer vectors with
+\(\prod_{\nu\in S}\prod_i |L_{i,\nu}(Z)|_\nu
+ \le \|Z\|_\infty^{-\delta}\), \(\delta>0\), lie in finitely many
+proper rational subspaces. The finite absolute values are normalized
+by \(|\ell|_\ell=\ell^{-1}\). In this proof the finite-place forms
+are the coordinate forms. The version for primitive vectors implies
+this one by dividing out the common gcd (its product over \(S\) is
+at least one).
+
+Take \(Z=(Y_1,\ldots,Y_d,P_1,\ldots,P_s)\), with finite places the
+prime factors of \(B\). At infinity put \(F=Y+\sum h_i P_i\) as
+a vector of forms, and choose
+\[
+ F_1,\quad F_r-(v_r/v_1)F_1\quad(2\le r\le d),
+     \qquad P_1,\ldots,P_s .
+\]
+These forms are independent. The differences evaluated at \(Z\)
+are \(O(1)\); \(F_1=O(B^w)\). Each \(Y_r\) contributes at most
+\(B^{-(w-u)}\) at the finite places, and each \(P_i\) has product
+one over all selected places. Thus the full product is
+\(O(B^{du-(d-1)w})\). Since \(\|Z\|_\infty\asymp B^w\), this is a
+negative power of the height. An infinite subsequence satisfies
+one fixed nontrivial rational linear relation. Divide it by \(B^w\).
+The \(Y\) terms tend to \(cv\), and all \(P_i/B^w\) tend to zero.
+Independence of the \(v_r\)'s kills every coefficient of \(Y\).
+Among the remaining powers, divide by the largest with nonzero
+coefficient. All smaller powers disappear in the limit, a contradiction.
+\end{proof}
+
+When \(\rho>k/(k-1)\), choose \(k/(k-1)<\eta<\rho\).
+A sequence of disjoint bounded-count windows would supply the above
+approximants on \([u,\lfloor\eta u\rfloor]\); fill the gaps by rounding.
+The lemma excludes this by the rational linear independence of
+\(1,\tau,\ldots,\tau^{k-1}\). This proves emptiness above the cutoff.
+
+\section{Whole empty windows in three families}\label{sec:whole}
+
+For \(D>0\), write \(T_\rho(D)\) for the phases satisfying \(\max_{0\le r<k}\|B^u c\tau^r\|\le D
+B^{(1-\rho)u}\) infinitely often. For binary \(F_3,F_5\) and ternary \(T_n^2\), for
+every fixed \(1<\rho<\infty\), there are constants \(D_1,D_2>0\) on each compact positive
+phase interval \(J\) such that
+\begin{equation}\label{A1}
+ T_\rho(D_1)\cap J\ \subset\ \{c\in J:c^p/C\in E_\rho\}\
+ \subset\ T_\rho(D_2)\cap J.
+\end{equation}
+
+\emph{Proof of the inclusions.} A genuine hit has \(x=n+(\gamma+f)/p+O(1/x)\) with \(0\le
+f<1\). Conversely, a phase in \(I=(\gamma/p,(\gamma+1)/p)\pmod1\) farther than \(O(1/x)\) from
+its endpoints succeeds. These are the prefix tests of Section~\ref{sec:prefix}. Consequently
+failure confines the signed nearest-integer error \(z_m\) to \([\beta-1,\alpha]+[-K B^{-m},K
+B^{-m}]\) when \(I=(\alpha,\beta)\). Both ends are strictly between \(-1/2\) and \(1/2\) in
+the three examples. Write \(d_m=z_{m+1}-Bz_m\in\mathbb Z\).
+
+\begin{itemize}
+\item For \(F_3\), the interval for \(d_m\) is \([-2/3,5/6]+O(2^{-m})\). Every edge has \(d_m=0\) on a large failure run.
+\item For \(F_5\), it is \([-14/15,16/15]+O(2^{-m})\), so \(d_m=0\) or \(1\). A \(1\) puts
+\(z_{m+1}\) in \([1/5,4/15]+O(2^{-m})\). The next phase is in \([2/5,8/15]+O(2^{-m})\), a
+compact subinterval of the success hole. A \(1\) therefore occurs only on the last edge of a
+failure run.
+\item For \(T_n^2\), it is \([-14/16,18/16]+O(3^{-m})\), so \(d_m=0\) or \(1\). A \(1\) puts
+\(z_{m+1}\) in \([1/16,3/16]+O(3^{-m})\). If the next phase fails, it is \(3/16+O(3^{-m})\),
+and its next image is \(9/16+O(3^{-m})\) inside the success hole. A \(1\) can occur only on
+the final two edges.
+\end{itemize}
+
+Discarding at most two edges gives \(|z_u|\ll B^{u-w}\) in every all-failure branch run
+\([u,w]\). Choose \(u=\lceil\log_B X\rceil+O_J(1)\) and \(w=\lfloor\rho u\rfloor-O_J(1)\) with
+fixed margins so all the corresponding test indices belong to \([X,X^\rho]\). This proves the
+upper inclusion. For the lower, take \(Q=B^u\) and \(X=\lceil A Q\rceil\) with \(A\) fixed
+above the largest phase in \(J\). Any possible hit in \([X,X^\rho]\) has branch time \(u\le
+m\le\lfloor\rho u\rfloor+O_J(1)\). Small enough \(D_1\) keeps every phase in a fixed two-sided
+neighborhood of zero disjoint from the success hole.
+
+Theorem~\ref{th:field} applied to the two sides of \eqref{A1}
+now gives the empty-window Fourier cutoffs, the sharp strictly
+supercritical gauges and the Hausdorff dimensions in these rows.
+
+\subsection{Nonempty exceptional sets at the Hausdorff endpoint}\label{sub:criticalunits}
+
+Choose \(S=\eta U^j\) with \(U>1\) a
+norm-one unit, \(c_0=S/B^u\), and \(X=\lambda S\) for \(1/\tau<\lambda<1\).
+
+For the quadratic fields take \(\eta=1/(2\tau)\) and
+\(U=3+2\sqrt2\) or \(2+\sqrt3\) in bases \(B=2,3\).
+For binary \(F_5\), take \(\tau=\sqrt[3]2,\ \eta=1/(3\tau^2)\),
+\(U=1+\tau+\tau^2\). The respective bounds for a possible hit at
+\(x\ge X+O(1)\) are \(x/(4B S^2)\) and \(2x/(\sqrt{108}\,S^{3/2})\).
+
+In the basis \(1,\tau,\ldots\), \(\operatorname{Tr}(\eta P)\) is the top coefficient of
+\(P\in\mathbb Z[\tau]\). Thus \(\operatorname{Tr}(S\tau^r)\) is integral. The nondistinguished conjugate magnitudes of \(S\)
+are \(1/(4BS)\) in the quadratic case and \(1/\sqrt{108S}\) in the cubic case. A
+possible hit has \(x=n+O(1)\), so \(x\ge\lambda S+O(1)>S/\tau\) for large \(j\); \(x=B^{m-u}
+S\tau^r\) with \(m\ge u\). Scaling the trace estimate proves the stated bounds. At \(x\le
+X^{k/(k-1)}+O(1)\) the bound is uniformly less than the distance of the hole from zero. The
+margins remain strict on a small open interval about \(c_0\) of radius \(a c_0 X^{-k/(k-1)}\)
+for a fixed small \(a>0\). Rounding \(X\) upward changes either endpoint estimate by \(o(1)\)
+after the indicated normalization. Norms show \(\log_B U\) is irrational. Varying
+\(j\to\infty\) and \(u\) therefore places these neighborhoods in every positive open parameter
+interval for arbitrarily large \(X\). Intersect the open dense unions over cutoffs on \(X\).
+This also gives critical occupancy for \(F_4^2\) in base four, using the same quadratic field with \(B=2\) and the hole \((9/32,17/32)\).
+
+\section{Periodic phases, moving endpoints and excursions}\label{sec:graphs}
+
+\subsection{Endpoint expansion and shadowing}\label{sub:shadow}
+
+At level \(m\), the thresholds for residual \(f=0,1\), in the lifted variable \(x\), are
+\begin{equation}\label{A2}
+ x=n+\frac{\gamma+f}{p}+\frac{\beta_f}{n}+O(n^{-2}),\qquad
+ \beta_f=\frac{\gamma^2+\gamma f-\kappa}{p}
+          -\frac{p-1}{2p^2}(\gamma+f)^2.
+\end{equation}
+The left threshold is included and the right one is excluded. This follows by taking the
+\(p\)-th root of \((1+f/n)/(1-\gamma/n+\kappa/n^2+O(n^{-3}))\). At either threshold one can
+replace \(n^{-1}\) by \(x^{-1}\) with the stated error.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule Count & \(\kappa\)&\(\beta_0\)&\(\beta_1\)\\\midrule
+\(F_3\)&\(1/27\)&\(5/216\)&\(-1/54\)\\
+\(F_5\)&\(7/25\)&\(11/225\)&\(2/75\)\\
+\(F_7\)&\(38/49\)&\(101/1568\)&\(5/98\)\\
+\(F_4^2\)&\(73/128\)&\(113/2048\)&\(65/2048\)\\
+\(T_n^2\)&\(5/128\)&\(17/512\)&\(1/512\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+For \(F_r\), write \(y=(j-n/2)/\sqrt n\) in the central range in the Stirling expansion of
+Section~\ref{sec:prefix}. The \(n^{-1}\) and \(n^{-2}\) terms in the \emph{logarithm} of the
+normalized summand before raising to the \(r\)-th power are \(P=-1/4+2y^2-(4/3)y^4\) and
+\(R=-(4/3)y^2+4y^4-(32/15)y^6\). This follows by expanding the entropy through degree six, the
+square-root prefactor through degree four, and the \(1/(12n)\) Stirling terms through degree
+two. Integrate \(rR+r^2P^2/2\) at Gaussian variance \(1/(4r)\). The result is
+\[
+ \kappa_r=\frac{r^2}{32}-\frac r8+\frac5{48}+\frac1{8r}-\frac{13}{96r^2}.
+\]
+The remaining Taylor terms on the central range are bounded by \(n^{-3}\) times a fixed
+polynomial in \(y\) after a Gaussian factor. The tail and lattice-sum bounds of
+Section~\ref{sec:prefix} apply here as well. Squaring uses
+\(\kappa_{U^2}=2\kappa_U+\gamma_U^2\). For \(T_n\), the Fourier law \((1+2\cos t)/3\) and
+covariance rescaling give log-cumulants \(-z^4/16\) and \(-13z^6/960\) at standard normal
+\(z\). Integrating the latter plus \(z^8/512\) gives \(\kappa=1/512\) before squaring.
+
+The following shadowing estimate works for any rational arc with endpoint denominator \(D\).
+Write \(K\) for its closed-complement survivor. If a whole branch fails from \(u\) to \(w\),
+where \(w\le\rho u+O(1)\) and \(1<\rho<2\), then
+\begin{equation}\label{A3}
+                \operatorname{dist}(\{x_u\},K)\ll B^{u-w}.
+\end{equation}
+Here is an explicit treatment of early boundary visits. If \(x_a\bmod1\) is in the open
+success arc or exactly at an endpoint at time \(a\le w-D-1\), it is within \(O(B^{-a})\) of an
+endpoint. Shift it onto that endpoint and transport the shift by \(B^{m-a}\) throughout
+\([u,w]\). For \(m<a\) the adjusted phase has denominator dividing \(DB^{a-m}\). An adjusted
+phase in the interior of the hole would have distance at least \(1/(DB^{a-m})\) from either
+endpoint, while a failing original phase has distance \(O(B^{-m})\) from the complement. These
+bounds conflict because \(a-2m\le-(2-\rho)u+O(1)\). At \(m\ge a\) the adjusted phase is on the
+grid of denominator \(D\), and the propagated error is \(O(B^{w-2a})=o(1)\). Thus the adjusted
+orbit stays in the closed complement through \(w\), and the repeated grid state by \(a+D\)
+gives infinite continuation. The adjustment at \(u\) is \(O(B^{u-2a})\). If there is no such
+early visit, the nominal half-open cell path is retained through \(w-D-1\). Discard \(O(D)\)
+final symbols, then extend the initial path to an infinite path using a cycle available in the
+discarded part. The resulting phase is in \(K\) by the closed cylinder construction and the
+initial word gives \eqref{A3}.
+
+For each zero-entropy example, \(K\) can be covered at precision \(B^{u-w}\) by polynomially
+many cells in \(w-u\). Use the finite graph with open grid cells and with surviving grid
+points as additional states. From an open cell list all open cells and grid points in its open
+image. Grid points have only deterministic edges to grid points. Cyclic components on open
+cells are the nominal ones. All cyclic components are simple cycles, so the number of finite
+itineraries is polynomial. This and \eqref{A3} reduce true windows to polynomially many
+translated targets at each level. The field-line translated cover gives local Hausdorff
+dimension \(k/\rho-(k-1)\) below the cutoff for \(F_7,F_4^2\) in bases two and four as
+applicable, and for binary planar walks. For the Franel examples the lower bound uses the
+two-sided neighborhood of zero. For the planar case use a rational periodic orbit, on its
+survivor side if it meets a boundary, as below.
+
+\subsection{Quartic excursions}\label{sub:quartic}
+
+The two quartic holes are \((9/28,4/7)\) and \((9/32,17/32)\)
+for \(F_7\) and \(F_4^2\), respectively. Their nonzero cycles are
+\((1,2,4)/7\) and \((1,2,4,8)/15\). In the first case both endpoints
+feed into the three-cycle; in the second both enter the hole within
+four steps.
+
+For \(F_4^2\) the same graph holds in bases two, four, and sixteen since \(B=2,p=4\) in each.
+The two codes of zero yield two cyclic cell states in each graph. Neither the nonzero cycle
+nor its outgoing paths can reach zero. Each side of zero can enter the nonzero cycle. The
+reachability calculation of Section~\ref{sec:prefix} verifies these claims.
+
+For \(F_4^2\) the entire exact survivor is particularly simple:
+\begin{equation}\label{A4}
+ \{0,1/15,2/15,4/15,8/15\}
+ \ \cup\ \{2^{-t}/30:t\ge0\}
+ \ \cup\ \{1-2^{-t}a:a\in\{13/30,11/30,7/30\},\ t\ge0\}.
+\end{equation}
+Since the endpoints escape, every infinite path follows the nominal graph. It eventually joins
+one of the listed cycles; the only surviving preimage of zero is zero. The extra one-step
+preimages of the 4-cycle are \(1/30,17/30,19/30,23/30\). The lower preimage \(y/2\) survives
+exactly when \(y\le9/16\) and the upper \((1+y)/2\) exactly when \(y\ge1/16\). This leaves
+only the indicated single ray backward from each extra preimage. Equations \eqref{A3} and
+\eqref{A4} give at most \emph{one moving dyadic shift per branch} for every actual empty
+window at \(\rho<2\).
+
+For both \(F_7\) and \(F_4^2\), let \(a_0=1/7\) and \(1/15\), respectively. For any transition
+time \(t\ge0\), the phase \(2^{-t}a_0\) spends \(t\) steps below \(a_0\), then enters the
+nonzero cycle. This excursion produces true windows of ordinary width. Take a compact \(J\),
+\(\rho<k/(k-1)\), \(Q=2^u\), and the window margins of Section~\ref{sec:prefix}. Prescribe the starting
+phase \(2^{-t}a_0\) in branch zero and phase zero in the other branches, with a
+\emph{positive} offset between \(d_1 Q^{1-\rho}\) and \(d_2 Q^{1-\rho}\) in each, for fixed
+sufficiently small \(0<d_1<d_2\). The offsets grow by \(2\) at each step and stay small
+through the last tested step. In \(F_7\) the positive sign points to the survivor side of the
+only boundary in the terminal cycle, \(4/7\); the smallest offset dominates the actual
+\(O(Q^{-1})\) endpoint error since \(\rho<2\). In \(F_4^2\) the entire terminal cycle has
+fixed positive margin. Thus all the prescribed branches fail, including the exact test from
+\eqref{A2}. Uniform translated field grids realize these prescribed phase boxes on closed
+intervals of width \(\asymp Q^{-\rho}\) inside every positive parameter interval for every
+sufficiently large \(u\). For \(t=\lfloor\lambda u\rfloor\) and \(0<\lambda<\rho-1\), the
+first branch is at distance \(\asymp 2^{-t}\) from every fixed-denominator integer grid near
+zero. This is much larger than the homogeneous tolerance \(Q^{1-\rho}\).
+
+In \(F_7\) there is also a thinner boundary path. The lower endpoint \(a=9/28\) maps through
+\(9/14,2/7\) to \(4/7\) after three steps. At the lower endpoint exact phase \(a\) fails since
+\(\beta_0>0\), while the exact upper phase \(4/7\) succeeds since \(\beta_1>0\). A positive
+perturbation \(\delta\) at \(a\) with
+\begin{equation}\label{A5}
+                  4^{-3}\beta_1<x\,\delta<\beta_0
+\end{equation}
+stays on the failure side of the shifted left endpoint and reaches the survivor side of the
+shifted right endpoint. Use a compact subinterval of \eqref{A5} for margins. Later returns to
+\(4/7\) preserve that side. Prepend arbitrarily many rotations near the 3-cycle by following
+its positive-side inverse itinerary. If the visit to \(9/28\) is at level \(a'\), a preceding
+exact phase at \(m<a'\) has denominator dividing \(28\cdot2^{a'-m}\). It cannot equal an
+endpoint because neither endpoint ever returns to \(9/28\). Its boundary distance is therefore
+at least \(2^{-(a'-m)}/28\). The ratio to \(2^{-m}\) tends uniformly to infinity because
+\(2m-a'\ge2u-w\to\infty\) when \(w\le\rho u+O(1)\), \(\rho<2\). This dominates both the actual
+endpoint errors and the transported perturbation \(O(2^{m-2a'})\). After the visit the
+perturbation stays \(o(1)\) through level \(w\). The tolerance in \(c\) is of order
+\(2^{-2a'}\). In the closed graph the excursion uses open cell \(4\) modulo 28, the point
+\(9/28\), and its return to the exact 3-cycle.
+
+More precisely, the actual \(F_7\) upper cover in \eqref{A3} can distinguish the sizes. The
+only possible early visit in the success hole within the error tolerance is just above
+\(9/28\), because the right threshold moves strictly right. If there is no early lower
+correction, the nominal path extends to a survivor with no visit to \(9/28\). Such a visit
+could only be coded on its left, but the sign of a grid-side code is preserved by doubling,
+and the same orbit then approaches \(4/7\) on the wrong side. The ordinary targets are
+therefore
+\[
+ \{0,1/7,2/7,4/7,9/14\}\ \cup\ \{2^{-t}/14:t\ge0\}
+ \ \cup\ \{1-2^{-t}a:a\in\{3/14,5/28\},\ t\ge0\}.
+\]
+Indeed the extra preimages of the cycle are \(1/14,9/14,11/14\). Both inverse branches survive
+on the overlap \([1/7,9/14]\), and at \(9/14\) only the upper preimage \(23/28\) avoids
+\(9/28\). All the listed tails continue backward uniquely.
+
+An early lower correction at \(m\) instead gives distance \(O(2^{u-2m})\) to an exact
+surviving preimage of \(9/28\) of depth \(m-u\), by the endpoint lift in \eqref{A3}. Those
+preimages have linear cardinality in the depth. Starting from \(9/28\), the unique overlapping backward
+branch at depth \(j-1\) is given by \(P_{-j}+2^{-j}/14\), \(j\ge1\), where
+\(P_0=4/7\) and \(P_{-j}\) runs backward around the 3-cycle. At each step the alternative
+preimage lies outside the overlap, after which the backward continuation is unique. The upper
+cover thus has \(O(w-u+1)\) ordinary masks of width \(O(2^{-w})\) in \(c\) per branch, and
+\(O(m-u+1)\) thinner alternatives of width \(O(2^{-2m})\) for each early correction time
+\(m\).
+
+\subsection{A square sieve for binary planar walks}\label{sub:planar}
+
+For the stated planar walks \(k=B=p=2\) and the first correction \(\gamma\) is rational. Its
+success hole is a rational open semicircle \(I=(a,b_0)\pmod1\), \(a=\gamma/2\), \(b_0=a+1/2\).
+Formula \eqref{A2} for its actual endpoints is
+\begin{equation}\label{A6}
+                 \beta_f=(3\gamma^2+2\gamma f-f^2-4\kappa)/8.
+\end{equation}
+Here \(\kappa\) is computed by carrying the local Gaussian expansion to \(n^{-2}\). This is
+available for fixed finite step laws by continuing the Taylor expansion with the Gaussian tail
+bound in Section~\ref{sec:prefix}.
+
+For an even common endpoint denominator \(D\), each retained half-open state has exactly one
+incoming retained edge. The two possible source states for target \(j\) are separated by
+\(D/2\), and the retained half-open semicircle consists of \(D/2\) consecutive states. Thus
+every directed cycle can only feed into a transient tree. A sufficiently long nominal path
+starts on a cycle and stays on it until a bounded distance from the end. All its starting
+phases lie within \(O(2^{u-w})\) of a member of a fixed finite set of rational cycle phases.
+The corresponding closed semicircle has a periodic point, obtained by continuing any cycle in
+the finite graph.
+
+For the lower bound choose a rational periodic orbit and use the same rational orbit phase in
+every branch as a fixed translate of the simultaneous target. The orbit can contain at most
+one endpoint, since the two endpoints share their image. Take the grid errors and bump radii
+to be small fixed multiples of \(2^{-\rho u}\) in \(c\), then move the entire grid by a
+slightly larger signed fixed multiple of \(2^{-\rho u}\), toward the survivor side if there is
+a periodic endpoint. Since \(\tau^r>0\), the resulting initial offsets in all branch phases
+have the chosen sign and sizes between fixed positive multiples of \(2^{(1-\rho)u}\). For
+\(1<\rho<2\) the smallest offset dominates the \(2^{-u}\) endpoint displacement, and the
+largest propagated offset fits inside the margin of the other phases. Translated-grid
+polynomial cancellation is uniform in these shifts. Section~\ref{sub:lowpoly} for the
+quadratic physical map gives positive Fourier dimension for \(\rho<4/3\), and the energy
+estimates give the matching local Hausdorff lower bound \(2/\rho-1\) for \(1<\rho<2\).
+
+For the upper bound, a failed test assigned to a nonretained cell must satisfy \(\|D2^m
+c\tau^r\|\ll_J2^{-m}\) at that level, as its phase is within \(O_J(2^{-m})\) of an endpoint.
+Write \(g=c^2/C\) and \(A_m=C(D2^m\tau^r)^2\). Squaring the approximating integer yields
+\[
+                         |A_m g-n^2|\le L_J
+\]
+for some integer \(n\), with \(L_J\) fixed on a compact positive phase interval \(J\). The
+limsup of these visits is null for every power-decaying finite positive measure in \(g\).
+Indeed choose \(h_m=\lceil A\log(m+2)\rceil\) odd primes and multiply them into \(M_m\), with
+\(A\) a sufficiently large constant. Bertrand's postulate gives \(M_m=\exp(O((\log(m+2))^2))\)
+by using the first \(h_m\) odd primes. Squared residues modulo \(M_m\) occupy a fraction at
+most \((2/3)^{h_m}\) by CRT. Majorize their \(L_J\)-neighborhood by summing a fixed smooth
+nonnegative majorant of \([-L_J,L_J]\) over the residue set, periodically modulo \(M_m\). Its
+constant coefficient is \(O_J((2/3)^{h_m})\) and the absolute sum of its Fourier coefficients
+is \(O_J(M_m)\), by smoothness of the fixed bump. After composition with \(g\mapsto A_m g\),
+every nonzero frequency has magnitude at least \(A_m/M_m\). Thus integration against a measure
+with decay \(O((1+|\xi|)^{-\delta})\) gives a bound
+\[
+            O_J\big((2/3)^{h_m}+M_m(A_m/M_m)^{-\delta}\big)
+\]
+summable in \(m\). Apply Borel--Cantelli for both branches and exhaust the positive phase axis by compacts.
+
+Outside that null set, every sufficiently late empty window has wholly retained nominal branch
+paths. The indegree-one observation puts their starting phases within \(O_J(2^{(1-\rho)u})\)
+of fixed rational cycle phases. Multiply \(c\) by a fixed common denominator of these phases
+and apply the monomial upper bound, including equality, to the homogeneous target. The
+physical coordinate changes only by a constant output dilation. This gives zero mass for the
+whole \(E_\rho\) at \(4/3\) and above by monotonicity.
+
+Both endpoints have the same image \(2a\bmod1\). They either both escape or both survive. In
+the latter case this common image is periodic and exactly one endpoint \(P\) is its
+predecessor on the cycle. Indeed every circle point has only one preimage in the semicircle
+except this common image, which has both endpoints. A nonperiodic rational orbit that survives
+must enter a periodic cycle at a point with two distinct surviving predecessors. Its point of
+entry must therefore be the common image. Apply this to the endpoint orbit to see that the
+common image is already periodic. The other endpoint, denoted \(A_*\), enters the cycle in one
+step and reaches \(P\) in \(q\) steps, where \(q\) is the period. Every preperiodic survivor
+leading into a periodic cycle passes through \(A_*\) before reaching the cycle.
+
+If the endpoints escape, the endpoint argument in \eqref{A3} excludes every early rescue, and
+the starting phases obey the fixed rational grid bound. If the endpoints survive, let
+\(\sigma=+1\) when \(P=b_0\) and \(\sigma=-1\) when \(P=a\). This is the sign of the survivor
+side of \(P\), in local oriented coordinates. Put \(\beta_P=\beta_0\) or \(\beta_1\) at its
+appropriate end and similarly \(\beta_*\) at \(A_*\). Then the following strict criterion
+distinguishes the two behaviors.
+\begin{equation}\label{A7}
+                  \sigma\beta_*
+     \quad\hbox{versus}\quad
+                  \max\{0,\sigma\beta_P4^{-q}\}.
+\end{equation}
+If the left side is strictly smaller, any sufficiently long true failure run has its starting
+phase within \(O(2^{u-w})\) of the fixed rational cycle phases, for \(w\le\rho u+O(1)\),
+\(\rho<2\). If the left side is strictly larger, real excursions via \(A_*\) occur for
+arbitrarily long prehistories and terminal stretches. Their tolerance in \(c\) is of order
+\(2^{-2m}\), where \(m\) is the visit time to \(A_*\). The equality case depends on finer
+comparisons.
+
+For the sign calculation, let \(\delta\) be the perturbation from \(A_*\) at the visit, and
+write \(z=\sigma x\delta\) at its continuous index \(x\). The actual endpoint condition
+imposes \(z\le\sigma\beta_*+O(x^{-1})\), with the appropriate strictness for the lower
+endpoint. After \(j=q,2q,\ldots\) steps the phase at \(P\) is shifted by \(2^j\delta\) and the
+continuous index is \(2^j x\). For continued failure it requires \(z\ge \sigma\beta_P
+4^{-j}+O(x^{-1} 8^{-j})\). For finitely many \(j\) chosen sufficiently large in terms of the
+strict gap, these inequalities contradict one another on the smaller side of \eqref{A7}.
+Indeed the supremum of their main-term lower bounds is the right side of \eqref{A7}. This also
+proves the starting-phase assertion. Use the endpoint-adjusted orbit in \eqref{A3}, discarding
+a large fixed number of final steps according to that choice of \(j\). If the shadow is
+preperiodic, it passes through \(A_*\) at or before the endpoint visit used in \eqref{A3}, and
+its actual perturbation there is \(O(2^{-m})\). The finite contradictory set of tests is
+available. Thus only periodic shadows remain. In the absence of an early rescue the half-open
+graph already supplies a periodic shadow.
+
+On the larger side choose \(z\) in a fixed compact subinterval strictly above the right side
+of \eqref{A7} and strictly below \(\sigma\beta_*\). It is positive. Formula \eqref{A2} then
+gives literal failure at \(A_*\) and every subsequent visit to \(P\); the perturbation is on
+the survivor side of \(P\). The other phases have fixed positive interior margin after the
+excursion. Before the excursion, the unique surviving inverse itinerary of \(A_*\) exists for
+arbitrary depth and avoids both endpoints. Its phases have rational denominator dividing
+\(D2^{m-j}\) at time \(j<m\), and thus at least that reciprocal distance from every boundary.
+This remains larger than the actual endpoint errors and the transported perturbation when
+\(w\le\rho u+O(1)\), \(\rho<2\). This proves the branch assertion.
+
+The branch excursions can be realized in \emph{actual full empty windows} for every
+\(1<\rho<2\). Prescribe the chosen preimage in one branch and a fixed periodic phase in the
+other. Use the translated field grids to approximate both to accuracy \(\epsilon Q^{1-\rho}\),
+choosing the target of the second in a small interval with that scale of separation from its
+periodic phase on the survivor side. Adjust \(c\) by \(O(\epsilon Q^{-\rho})\) to impose the
+first branch phase exactly. Taking \(\epsilon\) small preserves the second branch margin. If
+the exact visit index is \(x_m^0\), an additional shift \(\sigma z/(x_m^0 2^m\tau^r)\) in
+\(c\) gives the required perturbation at visit time \(m\) in branch \(r\), with an error
+\(o(1)\) in the rescaled \(z\). The two strict tests persist on an interval of width \(\asymp
+2^{-2m}\). The translated construction works locally at every sufficiently large starting
+level. In particular one can place the visit a positive fixed fraction of the way through the
+window.
+
+\paragraph{A walk with both sign outcomes.} Take four zero steps and the four signed
+coordinate steps. It has eight labels, is strongly aperiodic, and has covariance \(I_2/4\).
+For a fixed endpoint \(v\in\mathbb Z^2\) write \(r=\|v\|^2\). Its corrections are
+\[
+                       \gamma=2r,\qquad \kappa=\tfrac12+2r^2.
+\]
+To verify them, let \(z_1,z_2\) be independent standard normals and let
+\(M_{2j}=4^{j-1}(z_1^{2j}+z_2^{2j})\) be the rescaled moments. The first two log-cumulants are
+\(L_4=M_4/24-M_2^2/8\) and \(L_6=-M_6/720+M_2M_4/48-M_2^3/24\). The Gaussian expectations are
+\(\mathbb E L_4=0\) and \(\mathbb E(L_6+L_4^2/2)=1/2\). The displacement phase contributes
+\(-2r\) to the first coefficient and \(2r^2\) to the second. Its mixed term with \(L_4\) is
+zero because \(L_4\) is invariant under sign changes and coordinate swaps and \(\mathbb
+E[(z_1^2+z_2^2)L_4]=6\mathbb E L_4=0\) by radial integration.
+
+For \(v=0\) the endpoint corrections are \((\beta_0,\beta_1)=(-1/4,-3/8)\). For \(v=(1,0)\)
+they are \((1/4,5/8)\). In both cases the nominal hole is \((0,1/2)\), with \(P=0\),
+\(A_*=1/2\), \(q=1\), and \(\sigma=-1\). The return case passes \eqref{A7} and has a true
+excursion below \(1/2\) followed by the approach to \(0\) from the left. Starting phases
+before the excursion are close to \(1-2^{-t-1}\), at distance much larger than the homogeneous
+tolerance when \(t=\lfloor\lambda u\rfloor\), \(0<\lambda<\rho-1\). The displacement case
+fails \eqref{A7}. This separates actual boundary behavior for two counts with identical
+nominal graphs.
+
+\subsection{Sparse excursions and bounded hit counts}\label{sub:actualpulse}
+
+For \(F_3\) and \(T_n^2\), the omitted phases have a two-sided neighborhood of zero. Prescribe
+the translated target of Proposition~\ref{pr:pulse} with \(d=2,j=1\),
+zero fixed background and \(\beta=1\). Each \(L_1\operatorname{Tr}(\beta v_i)\) is then integral. For a hit in
+\([X,X^\rho]\), \(X=C_0 Q\) with a sufficiently large fixed \(C_0\), the level is \(u\le
+m\le\lfloor\rho u\rfloor+O(1)\) by the inverse prefix test. The errors propagate to at most a
+small fixed constant over this whole interval by the choice of the mask constants. At relative
+times \(l=m-u\), the nominal phases are integral after \(t_u\); before \(t_u-O(1)\) they are
+uniformly close to zero. Thus all possible hits occur in a bounded number of times in each
+branch. Each branch/time has at most one hit for large indices by the inverse formula and
+\(1/p<1\). The resulting compact set lies in \(E_\rho^*\). The quadratic bounds give local
+positive Fourier dimension throughout \((1,3/2)\) and all subcritical energies.
+
+For a general planar walk take a rational periodic point \(\theta_*\) in the closed
+complementary semicircle as in Section~\ref{sub:planar}. Its orbit contains at most one
+endpoint since the two endpoints share their image. Add \(\theta_*\) in every branch to the
+sparse target. If an endpoint occurs, choose the sign of a fixed algebraic integer \(\beta\)
+with all \(\operatorname{Tr}(\beta v_i)\) nonzero and pointing to the allowed side there (take
+a signed common integral multiple of \(\sum v_i^*\)). A fixed translation of the phase \(c\) of
+size \(O(Q^{-\rho})\), larger than the grid errors and radius but still small on propagation,
+biases all phases to that same side because every \(v_i>0\). Thus a hit can occur for at most
+\(O(1)\) times during the pulse, again also for a boundary cycle: at all earlier times both
+the small pulse and the biased error point to the safe side, and after it the biased error
+dominates \(O(Q^{-1})\) since \(\rho<2\). The fixed rational background adds a field vector
+\(z_*=\sum\theta_* v_i^*\) before division by \(L_1U\) in the translated grid. After clearing
+a fixed denominator, for every prime ideal over \(B\) the valuation of the numerator of
+\(M\zeta\) is bounded independently of \(u\): the new term in its numerator is a multiple of
+\(M\), while the old term is a unit times a fixed nonzero field element modulo \(M\).
+Therefore the norm divisibility proof of Proposition~\ref{pr:pulse} is unchanged up to a fixed
+constant. The \(O(Q^{-\rho})\) physical shift is included in the bump displacement bound. This
+completes the exact quadratic \(E_\rho^*\) result, including its upper boundary by
+Proposition~\ref{pr:upper}.
+
+For \(F_5\), use a localized excursion from zero exactly as for \(F_3\) to put these sets in
+\(E_\rho^*\), with \(d=3,j=1\) (or 2). For \(F_7\) and \(F_4^2\), a genuine no-hit excursion
+exists, to \(1/7\) and \(1/15\), respectively. Prescribe phase \(\theta_0=a_0/M\) on branch
+zero and zero on the others. This has the requisite trace form by the rational dual basis.
+Before the transition it follows the safe backward orbit \(a_0/B^l\); afterwards it follows
+the indicated periodic orbit. In \(F_7\) the orbit meets the upper endpoint \(4/7\), so bias
+the centers a positive fixed multiple of \(Q^{-\rho}\) past their trace and bump errors.
+Uniform sign then keeps the parameter on the survivor side even after including the true
+\(O(Q^{-1})\) endpoint drift. All other visited phases have fixed positive margin. The thin
+endpoint excursions are described in Section~\ref{sub:quartic}. Thus
+Proposition~\ref{pr:pulse}, with \(d=4,j=2\), holds for \(E_\rho\) itself. No claim of
+sharpness is made in the remaining quartic gap.
+
+This proves all lower entries of Table~\ref{tab:thresholds};
+the same translated masks without a Fourier norm give the Hausdorff lower
+bound all the way up to \(k/(k-1)\). In particular constant tails near
+zero suffice for the Franel and trinomial examples, irrespective of the
+monomial degree. For the planar walks use the one-sided periodic targets
+of Section~\ref{sub:planar}.
+
+\section{Binomial multipliers at and below the Hausdorff cutoff}\label{sec:critical}
+
+Take first the unshifted coefficient. At branch zero,
+\(\{4^m c\}\in[1/4,1/2]\) gives a hit for large \(m\), by
+\eqref{eq:prefix}. If \(c\) is normal in base four, times between
+\(\log_4 X+O_c(1)\) and \(\rho\log_4 X+O_c(1)\) give
+\((\rho-1)\log_4 X/4+o_c(\log X)\) distinct hits in the window.
+For shifted coefficients a compact subarc of the translated success
+arc gives the same conclusion with its positive length. Thus
+the phase preimage of \(E_\rho^*\) contains no base-four normal
+point. Indeed for a finite positive \(\nu\) with
+\(\widehat\nu=O(h\circ L)\), integers \(b_1\ge2,\ l\ne0\), put
+\(S_M=M^{-1}\sum_{m=1}^M e(lb_1^m x)\). An off-diagonal pair
+with larger exponent \(m\) contributes \(O(h(m))\), giving
+\[
+ \int |S_M|^2\,d\nu\ll M^{-1}+M^{-2}\sum_{m\le M}m h(m)
+ \ll M^{-1}+h(\sqrt M).
+\]
+Split at \(\sqrt M\) for the second inequality. If \(\sum h(n)/n\)
+converges, this is summable along \(M=\lfloor\lambda^j\rfloor\)
+for each \(\lambda>1\). Chebyshev and Borel--Cantelli give
+\(S_M\to0\) there; interpolation costs at most \(2(\lambda-1)+o(1)\).
+Intersect over a sequence \(\lambda\downarrow1\) and all \(b_1,l\).
+Weyl's criterion gives absolute normality almost surely.
+Hence the phase set has Fourier dimension zero, with the convergent
+gauge exclusion, whereas the physical power-decaying probabilities
+give full measure to absolutely normal multipliers. Their finite
+energies exclude every \(E_\sigma^*\) with rational \(\sigma>\rho\):
+each has strictly smaller Hausdorff dimension or is empty. Thus
+the supremum of exponents of literal empty windows equals \(\rho\)
+almost surely, and these points have the full exceptional dimension.
+Section~\ref{sub:measures} supplies each divergent linear gauge
+simultaneously with these physical conclusions.
+
+For the critical upper bound we need the number of exceptional
+transitions in an actual zero-hit run. In the unshifted case the
+signed error \(z_m\) from the nearest integer on any failing branch
+lies in \([-1/4-K4^{-m},1/12+K4^{-m}]\) by \eqref{eq:prefix}.
+Thus \(z_{m+1}-4z_m\in\{0,1\}\) on successive failures.
+Two successive nonzero edges at \(m<m'\) give
+\(z_{m+1}\ge-4K4^{-m}\),
+\(z_{m'}=4^{m'-m-1}z_{m+1}\), and
+\(z_{m'}=(z_{m'+1}-1)/4<-1/5\).
+Hence \(m'\ge2m-O(1)\), impossible for
+\(u\le m<m'\le(3/2)u+O(1)\). There is at most one such edge
+per branch. We now prove Theorem~\ref{th:critical}.
+
+\paragraph{Unit centers.} Put \(\tau=\sqrt[3]4,\ U=(1+\sqrt[3]2+\sqrt[3]4)^2=5+3\tau+2\tau^2,\ \eta=1/(3\tau^2)\),
+and \(S_n=\eta U^n\). With \(a=\sqrt[3]2\) we have
+\((a-1)(1+a+a^2)=1\), so \(U\) is the square of a unit and has norm one.
+The trace of \(S_n\tau^r\) is an integer for \(r=0,1,2\), since it is
+the coefficient of \(\tau^2\) in \(U^n\tau^r\) reduced by \(\tau^3=4\). Its error is at most
+\(2\tau^r/\sqrt{432 S_n}\), by the two conjugates and \(N(\eta)=1/432\). Take \(c_0=S_n/4^u\)
+in a fixed compact interval and \(X=3S_n/4\). A hypothetical hit in \([X,X^{3/2}]\) forces
+\(x=c\tau^j=n'+1/12+2y/3+O(1/n')\) for \(n'\) in the window and \(0\le y<1\); thus
+\(\|x\|\ge1/12-o(1)\). At \(c=c_0\) the relevant \(j\) must be \(\ge3u\), since
+\(S_n/\tau<X\). For \(x_0=c_0\tau^j\in[X,X^{3/2}+2]\) the trace bound propagated from
+\(S_n\tau^{j\bmod3}\) yields
+\[
+             \|x_0\|\le 2x_0/(\sqrt{432}S_n^{3/2})\le1/16+o(1).
+\]
+If \(|c/c_0-1|\le1/(1000(X^{3/2}+2))\), a candidate \(x\) forces \(x_0\) into the same
+indicated range (a hit has \(x\ge X+1/24,\ x\le X^{3/2}+1\) eventually), and
+\(|x-x_0|<1/500\). This excludes hits throughout that closed neighborhood. In particular at
+each center with \(H\le n<2H\) a phase interval of radius \(e^{-C H}\) suffices for a
+fixed large \(C\), uniformly on the compact interval.
+
+\paragraph{Mesh and decay.} Let \(\theta=\log_4 U\); it is irrational by the unit norm. For
+\(q\ge1\), let \(p\) be the nearest integer to \(q\theta\). The nonzero integer norm of
+\(U^q-4^p\), with both nonreal factors and \(4^p\) of size at most \(e^{Cq}\), gives
+\(\|q\theta\|\gg e^{-C' q}\). Dirichlet approximation with cutoff \(\lfloor\sqrt H\rfloor\)
+gives a coprime \(p/q\), \(q\le\sqrt H,\ |\theta-p/q|\ll1/(q\sqrt H)\), so \(q\gg\log H\).
+Among the first \(q\) consecutive rotation points starting at \(n=H\), the shifted
+\(p/q\)-mesh is perturbed by \(O(1/\sqrt H)\). Thus the residues \(\log_4\eta+n\theta\bmod1,\
+H\le n<2H\), have maximal gap \(O(1/\log H)\). Choosing the integer \(u\) puts the
+corresponding \(c_0\) on a mesh (retain all integer lifts in the compact interval) of spacing
+\(O_J(1/\log H)\) across any fixed positive compact interval (enlarge it slightly to handle
+boundary cells).
+
+Weight each center by its Voronoi cell length on the interval, and replace the atom by a
+smooth unit-integral bump of radius \(e^{-C H}\) in its certified neighborhood. Denote the
+smooth sum by \(F_H\). For a fixed smooth \(\psi\) supported in the interior, the difference
+in the Fourier transforms of \(\psi F_H dc\) and \(\psi dc\), after either the identity or
+\(f(c)=\sqrt\pi c^{3/2}\), is \(O_\psi((1+|\xi|)/\log H)\) by quadrature. The transform at
+large frequency is \(O_{\psi,j}((|\xi|e^{-CH})^{-j})\) by integration by parts. The total mass
+on the fixed interval is bounded. Set \(H_{j+1}=\lceil\exp(\exp(C' H_j))\rceil\) with
+\(C'>4C+1\). The bands \([(\log H_j)^{1/2},\exp(2C H_j)]\) are disjoint, and \(J_*(\xi)\asymp
+j\) on each one: eventually \(H_{j+1}\) lies between the second and the third exponential
+iterate of \(H_j\), and the band endpoints differ by boundedly many logarithm iterations from
+\(H_j\). Below the band the weighted transform difference divided by \(h(J_*(\xi))\) is
+\(o_\psi(1)\) by doubling and the quadrature estimate, and above it the same conclusion
+follows from any power decay supplied by smoothing. Inside the band it is \(O_\psi(1/h(j))\).
+Average finitely many late levels with weights \(h(j)/\sum h(j)\); at most one in-band term
+contributes at a frequency. Multiplying successively by such averages with summable errors in
+both weighted norms gives the nested compact probability and little-oh conclusion, as in
+Section~\ref{sub:measures}. Each support point has a closed certified neighborhood at some
+level of every block and its witnessing \(X\to\infty\).
+
+\paragraph{Covering converse.} The preceding single-transition estimate applies on
+\([u,\lfloor(3/2)u\rfloor-L]\) in each branch. Thus there are \(O(u^3)\) lists per \(u\). Each
+list gives a translated cubic target of tolerance \(O(Q^{-1/2})\) at \(Q=4^u\). Its first
+integer coordinates are spaced by \(\gg Q\) by the simultaneous bound \eqref{G3} (the same
+trace-dual proof applies to the basis \(1,\tau,\tau^2\)), so on the compact interval it yields
+\(O(1)\) intervals of length \(O(Q^{-3/2})\). For \(H\le u\le2H\) the union therefore has a
+cover by \(O(H^4)\) intervals of one common length \(r=C_J4^{-3H/2}\) after enlarging the
+shorter intervals. The locally Lipschitz coordinate change gives the same type of cover for
+the physical axis.
+
+On an \(r\)-mesh this union meets \(O(H^4)\) mesh cells. The sum of squares of their
+\(\nu\)-masses is at most \((\nu*\widetilde\nu)([-r,r])\), since pairs in one half-open cell
+are within \(r\), and \(\widetilde\nu\) denotes reflection. Majorize this last mass by a fixed
+positive Schwartz bump at scale \(r\); integrating its Fourier transform in absolute value
+bounds it by \(O_\nu(r^{1/2}+h(\log(1/r))^2)\). Indeed for \(|\xi|<r^{-1/2}\) use bounded mass
+and the Fourier factor \(O(r)\), and for the remaining frequencies use \(|\widehat\nu|^2\ll
+h(\frac12\log(1/r))^2\) and the uniform Fourier \(L^1\) bound. Cauchy--Schwarz gives union
+mass \(O_\nu(H^2(e^{-cH}+h(H)))\). The sum over dyadic \(H\) converges exactly when \(\sum n
+h(n)\) converges by condensation. Borel--Cantelli and exhaustion by compacts prove the
+converse.
+
+\section{Relation to earlier work and open ranges}\label{sec:limits}
+
+The prefix test, the circle holes and the binomial Hausdorff law come
+from \cite{prefix}. The distinction between decay in two coordinates
+uses the actual map from the trial index to the physical multiplier.
+General noninvariance of Fourier dimension under smooth changes is
+known \cite{ekstrom}. Nonlinear Fourier estimates for self-similar and
+self-conformal measures are developed in \cite{bb,acww}. Here the
+underlying set is a number-field limsup, and the degree, polynomial
+support, and admissible transitions in a prefix orbit determine the
+Fourier cutoff. In particular a bounded number of actual hits changes
+the cutoff for the quadratic physical families.
+
+The convergent-gauge normality test is in the tradition of Lyons
+\cite{lyons}; sharp gauges for simultaneous powers and recurrence
+are studied in \cite{decay}. Corvaja and Zannier use the
+Subspace Theorem to characterize exponential approximations to
+powers of algebraic numbers \cite{cz}. Our sparse-frequency application in Section~\ref{sec:normal} applies on a common-level
+support even when it carries no Rajchman measure in the monomial
+coordinate. Qualitative existence of a compact Rajchman support in a
+nonmeager \(G_\delta\) already follows from the category theorem of
+Debs and Saint Raymond, as discussed in \cite{mz}. The critical
+binomial construction gives a simultaneous quantitative bound
+in the two specified coordinates.
+
+The undecided cutoff intervals of Table~\ref{tab:thresholds} are
+\([15/11,18/13)\) for bounded counts of \(F_5\),
+\([32/25,40/31)\) for either binary quartic set, and
+\([16/9,20/11)\) for either base-four quartic set.
+The exact Fourier dimension in the positive regime, the best physical
+critical binomial gauge, the sharp monomial gauge at \(\rho=r_d\), and
+the classification for each exceptional vector of polynomial coefficients
+remain open here. Absolute normality under algebraic dilations of the
+monomial does not give this conclusion for a prescribed transcendental
+dilation in the zero-Fourier range.
+
+Independent finite checks compared 25,000 exact binary binomial prefixes
+(65 hits, four empty among 30 test windows) and certified 96 closed
+cubic-grid intervals. For the other examples, seven rational graphs,
+36 finite survivor depths, 12 quartic preimage depths, 56 endpoint signs,
+28 branch-phase comparisons, and 362 literal planar prefix comparisons
+were checked. The field checks certify 128 closed intervals and 11
+finite-ring power-residue counts. These finite calculations illustrate
+the endpoint and rounding margins; the assertions for arbitrarily
+large windows follow from the preceding proofs.
+
+\begin{thebibliography}{99}
+\bibitem{acww}
+A. Algom, Y. Chang, M. Wu and Y.-L. Wu,
+\href{https://doi.org/10.1007/s00208-025-03233-3}{Van der Corput and metric theorems for geometric progressions for self-similar measures},
+Math. Ann. \textbf{393} (2025), 183--214.
+
+\bibitem{bb}
+S. Baker and A. Banaji,
+\href{https://doi.org/10.1007/s00208-025-03091-z}{Polynomial Fourier decay for fractal measures and their pushforwards},
+Math. Ann. \textbf{392} (2025), 209--261.
+
+\bibitem{cassels}
+J. W. S. Cassels, \href{https://doi.org/10.1007/978-3-642-62035-5}{An Introduction to the Geometry of Numbers},
+Springer, Berlin, reprint of the 1971 edition.
+
+\bibitem{cz}
+P. Corvaja and U. Zannier,
+\href{https://arxiv.org/abs/math/0403522}{On the rational approximations to the powers of an algebraic number},
+arXiv:math/0403522 (2004).
+
+\bibitem{ekstrom}
+F. Ekstr\"om, \href{https://arxiv.org/abs/1506.00961}{Fourier dimension of random images},
+Ark. Mat. \textbf{54} (2016), 455--471.
+
+\bibitem{ef}
+J.-H. Evertse and R. G. Ferretti,
+\href{https://annals.math.princeton.edu/2013/177-2/p04}{A further improvement of the Quantitative Subspace Theorem},
+Ann. of Math. (2) \textbf{177} (2013), 513--590.
+
+\bibitem{prefix}
+N. M. Grimm,
+\href{https://nikitamgrimm.github.io/math/preprints/self-prefix-seven-bases/}{Full index
+prefixes in combinatorial sequences and simultaneous digit windows},
+preprint (2026).
+
+\bibitem{decay}
+N. M. Grimm,
+\href{https://nikitamgrimm.github.io/math/preprints/fourier-decay-powers-recurrence/}{Sharp
+Fourier decay for simultaneous power targets and recurrence},
+preprint (2026).
+
+\bibitem{lyons}
+R. Lyons, The measure of non-normal sets, Invent. Math.
+\textbf{83} (1986), 605--616.
+
+\bibitem{mz}
+\'E. Matheron and M. Zelen\'y,
+\href{https://doi.org/10.4064/fm185-2-1}{Rudin-like sets and hereditary families of compact sets},
+Fund. Math. \textbf{185} (2005), 97--116.
+
+\bibitem{mcintosh}
+R. J. McIntosh,
+\href{https://doi.org/10.1006/jnth.1996.0072}{An asymptotic formula for binomial sums},
+J. Number Theory \textbf{58} (1996), 158--172.
+
+\bibitem{neukirch}
+J. Neukirch, \href{https://doi.org/10.1007/978-3-662-03983-0}{Algebraic Number Theory},
+Grundlehren Math. Wiss., vol. 322, Springer, Berlin, 1999.
+
+\bibitem{schlickewei}
+H. P. Schlickewei,
+\href{https://doi.org/10.1016/0022-314X(77)90073-7}{On linear forms with algebraic coefficients and Diophantine equations},
+J. Number Theory \textbf{9} (1977), 381--392.
+
+\bibitem{wagner}
+S. Wagner, \href{https://arxiv.org/abs/1205.5402v3}{Asymptotics of generalised trinomial coefficients},
+arXiv:1205.5402v3 (2012).
+\end{thebibliography}
+\end{document}

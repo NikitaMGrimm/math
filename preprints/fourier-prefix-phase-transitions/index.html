@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fourier phase transitions for empty index-prefix windows</title>
+  <meta name="description" content="Exact physical Fourier phase transitions separating empty-window sets E_rho (4/3) from bounded-count sets E_rho^* (3/2) for binary F_3, planar walks, and ternary T_n^2; degree-k number-field monomial cutoff kd/((k-1)d+1) including equality; non-Rajchman absolute normality.">
+  <meta name="citation_title" content="Fourier phase transitions for empty index-prefix windows">
+  <meta name="citation_date" content="2026/11/28">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/fourier-prefix-phase-transitions.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 6 · 24 pages · 2026-11-28</p>
+      <h1>Fourier phase transitions for empty index-prefix windows</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="fourier-prefix-phase-transitions.pdf">Download PDF (24 pp)</a>
+      <a class="btn" href="fourier-prefix-phase-transitions.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/fourier-prefix-phase-transitions">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>For binary Franel numbers of order three, the set of multipliers admitting arbitrarily late empty full-index-prefix windows \([X,X^\rho]\) has positive Fourier dimension exactly for \(1&lt;\rho&lt;4/3\). Allowing boundedly many hits raises the cutoff to \(3/2\). The same separation holds for ternary central trinomial squares and for binary fixed-endpoint counts of centered planar walks with a power-of-two number of labeled steps whose differences generate the lattice. The shifted binary central binomial family has cutoff \(3/2\) for both conditions, and binary Franel numbers of order five have empty-window cutoff \(9/7\).</p>
+      <p>For a simultaneous approximation set on a degree-\(k\) number-field line, the cutoff for \(c^d\) is \(kd/((k-1)d+1)\), including zero Fourier dimension at equality. For almost every polynomial on a fixed support, the sum of its nonconstant degrees replaces \(d\). A nonpolynomial real analytic map has positive local Fourier dimension throughout the positive Hausdorff range. The paper also proves sharp strictly supercritical monomial decay gauges, a full-dimensional absolute normality theorem under all nonzero real algebraic dilations, and quantitative bounds for the critical unshifted binomial window.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$F_3,\; T_n^2,\; \text{planar walks}:\quad \dim_{\mathrm F} E_\rho &gt; 0 \iff 1 &lt; \rho &lt; \frac{4}{3}, \qquad \dim_{\mathrm F} E_\rho^* &gt; 0 \iff 1 &lt; \rho &lt; \frac{3}{2}.$$
+      $$P_d(c)=c^d \text{ on degree-}k \text{ field line}:\quad r_d = \frac{kd}{(k-1)d+1}, \qquad \dim_{\mathrm F} P_d(T_\rho) = 0 \text{ for } \rho \ge r_d.$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Builds on <a href="../self-prefix-seven-bases/">Paper 1</a> and <a href="../fourier-decay-powers-recurrence/">Paper 4</a>; credits Lyons, Ekström, Baker–Banaji, Algom–Chang–Wu–Wu, and Heath-Brown.</li>
+      <li><strong>Open:</strong> Bounded-count cutoff for binary \(F_5\) in \([15/11,18/13)\); quartic cutoffs in \([32/25,40/31)\) (binary) and \([16/9,20/11)\) (base four); sharp Rajchman gauge at monomial equality and at \(\rho=3/2\); exact positive Fourier dimensions.</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>4550d3f5535f62b9fbafec75dad8351054659d0f3c355a7ef4bed7c838df24eb  fourier-prefix-phase-transitions.tex
+741345b733b5d4b46180b5705ff5748bf3aad1fc3a3441ec0e1d1520bb9dc58f  fourier-prefix-phase-transitions.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026FourierPrefixPhaseTransitions,
+  title        = {Fourier phase transitions for empty index-prefix windows},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

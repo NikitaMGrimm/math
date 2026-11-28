@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index prefixes of partitions, quasipolynomial sequences and factorials</title>
+  <meta name="description" content="Unscaled leading-digit prefix theorems in every integer radix (including base 10) for ordinary/distinct (5/8), square (17/24), cube (49/64), and plane (10/21) partitions; almost-every-multiplier full-hit asymptotics for quasipolynomial and binary partition sequences; exact 1/(2 sigma) Hausdorff dimension for factorials, derangements, and Bell numbers.">
+  <meta name="citation_title" content="Index prefixes of partitions, quasipolynomial sequences and factorials">
+  <meta name="citation_date" content="2026/11/28">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/partitions-quasipolynomial-factorial-prefixes.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 9 · 11 pages · 2026-11-28</p>
+      <h1>Index prefixes of partitions, quasipolynomial sequences and factorials</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="partitions-quasipolynomial-factorial-prefixes.pdf">Download PDF (11 pp)</a>
+      <a class="btn" href="partitions-quasipolynomial-factorial-prefixes.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/partitions-quasipolynomial-factorial-prefixes">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>In every integer radix, ordinary and distinct-part partitions share at least five eighths of the digits of their index, up to a bounded loss, at \(\gg T^{3/8}\) indices in every sufficiently large \([T,LT]\) for fixed \(L&gt;1\). The digit fractions for partitions into squares, partitions into cubes and plane partitions are \(17/24\), \(49/64\) and \(10/21\). A smooth inverse theorem gives bounds for every stretched exponent under an explicit remainder hypothesis.</p>
+      <p>For \(\lfloor\exp(c(\ln n)^r)\rfloor\) with \(c&gt;0\) and \(r&gt;1\), almost every positive multiplier gives asymptotically \(\log_b Y\) full index prefixes through \(Y\). Binary partitions give infinitely many for almost every multiplier. For factorials, derangements and Bell numbers, the multiplier limsup for a digit fraction \(\sigma\in[1/2,1]\) in the integer-slope windows has local dimension \(1/(2\sigma)\). Its critical Hausdorff measure is infinite for \(\sigma&gt;1/2\), and the limsup has full Lebesgue measure at \(\sigma=1/2\).</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$p(n)\text{ in any radix } b \ge 2:\quad \gg T^{3/8}\text{ indices in } [T,LT] \text{ sharing } \tfrac{5}{8}\ell_b(n)-O(1)\text{ digits}; \qquad p_s(n):\ \frac{s+2^{-(s+1)}}{s+1}.$$
+      $$n!,\ D_n,\ B_n \text{ (integer-slope windows)}:\quad \dim_{\mathrm H} E(\sigma) = \frac{1}{2\sigma}\ \ (\tfrac{1}{2}\le \sigma\le 1), \qquad \lfloor e^{c(\ln n)^r}\rfloor:\ N_g(Y)\sim \log_b Y \text{ a.e. } g.$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Hardy–Ramanujan, Rademacher, Tenenbaum–Wu–Li, Ngo–Rhoades, Wright, Ono–Pujahari–Rolen, de Bruijn, Moser–Wyman, Prellberg, Beresnevich–Velani, Anderson–Rolen–Stoehr, and Iyer.</li>
+      <li><strong>Open:</strong> Full decimal hits infinitely often at \(g=1\) for ordinary partitions, binary partitions, \(\lfloor n^{\ln n}\rfloor\), factorials, derangements, and Bell numbers; optimal partition digit fractions; unrestricted multiplier limsup for factorial-type sequences.</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>f4807827b5487c1428456c8f72abd066b13a0891c3564ebc3d47b40ef4970cb2  partitions-quasipolynomial-factorial-prefixes.tex
+52f1a564c276dcb4ca2ee116e217e58c7f79d92ffc3ac8673f024c8f74424dc9  partitions-quasipolynomial-factorial-prefixes.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026PartitionIndexPrefixes,
+  title        = {Index prefixes of partitions, quasipolynomial sequences and factorials},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

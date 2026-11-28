@@ -1,6 +1,6 @@
 # NikitaMGrimm/math — Mathematical Preprints & Proof Notes
 
-> Public collection of AI-assisted mathematical preprints and reviewed proof notes in Diophantine approximation, digit expansions, shrinking targets, dynamical recurrence, and harmonic analysis. All five preprints passed independent adversarial LLM audits on the delivered TeX/PDF pairs (not yet human peer-reviewed or Lean-formalized).
+> Public collection of AI-assisted mathematical preprints and reviewed proof notes in Diophantine approximation, digit expansions, shrinking targets, dynamical recurrence, and harmonic analysis. All ten preprints passed independent adversarial LLM audits on the delivered TeX/PDF pairs (not yet human peer-reviewed or Lean-formalized).
 
 Site: https://nikitamgrimm.github.io/math/
 Repository: https://github.com/NikitaMGrimm/math
@@ -43,9 +43,47 @@ Checksums: https://nikitamgrimm.github.io/math/SHA256SUMS
 - Main results: For every hyperbolic A in GL_2(Z) and tau > 1, target centers D subset P subset V with dense, nonempty, or varying-witness hitting fibers on a prescribed arc share local Hausdorff dimension 1 + 1/tau and Fourier dimension 0, yet optimal full-time Fourier decay splits three ways by arc geometry: o(1/log log |xi|) on unstable eigenlines, o(1/log |xi|) on mixed lines, and o((log |xi|)^{-3/2}) on regular C^2 arcs with nonzero curvature somewhere in every interval (even at isolated eigentangencies). A glued mixed-flat and curved arc separates D (power 1) from P and V (power 3/2). Also proves sparse-time criteria, totally real cubic Pisot d = 3 dichotomy, and a simultaneous all-transverse-line exclusion at tau = 1.
 - Open problems: Full sparse curved-arc series criterion, full-time iterated-log refinements at exponent 3/2, complex-pair d >= 3 mixed case, and optimal gauge for Haar-typical critical centers.
 
+### 6. Fourier phase transitions for empty index-prefix windows (24 pp, 2026-11-28)
+- Landing page: https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/
+- PDF: https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/fourier-prefix-phase-transitions.pdf
+- TeX: https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/fourier-prefix-phase-transitions.tex
+- Main results: Exact physical Fourier phase transitions separating empty-window sets E_rho from bounded-count sets E_rho^* for binary F_3, binary planar walks, and ternary T_n^2 (4/3 vs. 3/2, equality on the zero side), versus full-range (1, 3/2) for shifted binary C(2n+s, n+t) and cutoff 9/7 for binary F_5 E_rho. General degree-k number-field monomial cutoff kd/((k-1)d+1) including zero Fourier dimension at equality via residue sieve; almost-every polynomial on fixed support J_0 has cutoff r_{sum J_0}; nonpolynomial real-analytic maps stay positive on the full Hausdorff range; full-dimensional absolute normality for A c^d even in non-Rajchman regimes.
+- Open problems: Bounded-count binary F_5 cutoff in [15/11, 18/13); quartic cutoffs in [32/25, 40/31) (binary) and [16/9, 20/11) (base 4); sharp Rajchman gauge at monomial equality and rho = 3/2; exact positive Fourier dimensions.
+
+### 7. Full and truncated index prefixes in integer and Pisot numeration (20 pp, 2026-11-28)
+- Landing page: https://nikitamgrimm.github.io/math/preprints/pisot-coupled-and-decimal-prefixes/
+- PDF: https://nikitamgrimm.github.io/math/preprints/pisot-coupled-and-decimal-prefixes/pisot-coupled-and-decimal-prefixes.pdf
+- TeX: https://nikitamgrimm.github.io/math/preprints/pisot-coupled-and-decimal-prefixes/pisot-coupled-and-decimal-prefixes.tex
+- Main results: Sharp 5-trial full Zeckendorf index-prefix guarantee (>> log Y hits, sharp on a dense G_delta) for a two-vertex return walk; exact 1-last-digit deletion and coupled Hausdorff-dimension-zero exceptional sets for all five Paper 1 positive-entropy frontier rows (binary Catalan, ternary (3n)!/(n!)^3, binary F_4, F_9, quaternary C(2n,n)); >= (3/4) log_b n - O(1) leading digits for nonaligned combinatorial sequences in decimal, Zeckendorf, and Tribonacci; effective all-degree Pisot quadratic classification (irrational half-circle Tribonacci squares); exact eventual Zeckendorf prefix indices L_{3j}-1, L_{3j} for L_n^d (d >= 2).
+- Open problems: Full unscaled infinitude in the five classical frontier rows; optimal leading-digit fraction for nonaligned central binomial and Catalan counts; remaining suffix residues for higher-degree Pisot polynomials.
+
+### 8. Metallic bases and full index prefixes of classical combinatorial sequences (32 pp, 2026-11-28)
+- Landing page: https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/
+- PDF: https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/metallic-pisot-and-apery-prefixes.pdf
+- TeX: https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/metallic-pisot-and-apery-prefixes.tex
+- Main results: Exact four-base standard metallic zero-entropy classification {phi, 1+sqrt(2), (3+sqrt(13))/2, (3+sqrt(5))/2} and Fibonacci-only five-exponent finite-depth elimination classification p in {4/3, 3/2, 2, 3, 4}. Full Zeckendorf hits in [X, K_g X^2] for unshifted zeta(2) Apery numbers (sharp 5-/6-trial bounds for A_{n+-1}, window exponent 3/2 for Legendre families P_n(9), P_n(161), ...); >>_g log Y full Pell hits outside dimension zero and minimal deletion depths 1, 2, 2, 2 for central Delannoy, D_n^2, large Schroder, and zeta(3) Apery numbers; almost-every-multiplier full decimal dyadic-window hits with exact local crossing exponent 1 - 1/(2 mu_-).
+- Open problems: Full unscaled infinitude for the four Pell counts; pointwise gamma-transition within the four metallic bases; sharp simultaneous-avoidance thresholds; strict gain over 3/4 at g=1 in base 10.
+
+### 9. Index prefixes of partitions, quasipolynomial sequences and factorials (11 pp, 2026-11-28)
+- Landing page: https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/
+- PDF: https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/partitions-quasipolynomial-factorial-prefixes.pdf
+- TeX: https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/partitions-quasipolynomial-factorial-prefixes.tex
+- Main results: Unscaled leading-digit prefixes in every integer radix b >= 2 (including decimal) in every [T, LT]: >> T^{3/8} hits of 5/8 digits for ordinary/distinct partitions, 17/24 for square partitions, 49/64 for cube partitions, (s + 2^{-(s+1)})/(s+1) for s-th power partitions, and 10/21 for plane partitions. Almost every g > 0 gives N_g(Y) ~ log_b Y full hits for floor(exp(c (ln n)^r)) (and infinitely many a.e. for binary partitions). Exact local multiplier Hausdorff dimension 1/(2 sigma) (sigma in [1/2, 1]) and critical measure in integer-slope windows for factorials, derangements, and Bell numbers.
+- Open problems: Full decimal hits infinitely often at g=1 for ordinary partitions, binary partitions, floor(n^{ln n}), factorials, derangements, and Bell numbers; optimal partition digit fractions.
+
+### 10. Index prefixes of primitive cycles and joint prefix-suffix matches in Pisot numeration (13 pp, 2026-11-29)
+- Landing page: https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/
+- PDF: https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/cubic-pisot-cycles-and-joint-suffixes.pdf
+- TeX: https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/cubic-pisot-cycles-and-joint-suffixes.tex
+- Main results: Sharp 6-, 9-, and 17-trial full-prefix guarantees on each branch for supergolden N_{n+9}, Tribonacci N_{n+2}, and supergolden N_{n+7}^2 primitive cycle counts; period-6 dense branch avoidance in canonical plastic numeration; positive-dimensional avoidance for rational p >= 1024 in pure cubics. Pisot degree >= 3 o(log n) suffix rigidity for degree >= 2 polynomial differences, giving effective finiteness of all full joint quadratic lists in supergolden, Tribonacci, and canonical plastic systems; exact Fibonacci monic quadratic classification n^2 + n +- 2; exact joint square list {1} in Fibonacci, supergolden, and Tribonacci.
+- Open problems: Exact cubic finite-elimination and zero-entropy spectra; cubic finite-depth example at p >= 5; effective sublinear suffix bound in higher Pisot degree.
+
 ## Standalone Reviewed Notes
 
 - Weighted products: https://nikitamgrimm.github.io/math/notes/weighted-products.md
 - Parabola & Veronese curves: https://nikitamgrimm.github.io/math/notes/parabola.md
 - Additive structure (3-APs & quadratic triples): https://nikitamgrimm.github.io/math/notes/additive-structure.md
 - Thresholds (uniform parabola gap closed for tau < 1/2; quadratic triples narrowed to ((1-log_3 2)/2, 1/2)): https://nikitamgrimm.github.io/math/notes/thresholds.md
+- Reversal endpoint prefixes (sharp O(b^{2L/3}) upper-endpoint classification & square families): https://nikitamgrimm.github.io/math/notes/reversal-endpoint-prefixes.md
+- Reversal midpoint squares (b = 2 mod 4 classification, base-10 midpoint exclusion, Pell bases 46, 1538, ...): https://nikitamgrimm.github.io/math/notes/reversal-midpoint-squares.md
+- Central binomial prime-power suffixes (p^a - p^b classification & exhaustive binary Hamming-weight <= 7 joint-exclusion table): https://nikitamgrimm.github.io/math/notes/central-binomial-suffixes.md

@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nikitamgrimm.github.io/math/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nikitamgrimm.github.io/math/llms.txt</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nikitamgrimm.github.io/math/preprints/self-prefix-seven-bases/</loc>
@@ -47,5 +47,45 @@
   <url>
     <loc>https://nikitamgrimm.github.io/math/preprints/hyperbolic-toral-fourier-targets/hyperbolic-toral-fourier-targets.pdf</loc>
     <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/fourier-prefix-phase-transitions.pdf</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/pisot-coupled-and-decimal-prefixes/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/pisot-coupled-and-decimal-prefixes/pisot-coupled-and-decimal-prefixes.pdf</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/metallic-pisot-and-apery-prefixes.pdf</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/partitions-quasipolynomial-factorial-prefixes.pdf</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/cubic-pisot-cycles-and-joint-suffixes.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>

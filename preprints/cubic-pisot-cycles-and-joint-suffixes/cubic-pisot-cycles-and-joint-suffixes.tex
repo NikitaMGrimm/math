@@ -1,0 +1,796 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Index prefixes of primitive cycles and joint prefix-suffix matches in Pisot numeration},
+pdfauthor={Nikita Maximilian Grimm},pdfkeywords={Pisot numeration, index prefixes, primitive cycles, suffixes, Tribonacci, plastic number}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+
+
+
+
+\title[Cubic Pisot cycles and joint suffixes]{Index prefixes of primitive cycles and joint\\ prefix--suffix matches in Pisot numeration}
+\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\date{}
+\begin{document}
+\begin{abstract}
+In supergolden numeration the primitive cycle count \(N_{n+9}\) has a full index prefix in every six sufficiently
+late trials on each branch, for every positive multiplier. The corresponding sharp bounds are nine for Tribonacci
+\(N_{n+2}\) and seventeen for supergolden \(N_{n+7}^2\). We prove sharpness by propagating intervals through
+finite substitution words with rigorous bounds for the two contracting conjugates. The period-six component of
+canonical plastic ranks gives dense single-branch avoidance. In Pisot degree at least three, we consider two
+polynomial values at a trace index \(n_t=\operatorname{Tr}(c\beta^t)+s_t\). If their difference is a polynomial
+of degree at least two in \(n_t\), the common suffix has length \(o(t)\) for trace weights with periodic rational
+correction and rational shifts of height \(o(t)\). For trace weights with a known bounded correction, a separate
+effective estimate gives a cutoff for joint quadratic hits in these higher degrees. In pure quadratic numeration an
+algorithm classifies the hits by progressions of trace indices. The only monic integer quadratics with infinitely
+many joint Fibonacci hits are \(n^2+n-2\) and \(n^2+n+2\). For squares, the complete joint list is \(\{1\}\) in
+Fibonacci, supergolden and Tribonacci numeration.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Two questions about the index word}\label{sec:main}
+For increasing integer weights \(1=G_0<G_1<\cdots\), write \([n]\) for the greedy representation of \(n\ge1\). At
+the largest weight at most \(n\), take the integer quotient as the digit and continue with the remainder. Write
+digits from most significant to least significant and omit leading zeros. A \emph{full prefix hit} for \(U_n\) at
+multiplier \(g>0\) means that the word of \(\lfloor gU_n\rfloor\) begins with \([n]\). A \emph{joint hit} for
+\(P\) means that \(P(n)\) is a positive integer whose word both begins and ends with \([n]\); the two copies can
+overlap.
+
+We use the following three greedy systems. In each row \(\beta\) is the unique positive root greater than one of
+the indicated equation. The supergolden and Tribonacci weights obey their cubic recurrence. The plastic weights
+obey \(G_{j+5}=G_{j+4}+G_j\).
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+System & Root equation & Initial weights & Legal binary words\\ \midrule
+Supergolden & \(\beta^3=\beta^2+1\) & \(1,2,3\) & two or more zeros between ones\\
+Tribonacci & \(\beta^3=\beta^2+\beta+1\) & \(1,2,4\) & no \(111\)\\
+Plastic & \(\beta^3=\beta+1\) & \(1,2,3,4,5\) & four or more zeros between ones\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three cubics have constant term \(-1\), no rational root and a nonreal conjugate pair of modulus
+\(\beta^{-1/2}<1\). Thus each \(\beta\) is a Pisot unit. For each cubic separately let
+\(L_m=\operatorname{Tr}(\beta^m)\) and let \(N_m\) count primitive cycles of length \(m\), up to cyclic rotation,
+in its companion graph. Section~\ref{sec:trials} gives the graph and its trace formula.
+
+For a sequence with leading exponential rate \(\beta^{hn}\), a \emph{trial} with integer label \(j\) tests all
+\(n\ge1\) with \(k=hn-j\ge0\) for a full prefix followed by exactly \(k\) digits. A \emph{branch} is one fixed
+residue of \(j\) modulo \(P\) when the power of \(n\) in the asymptotic is \(1-p\), \(p=P/Q>1\) in lowest terms.
+Thus consecutive trials on this branch have labels \(j,j+P,\ldots\).
+\begin{theorem}[Sharp cubic trial bounds]\label{th:cycles}
+For each \(g>0\) and each branch, every block of \(K_0\) sufficiently late trials contains a full prefix hit for
+the indicated sequence. The onset may depend on \(g\).
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+System & Sequence & \(h\) & \(p\) & \(K_0\)\\ \midrule
+Supergolden & \(N_{n+9}\) & 1 & 2 & 6\\
+Tribonacci & \(N_{n+2}\) & 1 & 2 & 9\\
+Supergolden & \(N_{n+7}^2\) & 2 & 3 & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row and each fixed branch, a dense \(G_\delta\) set of positive multipliers has arbitrarily late runs of
+\(K_0-1\) consecutive failures. For every \(g>0\) the full hits have bounded multiplicative gaps and number
+\(\gg_g\log Y\) through \(Y\).
+\end{theorem}
+
+\begin{theorem}[Single-branch avoidance]\label{th:avoid}
+Suppose \(U_n=C\beta^{hn}n^{1-p}(1-\gamma/n+O(n^{-2}))\), with \(C>0\), \(h\) a positive integer, and rational
+\(p=P/Q>1\) as above. Fix a branch. In supergolden or Tribonacci numeration, if \(p\ge1024\), then for every real
+\(\gamma\) the set of multipliers with all sufficiently late trials on that branch failing has Hausdorff dimension
+at least \(\log 2/(24\log\beta)\) in every open interval of positive multipliers. In plastic numeration this set
+is dense for every real \(\gamma\) when \(6\mid Q\). In all three systems it is dense for every \(Q\) when
+\(0<\gamma<p-1\).
+\end{theorem}
+
+For the suffix question we allow any Pisot algebraic integer \(\beta\) of degree \(h\ge2\), and use \(h\) for the
+field degree from Section~\ref{sec:rigid} onward. We assume that the weights admit a trace expression
+\begin{equation}\label{eq:trace}
+ G_j=\operatorname{Tr}_{K/\mathbb Q}(\lambda\beta^j)+e_j,\qquad
+ K=\mathbb Q(\beta),\quad \lambda\in K,\quad \lambda>0.
+\end{equation}
+Call the system \emph{pure} when \(e_j=0\) for all \(j\). For positive integer-valued tests, denote the common
+suffix length of \([P(n)]\) and \([n]\) by \(\ell\).
+\begin{theorem}[Suffixes at full prefixes]\label{th:suffix}
+Let \(h\ge3\) and let \(P\in\mathbb Q[X]\) have degree \(d\ge2\) and positive leading coefficient \(a\). With
+periodic rational \(e_j\), write the number of appended digits at a full prefix as \(k=(d-1)t+j,\ 0\le j<d-1\). On
+every branch with \(a^{-1/(d-1)}\beta^{j/(d-1)}\in K\), the common suffix has length \(o(\log n)\) as
+\(n\to\infty\) through full prefixes. In particular this holds for every quadratic.
+For quadratics, even for general bounded \(e_j\), writing \(r=\max_{\beta_i\ne\beta}|\beta_i|\) gives the effective bound
+\[
+ \ell\le(1+\log_\beta r)k+(h-1)\log_\beta(2+k)+O(1).
+\]
+In a pure system the logarithmic term can be omitted. With effective field and weight data and a known correction
+bound, every full joint quadratic hit can be enumerated by a terminating search. In the three cubic systems the
+coefficient of \(k\) is \(1/2\).
+\end{theorem}
+
+\begin{theorem}[Quadratic fields and exact lists]\label{th:quad}
+In a pure quadratic Pisot system the joint hits of a rational quadratic with positive leading coefficient \(a\)
+consist of a computable finite list and finitely many computable families \(n=L_k/a+s\), where \(s\in\mathbb Q\)
+is fixed on each arithmetic progression of \(k\)'s.
+For Fibonacci weights \(G_j=F_{j+2}\), a monic integer quadratic has infinitely many joint hits exactly for
+\(P(n)=n^2+n-2\) and \(P(n)=n^2+n+2\). Their sufficiently large hits are precisely the Lucas numbers \(L_k\) of even and odd index, respectively.
+In Fibonacci, supergolden and Tribonacci numeration the only joint square hit is \(n=1\).
+\end{theorem}
+
+The two questions use the same digit element \(\sum d_j\beta^j\) in different ways. For cycles, appending zeros
+dilates its real coordinate; its contracting coordinates control how far the integer rank moves from that
+coordinate. For a common suffix, subtracting the digit elements cancels their low powers and makes every
+contracting conjugate small. This gives a Diophantine restriction even when the high digits of the two numbers are
+unrelated.
+
+The index-prefix problem in integer radices and Fibonacci numeration is treated in \cite{prefix}. The trial
+formulation for metallic bases and the polynomial prefix reductions in Pisot systems appear in the companion
+preprints \cite{metallic,pure}. We derive the needed coordinates here. For geometric representations associated
+with Pisot expansions see \cite{berthe,kalle}; for regular languages in linear numeration see \cite{shallit,fs}.
+Our finite computations use integer ranks in the canonical greedy language.
+
+
+
+\section{Greedy ranks, primitive cycles and trial intervals}\label{sec:trials}
+
+For a polynomial \(x^3-a_1x^2-a_2x-a_3\) in the table in Section~\ref{sec:main}, use the directed graph with adjacency matrix
+\(
+ \left(\begin{smallmatrix}a_1&a_2&a_3\\1&0&0\\0&1&0\end{smallmatrix}\right).
+\)
+A closed walk of length \(m\) with a marked starting position is counted by the trace of the \(m\)-th matrix
+power, which is \(L_m\). A primitive cycle of length \(d\mid m\) contributes \(d\) such walks. Thus
+\(L_m=\sum_{d\mid m}dN_d\), and Möbius inversion gives
+\[
+ N_m=\frac{1}{m}\sum_{d\mid m}\mu(d)L_{m/d}.
+\]
+Since \(L_m=\beta^m+O(1)\), the contribution from \(d>1\) in this last sum before division is \(O(m\beta^{m/2})\).
+For fixed shift \(s\) and positive integer power \(d\) we obtain
+\begin{equation}\label{eq:model}
+ U_n=N_{n+s}^d=C\beta^{hn}n^{1-p}(1-\gamma/n+O(n^{-2})),\qquad
+ (h,p,\gamma,C)=(d,d+1,ds,\beta^{ds}).
+\end{equation}
+In particular, \(N_m\) is eventually positive. The plastic graph in this definition uses the cubic polynomial even
+though its greedy rank weights satisfy a fifth-order recurrence.
+
+\subsection{Cylinders and geometric coordinates}
+The finite greedy expansions of unity in the radix \(\beta\) are \(101,111,10001\) for supergolden, Tribonacci and
+plastic, respectively: the corresponding sums of \(\beta^{-j}\) are one, and the greedy remainders before
+termination lie in \([0,1)\) after each digit. The integer languages can also be derived directly.
+
+The admissible padded words of width \(l\) represent \([0,G_l)\) in lexicographic order. For the two separated-one
+systems partition by the top digit: a leading zero takes an arbitrary shorter word; a leading one forces the
+following two or four positions to zero, up to the available length. This gives the weight recurrence and disjoint
+consecutive slabs, starting with the listed short widths. In Tribonacci the initial blocks are \(0,10,110\), up to
+the short terminal cases. Their consecutive ranges and the weights give the same induction. Left padding and
+appending zeros preserve legality.
+
+For a word of rank \(n\), write \(z_n=\sum d_j\beta^j,\ t_n=\lambda z_n,\ w_n=n-t_n\), where
+\(G_j=\operatorname{Tr}(\lambda\beta^j)+e_j\). In the first two systems \(e_j=0\), and for \(f(X)=X^3-X^2-mX-1,\
+m=0,1\),
+\[
+ \lambda=(\beta^2+\beta+1)/f'(\beta).
+\]
+This follows from the generating function \((1+z+z^2)/(1-z-mz^2-z^3)\). In the plastic system the residual
+periodic term is derived in Section~\ref{sec:avoid}. For \(S_k(n)\), the rank obtained by appending \(k\) zeros,
+the output cylinder for the entire word is \([S_k(n),S_k(n+1))\) at that shift. To include length boundaries, use
+a common leading zero padding and the increasing lexicographic order of completed legal words. The first
+completion is always all zeros. The normalized endpoints are \(t_n,t_{n+1}\) up to \(O((1+\log(n+1))/\beta^k)\),
+uniformly in the three systems. This follows termwise from the bounded stable geometric sums and the
+\(O(1+\log(n+1))\) sum of bounded per-digit corrections. The difference \(t_{n+1}-t_n\) is strictly positive:
+Section~\ref{sec:certs} identifies it as the limiting normalized length of the substituted tile at rank \(n\).
+
+\subsection{The failure interval}
+
+For general \(U_n\), suppose that
+\[
+ U_n=C\beta^{hn} n^{1-p}(1-\gamma/n+O(n^{-2})),\quad C>0,\ h\in\mathbb N,\ p=P/Q>1
+\]
+in lowest terms. At every integer trial \(j=hn-k\) test all positive indices \(n\) with appended length \(k\ge0\),
+and put \(x=(gC)^{1/p}\beta^{j/p},\ \delta=\gamma/p,\ v=(p-1)/p\). The word length of a positive rank \(m\) is
+\(\log_\beta m+O(1)\), from \(G_j\asymp\beta^j\). Subtracting the two word lengths at a hit gives
+\(k=hn-p\log_\beta n+O_g(1)\). Hence \(x\asymp n\), and the exact cylinder implies \(gU_n/\beta^k=n+O(1+\log n)\)
+since \(t_n=n+O(1+\log n)\). Substitution of \(gU_n/\beta^k=x^p n^{1-p}(1-\gamma/n+O(n^{-2}))\) gives
+\(x=n+O(1+\log n)\). Conversely, in this entire corridor \(k=hn-j\ge0\) for sufficiently large \(x\), and Taylor
+expansion at \(x=n\) gives
+\[
+ gU_n/\beta^k=px-(p-1)n-\gamma+O((1+\log x)^2/x).
+\]
+Uniformly for nearby indices, the successful interval for \(px-\gamma\) at \(n\) therefore has nominal edges
+\(t_n+(p-1)n,\ t_{n+1}+(p-1)n\). Consecutive edges are ordered, and adjacent success intervals leave one nominal
+failure gap of length \(v\) in \(x\), immediately before the trial succeeds at \(n\):
+\begin{equation}\label{eq:gap}
+[R_n-v,R_n],\qquad R_n=t_n+\delta+v w_n=n+\delta-w_n/p.
+\end{equation}
+Strict interiors with a fixed margin give literal failure, including after flooring, since the exact cylinder
+endpoints are integers. Every late literal failure lies within a quantity tending to zero of some such gap: locate
+\(px-\gamma\) between consecutive ordered edges; such indices lie within the same logarithmic corridor. Thus for
+upper certificates it suffices to enlarge the gaps by a fixed positive slack. On branch \(j=Pa+i\), \(x\)
+increases by \(\beta^Q\). Distinct late trials address disjoint index corridors. This relates the trials of
+Theorem~\ref{th:cycles} to the parameters in \eqref{eq:model}.
+
+\section{Substitution certificates and sharp failure runs}\label{sec:certs}
+
+Write \(0,1,2\) for the states of a padded legal word. They record trailing ones in Tribonacci and the reset
+state, final one and final \(10\), respectively, in supergolden. Appending one legal bit gives offspring states in
+order. Thus the substitutions are
+\[
+ \sigma_S=(01,2,0),\qquad \sigma_T=(01,02,0).
+\]
+In each case the list of tile types indexed by integer ranks is the right-infinite fixed point beginning in 0.
+Indeed at padded width \(l\) the states are \(\sigma^l(0)\) in rank order, and leading zeros leave the start state
+unchanged. Hence the left rank of the children of rank \(a\) after \(k\) steps is \(S_k(a)\); its geometric
+coordinate is exactly \(\beta^k t_a\). The same derivation for plastic uses \(0\mapsto01,\ 1\mapsto2,\ 2\mapsto3,\
+3\mapsto4,\ 4\mapsto0\). Each substitution is primitive, as follows from reachability to and from 0 and the loop
+at 0. Tile lengths \(\lim_k\beta^{-k}|\sigma^k(s)|\) are strictly positive by the primitive matrix theorem (the
+leading eigenvalue is \(\beta\), from the recurrence). Differences of geometric positions within any two
+occurrences of a fixed factor agree, since future subdivision cardinalities and their normalized limits agree.
+
+Every sufficiently late rank lies in the central expanded tile of some legal three-letter factor
+\(\sigma^L(uvw)\). To enumerate the legal triples, close the single-letter seed \(0\) under taking all factors of
+length at most three of images; each new triple spans at most three original letters. This finite closure contains
+exactly the possible factors. Choose one representative occurrence of each triple at rank \(a\) in the fixed
+point. At level \(i\) its patch spans ranks
+\[
+ A_i=S_{L+i}(a),\quad B_i=S_{L+i}(a+1),\quad C_i=S_{L+i}(a+2),\quad D_i=S_{L+i}(a+3).
+\]
+For relative rank \(m\) in that patch define \(d_{i,m}=t_{A_i+m}-t_{A_i}\), independent of the occurrence. Measure
+the phase from the left geometric vertex, so its coordinate is \(x-t_{A_i}\) for the given occurrence. Subtracting
+\(t_{A_i}\), its right gap edge from
+\eqref{eq:gap} is
+\[
+ h_i(m)+v w_{\rm left},\qquad h_i(m)=v m+d_{i,m}/p+\delta .
+\]
+At the next trial the relative phase is multiplied by \(\beta\) for the three rows (\(Q=1\)). The left vertex of
+each actual occurrence came from appending \(L+i\) zeros. Consequently, without placing any shape hypothesis on
+the stable tile,
+\begin{equation}\label{eq:stable}
+|w_{\rm left}|\le E_{L+i}:=\sum_{j\ge L+i}|G_j-\lambda\beta^j|.
+\end{equation}
+This is the contribution of all possible initial digits at the two contracting conjugates;
+\(G_j-\lambda\beta^j=2\Re(\lambda'\alpha^j)\) includes their rotation. Ignoring correlations only enlarges the
+outer certificate.
+
+\subsection{Finite interval computation}\label{sec:cert}
+The following rational and integer operations specify the computation. The scale is \(Z=10^{18}\). Bisect \([1,2]\) at the
+real root of \(f(x)=x^3-x^2-mx-1\) for 240 steps (\(m=0\) or 1), obtaining \(b_-<\beta<b_+\). Set \(B_-=\lfloor
+Zb_-\rfloor,\ B_+=\lceil Zb_+\rceil\). Bound \(\lambda\) below by
+\((b_-^2+b_-+1)/(3b_+^2-2b_+-m)\) and above by the same formula with \(b_-,b_+\) interchanged. Denote the bounds
+by \(\lambda_-,\lambda_+\). For \(0\le j<110\) store \(q_j=\lfloor Z\lambda_- b_-^j\rfloor\); one checks
+\(Z\lambda_+ b_+^j<q_j+2\). Write \(D(n)=\sum d_j q_j\) for the resulting integer position of a rank with greedy
+digits \(d_j\). All ranks used in the following finite calculation have fewer than 110 digits. The position error
+of each rank lies in \([0,220)\) on the scaled axis, so a difference of two positions has absolute error below
+220.
+
+For \(\alpha\) a nonreal root, \(|\alpha|=\beta^{-1/2}<0.83\), \(\Re\alpha=(1-\beta)/2\) and \(|\Im\alpha|>1/2\)
+by these same rational enclosures. Both \(|\alpha-\bar\alpha|\) and \(|\alpha-\beta|\) exceed one, and
+\(|\lambda'|=|(\alpha^2+\alpha+1)/f'(\alpha)|<3\). With all lengths henceforth scaled by \(Z\), use
+\[
+ e(j)=|ZG_j-q_j|+2,\quad
+ E_*=\left\lceil\frac{6Z(0.83)^{110}}{1-0.83}\right\rceil,\quad
+ s_i=500+\left\lceil v\left(E_*+\sum_{j=L+i}^{109} e(j)\right)+10^{-6}Z\right\rceil .
+\]
+Here \(v=(p-1)/p\); all decimal constants in the certificate are exact rationals. The bound \(E_*\) accounts for
+all omitted contracting terms. The \(500\) covers the two-position difference and all divisions and endpoint
+roundings. The fixed \(10^{-6}\) leaves room for the asymptotic trial error.
+
+Use the first occurrence of each legal triple in the fixed point, with indices starting at zero. In lexicographic
+triple order the pairs (word, index) are
+\[
+\begin{array}{c|rrrrrrr}
+ S&001:3&010:4&012:0&101:5&120:1&200:2&201:8\\
+ T&001:6&010:0&020:2&100:5&101:12&102:1&201:3 .
+\end{array}
+\]
+Given the left rank \(A_i\) of a representative patch, calculate
+\[
+ b_i(m)=\left\lfloor\frac{(p-1)mZ+D(A_i+m)-D(A_i)}{p}\right\rfloor+
+          \lfloor Z\delta\rfloor,\qquad
+ a_i(m)=b_i(m)-\lceil Zv\rceil .
+\]
+Here \(p=2\) or \(3\) is an integer. Use the outer gaps
+\([a_i(m)-s_i,b_i(m)+s_i]\) and inner gaps
+\([a_i(m)+s_i,b_i(m)-s_i]\). The latter lie inside every literal failure gap for all sufficiently late
+occurrences, with a uniform margin. The following recursion counts histories with multiplicity.
+\begin{enumerate}
+\item For every triple, start one history at each gap with \(B_0-A_0\le m<C_0-A_0\). Use its entire interval. In
+the inner computation retain only intervals of positive length.
+\item Given the last interval \([a,b]\), take its outer image
+\([\lfloor aB_-/Z\rfloor,\lceil bB_+/Z\rceil]\)
+or its inner image
+\([\lceil aB_+/Z\rceil,\lfloor bB_-/Z\rfloor]\), respectively. Endpoints tested here are positive. An empty image contributes no successors.
+\item At the new level, check that the image lies strictly between the right endpoint of the outer gap at \(m=0\)
+and the left endpoint of the outer gap at \(m=D_i-A_i\). Intersect the image separately with every retained-type
+gap at \(0<m<D_i-A_i\). Append a history for each nonempty intersection, requiring positive length for an inner
+history. This gives the list for the next step. Monotonicity of the true gap edges excludes any rank outside the
+patch; monotonicity of the rounded endpoint lists also follows from their formula and the position error bound,
+since \(vZ\) dominates that error.
+\end{enumerate}
+In this algorithm \(D_i\) is a patch boundary and \(D(n)\) is a scaled position. The results are printed by run
+length in Table~\ref{tab:counts}. A dash follows a terminated calculation.
+
+\begin{table}[ht]
+\centering\small
+\caption{Surviving outer histories. The initial subdivision depths \(L\) are \(18,12,23\) in the three columns.}\label{tab:counts}
+\begin{tabular}{rrrr}
+\toprule
+Length & Supergolden \(N_{n+9}\) & Tribonacci \(N_{n+2}\) & Supergolden \(N_{n+7}^2\)\\ \midrule
+1 & 7174 & 10883 & 48506\\
+2 & 8173 & 19145 & 83373\\
+3 & 5943 & 19468 & 104161\\
+4 & 2248 & 17666 & 115782\\
+5 & 361 & 12738 & 105808\\
+6 & 0 & 5811 & 83449\\
+7 & --- & 2235 & 59070\\
+8 & --- & 961 & 35313\\
+9 & --- & 0 & 18176\\
+10 & --- & --- & 11769\\
+11 & --- & --- & 6615\\
+12 & --- & --- & 4282\\
+13 & --- & --- & 2418\\
+14 & --- & --- & 801\\
+15 & --- & --- & 602\\
+16 & --- & --- & 200\\
+17 & --- & --- & 0\\ \bottomrule
+\end{tabular}
+\end{table}
+
+For sharpness, all three inward computations admit witnesses over the triple \(001\).
+In the order of the columns of Table~\ref{tab:counts}, the successive relative ranks \(m\) of one strict path are
+\[
+\begin{aligned}
+ &(2144,3144,4610,6758,9907),\\
+ &(1745,3211,5906,10864,19982,36754,67601,124339),\\
+ &(10489,15375,22535,33028,48407,70946,103979,152390,\\
+ &\hspace{9mm}223341,327324,479719,703064,1030393,1510116,2213184,3243581).
+\end{aligned}
+\]
+Substitution of just these ranks in the inner recursion checks the lower bounds independently of the outer counts.
+A point interior to the last interval has an inverse path under the true multiplication by \(\beta\), because the
+inward image at each step is contained in the true image of its predecessor.
+Alternatively, start the relative phase at \(2148.309068,\ 1746.076699,\ 10493.524942\) in the three paths,
+respectively. At level \(i\), multiply this rational by \([b_-^i,b_+^i]\) and compare it with the two endpoints
+\(h_i(m)-v,\ h_i(m)\), using the position enclosures above. Even after allowing the displacement
+\(vE_{L+i}\) in \eqref{eq:stable}, each of the three paths has distance greater than \(0.0007\) from both
+failure-gap endpoints at every listed level.
+
+\subsection{From a finite path to late trials}
+
+A true initial occurrence of a witnessing patch admits every specified strict inner path, by \eqref{eq:stable} and
+by pulling an interior point back through the scalar dynamics. Primitivity implies bounded gaps between
+occurrences of each fixed factor: all images at one sufficiently large common substitution depth contain that
+factor, and their lengths are bounded. The geometric gaps between these occurrences are also bounded, since
+there are finitely many tile lengths. At arbitrarily late levels on each fixed branch, every prescribed open
+multiplier interval therefore contains an open subinterval realizing the strict run at that level.
+Here \(x=(gC)^{1/p}\beta^{j/p}\) sweeps
+intervals of unbounded length, and the uniform Taylor remainder is eventually smaller than the witness margins.
+Intersect the open dense unions of these intervals beyond each starting level. This proves sharpness on a dense
+\(G_\delta\). The outer certificate gives a hit in every stated block for every \(g>0\); the onset may depend on
+\(g\). For any \(D>\beta^{QK_0}\), where \(K_0\) is the guarantee, all sufficiently large \([X,DX]\) contain a
+hit. To see the window assertion, start at the first branch phase above \((1+\varepsilon)X\), with
+\((1+\varepsilon)\beta^{QK_0}<D\). Among that phase and the next \(K_0-1\) there is a hit, whose index
+lies within \(O(1+\log X)\) of its phase.
+Disjoint blocks on a branch give the logarithmic count. This proves Theorem~\ref{th:cycles}.
+
+\section{Avoidance and the plastic rank correction}\label{sec:avoid}
+
+\subsection{A common forbidden arc}
+In either pure cubic system we now bound failed-word entropy from below when \(p\ge1024\). The digit weights and
+the tail bound in Section~\ref{sec:cert} give
+\[
+ \sup_n w_n-\inf_n w_n\le\sum_{j\ge0}|G_j-\lambda\beta^j|
+ \le Z^{-1}\left(E_*+\sum_{j=0}^{109}e(j)\right)<1.22 .
+\]
+After subtracting the integer \(n\), \eqref{eq:gap} gives the interval \([\delta-w_n/p-v,\delta-w_n/p]\). These
+intervals have an intersection of length at least \(1-2.22/p\). Choose a closed forbidden arc modulo one of length
+\(\eta=0.0023>2.22/1024\) containing the complement of that common interval in its interior. A phase outside the
+forbidden arc lies a uniform distance inside a translate of a failure gap for the corresponding integer rank (all
+sufficiently large phases have positive rank).
+
+Construct phases whose \(\beta\)-iterates avoid that arc. At every block of \(k=24\) iterates work in a parent
+real interval of length \(l=1/32\) in the coordinates at that level. At time \(j=1,\ldots,k\) at most
+\(l\beta^j+2\) forbidden arcs meet its image, each with preimage length \(\eta\beta^{-j}\). To select child
+intervals of length \(u=l\beta^{-k}\), delete these preimages enlarged on both sides by \(u\), counting also arcs
+within \(u\) of the parent by first restricting the sought centers to its \(u\)-trimmed interior. The total lost
+from the forbidden arcs is at most
+\[
+ \eta(kl+2/(\beta-1))+2l^2\beta/(\beta-1)+4ku .
+\]
+This plus \(8u\) is strictly smaller than \(l\), checked already at \(\beta=1.46\) for a worst-case bound. We can
+select two centers in the trimmed remainder more than \(2u\) apart and fit two separated children, each mapping to
+length \(l\) after \(k\) steps. Iterating gives Hausdorff dimension at least \(\log 2/(24\log\beta)\): normalized
+level intervals have uniform separation at their scale, and assigning equal weight to each child bounds the mass
+of a ball by a constant times its diameter to that exponent. Start at an arbitrarily late level with a parent
+inside any prescribed dilated phase interval. Keeping every \(Q\)-th iterate gives avoidance on a specified branch
+after rescaling the initial phase by the fixed branch factor. The margin absorbs the literal endpoint errors. To
+specify the entropy assertion, encode a path of failed ranks \(n_i\) by its successive carries
+\(z_{n_{i+1}}-\beta^Qz_{n_i}\). Then a fixed initial failed rank and a word of \(j\) successive carries determine
+the final
+vertex and restrict the initial phase to an interval \(O(\beta^{-Qj})\), by the bounded gaps and dynamics. There
+are finitely many initial ranks on a fixed bounded phase interval. A positive-dimensional family therefore forces
+exponential word growth. Here the words code failures within a fixed compact multiplier interval, where the errors
+in \eqref{eq:gap} are uniform at late levels. At a fixed branch expansion \(T=\beta^Q\) the carry alphabet
+\(z_{n_{i+1}}-Tz_{n_i}\) is finite: its contracting coordinates are bounded, and \eqref{eq:gap} bounds its principal
+coordinate along failed trials. For any fixed block size \(a\), discard the finite initial levels containing words
+of length \(a\) that never recur arbitrarily late. If \(N_a\) words remain, begin the same Cantor construction
+beyond this cutoff. On a bounded initial interval the \(j\) concatenated blocks require at most \(O_a(N_a^j)\)
+intervals of diameter \(O_a(T^{-aj})\). Hence \(\log N_a/(a\log T)\) bounds its dimension from above for every
+\(a\), giving \(\liminf_{a\to\infty}a^{-1}\log N_a>0\) for the language of arbitrarily late words.
+
+\subsection{A period-six term in the plastic rank}
+
+For the plastic weights the exact rational correction in the trace expression is
+\[
+ 7e_j=(-3,-1,2,3,1,-2)_{j\bmod6}.
+\]
+The fifth-order characteristic is \((X^3-X-1)(X^2-X+1)\). The periodic term satisfies the second factor;
+subtracting it gives the pure cubic recurrence (check the first five values, then use the product recurrence).
+Explicitly the first five values of \(7(G_j-e_j)\) are \(10,15,19,25,34\). They agree with the pure cubic
+recurrence starting at \(10,15,19\), which itself satisfies the fifth-order recurrence. The trace pairing supplies
+\(\lambda\); it is positive by growth of the weights. A word with ones at
+\(j_0,j_0+6,\ldots,j_0+6(s-1)\) is legal. Its rank correction is \(s e_{j_0}+O(1)\) relative to \(t_n\). Both
+signs are unbounded, of order \(\log n\) along these words. Thus a state using just a bounded complex contracting
+coordinate omits part of the rank discrepancy. Indeed no strictly increasing pure cubic rank sequence starting at
+one obeys \(G_3=G_1+G_0\), since \(G_2\ge G_1+1\). This distinction concerns canonical integer ranks, irrespective
+of the planar representation of real \(\beta\)-integers.
+
+When \(6\mid Q\), choose a finite legal word \(z\) with periodic digit correction \(e(z)=\sum d_j e_j\) in
+\((-\gamma/(p-1),1-\gamma/(p-1))\). Inflate the word by appending \(Qa\) zeros. Its principal position is
+multiplied by \(\beta^{Qa}\) and its rank discrepancy tends to the fixed value \(e(z)\); both stable conjugates
+decay. Align a trial with that principal position by choosing \(g\). Formula \eqref{eq:gap} then places every
+sufficiently late trial strictly in a failure gap, with a fixed margin. To see density, first choose a high greedy
+word \(H\) and a level \(a_0\) with \(t_H/\beta^{Qa_0}\) strictly inside a prescribed interval of
+\((gC)^{1/p}\beta^{i/p}\) for the fixed residue \(i\). This is possible from \(t_n=n+O(\log n)\). Fix its
+correction and select a low word with ones far apart in positions congruent to 1 or 4 modulo 6, supplying either
+sign of any multiple of \(1/7\). Choose the sum with \(e(H)\) strictly in the open length-one target. Shift \(H\)
+up by a sufficiently large multiple of \(Q\) to accommodate this word with a legal seam. On dividing by the
+correspondingly larger power of \(\beta\), the normalized principal position is still inside the interval. For
+general \(Q\) and \(0<\gamma<p-1\), shift \(H\) by a sufficiently large multiple of \(\operatorname{lcm}(6,Q)\);
+in the low word match each high one of residue \(j\) by a one of residue \(j+3\bmod6\), spaced freely before
+placing \(H\). The periodic contributions cancel at every further shift, since \(e_{j+3}=-e_j\). Zero is strictly
+inside the target. In the pure cubic systems the same principal alignment without any correction word gives dense
+single-branch avoidance throughout \(0<\gamma<p-1\).
+
+This proves Theorem~\ref{th:avoid}. Its conclusions concern the specified branch; the threshold \(1024\) is sufficient.
+
+\section{Common suffixes along trace sequences}\label{sec:rigid}
+
+Write \(\beta_0=\beta,\beta_1,\ldots,\beta_{h-1}\) for the conjugates, \(r=\max_{i>0}|\beta_i|<1\), and
+\(z_N=\sum_jd_j\beta^j\) for the digit element of the rank \(N\). The assumptions on the weights are those of
+\eqref{eq:trace}. A sequence satisfying the minimal recurrence of \(\beta\) from its first \(h\) values has a
+unique pure trace expression: the trace pairing on the basis \(1,\beta,\ldots,\beta^{h-1}\) is nonsingular and the
+two sequences then satisfy the same recurrence. The digit alphabet is bounded because \(G_{j+1}/G_j\to\beta\). We
+write \(h_{\rm W}\) for absolute logarithmic Weil height; on a reduced rational \(a/b\) it is
+\(\log\max(|a|,|b|)\).
+
+\begin{theorem}[Trace obstruction]\label{th:trace}
+
+Suppose \(h\ge3\) and \eqref{eq:trace} holds with rational periodic \(e_j\). Fix \(c\in K^\times\), and let
+\(n_t=\operatorname{Tr}(c\beta^t)+s_t\) be a positive integer, where \(s_t\) is rational of absolute logarithmic
+height \(o(t)\). For any fixed rational polynomials \(P,Q\) with \(\deg(P-Q)\ge2\), along any such indices with
+\(P(n_t),Q(n_t)\) positive integers, their greedy words have \(o(t)\) common final digits. This remains true if
+one word is padded on the left with zeros to test trailing zeros against a fixed positive integer. In particular
+the conclusion holds with \(Q(n)=n\). It applies to the Tribonacci, supergolden and canonical plastic systems.
+
+In the pure case the conclusion also holds for two arbitrary positive ranks with difference \((P-Q)(n_t)\),
+regardless of their sizes. With a nonzero periodic correction it suffices that their word lengths have logarithms
+\(o(t)\), as is automatic for the polynomial values above.
+\end{theorem}
+
+\subsection{A small linear form from coincident digits}
+
+If the two words have \(\ell\) equal low digits, each contracting conjugate of \(y=\lambda(z_M-z_N)\) is
+\(O(r^\ell)\), by summing geometric tails. Let \(q\) be a period of \(e_j\), and put \(\kappa=\beta^q-1\). The
+number \(\operatorname{Tr}(\kappa y)\) is an integer because each shifted weight difference \(G_{j+q}-G_j\) is
+integral. Write \(u_N=\sum d_j e_j\). Thus
+\begin{equation}\label{eq:digit}
+\big\|\kappa(M-N-u_M+u_N)\big\|_{\mathbb R/\mathbb Z}\ll r^\ell .
+\end{equation}
+Indeed \(M-N-u_M+u_N=\operatorname{Tr}(y)\) and the difference between the two expressions before integer rounding
+is a fixed linear combination of the small conjugates. The rational \(u_M-u_N\) has bounded denominator and
+magnitude at most a constant times the sum of the word lengths. It has height \(o(t)\) under the stated
+hypotheses. For the pure case one could equally take \(\kappa=\beta\).
+
+\subsection{Conjugate terms of a power sum}
+
+Write \(d=\deg(P-Q)\) and \(c_i\) for the embeddings of \(c\). Expand
+\[
+ \kappa\left((P-Q)\left(\sum_i c_i\beta_i^t+s_t\right)-u_M+u_N\right)
+\]
+as a power sum on the monomials \(\prod_i\beta_i^{a_i}\), \(a_i\ge0,\ \sum a_i\le d\), with coefficient heights
+\(o(t)\). Suppose the left side of \eqref{eq:digit} were exponentially small on an infinite subsequence from
+\(\ell\ge\varepsilon t\). Discard bases of modulus below one with an exponentially small error, and replace the
+exponential bound by a slightly larger one still below one to the power \(t\). Ratios that are roots of unity can
+be grouped after restriction to a progression \(t=Dm+j\), where \(D\) is a common multiple of their orders.
+Grouping incorporates the fixed factors from \(j\); the resulting heights are \(o(m)\). Pass to a subsequence with
+fixed support to remove vanishing coefficients. The conjugacy assertion of Kulkarni, Mavraki and Nguyen
+\cite[Theorem~1.4(iii)]{kmn} states that, for such a nondegenerate tuple of bases of modulus at least one,
+exponentially close to the integers infinitely often, the \emph{terms including coefficients} associated with two
+exactly Galois-conjugate bases must be carried to one another at all but finitely many of these indices. The
+theorem includes bases of modulus one and distance zero.
+
+Here is the obstruction to that matching. A root-of-unity relation \(\prod_i\beta_i^{a_i}= \zeta\) with integral
+exponents requires all the \(a_i\) equal. Otherwise change the sign of all exponents if needed to make the maximum
+\(m>0\), move a root attaining this maximum to the principal place by a splitting-field automorphism, and factor
+out \(|N_{K/\mathbb Q}\beta|^m\). All remaining factors are contracting absolute values to nonpositive powers and
+at least one exceeds one, a contradiction. Compare the conjugate relations of Mignotte and Smyth, discussed by
+Zaïmi \cite{zaimi}.
+
+Choose an automorphism \(\sigma\) sending \(\beta\) to a conjugate with modulus \(r\); put
+\(\alpha=\sigma^{-1}\beta\). Let \(v=\lceil d/2\rceil,\ w=\lfloor d/2\rfloor\). Both \(B=\beta^v\alpha^w\) and
+\(\sigma B\) are retained. Indeed \(\beta|\alpha|>1\), since the other \(h-2\) conjugates are strictly contracting
+and the absolute norm is at least one. Also \(r\ge\beta^{-1/(h-1)}\), hence \(|\sigma B|=r^v\beta^w\ge1\). Each of
+these two degree-\(d\) exponent vectors has a zero coordinate. Adding a nonzero constant to every exponent either
+makes a coordinate negative or raises the total degree. Consequently each gives a singleton even before grouping,
+including when \(\sigma B=B\). Its coefficient, apart from the common multiplier \(\kappa\), is the nonzero
+rational leading coefficient times the multinomial coefficient and the corresponding product of \(c_i\)'s. Those
+coefficients and the fixed residue factors transform equivariantly under \(\sigma\). Equality of the terms from
+the cited theorem would therefore imply \(\sigma\kappa=\kappa\), impossible since \(|\sigma\beta|<1<\beta\). This
+proves the theorem.
+
+\section{Suffix bounds at actual polynomial prefixes}\label{sec:effective}
+
+Let \(P\in\mathbb Q[X]\) have degree \(d\ge2\) and leading coefficient \(a>0\). At a full prefix with \(k\) additional places,
+\begin{equation}\label{eq:local}
+P(n)=\beta^k(n+O(\log n)),\qquad
+ n=a^{-1/(d-1)}\beta^{k/(d-1)}+O(\log n).
+\end{equation}
+Here and below a length \(l\) input has \(G_{l-1}\le n<G_l\), so \(l=\log_\beta n+O(1)\). In a pure system the
+errors inside the parentheses and in the second formula are \(O(1)\). Indeed the contraction error in the digit
+element of any word is bounded. The correction at the input and in the shifted word costs \(O(\log n)\); the legal
+\(k\)-digit tail is below \(G_k\). Initially \(k=O(\log n)\) by the length asymptotics. Dividing the first
+relation by \(n\) and taking a root gives the second. This proof also works for bounded \(e_j\) without
+periodicity.
+
+Split \(k=(d-1)t+j\). Whenever \(c=a^{-1/(d-1)}\beta^{j/(d-1)}\) belongs to \(K\), equation \eqref{eq:local}
+supplies \(n_t=\operatorname{Tr}(c\beta^t)+s_t\) with \(s_t=O(t)\) of bounded denominator, since a fixed multiple
+of \(c\) is integral. Multiple candidates at any one \(t\) cause no problem: any sequence of exceptions contains
+an infinite subsequence with increasing \(t\). Theorem~\ref{th:trace} gives \(o(\log n)\) common final digits
+along these full prefixes. Every quadratic qualifies at every suffix length, as does every monic degree at
+\(j=0\). In particular the set of full joint hits on these branches is finite. The height theorem used here gives
+no effective rate for the \(o(\log n)\) conclusion.
+
+\subsection{An effective norm bound for quadratics}
+
+For \(P(n)=an^2+bn+c_0\), degree \(h\ge3\) and a known bound on \(|e_j|\), one has the effective estimate
+\begin{equation}\label{eq:norm}
+\ell\ \le\ (1+\log_\beta r)k+(h-1)\log_\beta(2+k)+O(1).
+\end{equation}
+The logarithmic term can be dropped in a pure system. Thus complex cubic units have an effective one-half bound
+and all full joint hits can be found by finite search. For effectivity the input consists of the algebraic numbers
+\(\beta,\lambda\), a bound for \(|e_j|\), computable integer weights, and the polynomial. For instance, the
+envelope \(G_j=\lambda\beta^j+O(1)\) has a computable constant from the conjugates and the correction bound. It
+supplies both the length estimates and a uniform digit bound. For the stronger \(o(k)\) conclusion use
+Theorem~\ref{th:trace}.
+
+To prove \eqref{eq:norm}, put \(L_k=\operatorname{Tr}(\beta^k)\), \(a_0=1/a,\ s=n-a_0 L_k,\ u=\lambda
+z_n-a_0\beta^k\). The conjugates \(u_i\) for \(i>0\) are bounded, \(s=O(1+k)\) and \(u=O(1+k)\), with constant
+bounds in the pure case. Set \(m=\min(\ell,k)\); \eqref{eq:local} and the continued growth of the weights imply
+\(0\le\ell-m=O(1)\). The output digit polynomial at \(\beta\) equals \((\beta^k+1)z_n+\beta^m W\): subtract the
+input from the appended digits, padded to a common width. All digits of the quotient difference \(W\) are bounded
+and all its stable conjugates are bounded. With \(H=2s+(b-1)a_0-u\), expansion of the actual integer values gives
+\[
+ \beta^m(H\beta^{k-m}-\lambda W)
+ =-a_0(L_k^2-L_{2k})+O((1+k)^2).
+\]
+Indeed the shift of the input contributes \(a_0L_{2k}+\operatorname{Tr}(u\beta^k)\) up to its bounded-per-digit
+rank correction. The stable conjugate terms from \(H\) and \(W\) and all the unshifted polynomial terms are absorbed
+in the displayed remainder.
+
+The right side has magnitude \(O((\beta r)^k)\) and is nonzero eventually with an effective cutoff. Here
+\(L_k^2-L_{2k}=2\beta^k\sum_{i>0}\beta_i^k+O(1)\) and \(\beta r>1\). The relation lemma above applied to equality
+of squared absolute values gives a unique maximal contracting real root or a single conjugate pair. For a nonreal
+maximal \(\alpha\), \(\alpha/\bar\alpha\) has infinite order by the same lemma. The effective linear-form bound of
+Baker and Wüstholz \cite{bw}, applied to \(k\log(\alpha/\bar\alpha)-j\log(-1)\) with the closest odd integer
+\(j=O(k)\), gives \(|\cos(k\arg\alpha)|\gg (1+k)^{-C}\). This dominates the smaller exponential rates and the
+polynomial remainder. A single real root needs only geometric comparison.
+
+Since \(s=n-L_k/a\) has bounded denominator and \(W\in\mathbb Z[\beta]\), a fixed positive integer times
+\(H\beta^{k-m}-\lambda W\) is an algebraic integer. Every other conjugate is
+\(O(1+k)\) and in the pure case \(O(1)\). Taking norms supplies a lower bound \(\gg(1+k)^{-(h-1)}\) on the
+principal absolute value. This proves \eqref{eq:norm}. Full equality of the words at the end would require
+\(\ell=k+O(1)\), so comparison gives a computable stopping time.
+
+\section{Deciding joint hits in pure quadratic fields}\label{sec:decision}
+
+For any pure system of degree two and any rational quadratic positive eventually on the tested integers, its joint
+hits are an effective finite set plus finitely many progressions of trace indices \(n=L_k/a+s\) in the parameter
+\(k\), with fixed rational offsets \(s\). If the polynomial is not integer-valued everywhere, restrict to integer
+values by a residue test. The following construction proves effective enumeration.
+
+By \eqref{eq:local} the possible \(s\)'s form an effective finite set of bounded-denominator rationals. At width
+\(k+R\), for a sufficiently large fixed padding \(R\), a finite automaton recognizes the padded greedy input for
+each \(s\). First, equality of two bounded digit streams in their rank values is regular. Read the difference from
+most significant to least with update \(z\mapsto\beta z+d\); at the end accept if \(\operatorname{Tr}(\lambda
+z)=0\). Every potential accepting path has uniformly bounded stable coordinate at every prefix by contraction. Its
+final principal coordinate is bounded by the trace condition; solving backward from the final state bounds every
+principal coordinate by a geometric series. Since \(z\in\mathbb Z[\beta]\), the resulting bounded lattice box is effectively enumerable and any
+state outside it rejects. Padded greediness is regular: choose \(R_0\) so that every length-\(l\) word has value
+below \(G_{l+R_0}\). Reject words \(w\) admitting an equal-valued lexicographically larger competitor of width
+\(l+R_0\) than \(0^{R_0}w\), by synchronous comparison and projection. Greedy division indeed picks the greatest
+representative, including when the greedy word would exceed width \(l\). For the trace condition clear
+denominators in \(n=L_k/a+s\), and express a fixed multiple of \(L_k\) as an integer combination of \(G_{k+i}\) by
+expressing a multiple of \(1/\lambda\) in the power basis. This only marks fixed positions from the two ends.
+Removal of the bounded leading padding is a regular operation; split by the bounded value \(|[n]|-k\).
+
+Each input language has at most one word at each retained length. The slender regular-language decomposition
+\cite{shallit} can be seen directly here. Its trim deterministic automaton has only simple cycles in cyclic
+strongly connected components: two different first-letter return paths yield distinct equal-length paths by
+reversing their concatenation order. No successful path visits two cyclic components, since pumping either cycle
+to a common length gives distinct words of equal length. Thus, apart from finitely many words, across finitely
+many effective length progressions each input is \(uv^jw\), with one fixed nonempty repeat \(v\). If \(k\ge
+|[n]|\), enumerate all bounded middle words between two copies. If \(k<|[n]|\), require agreement of the bounded
+overlap at the two ends of the input, and append the last \(k\) digits of the second copy. Cutting a fixed number
+of initial letters preserves the one-repeat description after a finite start. Test greediness of each resulting
+output using the automaton. For fixed repeated blocks the induced state maps have eventually periodic powers, so
+refine progressions. At each conjugate \(z\), the input digit polynomial equals \(A(z)z^k+B(z)\) by a geometric
+sum. The appended tail has the same form, including any bounded middle or fixed clipping. Hence the output rank is
+a trace of algebraic coefficients times \(\beta^{2k},\beta^k,1\). Subtract \(P(L_k/a+s)\). In a quadratic field
+this is a finite sum of real exponential rates. On each parity, group equal absolute rates exactly. Either all
+coefficients vanish or the largest surviving rate decides nonvanishing effectively. This finishes the algorithm.
+
+\subsection{The two infinite monic Fibonacci families}
+
+Let \(F_0=0,F_1=1,F_{j+2}=F_{j+1}+F_j\). In Fibonacci weights \(G_j=F_{j+2}\), the monic integer quadratic
+\(n^2+bn+c_0\) has infinitely many joint hits exactly for \(b=1,\ c_0=\pm2\). All its sufficiently large hits then
+have \(n=L_k,\ c_0=-2(-1)^k\). Indeed \(\phi=(1+\sqrt5)/2\) and \(\lambda=\phi^2/\sqrt5\) lies between 1 and
+\(\phi\), so for large \(k\) the input has precisely \(k\) digits by \eqref{eq:local}. The output must be its
+concatenation with itself. With \(s=n-L_k\in\mathbb Z,\ u=\lambda z_n-\phi^k\), the exact identity is
+\[
+ \operatorname{Tr}((2s+b-1-u)\phi^k)+s^2+(b-1)s+c_0+2(-1)^k=0.
+\]
+Both embeddings of \(u\) are bounded and it is in a fixed fractional lattice. For a nonzero coefficient
+\(2s+b-1-u\), its principal absolute value has a positive effective minimum in this finite set, contradicting the
+displayed identity for large \(k\). Thus \(u=2s+b-1\). Taking trace gives \(u=s/2=2s+b-1\) and \(s\) is even. For
+\(\alpha=-1/\phi\), a legal finite
+binary word has \(-1<z_n'<\phi\) by geometric sums on the signs. Since \(|\lambda'|<1/4\), the identity
+\(z_n'=(s/2+\alpha^k)/\lambda'\) forces \(s=0\) eventually. Thus \(b=1\) and the constant has the prescribed
+parity. Conversely \(L_k=F_{k+1}+F_{k-1}\) has the word \(101\) followed by \(k-3\) zeros for \(k\ge4\). Doubling
+this legal word gives \(L_{2k}+L_k=L_k^2+L_k-2(-1)^k\).
+
+\section{Complete finite joint lists and finite cycle counts}
+\subsection{An explicit cutoff for four shifted squares}
+For \(P(n)=n^2+c_0,\ c_0\in\{-2,0,1,2\}\), Table~\ref{tab:joint} gives all positive joint indices with \(P(n)>0\).
+Its numerical search is finite for the following explicit reason.
+
+In the three pure systems of Table~\ref{tab:joint} we have
+\[
+ \beta>1.46,\quad r<0.84,\quad 1.1<\lambda<1.32,\quad
+ \lambda/\beta<0.93,\quad |\lambda_i|<3\quad(i>0).
+\]
+For the cubics use \(1.4655<\beta<1.4656\) or \(1.8392<\beta<1.8393\) in the formula of Section~\ref{sec:trials}.
+For Fibonacci use its explicit quadratic formula. Summing the two contracting geometric series bounds the total
+stable contribution to any binary word, shifted or unshifted, by \(6/(1-0.84)<40\); also \(G_k/\beta^k<42\). At a
+prefix write \(P(n)\) as the shifted input plus a tail in \([0,G_k)\). These bounds and \(|c_0|\le2\) give
+\(|n^2/\beta^k-n|<130\). For \(n\ge1000\), dividing by \(n\) and using \(n/\beta^k>0.87\) gives
+\(|n-\beta^k|<150\), hence \(|s|=|n-L_k|\le152\).
+
+If \(k\ge300\), then \(G_{k-1}<n<G_k\), since \(G_{k-1}<0.93\beta^k+6,\ G_k>1.1\beta^k-6\). A joint word must be
+the double of the input. Put \(u=\lambda z_n-\beta^k\), \(H=2s-1-u\). Its trace is \((2h-1)s-h\ne0\); all stable
+\(|H_i|\) are below \(330\) by the geometric bounds. The integer \(D=5\cdot31\cdot44\) clears denominators in
+\(H\), by the power-basis discriminants \(5,-31,-44\) (equivalently use the displayed formulas for \(\lambda\)).
+Taking the norm yields
+\[
+ |H|\ge D^{-h}330^{1-h}>10^{-17}.
+\]
+For the opposite estimate use the exact identity
+\[
+ \operatorname{Tr}(H\beta^k)+(L_k^2-L_{2k})+s^2-s+c_0=0 .
+\]
+Indeed, doubling gives \(P(n)-n=\operatorname{Tr}(\lambda z_n\beta^k)\). In the mixed sum
+\(L_k^2-L_{2k}=2\sum_{i<j}(\beta_i\beta_j)^k\) the terms with one principal factor have size at most
+\(4\beta^k(0.84)^k\) in total. The other mixed terms, the stable terms from \(H\) and \(|s^2-s+c_0|\) total less
+than \(25000\). Thus for \(k\ge300\),
+\[
+ |H|\le4(0.84)^k+25000/(1.46)^k<10^{-17}.
+\]
+It suffices to test \(1\le n<1000\) and the distinct positive integers within 153 of \(L_k\) for \(0\le k<300\).
+Here \(L_0=h\). The computations also give a direct check on the infinite families at \(4\le k\le300\), testing
+both signs at every Lucas index.
+
+\begin{table}[ht]
+\centering
+\caption{Complete unscaled joint hits of \(n^2+c_0\). The candidate count includes the small indices.}\label{tab:joint}
+\begin{tabular}{lrcccc}
+\toprule
+System & Candidates & \(c_0=-2\) & \(c_0=0\) & \(c_0=1\) & \(c_0=2\)\\ \midrule
+Fibonacci & 88494 & \(\{2\}\) & \(\{1\}\) & \(\varnothing\) & \(\varnothing\)\\
+Supergolden & 87393 & \(\{2\}\) & \(\{1\}\) & \(\varnothing\) & \(\varnothing\)\\
+Tribonacci & 89415 & \(\{2\}\) & \(\{1\}\) & \(\varnothing\) & \(\{1\}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reproduction, compute the trace recurrence from \(L_0,L_1\) equal to \(2,1\) for Fibonacci and \(L_0,L_1,L_2\)
+equal to \(3,1,1\) and \(3,1,3\) for supergolden and Tribonacci, respectively. Use integer greedy division for the
+weights of each system. Pack each word as a binary integer with the same bits and denote the two packed values by
+\(A,B\), of bit lengths \(l,m\). Test \(m\ge l,\ \lfloor B/2^{m-l}\rfloor=A,\ B\bmod2^l=A\). This test includes an
+overlap of the two copies. It gives Table~\ref{tab:joint} and all 594 Lucas parity checks.
+
+\subsection{Primitive cycles at multiplier one}
+The finite counts below illustrate the distinction between a prefix at some trial and a uniform bound on the
+length of a failure run. They count all indices \(40\le n\le2500\) satisfying the literal full-prefix condition in
+the indicated system. For plastic the cubic graph has initial traces \(3,0,2\). Compute \(N_m\) in increasing
+order using \(mN_m=L_m-\sum_{d\mid m,\ d<m}dN_d\); closed walks of lengths 1 through 12 in each graph give an
+independent check. Comparing the high digits of \(N_{n+s}^d\) by greedy division gives the counts.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+System & \(N_{n+2}\) & \(N_{n+9}\) & \(N_{n+7}^2\) & \(N_{n+7}^4\)\\ \midrule
+Supergolden & 9 & 9 & 11 & 11\\
+Tribonacci & 4 & 11 & 7 & 6\\
+Plastic & 15 & 10 & 16 & 14\\ \bottomrule
+\end{tabular}
+\end{center}
+The complete finite-elimination and zero-entropy spectra in these cubic systems remain open. In particular, it is
+unknown here whether any correction and cubic model at \(p\ge5\) give a finite bound on consecutive failures. For
+joint polynomial hits, higher-degree branches with \(a^{-1/(d-1)}\beta^{j/(d-1)}\notin K\) remain outside the
+trace obstruction. An effective sublinear common-suffix bound in degree at least three would strengthen the
+effective quadratic estimate.
+
+\begin{thebibliography}{99}
+
+\bibitem{bw}
+A. Baker and G. Wüstholz,
+\href{https://geodesic.mathdoc.fr/item/JRAM_1993__442_153550/}{Logarithmic forms and group varieties},
+J. Reine Angew. Math. \textbf{442} (1993), 19--62.
+
+\bibitem{berthe}
+V. Berthé and A. Siegel,
+\href{https://arxiv.org/abs/math/0407282}{Purely periodic \(\beta\)-expansions in the Pisot non-unit case},
+J. Number Theory \textbf{127} (2007), 153--172.
+
+\bibitem{fs}
+C. Frougny and B. Solomyak,
+\href{https://doi.org/10.1017/CBO9780511662812.014}{On representation of integers in linear numeration systems},
+in \emph{Ergodic Theory of \(\mathbb Z^d\) Actions}, London Math. Soc. Lecture Note Ser. 228, Cambridge Univ. Press, 1996, 345--368.
+
+\bibitem{prefix}
+N. M. Grimm,
+\href{https://nikitamgrimm.github.io/math/preprints/self-prefix-seven-bases/}{Full index prefixes in combinatorial
+sequences and simultaneous digit windows}, preprint (2026).
+
+\bibitem{pure}
+N. M. Grimm, Full and truncated index prefixes in integer and Pisot numeration, staged companion preprint (2026).
+
+\bibitem{metallic}
+N. M. Grimm, Metallic bases and full index prefixes of classical combinatorial sequences, staged companion preprint (2026).
+
+\bibitem{kalle}
+C. Kalle and W. Steiner,
+\href{https://arxiv.org/abs/0907.2676}{Beta-expansions, natural extensions and multiple tilings associated with Pisot units},
+Trans. Amer. Math. Soc. \textbf{364} (2012), 2281--2318.
+
+\bibitem{kmn}
+A. Kulkarni, N. M. Mavraki and K. D. Nguyen,
+\href{https://arxiv.org/abs/1511.08525}{Algebraic approximations to linear combinations of powers: an extension of
+results by Mahler and Corvaja--Zannier},
+Trans. Amer. Math. Soc. \textbf{371} (2019), 3787--3804.
+
+\bibitem{shallit}
+J. Shallit,
+\href{https://cs.uwaterloo.ca/research/tr/1991/32/ns.pdf}{Numeration systems, linear recurrences, and regular sets},
+Inform. and Comput. \textbf{113} (1994), 331--347.
+
+\bibitem{zaimi}
+T. Zaïmi,
+\href{https://doi.org/10.2298/PIM1613281Z}{On the conjugates of certain algebraic integers},
+Publ. Inst. Math. (Beograd) (N.S.) \textbf{99(113)} (2016), 281--285.
+
+\end{thebibliography}
+\end{document}
