@@ -1,6 +1,6 @@
 # [Metallic bases and full index prefixes of classical combinatorial sequences](metallic-pisot-and-apery-prefixes.pdf)
 
-**Pages:** 32 · **Date:** 2026-11-28 · **Files:** [PDF](metallic-pisot-and-apery-prefixes.pdf) · [TeX](metallic-pisot-and-apery-prefixes.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/
+**Pages:** 33 · **Date:** 2026-11-28 · **Files:** [PDF](metallic-pisot-and-apery-prefixes.pdf) · [TeX](metallic-pisot-and-apery-prefixes.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/
 
 ## Abstract
 
@@ -8,15 +8,15 @@ Exactly four standard metallic numerations admit zero entropy for failed full in
 
 ## Verification & Open Questions
 
-- **Audit:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 32 pages, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.
+- **Audit:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 33 pages, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.
 - **Attribution notes:** Builds on [Paper 1](../self-prefix-seven-bases/README.md) and [Paper 7](../pisot-coupled-and-decimal-prefixes/README.md); credits Shmerkin and Corso–Shmerkin (projections), Evertse–Schlickewei (Subspace Theorem), Yesha (finite-type smooth pair correlation), and Baker–Wüstholz (finite type for decimal rates).
 - **Open:** Full unscaled infinitude for each of the four standard Pell counts; pointwise entropy transition in $\gamma$ within the four exceptional metallic bases; sharp simultaneous-avoidance thresholds; strict unconditional gain over $3/4$ for unscaled decimal central binomial and Catalan sequences.
 
 ## SHA-256
 
 ```text
-accddbb2903460e1943b51484d8f243e6dfbdcf7a9b9c5beec665e57f95d5da8  metallic-pisot-and-apery-prefixes.tex
-2fffcc014853d6c18f40926aa9198a69ac0455e681e96f8b7e5625da6ed8e5e5  metallic-pisot-and-apery-prefixes.pdf
+9b1f508279d2fb9172028272888e914b0eef381d9754bc90e2c9a17dd9f036fb  metallic-pisot-and-apery-prefixes.tex
+cb54f0722389bec9553ef3f470e313fbb124a13dbe874a291d33e44fb2ea96ae  metallic-pisot-and-apery-prefixes.pdf
 ```
 
 ## Citation

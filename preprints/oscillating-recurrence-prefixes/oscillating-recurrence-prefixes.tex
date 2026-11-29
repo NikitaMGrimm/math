@@ -32,8 +32,8 @@ subset of the positive reals consisting of rational and quadratic numbers.
 We determine the initial-phase, frequency and joint Hausdorff dimensions,
 including the change of exponent when a signed harmonic is negated in a
 negative radix. For each fixed positive multiplier and phase, every
-algebraic modulus \(R>1\) gives an almost-sure full-prime-word count
-asymptotic to \(\ln\ln X/\ln b\) in the angular frequency. Finally, for
+algebraic modulus \(R>1\) gives, for almost every angular frequency,
+a full-prime-word count asymptotic to \(\ln\ln X/\ln b\). Finally, for
 digit-sum words in radix-aligned outputs, a Gaussian limit against the
 cosine density gives peaks of order \(b^L/L^{3/4}\) and their exact profile.
 \end{abstract}
@@ -48,7 +48,7 @@ A066771~\cite{oeis}. Its first terms are \(1,3,-7,-117,-527,-237\).
 The question here concerns two of its terms read at the same index.
 
 \begin{theorem}\label{th:five}
-For \(n\ge1\) the absolute values \(|u_n|,|u_{2n}|\) never both have
+For \(n\ge1\), the absolute values \(|u_n|\) and \(|u_{2n}|\) never both have
 leading base-five digit \(1\). For every \(0<r<2\), there are infinitely
 many \(n\) at which both have at least \(\lfloor r\log_5 n\rfloor\)
 leading digits equal to \(4\).
@@ -57,27 +57,30 @@ leading digits equal to \(4\).
 Write \((3+4i)/5=e^{2\pi i\alpha}\). The angle \(\alpha\) is irrational
 because the sum of a root of unity and its inverse is an algebraic
 integer, whereas \(2\Re((3+4i)/5)=6/5\). Put \(x=|u_n|/5^n\) and
-\(y=|u_{2n}|/5^{2n}=|2x^2-1|\). Both lie strictly between zero and one.
-Leading digit \(1\) requires \(x<2/5\), which gives \(17/25<y<1\).
-In this interval the leading digit belongs to \(\{3,4\}\). At every sufficiently large
-convergent denominator \(q\) of \(\alpha\), both positive deficits \(1-x,1-y\)
-at \(n=q\) are \(O(q^{-2})\). If \(h=\lfloor r\log_5 q\rfloor\),
-both amplitudes therefore lie in \([1-5^{-h},1)\). After multiplication
-by the respective powers of five this is exactly the cell for \(h\)
-leading fours with the remaining places free.
+\(y=|u_{2n}|/5^{2n}=|2x^2-1|\). Since \(\alpha\) is irrational, both lie
+strictly between \(0\) and \(1\). Having leading base-five digit \(1\) for
+\(|u_n|\) therefore requires \(x<2/5\), which gives \(17/25<y<1\); in this
+interval the leading digit of \(|u_{2n}|\) belongs to \(\{3,4\}\). At every
+sufficiently large convergent denominator \(q\) of \(\alpha\), both positive
+deficits \(1-x\) and \(1-y\) at \(n=q\) are \(O(q^{-2})\). If
+\(h=\lfloor r\log_5 q\rfloor\), both amplitudes therefore lie in
+\([1-5^{-h},1)\). After multiplication by the respective powers of five,
+this is exactly the cell for \(h\) leading fours with the remaining places
+free.
 \end{proof}
 
 Berger and Eshun~\cite{be} study the Benford distribution of leading
 digits for linear difference equations. Here the word can grow with the
 index, and two outputs can constrain the same angle. Throughout, \(b\ge2\)
-is an integer and a positive integer word has its usual leading digit
-different from zero. Appending \(\ell\) radix digits gives the exact test
+is an integer, and every positive integer word has a nonzero leading digit.
+Appending \(\ell\) radix digits gives the exact test
 \begin{equation}\label{eq:prefix}
  T\ \text{prefixes}\ \lfloor W\rfloor
  \quad\Longleftrightarrow\quad
  T b^\ell\le W<(T+1)b^\ell\ \text{for some integer }\ell\ge0 .
 \end{equation}
-Fix \(r,s>0\), integers \(L_n\ge cn\) eventually for some \(c>0\), and put
+Fix \(r,s>0\) and a sequence of integers \(L_n\) with \(L_n\ge cn\)
+eventually for some \(c>0\), and put
 \[
  h=\lfloor r\log_b n\rfloor,\quad k=\lfloor s\log_b n\rfloor,\quad
  D=\max(r,s),\quad C=r+s/2 .
@@ -87,12 +90,13 @@ At \(t=n\alpha+\phi\) in the unit circle, read the two integers
  \lfloor b^{L_n}|\cos(2\pi t)|\rfloor,\qquad
  \lfloor b^{2L_n}|\cos(4\pi t)|\rfloor .
 \]
-Use \(P_h=b^h\), one followed by \(h\) zeros, or \(M_h=b^h-1\),
-a string of \(h\) maximal digits. Use depth \(k\) in the second output.
-Omit early indices where a maximal-digit word has depth zero.
+In the first output, prescribe either \(P_h=b^h\) (a \(1\) followed by \(h\)
+zeros) or \(M_h=b^h-1\) (a string of \(h\) maximal digits); in the second
+output, prescribe either \(P_k\) or \(M_k\), omitting early indices where a
+maximal-digit word has depth zero.
 
 \begin{theorem}[Initial-phase spectrum]\label{th:phase}
-Fix an irrational \(\alpha\). For the indicated pair the following table
+Fix an irrational \(\alpha\). For each indicated pair, the following table
 gives the exponent \(e\) governing the phases \(\phi\) with infinitely
 many simultaneous hits. A dash denotes an empty set.
 \[
@@ -120,45 +124,46 @@ Write \(x=|\cos(2\pi t)|\) and \(y=|2x^2-1|\). For either amplitude
  M_h:\ &v(1-b^{-h})\le w<v .
  \end{aligned}
 \end{equation}
-The suffix condition gives \(j\le L-h\). At large depths a contributing
-level has \(j\ge0\). All inner intervals below use \(j=O(\log n)\), so
-their suffix lengths are legal.
+The suffix condition gives \(j\le L-h\). Since \(w\le 1\), at large depths
+every contributing level has \(j\ge0\). All inner intervals below use
+\(j=O(\log n)\), so their suffix lengths \(\ell=L-h-j\) are legal
+(nonnegative).
 
 The possible limit centers of each coordinate are \(K=\{0,1,b^{-1},b^{-2},\ldots\}\). On the
-curve \(y=|2x^2-1|\) their common points are \((1,1),(0,1)\), and additionally \((1/2,1/2)\)
-for \(b=2\). Indeed \(0<x\le1/b\) gives \(y=1-2x^2\ge1/2\), with a nonunit radix power in
-this range only in the stated binary case. The value \(y=0\) would require
-\(x=1/\sqrt2\notin K\). By compactness all sufficiently late feasible pairs belong to
-arbitrarily small fixed neighborhoods of these finitely many points. At positive coordinates
-the corresponding radix power is then fixed.
+curve \(y=|2x^2-1|\), the points belonging to \(K\times K\) are \((1,1)\), \((0,1)\), and
+additionally \((1/2,1/2)\) for \(b=2\). Indeed, \(0<x\le1/b\) gives \(y=1-2x^2\ge1/2\), with
+a nonunit radix power in this range only in the stated binary case. The value \(y=0\) would
+require \(x=1/\sqrt2\notin K\). By compactness, all sufficiently late feasible pairs lie in
+arbitrarily small neighborhoods of these finitely many points; at positive coordinates, the
+corresponding radix power is then fixed.
 
-At \((1,1)\) both coordinates attain nondegenerate quadratic maxima in phase. An \(M,M\)
-pair gives punctured intervals of total length \(O(n^{-D/2})\) and contains an interval of
-comparable length, since both deficits are bounded above and below by constants times the
-squared distance to the peak. If either coordinate requests \(P\), that coordinate must
-equal 1, leaving at most the peak itself.
+At \((1,1)\), both coordinates attain nondegenerate quadratic maxima in phase. An \(M,M\)
+pair yields a phase set consisting of punctured intervals of total length \(O(n^{-D/2})\)
+and containing an interval of comparable length, since both deficits are bounded above and
+below by constants times the squared distance to the peak. If either coordinate requests
+\(P\), that coordinate must equal \(1\), leaving at most the peak itself.
 
-At \((0,1)\) the second coordinate lies below 1 whenever \(x>0\). It must request \(M\),
-exactly \(0<2x^2\le b^{-k}\) near zero. Each first-coordinate interval there has width \(v
-b^{-h}\), with \(v\ll b^{-k/2}\). The phase derivative of the first coordinate on either
-side of a cosine zero is bounded away from zero. For every \(u>0\), a cover of these arcs
-has sum of diameters to power \(u\) at most \(O_u(b^{-u(h+k/2)})\), by summing the geometric
-tail in \(v\). Conversely take \(j=\lceil k/2\rceil+2\). A fixed interior portion of either
-first-coordinate cell is inside \(0<2x^2<b^{-k}\) and gives a phase arc of length \(\asymp
-b^{-h-k/2}\).
+At \((0,1)\), the second coordinate lies below \(1\) whenever \(x>0\). Hence it must request
+\(M\), which near \(x=0\) is the condition \(0<2x^2\le b^{-k}\). Each first-coordinate
+interval there has width \(v b^{-h}\), with \(v\ll b^{-k/2}\). The phase derivative of the
+first coordinate on either side of a cosine zero is bounded away from zero. For every
+\(u>0\), a cover of these arcs has sum of diameters to the power \(u\) at most
+\(O_u(b^{-u(h+k/2)})\), by summing the geometric tail in \(v\). Conversely, taking
+\(j=\lceil k/2\rceil+2\), a fixed interior portion of either first-coordinate cell lies
+inside \(0<2x^2<b^{-k}\) and gives a phase arc of length \(\asymp b^{-h-k/2}\).
 
-At the binary point \(x=y=1/2\) the map \(x\mapsto y\) has negative derivative bounded away
+At the binary point \(x=y=1/2\), the map \(x\mapsto y\) has negative derivative bounded away
 from zero. Equal orientations force equality for \(P,P\) and give no point for \(M,M\).
 Opposite orientations give a one-sided interval of length \(\asymp \min(2^{-h},2^{-k})\) in
-both \(x\) and phase. For instance \(x=1/2+u\) gives \(y=1/2-2u-2u^2\) locally, so a fixed
+both \(x\) and phase. For instance, \(x=1/2+u\) gives \(y=1/2-2u-2u^2\) locally, so a fixed
 small interval on the appropriate side at that scale works.
 
 An irrational rotation visits each of the finitely many isolated phases at most once. The
 preceding cover, summed over \(n\), proves the dimension upper bounds and all zero-measure
-assertions above dimension \(1/e\). In \(M,M\) the additional exponent \(C\) is strictly
-larger than \(D/2\).
+assertions above dimension \(1/e\). In the \(M,M\) case, the additional exponent \(C\) from
+\((0,1)\) is strictly larger than \(D/2\).
 
-For the lower bounds choose one of the interior arcs just constructed
+For the lower bounds, choose one of the interior arcs just constructed
 for the smallest surviving exponent. Its midpoint depends only on \((h,k)\),
 and its radius is \(\asymp n^{-e}\). For each convergent denominator \(q\)
 of \(\alpha\), the depths jump at most \(4+(r+s)\log_b2\) times in
@@ -166,21 +171,21 @@ of \(\alpha\), the depths jump at most \(4+(r+s)\log_b2\) times in
 \(q\) consecutive indices has constant depths. The corresponding
 midpoints in \(\phi\) are a translate of \(q\) consecutive multiples of
 \(-\alpha\). Comparing with the convergent of denominator \(q\) makes
-these points a \(2/q\)-net. When \(e<1\) the inner arcs cover the circle
+these points a \(2/q\)-net. When \(e<1\), the inner arcs cover the circle
 on each sufficiently late run.
 
 For any fixed \(a>0\), balls of radius \(a/q\) on this net cover a fixed
 fraction (depending only on \(a\)) of each interval \(I\) for all large
-\(q\). Indeed select net points within \(2/q\) of trial points spaced
-\(10(1+a)/q\) in the interior of \(I\). Their balls are disjoint.
-Every tail union has the same local lower bound. Taking decreasing
-tail unions and applying the density theorem gives full measure for
-the limsup. This proves the borderline case. For \(e>1\) the inner
-radii raised to \(1/e\) are \(\asymp 1/q\) on each run. The mass transference
-principle~\cite[Theorem~2]{bv} gives infinite \(\mathcal H^{1/e}\) measure
-in each interval. The power law for approximation to one shrinking interval
-under irrational rotation also occurs in the theory surveyed and extended
-by Kim, Rams and Wang~\cite{krw}.
+\(q\). Indeed, select net points within \(2/q\) of trial points spaced by
+\(10(1+a)/q\) in the interior of \(I\); their balls of radius \(a/q\) are
+disjoint. Every tail union has the same local lower bound. Taking decreasing
+tail unions and applying the Lebesgue density theorem gives full measure for
+the limsup. This proves the borderline case \(e=1\). For \(e>1\), the inner
+radii raised to the power \(1/e\) are \(\asymp 1/q\) on each run. The mass
+transference principle~\cite[Theorem~2]{bv} gives infinite \(\mathcal H^{1/e}\)
+measure in each interval. The power law for approximation to one shrinking
+interval under irrational rotation also occurs in the theory surveyed and
+extended by Kim, Rams and Wang~\cite{krw}.
 \end{proof}
 
 \begin{proposition}[Sharp finite depths]\label{prop:depth}
@@ -196,21 +201,21 @@ The least equal depths are respectively \(0,1,3\). These bounds are sharp
 for the literal suffix tests once the envelope exponents are large enough.
 \end{proposition}
 \begin{proof}
-Off \(x=1\), \(0<x<(1+b^{-h})/b\). For \(b\ge4\), even \(h=k=0\)
-implies \(x<1/2<y<1\), excluding the second word. For ternary \((1,1)\)
-one has \(x<4/9\) and \(4/9<y<1\). For \((2,0)\), \(x<10/27\) gives
-\(2/3<y<1\). At \(h=0\) take \(x=\sqrt{1/3},y=1/3\), which works at
-every \(k\). At \((1,0)\), \(x\) just below \(4/9\) gives
+Off \(x=1\), we have \(0<x<(1+b^{-h})/b\). For \(b\ge4\), even \(h=k=0\)
+implies \(x<1/2<y<1\), excluding the second word. For ternary \((1,1)\),
+one has \(x<4/9\) and hence \(4/9<y<1\). For \((2,0)\), \(x<10/27\) gives
+\(2/3<y<1\). At \(h=0\), take \(x=\sqrt{1/3}\) and \(y=1/3\), which works at
+every \(k\). At \((1,0)\), taking \(x\) just below \(4/9\) gives
 \(49/81<y<2/3\).
 
-In binary at \((3,2)\) or \((4,1)\), first scales at most \(1/4\) give
-\(x<9/32\) and \(3/4<y<1\). On the \(1/2\) scale \(x\ge1/2\) gives
-\(y\le1/2\). At \(h=3\) one has \(y>47/128\), and at \(h=4\),
-\(y>1-2(17/32)^2>3/8\). Only \(x=y=1/2\) survives the second test.
-Conversely \(h\le2\) admits \(x=\sqrt{3/8},y=1/4\) at every \(k\).
-At \((3,1)\) take \(47/128<y<3/8\) just above \(47/128\) on this
-decreasing branch. At \(k=0\) one may take \(x\) just above \(1/2\)
-for any fixed \(h\). Prefix nesting proves completeness of the list.
+In binary, at \((3,2)\) or \((4,1)\), first-coordinate scales at most \(1/4\)
+give \(x<9/32\) and \(3/4<y<1\). On the \(1/2\) scale, \(x\ge1/2\) gives
+\(y\le1/2\). At \(h=3\) one has \(y>47/128\), and at \(h=4\) one has
+\(y>1-2(17/32)^2>3/8\); in either case only \(x=y=1/2\) survives the second
+test. Conversely, \(h\le2\) admits \(x=\sqrt{3/8}\) and \(y=1/4\) at every
+\(k\). At \((3,1)\), take \(y\in(47/128,3/8)\) just above \(47/128\) on this
+decreasing branch. At \(k=0\), one may take \(x\) just above \(1/2\) for any
+fixed \(h\). Prefix nesting proves completeness of the list.
 \end{proof}
 
 \section{Signed outputs and frequency slices}\label{sec:slices}
@@ -220,14 +225,14 @@ Read the signed integers
  \lfloor(-b)^{L_n}\cos(2\pi t)\rfloor,\qquad
  \lfloor\delta(-b)^{2L_n}\cos(4\pi t)\rfloor,\qquad \delta\in\{1,-1\},
 \]
-in base \(-b\). The target words are one followed by \(h\) or \(k\) zeros,
-with signed values \((-b)^h,(-b)^k\).
+in base \(-b\). The target words are a \(1\) followed by \(h\) or \(k\) zeros,
+with signed values \((-b)^h\) and \((-b)^k\).
 
 \begin{theorem}[Signed harmonics]\label{th:signed}
 In every radix \(-b\), the initial-phase law of Theorem~\ref{th:phase}
 holds with \(e=D/2\) for \(\delta=1\) and with \(e=C\) for \(\delta=-1\).
-For example, take \(L_n=n,\phi=0\) and the signed real parts of
-\((-3-4i)^n,(-3-4i)^{2n}\) in base \(-5\).
+For example, take \(L_n=n\), \(\phi=0\), and the signed real parts of
+\((-3-4i)^n\) and \((-3-4i)^{2n}\) in base \(-5\).
 \end{theorem}
 \begin{proof}
 For a suffix of length \(\ell\), let \(d_-\) be \(b-1\) times the sum of its negative place
@@ -241,26 +246,28 @@ between these endpoints. Thus the exact test for the real value \(W\) before flo
 
 The suffix intervals exhaust the integers as \(\ell\to\infty\) and give
 the unique expansion after stripping leading zeros~\cite{knuth}.
-Dividing by \((-b)^L\) gives a cell at \(v=(-b)^{-j}\), \(j=L-h-\ell\),
-contained in \(|x-v|\le2|v|b^{-h}\). For \(\ell\ge2\) it contains
-\(|x-v|<c_b|v|b^{-h}\), where \(c_b=(b-1)/b^2\), since both
+Dividing by \((-b)^L\), the cell for the normalized amplitude
+\(w=W/(-b)^L\) at \(v=(-b)^{-j}\) (\(j=L-h-\ell\)) is contained in
+\(|w-v|\le2|v|b^{-h}\). For \(\ell\ge2\) it contains
+\(|w-v|<c_b|v|b^{-h}\), where \(c_b=(b-1)/b^2\), since both
 \(-d_-\) and \(d_++1\) are at least \(c_b b^\ell\). This inner interval
 works for both parities. At large depths only \(j\ge0\) can occur.
 
-Use signed \(x=\cos(2\pi t)\), \(y=\delta(2x^2-1)\). The limiting grid is
-\(\{0\}\cup\{(-b)^{-j}:j\ge0\}\). For \(\delta=1\) the only common grid points on the curve
-are \((1,1)\) and, in binary, \((-1/2,-1/2)\): at \(x=0\) the value \(-1\) is forbidden, and
-for \(0<|x|\le1/b\) a negative grid value of magnitude at least \(1/2\) can only be the
-binary value \(-1/2\). At the unit peak the two-sided cells contain interior phase arcs of
-length \(\asymp n^{-D/2}\). At the extra binary point there are at most two regular phase
-arcs per side of width \(O(n^{-D})\). For \(\delta=-1\), \(x=1\) would require \(-1\), and
-\(0<|x|\le1/b\) gives \(y\in[1/2,1)\), whereas positive nonunit grid values are at most
-\(b^{-2}\). Only \((0,1)\) survives. It forces \(|x|\ll b^{-k/2}\), and the first-coordinate
-widths sum geometrically exactly as in the accumulating component above. For the lower bound
-use a fixed interior subinterval about \(v=(-b)^{-(\lceil k/2\rceil+J)}\) with \(J\)
-sufficiently large depending on \(b\), so \(2x^2<c_b b^{-k}\) throughout. All selected arcs
-may be chosen independently of the suffix parity by using the common symmetric inner bound.
-The convergent-denominator argument of Theorem~\ref{th:phase} gives the lower bounds.
+Use signed \(x=\cos(2\pi t)\) and \(y=\delta(2x^2-1)\). The limiting grid is
+\(\{0\}\cup\{(-b)^{-j}:j\ge0\}\). For \(\delta=1\), the only common grid points on the curve
+are \((1,1)\) and, in binary, \((-1/2,-1/2)\): at \(x=0\) the value \(y=-1\) is not in the
+grid, and for \(0<|x|\le1/b\) a negative grid value of magnitude at least \(1/2\) can only
+be the binary value \(-1/2\). At the unit peak, the two-sided cells contain interior phase
+arcs of length \(\asymp n^{-D/2}\). At the extra binary point, there are at most two regular
+phase arcs per side of width \(O(n^{-D})\). For \(\delta=-1\), \(x=1\) would require
+\(y=-1\), and \(0<|x|\le1/b\) gives \(y\in[1/2,1)\), whereas positive nonunit grid values
+are at most \(b^{-2}\). Only \((0,1)\) survives. It forces \(|x|\ll b^{-k/2}\), and the
+first-coordinate widths sum geometrically exactly as for the \((0,1)\) component in
+Theorem~\ref{th:phase}. For the lower bound, use a fixed interior subinterval about
+\(v=(-b)^{-(\lceil k/2\rceil+J)}\) with \(J\) sufficiently large depending on \(b\), so
+\(2x^2<c_b b^{-k}\) throughout. All selected arcs may be chosen independently of the suffix
+parity by using the common symmetric inner bound. The convergent-denominator argument of
+Theorem~\ref{th:phase} gives the lower bounds.
 \end{proof}
 
 \begin{theorem}[Frequency and joint dimensions]\label{th:freq}
@@ -283,25 +290,26 @@ The count of \(p\le X\) with \(p\alpha\in E_p\) has variance
 the count is asymptotic to it for almost every \(\alpha\).
 \end{lemma}
 \begin{proof}
-Enlarge \(D_p\) to be at least one. For \(p<q\) the only paired nonconstant
-Fourier modes are \(qj,-pj\). The absolute value of an interval coefficient
-is bounded by its length and by \(1/(\pi |j|)\) at frequency \(j\ne0\).
+Enlarge \(D_p\) to be at least one. For primes \(p<q\), the only paired
+nonconstant Fourier modes are \(qj\) and \(-pj\) (\(j\in\mathbb Z\setminus\{0\}\)).
+For a single interval, the Fourier coefficient at frequency \(m\ne0\) has
+modulus bounded both by its length and by \(1/(\pi |m|)\).
 The absolute covariance is therefore at most a constant times
 \[
  K_pK_q\sum_{j\ge1}\frac1{qj}
         \min\left(\frac{D_q}{q},\frac1{pj}\right)
  \ll K_pK_q\frac{D_q}{q^2}(1+\ln(q/p)).
 \]
-Split at \(q/(pD_q)\), or use only the second entry if this point is
-below one. The paired series converges absolutely and the covariance
-identity follows by \(L^2\) approximation. Translating either event
-preserves the bound. Partial summation with the elementary prime upper
+Split the sum at \(j=q/(pD_q)\), or use only the second entry in the minimum
+if this threshold is below \(1\). The paired series converges absolutely and
+the covariance identity follows by \(L^2\) approximation. Translating either
+event preserves the bound. Partial summation with the elementary prime upper
 bound gives \(\sum_{p<q}(1+\ln(q/p))\ll q/\ln q\). Summing the covariance
-bounds uses \(\sum_{q\ {\rm prime}}(1+\ln\ln q)^4/(q\ln q)<\infty\).
+bounds uses \(\sum_{q\ \text{prime}}(1+\ln\ln q)^4/(q\ln q)<\infty\).
 The diagonal contributes at most the mean. Along the first cutoffs where
-the mean exceeds \(j^2\), Chebyshev's inequality and Borel--Cantelli give
-almost-sure asymptotic equality. The overshoots are at most one, so
-monotone interpolation gives the result at every cutoff.
+the mean exceeds \(j^2\), Chebyshev's inequality and the Borel--Cantelli
+lemma give almost-sure asymptotic equality. Since the overshoots are at
+most \(1\), monotone interpolation gives the result at every cutoff.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:freq}]
@@ -310,22 +318,23 @@ frequency preimages of radius \(\asymp n^{-1-e}\). For \(e\le1\), the
 inner angular arc at a prime \(p\) contains a ball of radius \(a/p\)
 for some fixed \(a>0\). Lemma~\ref{lem:primevar} gives full measure
 for their limsup since \(\sum_p1/p=\infty\). For \(e>1\), raising the
-frequency radii to \(u=2/(1+e)\) gives radii \(\asymp p^{-2}\), or
-angular radii \(\asymp p^{-1}\). Mass transference again gives infinite
-critical measure.
-For the upper bound the angular arc covers above have \(u\)-cost \(O(n^{-eu})\) per index
-for every \(u>0\), apart from exact isolated angular points. In a fixed phase slice all such
-exact points over all indices give only a countable frequency set. Thus the frequency cover
-costs \(O(\sum_n n^{1-u-eu})\), finite when \(u>2/(1+e)\). In parameter space, for an
-angular arc of length \(w\), divide the \(\phi\) coordinate in steps of size \(w/n\). On
-each step the \(n\) preimages shift in \(\alpha\) by at most \(w/n^2\). Cover with
-\(O(n^2/w)\) squares of side \(O(w/n)\). The \((1+u)\)-cost sums to the same series. Exact
-points produce countably many line segments of dimension at most one. For the joint lower
-bound integrate the Hausdorff covers of the frequency slices over a phase interval: each
-disk of diameter \(\rho\) contributes at most \(\rho^u\) to each slice over a phase interval
-of length at most \(\rho\). Fatou's lemma and the full slice bounds give dimension at least
-\(1+u\) for every \(u<\min(1,2/(1+e))\) locally. Fubini gives full joint Lebesgue measure
-when \(e\le1\).
+frequency radii to the power \(u=2/(1+e)\) gives radii \(\asymp p^{-2}\),
+corresponding to angular radii \(\asymp p^{-1}\). The mass transference
+principle~\cite[Theorem~2]{bv} again gives infinite critical measure.
+For the upper bound, the angular arc covers from Theorems~\ref{th:phase} and~\ref{th:signed}
+have \(u\)-cost \(O(n^{-eu})\) per index for every \(u>0\), apart from exact isolated angular
+points. In a fixed phase slice, all such exact points over all indices give only a countable
+frequency set. Thus the frequency cover costs \(O(\sum_n n^{1-u-eu})\), finite when
+\(u>2/(1+e)\). In parameter space, for an angular arc of length \(w\), divide the
+\(\phi\)-coordinate into steps of size \(w/n\). On each step, the \(n\) preimages shift in
+\(\alpha\) by at most \(w/n^2\), so we may cover them with \(O(n^2/w)\) squares of side
+\(O(w/n)\). The \((1+u)\)-cost sums to the same series. Exact points produce countably many
+line segments of dimension at most one. For the joint lower bound, integrate the Hausdorff
+covers of the frequency slices over a phase interval: each disk of diameter \(\rho\)
+contributes at most \(\rho^u\) to each slice over a phase interval of length at most
+\(\rho\). Fatou's lemma and the full slice bounds give dimension at least \(1+u\) for every
+\(u<\min(1,2/(1+e))\) locally. Fubini's theorem gives full joint Lebesgue measure when
+\(e\le1\).
 \end{proof}
 
 \section{Common multipliers}\label{sec:multi}
@@ -344,8 +353,8 @@ A multiplier permits arbitrarily deep simultaneous words of at least
 one of the four types exactly when \(g\in\mathcal G_b\). This set is
 closed in \((0,\infty)\), countable, and consists of rational or real
 quadratic numbers. Up to powers of \(b\), its only accumulation points
-are \(1\) and \(\sqrt2\). Outside the set, a single finite depth excludes
-all four pairs at all angles whenever both depths exceed it.
+are \(1\) and \(\sqrt2\). Outside \(\mathcal G_b\), a single finite depth
+excludes all four pairs at all angles whenever both depths exceed it.
 
 For \(g\in\mathcal G_b\), take the least exponent among the applicable
 rows below for the prescribed pair. Theorems~\ref{th:phase}
@@ -368,24 +377,25 @@ Contact on the amplitude curve & Word pairs & \(e\)\\
 \end{tabular}
 \end{center}
 \begin{proof}
-Indeed the possible limits of \(x,|2x^2-1|\) belong to the compact grid
+The possible limits of \(x\) and \(|2x^2-1|\) belong to the compact grid
 \(\{0\}\cup\{b^j/g:j\in\mathbb Z,\ b^j/g\le1\}\). To see this, extract the amplitude
-subsequence first. Each positive coordinate forces a fixed discrete value in the limit. At
-positive \(x,y\) divide the two contact equalities to get \(|2x^2-1|=b^d x\). Solving yields
-exactly the two displayed roots, with \(x_+\le1\) exactly for \(d\le0\). At a zero of either
-coordinate the other one yields \(g\in b^{\mathbb Z}\) or \(g\in\sqrt2 b^{\mathbb Z}\). This
-compactness argument also proves the uniform finite-depth exclusion by contradiction for any
-\(g\) outside the set. At fixed \(g\) there are finitely many contacts. Accumulation of positive
-contacts at \(x=0\) would eventually fix \(y=1\) by discreteness. At
-\(x=1/\sqrt2\) it would eventually fix \(x\) itself.
+subsequence first; each positive coordinate forces a fixed discrete value in the limit. At
+positive \(x,y\), divide the two contact equalities to get \(|2x^2-1|=b^d x\) for some
+\(d\in\mathbb Z\). Solving yields exactly the two displayed roots, with \(x_+\le1\) exactly
+for \(d\le0\). At a zero of either coordinate, the other yields \(g\in b^{\mathbb Z}\) or
+\(g\in\sqrt2\,b^{\mathbb Z}\). This compactness argument also proves the uniform finite-depth
+exclusion by contradiction for any \(g\notin\mathcal G_b\). At fixed \(g\), there are
+finitely many contacts: accumulation of positive contacts toward \(x=0\) would eventually
+force \(y=1\) by discreteness of the grid near \(1\), while accumulation toward
+\(x=1/\sqrt2\) would eventually force \(x=1/\sqrt2\) by discreteness near \(1/\sqrt2\).
 
-At a regular contact both radix levels are locally fixed. The derivative
-\(dy/dx\) is negative at \(x_-\) and positive at \(x_+<1\). The listed
-orientations give a one-sided arc of length \(\asymp n^{-D}\), and the
-others allow at most the contact itself. At \(g=b^j\) a shift of radix
-levels gives the components at \(x=0,1\) from Theorem~\ref{th:phase}.
+At a regular contact (with \(x,y>0\) and \(x<1\)), both radix levels are locally fixed. The
+derivative \(dy/dx\) is negative at \(x_-\) and positive at \(x_+<1\). The listed
+orientations give a one-sided arc of length \(\asymp n^{-D}\), and the others allow at most
+the contact itself. At \(g=b^j\), a shift of radix levels gives the components at \(x=0,1\)
+from Theorem~\ref{th:phase}.
 
-At \(x_0=1/\sqrt2\) the first window extends \(\asymp b^{-h}\) on its
+At \(x_0=1/\sqrt2\), the first window extends \(\asymp b^{-h}\) on its
 prescribed side. Since \(y\asymp |x-x_0|\) with nonzero one-sided
 derivatives, the second scale satisfies \(v\ll b^{-h}\). Each of its
 intervals has width \(O(v b^{-k})\), giving total \(u\)-cost
@@ -393,13 +403,13 @@ intervals has width \(O(v b^{-k})\), giving total \(u\)-cost
 \(v=b^{j-h-J}/g\) with sufficiently large fixed \(J\) places an interior
 part of the second window strictly inside the first on either prescribed
 side. It gives an arc of length \(\asymp b^{-h-k}\) whose midpoint
-depends only on the depths and whose suffix length is legal. At
-\(g=\sqrt2\) any positive first level \(x=b^j/\sqrt2\) has rational
-\(y=|b^{2j}-1|\), so \(y\) cannot equal a positive second level
+depends only on the depths and whose suffix length is legal. Up to a power
+of \(b\), take \(g=\sqrt2\); then any positive first level \(x=b^j/\sqrt2\)
+has rational \(y=|b^{2j}-1|\), so \(y\) cannot equal a positive second level
 \(b^\ell/\sqrt2\). Thus \(e=r+s\) for all four pairs.
 
 Modulo multiplication by \(b\), the only accumulation classes of \(\mathcal G_b\) are \(1\)
-and \(\sqrt2\). As \(d\to-\infty\) both roots approach \(1/\sqrt2\). As \(d\to+\infty\),
+and \(\sqrt2\). As \(d\to-\infty\), both roots approach \(1/\sqrt2\). As \(d\to+\infty\),
 \(b^d x_-(b^d)\to1\). The normalized sequences approach their limits strictly from one side
 without being eventually constant. Thus on compact multiplier intervals the set is closed,
 countable, and has Hausdorff dimension zero even though every one of its multipliers
@@ -407,23 +417,23 @@ supports a positive-dimensional phase slice for some orientation.
 \end{proof}
 
 \subsection{Deciding algebraic multipliers}
-For algebraic \(g>0\) let \(v_*\) be the largest grid value strictly
-below one, found by integer-power comparisons. If
+For algebraic \(g>0\), let \(v_*\) be the largest grid value strictly
+below \(1\), found by integer-power comparisons. If
 \(0<x<\min(1/4,\sqrt{(1-v_*)/4})\), then \(v_*<1-2x^2<1\).
 Enumerate the finitely many first levels at or above this cutoff and
 test \(y\) for zero or grid membership by algebraic comparisons. Test
-\(x=0\) separately. For an excluding depth when \(g\notin\mathcal G_b\),
+\(x=0\) separately. To find an excluding depth when \(g\notin\mathcal G_b\),
 thicken every radix power in \([b^{-H},2g]\) by relative radius \(b^{-H}\)
 and include the interval \([0,2b^{-H}]\) for smaller scales. Divide
 the union by \(g\) and clip to \([0,1]\). Its square covers every possible
 amplitude pair at depths at least \(H\), for \(H\ge1\).
-Test intersection with the curve by splitting at \(1/\sqrt2\) and
+Test intersection with the curve \(y=|2x^2-1|\) by splitting at \(x=1/\sqrt2\) and
 comparing endpoint values. These closed outer covers tend in distance
 to the limiting grid square, so compact separation guarantees termination.
 
 \section{Whole prime words}\label{sec:primes}
 
-For a growing modulus \(R>1\) count the primes whose entire word begins the output. Put
+For a growing modulus \(R>1\), count the primes whose entire base-\(b\) word begins the output. Put
 \[
  U_n(\alpha)=\lfloor gR^n|\cos(2\pi(n\alpha+\phi))|\rfloor,
  \qquad \beta=\log_b R .
@@ -433,7 +443,7 @@ recurrence with characteristic roots \(Re^{\pm2\pi i\alpha}\).
 Write \(\|x\|\) for the distance to the nearest integer.
 
 \begin{theorem}\label{th:prime}
-Fix \(g>0,\phi\). Suppose \(\beta\) is rational, or that
+Fix \(g>0\) and \(\phi\). Suppose \(\beta\) is rational, or that
 \(\|q\beta\|\ge c q^{-\tau}\) for all integers \(q\ge1\), with \(c,\tau>0\).
 For almost every \(\alpha\),
 \begin{equation}\label{eq:prime}
@@ -448,25 +458,25 @@ of shifts \(\phi_p\) at the primes in place of the fixed phase.
 
 \subsection{Angular probabilities}
 Write \(\rho(x)=2/(\pi\sqrt{1-x^2})\) for the density of \(|\cos(2\pi t)|\) at uniform
-\(t\bmod1\). For prime \(p\), put \(F(p)=p\beta-\log_b(p/g)\), \(v_i=b^{-\{F(p)\}-i}\). The
+\(t\bmod1\). For a prime \(p\), put \(F(p)=p\beta-\log_b(p/g)\) and \(v_i=b^{-\{F(p)\}-i}\). The
 admissible amplitude intervals are
 \[
  [v_i,v_i(1+1/p))\cap[0,1],\qquad 0\le i\le\lfloor F(p)\rfloor .
 \]
-Indeed \(k=\lfloor F(p)\rfloor-i\) is the appended length. They are disjoint up to
-irrelevant endpoints. Missing a lower component beyond the allowed lengths has exponentially
-small total probability. Exact coincidences with any arc endpoint over all primes form a
-null set of frequencies.
+Indeed, \(k=\lfloor F(p)\rfloor-i\) is the appended length. These intervals are disjoint up to
+irrelevant endpoints. Omitting the lower components beyond the allowed suffix lengths changes
+the total probability by an exponentially small amount. Exact coincidences with any arc
+endpoint over all primes form a null set of frequencies.
 
 On a dyadic block \(N\le p<2N\), let \(T_N=\max(2,\ln\ln N)\) for large \(N\). Remove levels
 with \(v_i<T_N^{-2}\) and levels with \(1-v_i<T_N^{-4}\), removing whole intervals. For
-sufficiently large primes only the top level can violate the latter restriction. There
+sufficiently large primes, only the top level \(i=0\) can violate the latter restriction. There
 remain \(K_p\ll1+\ln T_N\) intervals in amplitude, each giving at most four phase arcs of
 length \(O(T_N^2/p)\). The low-end removal costs \(O(T_N^{-2}/p)\) in probability by
 geometric summation, which is summable over primes by the prime number theorem and partial
 summation. We prove the same summability for the peak removal below.
 
-The remaining arcs, translated by \(-\phi_p\), satisfy
+The remaining arcs, translated by \(-\phi_p\), satisfy the hypotheses of
 Lemma~\ref{lem:primevar}. Thus it suffices to compute the mean and show
 that the removals have summable probability. The lower components
 discarded by the literal suffix bound remain exponentially small if
@@ -474,37 +484,39 @@ discarded by the literal suffix bound remain exponentially small if
 resulting envelope is still at least exponential in \(n\). Such a factor
 changes only the last admissible \(i\).
 \subsection{Moduli commensurate with the radix}
-First let \(R=b^a\) with integer \(a>0\). In a shell \(P/b<p\le P,\ P=g b^j\), the top level
-is \(p/P\). At distance \(d=P-p\ge0\) from the peak its angular probability is
+First let \(R=b^a\) with an integer \(a>0\). In a shell \(P/b<p\le P\) with \(P=g b^j\), the top level
+is \(p/P\). At distance \(d=P-p\ge0\) from the peak, its angular probability is
 \(O(P^{-1/2}(1+d)^{-1/2})\), by integrating the inverse square root at the endpoint. This
-covers clipping across 1. For \(d\le\sqrt P\), summing over all integers gives
-\(O(P^{-1/4})\). For a dyadic range \(D\le d<2D,\ \sqrt P\le D\le C\delta P\), the
+covers clipping across \(1\). For \(d\le\sqrt P\), summing over all integers gives
+\(O(P^{-1/4})\). For a dyadic range \(D\le d<2D\) with \(\sqrt P\le D\le C\delta P\), the
 Brun--Titchmarsh bound~\cite{mv} gives \(O(D/\ln P)\) primes there (the unrestricted
 arithmetic progression). Hence the entire \(\delta\)-peak costs
-\(O(P^{-1/4}+\sqrt{\delta}/\ln P)\) in that shell. With \(\delta\asymp(\ln j)^{-4}\) this is
+\(O(P^{-1/4}+\sqrt{\delta}/\ln P)\) in that shell. With \(\delta\asymp(\ln j)^{-4}\), this is
 summable over \(j\). The finitely many cuts at dyadic block boundaries only change absolute
 constants.
 
 To compute the mean without differentiating through a singularity, first multiply the
-density by a smooth cutoff \(0\le\chi\le1\) supported in \((0,1)\), identically one on
-\([2\epsilon,1-2\epsilon]\). For this fixed cutoff the weighted probability is
+density by a smooth cutoff \(0\le\chi\le1\) supported in \((0,1)\) and identically \(1\) on
+\([2\epsilon,1-2\epsilon]\). For this fixed cutoff, the weighted probability at \(p\) is
 \[
     p^{-1}\sum_{i\ge0} (u b^{-i})(\chi\rho)(u b^{-i})+O_\chi(p^{-2}),
     \qquad u=p/P.
 \]
-Taylor's formula with extension by zero gives the error. Only boundedly many levels
-intersect the support. By the prime number theorem and partial summation, its shell sum is
-\((\int_0^1\chi\rho+o(1))/\ln P\). Indeed integration of the displayed sum against \(du/u\)
-from \(1/b\) to \(1\) tiles \((0,1]\) by the changes of variable \(x=u b^{-i}\). The low and
-high parts left out cost \(O(\epsilon/\ln P+\sqrt{\epsilon}/\ln P+P^{-1/4})\) for large
-\(P\) by the preceding estimates, also allowing widths \(O(1/p)\) at the cutoff edges.
-Summing through \(X\) uses \(\sum_{2\le g b^j\le X}1/\ln(g b^j)\sim\ln\ln X/\ln b\). A partial
-last shell contributes \(O(1)\). Let \(\epsilon\downarrow0\). With summable trimmings, the
-second moment proves Theorem~\ref{th:prime} in this case. If \(\beta=a/q\), restrict to
-\(p\equiv t\bmod q\), \((t,q)=1\). The effective scale is \(g b^{\{at/q\}}\) times an
-integer radix power. Use the fixed-modulus prime number theorem in progressions for the
-shell integral, introducing \(1/\varphi(q)\). The covariance proof works on each subset.
-Only finitely many primes divide \(q\).
+Taylor's formula (extending \(\chi\rho\) by zero outside \((0,1)\)) gives the error, and only
+boundedly many levels intersect the support of \(\chi\). By the prime number theorem and
+partial summation, its shell sum is \((\int_0^1\chi\rho+o(1))/\ln P\). Indeed, integrating
+the displayed sum against \(du/u\) from \(1/b\) to \(1\) tiles \((0,1]\) via the changes of
+variable \(x=u b^{-i}\). The low and high parts left out cost
+\(O(\epsilon/\ln P+\sqrt{\epsilon}/\ln P+P^{-1/4})\) for large \(P\) by the preceding
+estimates, also allowing widths \(O(1/p)\) at the cutoff edges. Summing through \(X\) uses
+\(\sum_{2\le g b^j\le X}1/\ln(g b^j)\sim\ln\ln X/\ln b\). A partial last shell contributes
+\(O(1)\). Letting \(\epsilon\downarrow0\) and combining this with the summable trimmings,
+Lemma~\ref{lem:primevar} proves Theorem~\ref{th:prime} in this case. If \(\beta=a/q\) in
+lowest terms, restrict to primes \(p\equiv t\bmod q\) with \((t,q)=1\). The effective scale
+is \(g b^{\{at/q\}}\) times an integer power of \(b\). Applying the fixed-modulus prime
+number theorem in arithmetic progressions to the shell integral introduces the factor
+\(1/\varphi(q)\), and the covariance proof of Lemma~\ref{lem:primevar} applies on each
+residue class, while only finitely many primes divide \(q\).
 
 \subsection{Lattice points near a logarithmic curve}
 \begin{lemma}\label{lem:lattice}
@@ -518,49 +530,51 @@ and \(N^{-1}\le v\le1/4\),
 \end{equation}
 \end{lemma}
 \begin{proof}
-For a reduced slope \(a/q\) write \(\Delta=\beta-a/q\), \(G(x)=F(x)-(a/q)x\). Points
+For a reduced slope \(a/q\), write \(\Delta=\beta-a/q\) and \(G(x)=F(x)-(a/q)x\). Points
 \((n,m)\) in the strip have \(qm-an=j\in\mathbb Z\), so each intercept \(j/q\) prescribes
-one residue for \(n\bmod q\). If \(|\Delta|>2/(N\ln b)\), then \(|G'|\asymp|\Delta|\). The
+one residue class for \(n\bmod q\). If \(|\Delta|>2/(N\ln b)\), then \(|G'|\asymp|\Delta|\). The
 number of intercepts is \(O(1+qN|\Delta|+qv)\), each allowing \(O(1+v/(q|\Delta|))\) points.
 Since \(v\le1/4\) and \(N|\Delta|\gg_b1\), this is \(O_b(qN|\Delta|+Nv+q)\) in total (in
-particular \(v/|\Delta|\ll_b Nv\)). Otherwise \(G\) has bounded oscillation. On each
-monotone branch, \(G''\asymp N^{-2}\) implies \(|G'|^2\gg N^{-2}(G-\min G)\) by integrating
-\(2G'G''\) from the minimum, also when it is a boundary point. Each interval \(|G-j/q|\le
-v\) thus has total length \(O(N\sqrt v)\), or \(O(Nv/\sqrt{j/q-\min G})\) if \(j/q-\min
-G>2v\). There are \(O(1+qv)\) nearest levels within \(2v\) of the minimum. For the farther
-levels, discard at most one first level with the \(O(N\sqrt v)\) bound and sum the inverse
-square roots using \(\sum_{i\le O(q)}\sqrt{q/i}=O(q)\). Dividing lengths by \(q\) and adding
-\(O(1)\) per level bounds the total by
+particular \(v/|\Delta|\ll_b Nv\)). Otherwise \(|\Delta|\le2/(N\ln b)\), so \(G\) has
+bounded oscillation on \([N,2N]\). On each monotone branch, \(G''\asymp N^{-2}\) implies
+\(|G'|^2\gg N^{-2}(G-\min G)\) by integrating \(2G'G''\) from the minimum, also when the
+minimum is attained at a boundary point. Each interval \(|G-j/q|\le v\) thus has total
+length \(O(N\sqrt v)\), or \(O(Nv/\sqrt{j/q-\min G})\) if \(j/q-\min G>2v\). There are
+\(O(1+qv)\) nearest levels within \(2v\) of the minimum. For the farther levels, bound at
+most one closest level by \(O(N\sqrt v)\) and sum the inverse square roots over the remaining
+levels using \(\sum_{i\le O(q)}\sqrt{q/i}=O(q)\). Dividing the interval lengths by \(q\) and
+adding \(O(1)\) per level bounds the total by
 \begin{equation}\label{eq:intercepts}
                          O(q+Nv+N\sqrt v/q).
 \end{equation}
 All bounds here are on integer counts, without a primality assumption.
 
-For \(v\ge N^{-3/4}\), use Dirichlet approximation in reduced form with \(q\le\sqrt N,\
-|q\beta-a|\ll N^{-1/2}\). The type bound gives \(q\gg N^{1/(2\tau)}\). The two drift
-estimates give \(O(\sqrt N+Nv+N\sqrt v/q)\). Since \(N\sqrt v\ge N^{5/8}\), this proves
-\eqref{eq:strip}.
+For \(v\ge N^{-3/4}\), use Dirichlet's approximation theorem to choose a reduced fraction
+\(a/q\) with \(q\le\sqrt N\) and \(|q\beta-a|\ll N^{-1/2}\). The Diophantine type bound gives
+\(q\gg N^{1/(2\tau)}\). The two drift cases above yield \(O(\sqrt N+Nv+N\sqrt v/q)\) (since
+\(qN|\Delta|\ll\sqrt N\)). Since \(N\sqrt v\ge N^{5/8}\), this proves \eqref{eq:strip}.
 
 For \(N^{-1}\le v<N^{-3/4}\), partition the block into \(O(N^{1/3})\) intervals of length at
 most \(c_0N^{2/3}\). The determinant with columns \(1,n,m\) of any three strip points in one
 interval is an integer of size \(O(L^3/N^2+Lv)<1\), with \(L=c_0N^{2/3}\) and \(c_0\)
 sufficiently small. Subtract the tangent to \(F\) at the left endpoint to see this bound.
-All points in the interval lie on one line if there are at least two. Their horizontal
-coordinates differ since \(2v<1\). Let \(Q=N^{5/12}\). For a line with reduced slope
-denominator \(q\ge Q\), the spacing is at least \(q\). For any slope, convexity \(G''\asymp
-N^{-2}\) bounds the length of the two pieces of any strip preimage by \(O(N\sqrt v)\), using
-the derivative argument even without bounded oscillation. Large-denominator lines and
-singleton blocks thus cost
+Hence any two or more strip points in the interval lie on one line, with distinct horizontal
+coordinates since \(2v<1\). Let \(Q=N^{5/12}\). For a line with reduced slope denominator
+\(q\ge Q\), the horizontal spacing is at least \(q\). For any slope, convexity
+\(G''\asymp N^{-2}\) bounds the total length of the at most two pieces of any strip preimage
+by \(O(N\sqrt v)\), using the derivative argument even without bounded oscillation.
+Large-denominator lines and singleton blocks thus cost
 \[
                    O(N^{1/3}(1+N\sqrt v/Q)).
 \]
-For the other blocks a slope from two points satisfies \(|q\beta-a|\le q/(N\ln b)+2v\) since
-\(q\) divides their horizontal difference. Two such reduced slopes with denominators below
-\(Q\) have integer cross-product difference bounded by \(O(Q^2/N+Qv)<1\). They coincide
-globally. This unique small denominator, if present, is \(\gg N^{7/(12\tau)}\). Count all
-intercepts for it using \eqref{eq:intercepts} or, in the large-drift case, \(qN|\Delta|\ll
-Q+Nv\). Their total is \(O(Q+Nv+N\sqrt v/q)\). Combining estimates and \(N\sqrt v\ge\sqrt
-N\) proves \eqref{eq:strip}.
+For the remaining blocks, the reduced slope \(a/q\) determined by two points satisfies
+\(|q\beta-a|\le q/(N\ln b)+2v\), since \(q\) divides their horizontal difference. Any two
+such reduced slopes with denominators below \(Q\) have integer cross-product difference
+bounded by \(O(Q^2/N+Qv)<1\), so they coincide globally. This unique small denominator \(q\),
+if present, satisfies \(q\gg N^{7/(12\tau)}\). Counting all intercepts for this slope via
+\eqref{eq:intercepts} (or, in the large-drift case, using \(qN|\Delta|\ll Q+Nv\)) yields a
+total of \(O(Q+Nv+N\sqrt v/q)\). Combining these estimates with \(N\sqrt v\ge\sqrt N\) proves
+\eqref{eq:strip}.
 \end{proof}
 
 \subsection{Incommensurate moduli}
@@ -570,79 +584,80 @@ Assume now the finite-type bound of Lemma~\ref{lem:lattice}. For some \(\kappa>0
  \#\{p\in I:\{F(p)\}\in J\}
  = |J|\,\#\{p\in I\}+O(N^{1-\kappa}).
 \end{equation}
-Indeed write \(e(t)=\exp(2\pi i t)\). For \(1\le h\le N^\varepsilon\), Dirichlet
-approximation of \(h\beta\) gives a reduced \(a/q\) with \(q\le\sqrt N\), \(|qh\beta-a|\ll
-N^{-1/2}\), \(|h\beta-a/q|\le q^{-2}\) (use the integral cutoff \(\lfloor\sqrt N\rfloor\)).
-Thus \(q\gg N^{1/(2\tau)}/h\). The Vinogradov--Vaughan prime sum
+Indeed, write \(e(t)=\exp(2\pi i t)\). For \(1\le h\le N^\varepsilon\), Dirichlet
+approximation of \(h\beta\) (with integral cutoff \(\lfloor\sqrt N\rfloor\)) gives a reduced
+fraction \(a/q\) with \(q\le\sqrt N\), \(|qh\beta-a|\ll N^{-1/2}\), and
+\(|h\beta-a/q|\le q^{-2}\). Thus \(q\gg N^{1/(2\tau)}/h\). The Vinogradov--Vaughan prime sum
 bound~\cite[Theorem~17.1]{mv2} on prefixes through \(x\asymp N\) is
 \[
   \left|\sum_{p\le x}(\ln p)e(h\beta p)\right|
    \ll (Nq^{-1/2}+N^{4/5}+\sqrt{Nq})(\ln N)^4.
 \]
-There is a fixed power saving for sufficiently small \(\varepsilon\). Partial summation to
-remove \(\ln p\) and insert \(e(-h\log_b p)\) costs \(O_b(1+h)\) on the block. For example
-take \(\varepsilon<\min(1/100,1/(32\tau))\). The prime sums still save a fixed power
-uniformly. The Erd\H os--Tur\'an inequality~\cite{et} at this cutoff gives \eqref{eq:disc},
-uniformly in \(\lambda\).
+For sufficiently small \(\varepsilon\), this yields a fixed power saving over \(N\). Partial
+summation to remove \(\ln p\) and insert \(e(-h\log_b p)\) multiplies the bound by
+\(O_b(1+h)\) on the block. Taking, for instance, \(\varepsilon<\min(1/100,1/(32\tau))\), the
+resulting prime sums still save a fixed power uniformly in \(1\le h\le N^\varepsilon\). The
+Erd\H os--Tur\'an inequality~\cite{et} at this cutoff \(\lfloor N^\varepsilon\rfloor\) gives
+\eqref{eq:disc}, uniformly in \(\lambda\).
 
 A near-peak angular interval with \(1-v_0\asymp v\ge1/N\) costs \(O(1/(N\sqrt v))\) in
-probability. It requires \(\|F(p)\|\ll_b v\) once \(v\) is small. Below \(1/N\) use the
-width \(O(N^{-1/2})\). Fix \(0<d<\min(1,2\kappa)\). On dyadic distance bands from \(1/N\) to
-\(N^{-d}\), \eqref{eq:strip} bounds the total probability per band by \(O(\sqrt
-v+N^{-\eta})\). The lowest range costs \(O(N^{-1/2}+N^{-\eta})\) even at exact equality.
-Constants in the argument of \eqref{eq:strip} can be absorbed by enlarging the strip. On
-bands from \(N^{-d}\) to \(\delta\), \eqref{eq:disc} gives \(O(\sqrt v/\ln
-N+N^{-\kappa}/\sqrt v)\). Summing both geometric progressions, for some \(\eta'>0\) the
-total peak cost is
+probability. It requires \(\|F(p)\|\ll_b v\) once \(v\) is small. Below \(1/N\), use the
+angular probability bound \(O(N^{-1/2})\). Fix \(0<d<\min(1,2\kappa)\). On dyadic distance
+bands from \(1/N\) to \(N^{-d}\), \eqref{eq:strip} bounds the total probability per band by
+\(O(\sqrt v+N^{-\eta})\). The lowest range \(1-v_0<1/N\) costs \(O(N^{-1/2}+N^{-\eta})\)
+even at exact equality. Constants in the argument of \eqref{eq:strip} can be absorbed by
+enlarging the strip. On bands from \(N^{-d}\) to \(\delta\), \eqref{eq:disc} gives
+\(O(\sqrt v/\ln N+N^{-\kappa}/\sqrt v)\) per band. Summing both geometric progressions, for
+some \(\eta'>0\) the total peak cost is
 \[
                        O\left(N^{-\eta'}+\sqrt{\delta}/\ln N\right)
 \]
 for \(N^{-d}\le\delta\le\delta_0(b)\), including a partial band. Taking \(\delta=T_N^{-4}\)
 proves summability over dyadic \(N=2^m\).
 
-With fixed smooth cutoff \(\chi\) as before, the weighted probability equals
+With a fixed smooth cutoff \(\chi\) as before, the weighted probability equals
 \(p^{-1}H(\{F(p)\})+O_\chi(p^{-2})\), where
 \[
  H(t)=\sum_{i\ge0}b^{-t-i}(\chi\rho)(b^{-t-i}),\quad
  \int_0^1 H(t)\,dt=\frac{1}{\ln b}\int_0^1\chi(x)\rho(x)\,dx .
 \]
-This is a smooth periodic profile since the cutoff vanishes near 1 and 0. Integration by
-parts against \eqref{eq:disc} and partial summation for \(1/p\) give the mean on each block
-as its circle integral times \(\sum 1/p\), with error \(O_\chi(N^{-\kappa})\), uniformly for
-partial blocks. Since \(\sum_{p\le X}1/p\sim\ln\ln X\), the fixed low and peak remnants are
-at most \(O_b(\sqrt\epsilon\ln\ln X+1)\) by the preceding estimates. Letting
-\(\epsilon\downarrow0\) gives the same constant as in the aligned case and proves
-Theorem~\ref{th:prime}. For algebraic \(R>1\) multiplicatively independent of \(b\), the
-two-logarithm bound~\cite{bw} applied to \(q\ln R-a\ln b\ne0\), \(a\) the nearest integer to
-\(q\beta\), gives \(\|q\beta\|\gg q^{-\tau}\) for some finite \(\tau\).
+Here \(H\) is a smooth \(1\)-periodic profile since \(\chi\) vanishes near \(0\) and \(1\).
+Integration by parts against \eqref{eq:disc} and partial summation for \(1/p\) give the mean
+on each block as its circle integral times \(\sum_{p\in I}1/p\), with error
+\(O_\chi(N^{-\kappa})\), uniformly for partial blocks. Since \(\sum_{p\le X}1/p\sim\ln\ln X\),
+the fixed low and peak remnants are at most \(O_b(\sqrt\epsilon\ln\ln X+1)\) by the preceding
+estimates. Letting \(\epsilon\downarrow0\) gives the same constant as in the aligned case and
+proves Theorem~\ref{th:prime}. For algebraic \(R>1\) multiplicatively independent of \(b\),
+the two-logarithm bound~\cite{bw} applied to \(q\ln R-a\ln b\ne0\), with \(a\) the nearest
+integer to \(q\beta\), gives \(\|q\beta\|\gg q^{-\tau}\) for some finite \(\tau\).
 
 \section{A deterministic count at a fixed angle}\label{sec:fixed}
 
 \begin{theorem}\label{th:plateau}
 Let \(\log_b R\) be positive rational. For every irrational \(\alpha\),
-every \(g>0,\phi\), and \(0<r<2/3\), there are arbitrarily large \(N\)
+every \(g>0\) and \(\phi\), and \(0<r<2/3\), there are arbitrarily large \(N\)
 with \(\gg N^{1-3r/2}\) indices \(n\asymp N\) at which the entire word
 of \(\lfloor n^r\rfloor\) prefixes \(U_n(\alpha)\).
 \end{theorem}
 \begin{proof}
-Write \(\beta=A/Q\) in lowest terms and use indices \(n=Qm\). For an integer \(j\) let \(P=g
-b^j\), \(T=\lfloor P\rfloor-1\), \(N=P^{1/r}\). On the plateau \(T\le n^r<T+1\), the target
+Write \(\beta=A/Q\) in lowest terms and use indices \(n=Qm\). For an integer \(j\), let \(P=g
+b^j\), \(T=\lfloor P\rfloor-1\), and \(N=P^{1/r}\). On the plateau \(T\le n^r<T+1\), the target
 is \(T\), and \(m\) runs through an interval of length \(\asymp N^{1-r}/Q\), by the mean
-value theorem. To copy \(T\) at suffix \(Am-j\ge0\) one needs \(T\le
+value theorem. To obtain \(T\) as a prefix with suffix length \(Am-j\ge0\), one needs \(T\le
 P|\cos(2\pi(Qm\alpha+\phi))|<T+1\). With \(\lambda=P-\lfloor P\rfloor\in[0,1)\), an interior
-part of the admissible deficit \(1-|\cos|\) is \([(\lambda+1/4)/P,(\lambda+3/4)/P]\). The
-corresponding phase contains an arc of length \(\gg P^{-1/2}\), uniformly in \(\lambda\), by
-quadratic contact at the maximum.
+part of the admissible deficit \(1-|\cos(2\pi(Qm\alpha+\phi))|\) is
+\([(\lambda+1/4)/P,(\lambda+3/4)/P]\). The corresponding phase set contains an arc of length
+\(\gg P^{-1/2}\), uniformly in \(\lambda\), by quadratic contact at the maximum.
 
-For every sufficiently large convergent denominator \(q\) of \(Q\alpha\), choose \(j\) so
-the plateau contains \(q\) consecutive \(m\)'s with \(N^{1-r}\asymp q\). This is possible
+For every sufficiently large convergent denominator \(q\) of \(Q\alpha\), choose \(j\) so that
+the plateau contains \(q\) consecutive integers \(m\) with \(N^{1-r}\asymp q\). This is possible
 since \(N=b^{j/r}g^{1/r}\) grows geometrically and the plateau length divided by \(N^{1-r}\)
-tends to \(1/(rQ)\). The \(q\) phases are within \(1/q\) of the translated \(q\)-grid. Hence
-the interior arc receives \(\gg q N^{-r/2}\asymp N^{1-3r/2}\) indices whenever \(r<2/3\),
-for every initial phase.
+tends to \(1/(rQ)\). The \(q\) phases \(Qm\alpha+\phi\bmod1\) lie within \(1/q\) of a
+translated \(q\)-grid. Hence the interior arc receives \(\gg q N^{-r/2}\asymp N^{1-3r/2}\)
+indices whenever \(r<2/3\), for every initial phase.
 \end{proof}
 
-Take \(g=1,\phi=0\). Theorem~\ref{th:plateau} gives, for example,
+Take \(g=1\) and \(\phi=0\). Theorem~\ref{th:plateau} gives, for example,
 infinitely many complete square-root words for \(z=3+4i\) in base five,
 \(z=5+12i\) in base thirteen and \(z=2+i\) in base five, with output
 \(|\Re(z^n)|\). For the first two roots \(2\Re(z/|z|)\) is a nonintegral
@@ -651,12 +666,13 @@ rational, and for the third root one applies the same test to
 frequency. Its validity at a specified Gaussian angle remains open here.
 The deterministic argument also leaves the endpoint \(r=2/3\) open.
 
-For comparison the following are the complete prime lists and the counts
-of full \(\lfloor\sqrt n\rfloor\) words at \(1\le n\le512\), obtained with
-integer arithmetic. Starting at \((A_0,B_0)=(1,0)\), for \(z=u+iv\)
-iterate \((A_{n+1},B_{n+1})=(uA_n-vB_n,vA_n+uB_n)\) and apply
-\eqref{eq:prefix} to \(|A_n|\). Dividing by \(b\) with integer quotient
-until the remaining word has the target length gives the same test.
+For comparison, the following table gives the complete lists of prime indices
+and the counts of full \(\lfloor\sqrt n\rfloor\) words for \(1\le n\le512\),
+obtained with integer arithmetic. Starting at \((A_0,B_0)=(1,0)\), for
+\(z=u+iv\) iterate \((A_{n+1},B_{n+1})=(uA_n-vB_n,vA_n+uB_n)\) and apply
+\eqref{eq:prefix} to \(|A_n|\). Dividing \(|A_n|\) repeatedly by \(b\) (taking
+integer quotients) until the remaining word has the target length gives the
+same test.
 \begin{center}
 \begin{tabular}{@{}rccr@{}}
 \toprule
@@ -679,12 +695,12 @@ for which the sum \(s_b(n)\) of all base-\(b\) digits of \(n\) prefixes
  \lfloor g b^{J_n}|\cos(2\pi(n\alpha+\phi))|\rfloor,\qquad
  J_n\in\mathbb Z,\quad J_n\ge cn\ \text{eventually},\quad c>0 .
 \]
-For \(S_L\) the sum of \(L\) independent uniform digits, let
-\(M=(b-1)L/2\) and \(W=\sqrt{(b^2-1)L/12}\) be its mean and standard
-deviation. Write \(\varphi(v)=e^{-v^2/2}/\sqrt{2\pi}\).
+Let \(S_L\) be the sum of \(L\) independent uniform base-\(b\) digits, with mean
+\(M=(b-1)L/2\) and standard deviation \(W=\sqrt{(b^2-1)L/12}\).
+Write \(\varphi(v)=e^{-v^2/2}/\sqrt{2\pi}\).
 
 \begin{theorem}\label{th:peak}
-There is a full Lebesgue measure set of \(\alpha\) on which the
+There is a set of \(\alpha\) of full Lebesgue measure on which the
 following hold simultaneously for every \(g>0\) and every \(\phi\).
 If \(P=g b^{j(L)}\) with integer \(j(L)\) satisfies
 \((P-M)/W\to u\in\mathbb R\) along a subsequence, then
@@ -701,7 +717,7 @@ count tends to zero. More precisely, with
  M C_L/b^L=\sum_{i\ge0}w b^{-i}\rho(w b^{-i})+o(1),\qquad
  \rho(x)=2/(\pi\sqrt{1-x^2}).
 \end{equation}
-For each fixed \(g,\phi\) the accumulation set in the normalization
+For each fixed \(g\) and \(\phi\), the accumulation set in the normalization
 of \eqref{eq:kernel} is \([0,\max K]\). The sharp peak order is
 \(b^L/L^{3/4}\), and the order on the compact ranges in \eqref{eq:off}
 is \(b^L/L\).
@@ -713,50 +729,52 @@ For \(s\ge1\) define the exact amplitude probability
  D_g(s)=\sum_{j\in\mathbb Z}\int_{[s/(g b^j),(s+1)/(g b^j))\cap(0,1)}
                   \rho(x)\,dx,\qquad D_g(0)=0.
 \]
-Disjointness of the literal word intervals gives \(0\le D_g\le1\). If \(b=2,s=1\) adjacent
-intervals abut. For every fixed compact multiplier range and simultaneously all initial
-phases, almost surely in \(\alpha\),
+Disjointness of the literal word intervals gives \(0\le D_g\le1\). If \(b=2\) and \(s=1\), adjacent
+intervals abut. For every fixed compact multiplier range, simultaneously for all initial
+phases and almost surely in \(\alpha\),
 \begin{equation}\label{eq:reduce}
  C_L/b^L=\mathbb E D_g(S_L)+O(L^{-2}).
 \end{equation}
-We prove this with a common exceptional null set for a countable compact exhaustion. Uniform
-measure in \(n\alpha+\phi\bmod1\) gives density \(\rho\) in absolute amplitude. Before
-flooring, at suffix length \(\ell\ge0\) the amplitude belongs to the term with
-\(j=J_n-\ell\).
+We prove \eqref{eq:reduce} with a common exceptional null set over a countable exhaustion by
+compact multiplier ranges. Uniform measure in \(n\alpha+\phi\bmod1\) gives density \(\rho\)
+in absolute amplitude. Before flooring, at suffix length \(\ell\ge0\) the amplitude belongs
+to the term with \(j=J_n-\ell\).
 
-For \(g\) in the given compact range and \(1\le s\le(b-1)L\), fix \(j_0\) so terms with
+For \(g\) in the given compact range and \(1\le s\le(b-1)L\), fix \(j_0\) so that terms with
 \(j<j_0\) are empty. Keep \(j_0\le j\le4L\). The discarded part with \(j>4L\) is contained
 in an amplitude interval \([0,O(L b^{-4L})]\), giving \(O(L b^{-4L})\) phase length. For all
-but \(O(L)\) initial indices the retained levels are legal. The union of retained phase arcs
-has at most \(O(L)\) components, independently of the input digits.
+but \(O(L)\) initial indices \(n\), the retained levels are legal (nonnegative suffix lengths).
+The union of retained phase arcs has at most \(O(L)\) components, independently of the input digits.
 
 Consider deterministic sets \(A_n\) consisting of at most \(H\) circle intervals, translated
-or different at every index. For \(m=du,\ n=dv\), \((u,v)=1\), \(m\ne n\), the covariance in
-\(\alpha\) of their indicators at \(m\alpha,n\alpha\) has absolute value \(O(H^2/(uv))\).
-Only paired Fourier modes \(vj,-uj\) contribute, and each nonconstant interval coefficient
-is bounded by \(1/(\pi|k|)\). One can first take finite Fourier means and then pass in
-\(L^2\). The sum for \(1\le m,n<N\) is
+or different at every index. For \(m=du\) and \(n=dv\) with \((u,v)=1\) and \(m\ne n\), the
+covariance in \(\alpha\) of their indicators evaluated at \(m\alpha\) and \(n\alpha\) has
+absolute value \(O(H^2/(uv))\). Only paired Fourier modes \(vj\) and \(-uj\) (\(j\ne0\))
+contribute, and each nonconstant interval Fourier coefficient is bounded in modulus by
+\(1/(\pi|k|)\) at frequency \(k\ne0\). One can first take finite Fourier means and then pass
+to the limit in \(L^2\). The sum for \(1\le m,n<N\) is
 \[
- O\left(N H^2\sum_{u\le v}\frac1{uv^2}\right)=O(N H^2)
+ O\left(N H^2\sum_{u\le v}\frac1{uv^2}\right)=O(N H^2),
 \]
 including the diagonal. This estimate allows dependence of each arc on \(s_b(n)\).
 
 To make the comparison uniform, grid \(\log_b g\) and \(\phi\) with mesh \(L^{-10}\).
-Endpoints in the phase variable change by \(O_b(L^{-5})\) between a grid point and a nearest
-pair of parameters. Indeed amplitude endpoints clipped to \([0,1]\) are uniformly Lipschitz
-in the logarithmic scale, and \(\arccos\) on \([0,1]\) is Hölder of order \(1/2\) by
+Endpoints in the phase variable change by \(O_b(L^{-5})\) between a parameter pair and its
+nearest grid point. Indeed, amplitude endpoints clipped to \([0,1]\) are uniformly Lipschitz
+in the logarithmic scale, and \(\arccos\) on \([0,1]\) is H\"older of order \(1/2\) by
 integrating its derivative. The same bound holds at the birth or disappearance of an
-interval at the peak. For each parameter grid point bracket using the union of the retained
-arcs and boundary neighborhoods of this width (include the clipped endpoints of empty
-intervals), with the discarded low-amplitude arcs included in the upper bracket. Translate
-also by the mesh error in \(\phi\). These deterministic inner and outer tests have \(O(L)\)
-pieces and mean difference per index \(O(L^{-4}+Lb^{-4L})\). Endpoints can be included in
-the outer and excluded from the inner test. The \(O(L)\) exceptional initial indices cost
-\(O(L)\) in total. At each of \(O(L^{20})\) grid points, both bracket counts differ from
-their means by at most \(N L^{-2}\) except on a set of measure \(O(L^6/N)\) by Chebyshev.
-The union over the grids is summable in \(L\), so Borel--Cantelli proves the estimate for
-all large \(L\). Padded input words \(0,\ldots,b^L-1\) have exactly the distribution of
-\(L\) independent digits, establishing \eqref{eq:reduce}.
+interval at the peak. For each parameter grid point, form inner and outer brackets from the
+union of the retained arcs using boundary neighborhoods of this width (including the clipped
+endpoints of empty intervals), with the discarded low-amplitude arcs included in the upper
+bracket, and translate also by the mesh error in \(\phi\). These deterministic inner and
+outer tests have \(O(L)\) pieces and mean difference per index \(O(L^{-4}+Lb^{-4L})\).
+Endpoints may be included in the outer test and excluded from the inner test. The \(O(L)\)
+exceptional initial indices cost \(O(L)\) in total. At each of \(O(L^{20})\) grid points,
+both bracket counts differ from their means by at most \(N L^{-2}\) except on a set of
+measure \(O(L^6/N)\) by Chebyshev's inequality. The union over the grids is summable in
+\(L\), so the Borel--Cantelli lemma proves the estimate for all sufficiently large \(L\).
+Padded input words \(0,\ldots,b^L-1\) have exactly the distribution of \(L\) independent
+digits, establishing \eqref{eq:reduce}.
 
 \subsection{Averaging the singular density}
 We record the digit estimates used here. Uniformly in integral \(s\),
@@ -765,65 +783,67 @@ We record the digit estimates used here. Uniformly in integral \(s\),
  \Pr(|S_L-M|>\epsilon M)\ll_{b,\epsilon}e^{-c_{b,\epsilon}L}.
 \]
 For the first, Fourier-invert the \(L\)-th power of the centered one-digit characteristic
-function. Its logarithm near zero is \(-\sigma^2 t^2/2+O_b(t^4)\), \(\sigma^2=W^2/L\), by
+function. Its logarithm near zero is \(-\sigma^2 t^2/2+O_b(t^4)\), where \(\sigma^2=W^2/L\), by
 symmetry. The integrated error is \(O_b(\int L t^4 e^{-c L t^2}\,dt)=O_b(L^{-3/2})\). All
-frequencies bounded away from zero in \([-\pi,\pi]\) have modulus uniformly below one by the
-consecutive digit support. The tail bound follows by exponential Markov for bounded
-independent digits. Drmota and Gajdosik~\cite{dg} prove local limit theorems for more
-general digit systems.
+frequencies \(t\in[-\pi,\pi]\) bounded away from zero give characteristic-function modulus
+uniformly below \(1\), because the digit support consists of consecutive integers. The tail
+bound follows by the exponential Markov inequality for bounded independent digits. Drmota
+and Gajdosik~\cite{dg} prove local limit theorems for more general digit systems.
 
-Consider a single scale \(P=g b^j\) in \(D_g(s)\). It contributes zero for \(s>P\). For
-\(s\le P,\ d=P-s\), integrating up to \(\min((s+1)/P,1)\) gives
+Write \(D_P^*(s)\) for the contribution of a single scale \(P=g b^j\) to \(D_g(s)\). It is
+zero for \(s>P\). For \(s\le P\) and \(d=P-s\), integrating up to \(\min((s+1)/P,1)\) gives
 \[
      D_P^*(s)\ll \frac{1}{\sqrt P\sqrt{1+d}} \quad (P\ge2).
 \]
-For \(d\to\infty,\ d/P\to0\), this is asymptotic to \(\sqrt2/(\pi\sqrt{Pd})\) uniformly on
+For \(d\to\infty\) and \(d/P\to0\), this is asymptotic to \(\sqrt2/(\pi\sqrt{Pd})\) uniformly on
 any range with these two limits. At \(d=0\) the clipped interval has zero length. On the
 digit event \(|s-M|\le\epsilon_b M\) with fixed small \(\epsilon_b\), all scales \(P<M/2\)
 are absent and all scales \(P>4M\) together contribute \(O_b(1/M)\) by summing \(1/P\)
-geometrically. Only boundedly many \(P\asymp M\) remain. The exceptional digit event gives
-exponentially small probability because \(D_g\le1\).
+geometrically. Only boundedly many \(P\asymp M\) remain. The exceptional digit event
+\(|S_L-M|>\epsilon_b M\) contributes an exponentially small amount to \(\mathbb E D_g(S_L)\),
+since \(D_g\le1\).
 
 If \(P=M+u W+o(W)\), neighboring scales are separated by \(\gg_b M\). On a fixed
 sufficiently narrow central digit event they cost \(O_b(1/M)\) in total. For the peak
-itself, first restrict \(\epsilon W\le P-s\le A W\) for fixed \(0<\epsilon<A\). The local
+itself, first restrict to \(\epsilon W\le P-s\le A W\) for fixed \(0<\epsilon<A\). The local
 digit estimate and the uniform single-scale asymptotic give, after multiplication by
 \(\sqrt{MW}\), a Riemann sum converging to
-\(\frac{\sqrt2}{\pi}\int_\epsilon^A\varphi(u-t)t^{-1/2}dt\).
-The endpoint \(0\le P-s<\epsilon W\) costs \(O(\sqrt\epsilon+W^{-1/2})\) in this
+\(\frac{\sqrt2}{\pi}\int_\epsilon^A\varphi(u-t)t^{-1/2}\,dt\).
+The near-endpoint range \(0\le P-s<\epsilon W\) costs \(O(\sqrt\epsilon+W^{-1/2})\) in this
 normalization by the uniform \(O(1/W)\) local probability and the clipped interval bound.
-The portion beyond \(A W\) costs \(O(A^{-1/2})\) since the probabilities sum to at most one.
-Letting \(\epsilon\downarrow0\) and \(A\to\infty\) proves \eqref{eq:kernel}, including
+The portion beyond \(A W\) costs \(O(A^{-1/2})\) since the probabilities sum to at most \(1\).
+Letting \(\epsilon\downarrow0\) and \(A\to\infty\) proves \eqref{eq:kernel}, including for
 nonintegral \(P\).
 
 For \(P\asymp M\) with \(|P-M|/W\to\infty\), on \(0\le P-s\le AW\) the local digit bound is
 \(o(1/W)\) uniformly for each fixed \(A\). The portion above \(AW\) again costs
 \(O(A^{-1/2})\). Thus the normalized count tends to zero when every scale recedes from the
 mean in units of \(W\). When \(w\) stays in a compact subset of \((1/b,1)\), use the event
-\(|S_L-M|\le\epsilon M\) with \(\epsilon\) smaller than the compact margins. The
-contributing scales start at \(P=M/w\) and the amplitude density and its derivative are
-bounded uniformly on all the contributing intervals. Replacing \(S_L\) by \(M\) in the
-density and integrating across the cell of length \(1/(P b^i)\) costs
+\(|S_L-M|\le\epsilon M\) with \(\epsilon\) smaller than the margins from \(1/b\) and \(1\).
+The contributing scales start at \(P=M/w\), and the amplitude density \(\rho\) and its
+derivative are bounded uniformly on all the contributing intervals. Replacing \(S_L\) by \(M\)
+in the density and integrating across the cell of length \(1/(P b^i)\) costs
 \(O_b((1+|S_L-M|)/M^2)\) after summing over \(i\). Its expectation is \(O_b(W/M^2)\) with
 constants depending on the margins. This gives \eqref{eq:off}.
 
 The integral \(K\) is continuous and tends to zero at both ends of the real axis, by
 splitting \(t=u-v\) into \(0<t<\epsilon\), \([\epsilon,A]\), and \(t>A\) as above. It is
-positive, hence has a positive maximum. Every \(u\) is attained as a limit by letting \(P=g
-b^j\to\infty\) and taking the nearest integer \(L\) to the positive large solution of
-\(P=\mu L+u\sigma\sqrt L\), \(\mu=M/L\). Rounding changes the scaled displacement by
-\(o(1)\). Conversely any subsequence has a further subsequence on which the nearest scaled
-displacement converges or tends to infinity in absolute value. The closure of the range of
-\(K\) is therefore the stated accumulation interval. The \(O(L^{-2})\) error in \eqref{eq:reduce} is negligible in both normalizations.
+positive, hence has a positive maximum. Every \(u\in\mathbb R\) is attained as a limit by
+letting \(P=g b^j\to\infty\) and taking the nearest integer \(L\) to the large positive
+solution of \(P=\mu L+u\sigma\sqrt L\), where \(\mu=M/L\). Rounding changes the scaled
+displacement by \(o(1)\). Conversely, any subsequence has a further subsequence on which the
+nearest scaled displacement converges or tends to infinity in absolute value. The closure of
+the range of \(K\) is therefore the stated accumulation interval. The \(O(L^{-2})\) error in
+\eqref{eq:reduce} is negligible in both normalizations.
 
 \subsection{The peak constant}
-At \(u=0\) the substitution \(x=v^2/2\) in \eqref{eq:kernel} gives
+At \(u=0\), the substitution \(x=v^2/2\) in \eqref{eq:kernel} gives
 \begin{equation}\label{eq:constant}
  K(0)=\frac{2^{-3/4}\Gamma(1/4)}{\pi^{3/2}},\qquad
  0.3871540165679078<K(0)<0.3871540165679079 .
 \end{equation}
-To certify the enclosure, integrate on \([0,81]\)
-the degree-320 Taylor polynomial of \(e^{-x}\) against \(x^{-3/4}\).
+To certify the enclosure, integrate the degree-320 Taylor polynomial of \(e^{-x}\) against
+\(x^{-3/4}\) on \([0,81]\).
 If \(S=\sum_{m=0}^{320}12(-81)^m/((4m+1)m!)\), the integral is between
 \(S-12\cdot81^{321}/(1285\cdot321!)\) and \(S\). The remaining tail is
 at most \(e^{-81}/27<2^{-81}/27\). To bound \(\pi\), use
@@ -831,16 +851,15 @@ at most \(e^{-81}/27<2^{-81}/27\). To bound \(\pi\), use
 first omitted term at each endpoint. Substitution in \eqref{eq:constant}
 with outward rounding yields the displayed strict bounds.
 
-For \(b=2,g=1,L=4096\) the single scale \(P=M=2048\) contributes between
+For \(b=2\), \(g=1\), and \(L=4096\), the single scale \(P=M=2048\) contributes between
 \(0.384929328025\) and \(0.384929328026\) to the normalized expectation
-\(\sqrt{MW}\,\mathbb E D_g(S_L)\). Including all scales puts the expectation in
-\([0.4714124374,0.4714124375]\). At \(L=3072\) one has \(w=3/4\). The finite expectation multiplied by \(M\) lies in
-\([1.2216427683,1.2216427684]\), while the series in \eqref{eq:off}
-lies in \([1.2205735389,1.2205735390]\). These finite expectations use
-the exact binomial weights \(2^{-L}\binom{L}{s}\) and integrals over
-the clipped intervals defining \(D_g(s)\). Thus at a cosine maximum both
-the fluctuations of the input digit sum and the curvature of the output
-enter the leading term.
+\(\sqrt{MW}\,\mathbb E D_g(S_L)\). Including all scales puts the normalized expectation in
+\([0.4714124374,0.4714124375]\). At \(L=3072\), one has \(w=3/4\); the finite expectation
+multiplied by \(M\) lies in \([1.2216427683,1.2216427684]\), while the series in
+\eqref{eq:off} lies in \([1.2205735389,1.2205735390]\). These finite expectations use the
+exact binomial weights \(2^{-L}\binom{L}{s}\) and integrals over the clipped intervals
+defining \(D_g(s)\). Thus, at a cosine maximum, both the fluctuations of the input digit sum
+and the curvature of the output enter the leading term.
 
 \begin{thebibliography}{10}
 \bibitem{bw} A. Baker and G. W\"ustholz,

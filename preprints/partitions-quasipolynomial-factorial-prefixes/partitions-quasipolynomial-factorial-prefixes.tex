@@ -32,19 +32,20 @@ Ordinary and distinct-part partitions share at least five eighths of the index d
 \(\gg T^{3/8}\) indices in \([T,LT]\) for each fixed \(L>1\). The corresponding digit fractions are \(17/24\) for
 square partitions, \(49/64\) for cube partitions and \(10/21\) for plane partitions. For the integer part of
 \(\exp(c(\ln n)^r)\), with \(c>0\) and \(r>1\), almost every positive multiplier gives asymptotically \(\log_b Y\)
-full index prefixes through \(Y\) in radix \(b\). Binary partitions give infinitely many for almost every
-multiplier. For factorials, derangements and Bell numbers, the multipliers sharing an index fraction
-\(\sigma\in[1/2,1]\) infinitely often in integer-slope windows have local Hausdorff dimension \(1/(2\sigma)\). We
-also determine their critical Hausdorff measure.
+full index prefixes through \(Y\) in radix \(b\). Binary partitions give infinitely many full index prefixes for almost every positive
+multiplier. For factorials, derangements and Bell numbers, the positive multipliers for which the scaled sequence
+shares at least a fraction \(\sigma\in[1/2,1]\) of the index digits infinitely often in integer-slope windows have
+local Hausdorff dimension \(1/(2\sigma)\). We also determine their critical Hausdorff measure.
 \end{abstract}
 \maketitle
 \tableofcontents
 
 \section{Index digits in three growth regimes}
-Fix an integer radix \(b\ge2\). If \(n\ge1\), write \([n]_b\) for its digit word, beginning with its most
-significant digit, and \(\ell_b(n)=1+\lfloor\log_b n\rfloor\). For a sequence \(U_n\) and \(g>0\), let \(d_g(n)\) be
-the length of the longest common prefix of \([n]_b\) and \([\lfloor gU_n\rfloor]_b\), taking it to be zero when
-\(\lfloor gU_n\rfloor<1\). A \emph{full hit} has \(d_g(n)=\ell_b(n)\). We count distinct indices by
+Fix an integer radix \(b\ge2\). If \(n\ge1\), write \([n]_b\) for its base-\(b\) digit word, beginning with its most
+significant digit, and \(\ell_b(n)=1+\lfloor\log_b n\rfloor\) for its length. For a sequence \(U_n\) and \(g>0\), let
+\(d_g(n)\) be the length of the longest common prefix of \([n]_b\) and \([\lfloor gU_n\rfloor]_b\), taking
+\(d_g(n)=0\) when \(\lfloor gU_n\rfloor<1\). A \emph{full hit} is an index \(n\) with \(d_g(n)=\ell_b(n)\). We count
+full-hit indices up to \(Y\) by
 \[
  N_g(Y)=\#\{1\le n\le Y:d_g(n)=\ell_b(n)\}.
 \]
@@ -54,8 +55,8 @@ fraction of the digits agree. All logarithms written \(\ln\) or \(\log\) without
 depend on the fixed sequence, radix, multiplier and window ratio.
 
 \begin{theorem}[Partition families]\label{th:part}
-Fix \(g>0\) and \(L>1\). For each row below, every sufficiently large \([T,LT]\) contains \(\gg T^u\) indices with
-\(d_g(n)\ge (1-u)\ell_b(n)-O(1)\). Moreover \(N_g(Y)\ll Y^u\).
+Fix \(g>0\) and \(L>1\). For each row below, every interval \([T,LT]\) with \(T\) sufficiently large contains
+\(\gg T^u\) indices with \(d_g(n)\ge (1-u)\ell_b(n)-O(1)\). Moreover, \(N_g(Y)\ll Y^u\).
 \begin{center}
 \begin{tabular}{lcc}
 \toprule
@@ -67,10 +68,10 @@ Plane partitions & \(10/21\) & \(11/21\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-For partitions into positive \(s\)-th powers, \(s\ge1\) integral, the result holds with \(u=(1-2^{-(s+1)})/(s+1)\).
+For partitions into positive \(s\)-th powers (with \(s\ge1\) an integer), the result holds with \(u=(1-2^{-(s+1)})/(s+1)\).
 \end{theorem}
 
-Thus in decimal the cube-partition count shares more than three quarters of the digits at an unbounded set of
+Thus, in decimal, the cube-partition count shares more than three quarters of the digits at an unbounded set of
 unscaled indices. Known results for ordinary partitions give Benford frequencies for fixed leading words
 \cite{benford} and a first occurrence of every prescribed \(t\)-digit word with nonzero first digit by
 \(288b^{2t}+2\) \cite[Theorem~1.2]{iyer}. Here the target word changes with the index. Earlier integer-radix
@@ -80,54 +81,57 @@ self-prefix results include polynomial and exponential models \cite{prefix}.
 Let \(\nu>1\), \(m=\lceil\nu\rceil+1\), \(J=m-2\) and \(M=2^J\). Set \(\rho=m-\nu\) for nonintegral \(\nu\) and
 \(\rho=2\) for integral \(\nu\), and put
 \[
- \delta=\min\{1/(2M),\rho/(4M-1)\},\qquad u=(1-\delta)/\nu .
+ \delta=\min\{1/(2M),\rho/(4M-1)\},\qquad u=(1-\delta)/\nu.
 \]
-Suppose \(U_n\) is an eventually positive integer sequence and, for fixed real coefficients, \(a>0\) and \(D\ge0\) integral,
+Suppose \(U_n\) is an eventually positive integer sequence and, for an integer \(D\ge0\) and fixed real coefficients
+\(a>0\), \(c\), \(d\), \(g_1,\dots,g_D\),
 \begin{equation}\label{eq:smooth}
 \begin{split}
  \log_b(U_n/n)&=F(n)+O(n^{(1-\nu-\delta)/\nu}),\\
  F(x)&=az-c\log z+d+\sum_{j=1}^{D}g_jz^{-j},\qquad z=x^{1/\nu}.
 \end{split}
 \end{equation}
-For integral \(\nu\) assume \(c\ne0\). Then the digit, count and full-hit upper bounds of Theorem~\ref{th:part} hold
-with this \(u\), at each fixed \(g>0\).
+For integral \(\nu\), assume \(c\ne0\). Then the digit and count lower bounds and the full-hit upper bound of
+Theorem~\ref{th:part} hold with this \(u\), for each fixed \(g>0\) and \(L>1\).
 \end{theorem}
 
 The inverse \(F^{-1}(k)\) locates a crossing at which \(U_n/b^k\) is close to \(n\). We impose two conditions on
-this real index. It must lie near an integer, and that integer must have room on both sides inside its radix cell.
-The second test retains digit matches even when the cell ends at a radix power. When \(\nu\) is an integer the
-logarithmic term supplies a derivative of order \(\nu+1\) after the leading polynomial has disappeared.
+this real index: it must lie near an integer, and that integer must have room on both sides inside its radix cell.
+The second test retains digit matches even when the cell ends at a radix power. When \(\nu\) is an integer, the
+logarithmic term supplies a nonvanishing derivative of order \(\nu+1\) after the leading polynomial has disappeared.
 
 \begin{theorem}[Logarithmic powers and binary partitions]\label{th:log}
-Fix \(c>0\), \(r>1\), and let \(U_n=\lfloor\exp(c(\ln n)^r)\rfloor\). For almost every \(g>0\) with respect to Lebesgue measure,
+Fix \(c>0\) and \(r>1\), and let \(U_n=\lfloor\exp(c(\ln n)^r)\rfloor\). For almost every \(g>0\) with respect to Lebesgue measure,
 \[
  N_g(Y)\sim\log_b Y.
 \]
-For any prescribed \(Y_i\to\infty\) and \(L>1\), almost every \(g\) gives a full hit in infinitely many
-\([Y_i,LY_i]\). For the number of partitions into powers of two, almost every \(g\) gives infinitely many full hits.
-At \(g=1\) every sufficiently large \([T,LT]\), \(L>1\), contains \(\gg(\ln T)^{r-1}\) indices with
-\(d_1(n)\ge\ell_b(n)-(r-1)\log_b\ln n-O(1)\) in the smooth model. For binary partitions these last two bounds hold with \(r=2\).
+For any prescribed sequence \(Y_i\to\infty\) and any \(L>1\), almost every \(g>0\) gives a full hit in infinitely
+many intervals \([Y_i,LY_i]\). For the number of partitions into powers of two, almost every \(g>0\) gives infinitely
+many full hits. At \(g=1\), for any fixed \(L>1\), every interval \([T,LT]\) with \(T\) sufficiently large contains
+\(\gg(\ln T)^{r-1}\) indices with \(d_1(n)\ge\ell_b(n)-(r-1)\log_b\ln n-O(1)\) in the smooth model. For binary
+partitions, these last two bounds hold with \(r=2\).
 \end{theorem}
 
-The coefficient of \(\log_b Y\) has a digit interpretation. In the coordinate \(s=\log_b g\bmod1\) the full target
-at \(n\) has length \(\log_b(1+1/n)\) for all large \(n\). These lengths sum to \(\log_b(\lfloor Y\rfloor+1)\) if
-summed from \(n=1\). Section~\ref{sec:metric} controls the fluctuations about this mean for each fixed smooth model.
-The null set for the prescribed-window assertion may depend on the schedule.
+The coefficient of \(\log_b Y\) has a digit interpretation. In the coordinate \(s=\log_b g\bmod1\), the full-hit
+target at \(n\) has length \(\log_b(1+1/n)\) for all large \(n\). These lengths sum to \(\log_b(\lfloor Y\rfloor+1)\)
+when summed from \(n=1\) to \(\lfloor Y\rfloor\). Section~\ref{sec:metric} controls the fluctuations about this mean
+for each fixed smooth model. The null set for the prescribed-window assertion may depend on the schedule \((Y_i)\)
+and \(L\).
 
 \begin{theorem}[Integer-slope windows]\label{th:slope}
-Let \(U_n=n!\), the number of derangements of \(n\) letters, or the Bell number. Use the corresponding smooth phase
-\(F\) in Section~\ref{sec:slope} and solve \(F'(T_j)=j\) on its eventual increasing-slope branch. Fix \(B\)
-sufficiently large and write \(I_j=[T_j,T_j+B\sqrt{T_j}]\). For \(1/2\le\sigma\le1\) let
+Let \(U_n\) be \(n!\), the number of derangements of \(n\) letters, or the \(n\)-th Bell number. Use the corresponding
+smooth phase \(F\) in Section~\ref{sec:slope} and solve \(F'(T_j)=j\) on its eventual increasing-slope branch. Fix
+\(B\) sufficiently large and write \(I_j=[T_j,T_j+B\sqrt{T_j}]\). For \(1/2\le\sigma\le1\), let
 \[
  E_\sigma=\{g>0:\text{ for infinitely many }j,\ \exists n\in I_j\cap\mathbb N:\ 
  d_g(n)\ge\lceil\sigma\ell_b(n)\rceil\},
 \]
 where the witness \(n\) may depend on \(j\).
-For every positive open interval \(V\), \(\dim_H(E_\sigma\cap V)=1/(2\sigma)\). For \(\sigma>1/2\) its Hausdorff
-measure in that dimension is infinite; for \(\sigma=1/2\) it has full Lebesgue measure in \(V\). In particular the
-full-hit limsup in these windows has dimension \(1/2\). For \(g=1\), each sufficiently late \(I_j\) contains an
-index with \(d_1(n)\ge\tfrac12\ell_b(n)-O(1)\); consequently every sufficiently large \([T,LT]\) with \(L>b\) does
-also.
+For every open interval \(V\subset(0,\infty)\), \(\dim_H(E_\sigma\cap V)=1/(2\sigma)\). For \(\sigma>1/2\), its
+Hausdorff measure in that dimension is infinite; for \(\sigma=1/2\), it has full Lebesgue measure in \(V\). In
+particular, the full-hit limsup set in these windows has local Hausdorff dimension \(1/2\). For \(g=1\), each
+sufficiently late \(I_j\) contains an index with \(d_1(n)\ge\tfrac12\ell_b(n)-O(1)\); consequently, every interval
+\([T,LT]\) with \(L>b\) and \(T\) sufficiently large does also.
 \end{theorem}
 
 The multiplier conclusions use different parts of the sequences. For logarithmic powers we count trials throughout
@@ -135,123 +139,135 @@ the index range. For factorial-type growth we restrict to intervals on which sub
 the phase to sweep the circle in steps of order \(T_j^{-1/2}\).
 
 \section{Radix cells and consecutive crossings}\label{sec:cells}
-Let \(W=b^m\), \(0\le m<\ell_b(n)\), and \(v=\lfloor n/W\rfloor\). For \(k\ge0\) integral, the prefix \([v]_b\)
-followed by \(m+k\) positions gives the exact half-open test
+Let \(W=b^m\) with \(0\le m<\ell_b(n)\), and set \(v=\lfloor n/W\rfloor\). For an integer \(k\ge0\), the condition
+that \([\lfloor gU_n\rfloor]_b\) consists of the prefix \([v]_b\) followed by \(m+k\) digits is equivalent to the
+half-open test
 \begin{equation}\label{eq:cell}
-                    vW\le gU_n/b^k<(v+1)W .
+ vW\le gU_n/b^k<(v+1)W.
 \end{equation}
-Both endpoints before division by \(b^k\) are integers. Taking \(\lfloor gU_n\rfloor\) therefore gives precisely the
-same test. In the sequences under consideration \(U_n/n\to\infty\), so at late indices every match has a nonnegative
-difference \(k\) of total digit lengths. With \(m=0\), condition \eqref{eq:cell} becomes
+Indeed, before division by \(b^k\) both endpoints \(vWb^k\) and \((v+1)Wb^k\) are integers, so replacing \(gU_n\) by
+\(\lfloor gU_n\rfloor\) gives precisely the same test. In the sequences under consideration, \(U_n/n\to\infty\), so
+at large indices every match has a nonnegative difference \(k\) of total digit lengths. With \(m=0\), taking
+base-\(b\) logarithms rewrites \eqref{eq:cell} as
 \begin{equation}\label{eq:full}
  0\le f_n+s-k<\log_b(1+1/n),\qquad f_n=\log_b(U_n/n),\quad s=\log_b g.
 \end{equation}
 
 \begin{lemma}[Consecutive indices]\label{lem:cell}
-At \(n,n+1\) let the normalized values \(gU_i/b^{k_i}\) differ from the corresponding indices by \(-a_-\) and
-\(a_+\), respectively, for nonnegative integers \(k_i\) and \(a_\pm\ge0\) real. Equality to either index gives a
-full hit. Otherwise at least one index satisfies \eqref{eq:cell} for any radix power \(W>1+a_-+a_+\) with \(W\le
-n\).
+Suppose that at consecutive indices \(n\) and \(n+1\), there exist nonnegative integers \(k_n,k_{n+1}\) and real
+numbers \(a_-,a_+\ge0\) such that \(gU_n/b^{k_n}=n-a_-\) and \(gU_{n+1}/b^{k_{n+1}}=n+1+a_+\). If \(a_-=0\) or
+\(a_+=0\), then the corresponding index is a full hit. Otherwise, at least one of \(n\) and \(n+1\) satisfies
+\eqref{eq:cell} (with \(k=k_n\) or \(k_{n+1}\), respectively) for any radix power \(W>1+a_-+a_+\) with \(W\le n\).
 \end{lemma}
 \begin{proof}
-If the negative error takes \(n\) below its cell, its residue \(q\) modulo \(W\) satisfies \(q<a_-<W-1\). The
-residue of \(n+1\) is then \(q+1\). If the positive error reaches its upper cell edge, \(a_+\ge W-q-1\),
-contradicting \(W>1+a_-+a_+\).
+Suppose \(a_-,a_+>0\). If the negative error takes \(n\) below its cell, then its residue \(q\) modulo \(W\)
+satisfies \(q<a_-<W-1\). The residue of \(n+1\) modulo \(W\) is then \(q+1\). If the positive error pushes
+\(n+1+a_+\) to or above its upper cell edge, then \(a_+\ge W-q-1\), contradicting \(W>1+a_-+a_+\).
 \end{proof}
 
 
 
 \section{Inverting a stretched-exponential phase}\label{sec:inverse}
 
-To prove Theorem~\ref{th:smooth} we may set \(g=1\). A fixed multiplier adds \(\log_b g\) to \(F\), and the relative
-error from its integer part is exponentially small in \(n^{1/\nu}\). Write \(e(x)=\exp(2\pi i x)\).
+To prove Theorem~\ref{th:smooth} we may set \(g=1\). Replacing \(U_n\) by \(\lfloor gU_n\rfloor\) adds \(\log_b g\)
+to the constant term \(d\) in \(F\), and the relative error from taking the integer part is exponentially small in
+\(n^{1/\nu}\). Write \(e(x)=\exp(2\pi i x)\).
 
 \subsection{Derivatives of the inverse} Let \(X(t)=F^{-1}(t)\) on the increasing branch. On a block \(t\asymp K\),
-\(X'\asymp K^{\nu-1}\) and the derivative of order \(m\) has constant sign and size \(\asymp K^{-\rho}\). Here are
-details at the integer resonance. Invert the expression in \(z\) by iterating \(z=(t+c\log z-d-\sum g_j z^{-j})/a\).
-For complex \(t\) on a disk of radius \(K/4\) about a positive \(K\), use the analytic logarithm near the positive
-axis. On \(|z-t/a|\le C\log K\) the iteration maps the disk to itself with derivative \(O(K^{-1})\). Thus the
-inverse is analytic there as a function of \(t\), with the uniform expansion
+\(X'(t)\asymp K^{\nu-1}\) and the derivative of order \(m\) has constant sign and size \(\asymp K^{-\rho}\). Here
+are the details, including the integer resonance. Invert the expression in \(z\) by iterating
+\(z=(t+c\log z-d-\sum_{j=1}^{D} g_j z^{-j})/a\).
+For complex \(t\) in the disk \(|t-K|\le K/4\) (with \(K\) sufficiently large), take the principal branch of the
+logarithm near the positive axis. For a suitable constant \(C\), the iteration maps the disk \(|z-t/a|\le C\log K\)
+into itself with \(z\)-derivative \(O(K^{-1})\). Thus the inverse is analytic there as a function of \(t\), with
+the uniform expansion
 \[
  X(t)=a^{-\nu}t^\nu+\nu c a^{-\nu}t^{\nu-1}\log t+d_0t^{\nu-1}
              +O(K^{\nu-2}\log^2 K).
 \]
-This follows by substitution once after \(z=t/a+O(\log K)\). Cauchy's bound controls the differentiated error on a
-smaller disk. At nonintegral \(\nu\) the leading power has nonzero \(m\)-th derivative; at integral \(\nu\),
-\(m=\nu+1\) and the nonzero logarithmic term contributes \(-\nu! c a^{-\nu}t^{-2}\). This differentiates only an
-explicit smooth function, independently of the sampled remainder in \eqref{eq:smooth}.
+This follows by one iteration starting from \(z=t/a+O(\log K)\) and raising \(z\) to the \(\nu\)-th power. Cauchy's
+estimate controls the derivatives of the error term on a smaller concentric disk. At nonintegral \(\nu\) the leading
+power has nonzero \(m\)-th derivative; at integral \(\nu\), \(m=\nu+1\) and the nonzero logarithmic term contributes
+\(-\nu! c a^{-\nu}t^{-2}\). This differentiates only an explicit smooth function, independently of the sampled
+remainder in \eqref{eq:smooth}.
 
-\subsection{Unequal differencing lengths} Write \(S(v)=\sum_{K\le t<(1+\vartheta)K}\exp(2\pi i vX(t))\), for a fixed
-positive block proportion \(\vartheta\) and real \(v\ne0\). Take \(J\) successive difference bounds, with integer
-lags up to \(H_i\) small enough to stay within a fixed multiple of the block size. Put \(P_H=\prod H_i\). Repeated
-Cauchy--Schwarz gives
+\subsection{Unequal differencing lengths} Write \(S(v)=\sum_{K\le t<(1+\vartheta)K}e(vX(t))\), for a fixed
+positive block proportion \(\vartheta\) and real \(v\ne0\). Apply \(J\) successive differencing steps, with integer
+lags up to \(H_i\) (\(1\le i\le J\)) small enough to stay within a fixed multiple of the block size. Put
+\(P_H=\prod_{i=1}^J H_i\). Repeated Cauchy--Schwarz gives
 \begin{equation}\label{eq:diff}
 \left|\frac{S(v)}{K}\right|^M\ll
  \sum_{i=1}^J H_i^{-2^{J-i}}
  +(|v|P_H K^{-\rho})^{1/2}
  +K^{-1}(|v|P_H K^{-\rho})^{-1/2}.
 \end{equation}
-Indeed a single normalized van der Corput step contributes \(O(H_i^{-1})\) plus the average of the absolute
+Indeed, a single normalized van der Corput step contributes \(O(H_i^{-1})\) plus the average of the absolute
 normalized differenced sums. When that inequality is raised to an integer power, Jensen's inequality passes the
-power inside the average. Thus the \(i\)-th diagonal has the indicated exponent. At the last step, the second
-derivative is the \(J\)-fold integral of \(vX^{(m)}\) over intervals of the differences' lengths \(h_i\). Its sign
-is fixed, and its size is comparable to \(\Lambda=|v|\prod h_i\,K^{-\rho}\). On the intersection of the shifted
-summation intervals the second derivative estimate is \(O(K\sqrt\Lambda+1/\sqrt\Lambda)\). Averaging \(h_i^{1/2}\)
-or \(h_i^{-1/2}\) costs at most a fixed constant times \(H_i^{1/2}\) or \(H_i^{-1/2}\). The second derivative
-estimate follows by separating the subintervals where the first derivative is within \(\sqrt{\Lambda}\) of an
-integer, and using the monotone first-derivative estimate on the remaining intervals; for \(\Lambda\) bounded below
-the trivial bound suffices \cite[Chapters~1--2]{gk}.
+power inside the average. Thus the \(i\)-th diagonal term acquires the indicated exponent. At the last step, the
+second derivative is the \(J\)-fold integral of \(vX^{(m)}\) over intervals of lengths \(h_1,\dots,h_J\). Its sign
+is fixed, and its size is comparable to \(\Lambda=|v|(\prod_{i=1}^J h_i)K^{-\rho}\). On the intersection of the
+shifted summation intervals, the second-derivative estimate is \(O(K\sqrt\Lambda+\Lambda^{-1/2})\). Averaging
+\(h_i^{1/2}\) or \(h_i^{-1/2}\) over \(1\le h_i\le H_i\) yields \(O(H_i^{1/2})\) or \(O(H_i^{-1/2})\), respectively.
+The second-derivative estimate follows by separating the subintervals where the first derivative lies within
+\(\sqrt{\Lambda}\) of an integer and applying the monotone first-derivative estimate on the remaining intervals; when
+\(\Lambda\) is bounded below, the trivial bound suffices \cite[Chapters~1--2]{gk}.
 
-For \(1/2\le |v|\le K^\xi\) take \(H_i\asymp B^{2^{i-1}}\) (a small fixed constant accommodates any block
-proportion). Here \(\delta<\xi<\min(1-\delta,\rho)\) can be fixed. Thus \(P_H\asymp B^{M-1}\) and each diagonal
-contributes \(O(B^{-M/2})\). First use \(B=(K^\rho/|v|)^{1/(2M-1)}\). The \(M\)-th root of the bound becomes
+For \(1/2\le |v|\le K^\xi\), take \(H_i\asymp B^{2^{i-1}}\) (a small fixed proportionality constant accommodates any
+block proportion \(\vartheta\)). Here \(\xi\) may be fixed with \(\delta<\xi<\min(1-\delta,\rho)\). Thus
+\(P_H\asymp B^{M-1}\) and each diagonal term contributes \(O(B^{-M/2})\). First use \(B=(K^\rho/|v|)^{1/(2M-1)}\).
+Taking \(M\)-th roots in \eqref{eq:diff} gives
 \[
- \ll (|v|K^{-\rho})^{1/(4M-2)}
-      +K^{-1/M+\rho/(4M-2)} |v|^{-1/(4M-2)} .
+ \frac{|S(v)|}{K}\ll (|v|K^{-\rho})^{1/(4M-2)}
+      +K^{-1/M+\rho/(4M-2)} |v|^{-1/(4M-2)}.
 \]
-When \(|v|\ge K^{\rho-2+1/M}\), the second term is \(O(K^{-1/(2M)})\). Below this threshold take
-\(B=(K^{\rho-1}/|v|)^{1/(M-1)}\), so both derivative contributions before taking roots are \(O(K^{-1/2})\), as is
-the diagonal by the threshold. All lag sizes are \(O(K)\), and integer rounding changes only constants. Consequently
-over the full high-frequency range
+When \(|v|\ge K^{\rho-2+1/M}\), the second term is \(O(K^{-1/(2M)})\). Below this threshold, take
+\(B=(K^{\rho-1}/|v|)^{1/(M-1)}\), so both derivative contributions in \eqref{eq:diff} are \(O(K^{-1/2})\), as is
+the diagonal contribution by the threshold condition. All lag sizes are \(O(K)\), and integer rounding changes only
+constants. Consequently, over the full high-frequency range \(1/2\le |v|\le K^\xi\),
 \begin{equation}\label{eq:high}
 |S(v)|/K\ll K^{-1/(2M)}+(|v|K^{-\rho})^{1/(4M-2)}.
 \end{equation}
-For \(0<|v|<1/2\), use \(B=K^{(\rho-1)/(M-1)}\). In \eqref{eq:diff} the diagonal tends to zero and the remaining
-terms are \(O((|v|/K)^{1/2}+(K|v|)^{-1/2})\). In particular \(S(v)=o(K)\) uniformly when \(K|v|\to\infty\) in this
-range.
+For \(0<|v|<1/2\), use \(B=K^{(\rho-1)/(M-1)}\). In \eqref{eq:diff}, the diagonal contribution tends to zero and the
+remaining terms are \(O((|v|/K)^{1/2}+(K|v|)^{-1/2})\). In particular, \(S(v)=o(K)\) uniformly as \(K|v|\to\infty\)
+in this range.
 
 \subsection{Counting inside a digit cell} Set \(\eta=A K^{-\delta}\), for a fixed sufficiently large constant \(A\).
-If \(|X(t)-n|<\eta\), the inverse derivative and \eqref{eq:smooth} give
+If \(|X(t)-n|<\eta\), the derivative estimate \(X'\asymp K^{\nu-1}\) and \eqref{eq:smooth} give
 \[
  |\log_b(U_n/n)-t|\ll \eta K^{1-\nu},\qquad |U_n/b^t-n|\ll K\eta.
 \]
 Choose a radix power \(W\asymp K\eta\) large enough that the last bound is \(<W/16\). Select simultaneously
-\(\|X(t)\|<\eta\) and \(\{X(t)/W\}\in(1/4,3/4)\). Then the nearby integer and \(U_n/b^t\) lie in the same half-open
-cell of width \(W\). This tests the literal first \(\ell_b(n)-\log_b W\) digits, also at a radix power.
+\(\|X(t)\|<\eta\) and \(\{X(t)/W\}\in(1/4,3/4)\). Then the nearby integer \(n\) and \(U_n/b^t\) lie in the same
+half-open cell of width \(W\), yielding a literal match of the first \(\ell_b(n)-\log_b W\) digits even when the
+cell ends at a radix power.
 
-Here \(\|x\|\) is the distance to an integer and \(\{x\}\) is the fractional part. Choose a nonnegative smooth
-function \(\psi\) supported in \((-1,1)\) and a nonnegative smooth one-periodic function \(\chi\) supported in
-\((1/4,3/4)\) modulo one, each of positive integral on its defining interval. Set \(\psi_\eta(x)=\sum_{n\in\mathbb
-Z}\psi((x-n)/\eta)\) and consider
+Here \(\|x\|\) is the distance from \(x\) to the nearest integer and \(\{x\}\) is its fractional part. Choose a
+nonnegative smooth function \(\psi\) supported in \((-1,1)\) and a nonnegative smooth one-periodic function \(\chi\)
+supported in \((1/4,3/4)\) modulo one, each having positive integral on its defining interval. Set
+\(\psi_\eta(x)=\sum_{n\in\mathbb Z}\psi((x-n)/\eta)\) and consider
 \begin{equation}\label{eq:bumps}
  \sum_{K\le t<(1+\vartheta)K}\psi_\eta(X(t))\,\chi(X(t)/W).
-\end{equation} The product of the two mean coefficients contributes \(\asymp K\eta\). The first coefficient at \(h\)
-is \(O_R(\eta(1+\eta|h|)^{-R})\) for each \(R\); the second at \(j\) is \(O_R((1+|j|)^{-R})\). Truncating both
-indices below a constant times \(K^\xi\) costs \(o(K\eta)\). At \(h\ne0\), \(|h+j/W|\asymp |h|\) since
-\(K^\xi=o(W)\), and \eqref{eq:high} makes the normalized total error
+\end{equation}
+Expanding both factors into Fourier series, the product of the two mean coefficients contributes \(\asymp K\eta\).
+For each \(R>0\), the \(h\)-th Fourier coefficient of \(\psi_\eta\) is \(O_R(\eta(1+\eta|h|)^{-R})\), and the
+\(j\)-th Fourier coefficient of \(\chi\) is \(O_R((1+|j|)^{-R})\). Truncating both indices below a constant
+multiple of \(K^\xi\) costs \(o(K\eta)\). For \(h\ne0\), we have \(|h+j/W|\asymp |h|\) since \(K^\xi=o(W)\), so
+\eqref{eq:high} bounds the total contribution of these terms, after dividing by \(K\), by
 \[
  O\left(K^{-1/(2M)}+K^{-\rho/(4M-2)}\eta^{-1/(4M-2)}\right).
 \]
-At \(h=0,j\ne0\) the low-frequency estimate is \(o(1)\) since \(K/W\to\infty\), and the narrow bump supplies the
-factor \(O(\eta)\). Indeed \(K^{-1/(2M)}\le\eta/A\), and \(K^{-\rho/(4M-2)}\eta^{-1/(4M-2)}\le\eta
-A^{-1-1/(4M-2)}\). The implied constants are independent of \(A\), so taking \(A\) large absorbs both errors. Each
-positive summand in \eqref{eq:bumps} is bounded above by a fixed constant and yields a literal match. Thus \(\gg
-K\eta\) trials work. The indices are distinct because \(X'\asymp K^{\nu-1}\to\infty\). Choosing
+For \(h=0\) and \(j\ne0\), the low-frequency estimate is \(o(1)\) (after dividing by \(K\)) since \(K/W\to\infty\),
+and the zero-th coefficient of \(\psi_\eta\) supplies a factor \(O(\eta)\), giving \(o(\eta)\) in total. For the
+\(h\ne0\) terms, the definition of \(\delta\) yields \(K^{-1/(2M)}\le\eta/A\) and
+\(K^{-\rho/(4M-2)}\eta^{-1/(4M-2)}\le\eta A^{-1-1/(4M-2)}\). The implied constants are independent of \(A\), so
+taking \(A\) sufficiently large ensures that the main term absorbs both errors. Each positive summand in
+\eqref{eq:bumps} is bounded above by a fixed constant and yields a literal match. Thus \(\gg K\eta\) trials work.
+The resulting indices \(n\) are distinct for large \(K\) because \(X'\asymp K^{\nu-1}\to\infty\). Choosing
 \((1+\vartheta)^\nu<L\) and \(K=\lceil F(T+1)\rceil\) puts the block inside the stipulated window for large \(T\).
-For the full-hit upper bound, a full hit has log error \(O(n^{-1})\). By \eqref{eq:smooth} and inversion it lies
-within \(O(K^{-\delta})\) of \(X(t)\). A single smooth majorant at that width, using \eqref{eq:high}, counts
-\(O(K^{1-\delta})\) such trials, each with at most one possible index eventually. Summing geometric blocks gives the
-claimed upper bound.
+For the full-hit upper bound, any full hit at level \(t\) has log error \(O(n^{-1})\), so by \eqref{eq:smooth} and
+inversion the index \(n\) lies within \(O(K^{-\delta})\) of \(X(t)\). A single smooth majorant at that width,
+together with \eqref{eq:high}, counts \(O(K^{1-\delta})\) such trials, each corresponding to at most one index
+eventually. Summing over geometric blocks gives the claimed upper bound.
 
 \section{Partition functions}\label{sec:part}
 
@@ -263,14 +279,16 @@ Tenenbaum, Wu and Li \cite[Theorem~1]{twl} has the form
  \left(1+\sum_{j=1}^{D}c_{s,j} n^{-j/(s+1)}+O_s(n^{-(D+1)/(s+1)})\right)
 \]
 for fixed \(s,D\), with \(C_s,a_s>0\) and an implied constant also depending on \(D\).
-Taking logarithms to sufficiently high order gives \eqref{eq:smooth} with \(\nu=s+1\). The power of \(n\) after
-division by \(n\) is strictly negative, so \(c\ne0\). For integral \(\nu\) one has \(\delta=2^{-\nu}\). This gives
-the power-partition rows in Theorem~\ref{th:part}. For partitions into distinct parts, the asymptotic in
-\cite[\S1.3]{ngo} is \(C_1n^{-3/4}e^{C_2\sqrt n}(1+C_3n^{-1/2}+O(n^{-1}))\) with \(C_1,C_2>0\); thus \(\nu=2\) and
-\(c=7/(2\ln b)\).
-For plane partitions, the coefficient of \(x^n\) in \(\prod_{j\ge1}(1-x^j)^{-j}\), Wright's expansion \cite{wright}
-with the error estimate in \cite[Theorem~1.3]{opr} gives \(f_n=a n^{2/3}+c_1\ln n+d+O(n^{-2/3})\), \(a>0\). Taking
-\(\nu=3/2\) gives \(\rho=3/2,\ M=2,\ \delta=3/14\), and hence \(u=11/21\). This proves Theorem~\ref{th:part}.
+Taking base-\(b\) logarithms and choosing \(D\) sufficiently large gives \eqref{eq:smooth} with \(\nu=s+1\). The
+exponent of \(n\) in \(p_s(n)/n\) is strictly negative, so \(c\ne0\). For integral \(\nu\), one has \(M=2^{\nu-1}\)
+and \(\rho=2\), whence \(\delta=2^{-\nu}\). This gives the power-partition rows in Theorem~\ref{th:part}. For
+partitions into distinct parts, the asymptotic in \cite[\S1.3]{ngo} is
+\(C_1n^{-3/4}e^{C_2\sqrt n}(1+C_3n^{-1/2}+O(n^{-1}))\) with \(C_1,C_2>0\); thus \eqref{eq:smooth} holds with
+\(\nu=2\) and \(c=7/(2\ln b)\).
+For plane partitions, whose counts are the coefficients of \(x^n\) in \(\prod_{j\ge1}(1-x^j)^{-j}\), Wright's
+expansion \cite{wright} with the error estimate in \cite[Theorem~1.3]{opr} gives
+\(f_n=a n^{2/3}+c_1\ln n+d+O(n^{-2/3})\) with \(a>0\). Taking \(\nu=3/2\) gives \(\rho=3/2\), \(M=2\),
+\(\delta=3/14\), and hence \(u=11/21\). This proves Theorem~\ref{th:part}.
 
 \subsection{A one-sided interval for a full partition hit}
 Put \(C=\pi\sqrt{2/3}\), \(z=\sqrt{x-1/24}\), and
@@ -281,96 +299,103 @@ Rademacher's truncated expansion \cite[equation~(2)]{rademacher} gives \(p_1(n)=
 some \(c_0>0\). Indeed, the first differentiated exponential gives \(P(n)\). With cutoff comparable to \(\sqrt n\),
 the bound \(|A_j(n)|\le j\) for the exponential coefficients bounds the terms with \(j\ge2\) in total by a
 polynomial in \(n\) times \(e^{Cz/2}\). The additive remainder of the truncated expansion is \(O(n^{-1/4})\). In
-particular \(\log_b(P(n)/n)\) has logarithmic coefficient \(c=4/\ln b\) in \eqref{eq:smooth}.
+particular, \(\log_b(P(n)/n)\) has logarithmic coefficient \(c=4/\ln b\) in \eqref{eq:smooth}.
 
 At \(g=1\), let \(X_-(k)\) and \(X_+(k)\) invert \(\log_b(P(x)/x)\) and \(\log_b(P(x)/(x+1))\), respectively. Both
-phases have derivative asymptotic to \(C/(2\ln b\sqrt x)\). Thus
+phases have derivative asymptotic to \(C/(2\sqrt x\,\ln b)\). Thus
 \[
-                     X_+(k)-X_-(k)\sim\frac{2}{k\ln b}.
+ X_+(k)-X_-(k)\sim\frac{2}{k\ln b}.
 \]
-A full hit at length \(k\) requires an integer in \([X_-(k),X_+(k))\) enlarged by \(O(e^{-c_1 k})\) on both sides
-for some \(c_1>0\). An integer inside the interval trimmed by the same tolerance gives a full hit. This follows by
-dividing the sampled log error by the derivative, using a slightly smaller exponential exponent to absorb the factor
-\(k\). In particular the required approximation is to an integer from the side where the normalized count is at
-least the index. Full unscaled infinitude at this scale remains unresolved here.
+A full hit at suffix length \(k\) requires an integer in \([X_-(k),X_+(k))\) enlarged by \(O(e^{-c_1 k})\) on both
+sides for some \(c_1>0\). Conversely, an integer inside the interval trimmed by the same tolerance gives a full hit.
+This follows by dividing the sampled log error by the derivative, using a slightly smaller exponential exponent to
+absorb the factor \(k\). In particular, the required approximation is to an integer from the side where the
+normalized count is at least the index. The infinitude of unscaled full hits remains unresolved here.
 
 \subsection{A twice-differentiable alternative}
 
 Let \(1/2<\theta<1\) and suppose \(F(x)\sim a x^\theta\) with \(a>0\), \(F'(x)\asymp x^{\theta-1}\), \(-F''(x)\asymp
 x^{\theta-2}\), and \(\log_b(U_n/n)=F(n)+O(n^{-(2-\theta)/3})\). Put \(\nu=1/\theta\), \(\sigma=(2-\nu)/3\), and
-\(X=F^{-1}\). On the inverse block \(X(k)\asymp K^\nu\), \(X'(k)\asymp K^{\nu-1}\), and \(X''(k)\asymp K^{\nu-2}\).
-Use \(\eta=A K^{-\sigma}\) and \(W\asymp K\eta\) in \eqref{eq:bumps}. The sampled error is \(O(K^{1-\nu-\sigma})\),
-the same size as the allowed variation of \(F\) over a distance \(\eta\). A nearby integer therefore has
-\(|U_n/b^k-n|\ll K\eta\), as required by the cell test.
+\(X=F^{-1}\). On the inverse block \(k\in[K,(1+\vartheta)K)\), we have \(X(k)\asymp K^\nu\), \(X'(k)\asymp K^{\nu-1}\),
+and \(X''(k)\asymp K^{\nu-2}\). Use \(\eta=A K^{-\sigma}\) and \(W\asymp K\eta\) in \eqref{eq:bumps}. The sampled
+error is \(O(K^{1-\nu-\sigma})\), the same size as the allowed variation of \(F\) over a distance \(\eta\). A nearby
+integer therefore has \(|U_n/b^k-n|\ll K\eta\), as required by the cell test.
 
-The second derivative estimate gives \(|S(v)|\ll K^{\nu/2}|v|^{1/2}+K^{(2-\nu)/2}|v|^{-1/2}\). In \eqref{eq:bumps} the \(h\ne0\) terms are bounded by
+The second-derivative estimate gives \(|S(v)|\ll K^{\nu/2}|v|^{1/2}+K^{(2-\nu)/2}|v|^{-1/2}\). In \eqref{eq:bumps},
+the \(h\ne0\) terms are bounded by
 \[
  O(K^{\nu/2}\eta^{-1/2}+K^{(2-\nu)/2})
    =O(A^{-1/2}K^{1-\sigma}+K^{(2-\nu)/2}).
 \]
-For \(h=0,j\ne0\) the bound is \(O(\eta(K^{\nu/2}W^{-1/2}+K^{(2-\nu)/2}W^{1/2}))\). The two powers inside the
-parentheses are \((2\nu-1)/6\) and \((7-2\nu)/6\), both below one. Hence this term is \(o(K\eta)\). The Fourier
-cutoff \(K^{1/3}\) suffices since \(\eta K^{1/3}\asymp K^{(\nu-1)/3}\) for fixed \(A\). The mean dominates for large
-fixed \(A\), giving \(\gg K^{1-\sigma}\) distinct matches of length at least
+For \(h=0\) and \(j\ne0\), the bound is \(O(\eta(K^{\nu/2}W^{-1/2}+K^{(2-\nu)/2}W^{1/2}))\). The two exponents of
+\(K\) inside the parentheses are \((2\nu-1)/6\) and \((7-2\nu)/6\), both strictly less than \(1\), so this
+contribution is \(o(K\eta)\). The Fourier cutoff \(K^{1/3}\) suffices since \(\eta K^{1/3}\asymp K^{(\nu-1)/3}\to\infty\)
+for fixed \(A\). The mean dominates for large fixed \(A\), giving \(\gg K^{1-\sigma}\) distinct matches of length at
+least
 \[
  \left(1-\frac{1+\nu}{3\nu}\right)\ell_b(n)-O(1)
       =\frac{2-\theta}{3}\ell_b(n)-O(1).
 \]
-Choose \((1+\vartheta)^\nu<L\) and start at \(K=\lceil F(T+1)\rceil\). Every sufficiently large \([T,LT]\) contains
-\(\gg T^{(1+\theta)/3}\) such indices.
+Choose \((1+\vartheta)^\nu<L\) and start at \(K=\lceil F(T+1)\rceil\). Every interval \([T,LT]\) with \(T\)
+sufficiently large contains \(\gg T^{(1+\theta)/3}\) such indices.
 
-For plane partitions Wright's expansion gives \(F(x)=a x^{2/3}+c\ln x+d\) with sampled error \(O(n^{-2/3})\), which
+For plane partitions, Wright's expansion gives \(F(x)=a x^{2/3}+c\ln x+d\) with sampled error \(O(n^{-2/3})\), which
 meets the hypothesis. This gives \(4/9\) of the digits at \(\gg T^{5/9}\) indices in each window.
 
 \section{Signed crossings for logarithmic powers and binary partitions}\label{sec:signed}
 
 Let \(f_n=\log_b(U_n/n)\to\infty\), and suppose \((f_{n+1}-f_n)_+\ll \mathcal L(n)/n\) with \(\mathcal L(n)\ge1\) a
 fixed power of \(1+\ln n\). For a large integer \(k\), a first upcrossing of \(k\) has \(f_n<k\le f_{n+1}\).
-Equality yields a full hit. Otherwise both normalized errors \(|U_i/b^k-i|\) for \(i=n,n+1\) are \(O(\mathcal
-L(n))\), by exponentiating the two log errors, each bounded by the positive jump. Lemma~\ref{lem:cell} gives a
-literal hit at width \(W\asymp \mathcal L(n)\), with \(W\) a power of the radix. This uses only the upper bound on
-positive jumps. In a physical window whose two endpoints have a phase increase of order \(\mathcal L(T)\), apply the
-same first-upcrossing argument to each integer level between the endpoint values. Positive jumps are below one at
-late indices, so each pair crosses at most one integer level, and each selected index belongs to at most two pairs.
+Equality yields a full hit. Otherwise, \(U_n/b^k<n\) and \(U_{n+1}/b^k>n+1\), and both normalized errors
+\(|U_i/b^k-i|\) (\(i=n,n+1\)) are \(O(\mathcal L(n))\), by exponentiating the two log errors \(k-f_n\) and
+\(f_{n+1}-k\), each bounded by the positive jump \(f_{n+1}-f_n\). Lemma~\ref{lem:cell} gives a literal hit at width
+\(W\asymp \mathcal L(n)\), with \(W\) a power of the radix. This uses only the upper bound on positive jumps. In an
+index window \([T,LT]\) whose two endpoints have a phase increase of order \(\mathcal L(T)\), apply the same
+first-upcrossing argument to each integer level between the endpoint values. Positive jumps are strictly less than
+\(1\) at large indices, so each consecutive pair crosses at most one integer level, and each selected index belongs
+to at most two pairs, yielding \(\gg\mathcal L(T)\) distinct indices.
 
 For \(U_n=\lfloor\exp(c(\ln n)^r)\rfloor\), take \(F(x)=H(\ln x)\) with \(H(z)=c z^r/\ln b-z/\ln b\). The sampled
-phase error is \(O(\exp(-c(\ln n)^r))=o(1/n)\). Also \(F'(x)\asymp (\ln x)^{r-1}/x\), so every sufficiently large
-\([T,LT]\) with fixed \(L>1\) has the stated endpoint increase and jump bound with \(\mathcal L(n)=(1+\ln
-n)^{r-1}\). This proves the near-full bound for all \(r>1\), including \(\lfloor n^{\ln n}\rfloor\).
+phase error is \(O(\exp(-c(\ln n)^r))=o(1/n)\). Also \(F'(x)\asymp (\ln x)^{r-1}/x\), so for fixed \(L>1\), every
+interval \([T,LT]\) with \(T\) sufficiently large has the stated endpoint increase and jump bound with
+\(\mathcal L(n)=(1+\ln n)^{r-1}\). This proves the near-full bounds in Theorem~\ref{th:log} for all \(r>1\),
+including \(\lfloor n^{\ln n}\rfloor\).
 
 \subsection{The two-step growth of binary partitions}
 
-Let \(B(n)\) count partitions into powers of two, with \(B(0)=1\). Separating partitions that contain a one and
-halving those without a one gives \(B(2m)=B(2m-1)+B(m)\) and \(B(2m+1)=B(2m)\). With \(z=\ln m\), the
+Let \(B(n)\) count partitions into powers of two, with \(B(0)=1\). Separating partitions that contain a \(1\) and
+halving the parts of those that do not gives \(B(2m)=B(2m-1)+B(m)\) and \(B(2m+1)=B(2m)\). With \(z=\ln m\), the
 bounded-remainder form of de Bruijn's expansion for Mahler's partition problem \cite[equations (1.9), (1.13) and
 (5.4)]{debruijn} gives
 \[
  \ln B(2m)=\frac{(z-\ln z)^2}{2\ln 2}+a_1z+a_2\ln z+O(1)
 \]
-for fixed \(a_1,a_2\). Apply it also at \(\lfloor m/2\rfloor\), using parity equality. The leading difference of the
-squares is \(z-\ln z+O(1)\) after division by \(2\ln 2\), and the other differences are bounded. Thus
-\(B(m)/B(2m)\asymp(\ln m)/m\). The recurrence now gives positive adjacent phase jumps \(O((\ln n)/n)\) and two-step
-increments \(f_{2m+2}-f_{2m}\asymp(\ln m)/m>0\) eventually. Indeed the log of the count ratio in the latter is
-\(-\log_b(1-B(m+1)/B(2m+2))\), and the log of the index ratio is only \(O(1/m)\). Use two even indices near the ends
-of \([T,LT]\) to give a phase increase \(\asymp\ln T\), and use adjacent signed crossings between them. This proves
-the \(\log_b\ln n+O(1)\) deletion bound.
+for fixed \(a_1,a_2\). Apply this expansion also at \(2\lfloor m/2\rfloor\), using \(B(2\lfloor m/2\rfloor)=B(m)\).
+The leading difference of the squares is \(z-\ln z+O(1)\) after division by \(2\ln 2\), and the other differences are
+bounded. Thus \(B(m)/B(2m)\asymp(\ln m)/m\). The recurrence now gives positive adjacent phase jumps of
+\(O((\ln n)/n)\) and, eventually, two-step increments \(f_{2m+2}-f_{2m}\asymp(\ln m)/m>0\). Indeed, the base-\(b\)
+logarithm of the count ratio \(B(2m+2)/B(2m)\) is \(-\log_b(1-B(m+1)/B(2m+2))\), whereas the logarithm of the index
+ratio \((2m+2)/(2m)\) is only \(O(1/m)\). Using two even indices near the ends of \([T,LT]\) gives a phase increase
+\(\asymp\ln T\), and applying the signed-crossing argument between them proves the \(\log_b\ln n+O(1)\) deletion
+bound and the \(\gg\ln T\) count bound for binary partitions.
 
 \subsection{Exact resonances and the accuracy of the model}
 
-For integers \(a\ge2,d\ge1\) and a rational exponent \(r=P/Q>1\), use \(U_n=\lfloor a^{(\log_a n)^r}\rfloor\) in
-radix \(b=a^d\). For \(j\equiv1\pmod d\), the index \(n=a^{j^Q}\) has \(U_n=a^{j^P}=n b^{(j^P-j^Q)/d}\), a literal
-full hit. With \(d>1\) these indices are outside the powers of the output radix. In particular \(\lfloor n^{\log_2
-n}\rfloor\) gives full quaternary words at \(n=2^{2t+1}\). The multiplier-one infinitude of full words for \(\lfloor
-n^{\ln n}\rfloor\) and for binary partitions is left open by these arguments.
+For integers \(a\ge2\) and \(d\ge1\), and a rational exponent \(r=P/Q>1\) (with positive integers \(P,Q\)), consider
+\(U_n=\lfloor a^{(\log_a n)^r}\rfloor\) in radix \(b=a^d\). For \(j\equiv1\pmod d\), the index \(n=a^{j^Q}\) has
+\(U_n=a^{j^P}=n b^{(j^P-j^Q)/d}\), a literal full hit. With \(d>1\), these indices are not powers of the output radix
+\(b\). In particular, \(\lfloor n^{\log_2 n}\rfloor\) gives full quaternary hits at \(n=2^{2t+1}\). The infinitude
+of unscaled full hits for \(\lfloor n^{\ln n}\rfloor\) and for binary partitions is left open by these arguments.
 
 The growth asymptotic alone cannot force unscaled full hits. Start with any positive smooth model \(V_n\) satisfying
 \(V_n/n\to\infty\) and \(n(V_{n+1}/V_n-1)\to\infty\), as for \(\exp(c(\ln n)^r)\) with \(r>1\) or \(n^d\exp(A
 n^\theta)\) with \(A,\theta>0\) and fixed \(d\). At each full hit of \(\lfloor V_n\rfloor\), replace the value by
-\((n+1)b^k\), where \(k\) is the matching suffix. Retain \(\lfloor V_n\rfloor\) at every other index. The increment
-at a modified index is at most \(b^k\le V_n/n\). The new value is the excluded upper endpoint of its cylinder. For
-\(n\ge2\) it lies strictly below the next suffix cylinder and above every earlier one. The resulting sequence
-satisfies \(V_n-1\le U_n\le V_n(1+1/n)\) and has no late full hits. It is eventually strictly increasing because
-\(V_{n+1}-1>V_n(1+1/n)\) eventually. This construction applies even with relative error \(O(1/n)\).
+\((n+1)b^k\), where \(k\) is the matching suffix length. Retain \(\lfloor V_n\rfloor\) at every other index. The
+increment at a modified index is at most \(b^k\le V_n/n\). The new value is the excluded upper endpoint of its
+cylinder. For \(n\ge2\), it lies strictly below the next suffix cylinder (since \(n+1<nb\)) and above every earlier
+one. The resulting sequence satisfies \(V_n-1\le U_n\le V_n(1+1/n)\) and has no late full hits. It is eventually
+strictly increasing because \(V_{n+1}-1>V_n(1+1/n)\) eventually. This construction applies even with relative error
+\(O(1/n)\).
 
 \section{Counting full hits for almost every multiplier}\label{sec:metric}
 
@@ -379,171 +404,184 @@ Fix \(r>1\). Suppose the sampled phase satisfies \(f_n=H(\ln n)+o(1/n)\) and \(H
 H'(z)\sim A z^{r-1},\qquad H''(z)\sim A(r-1)z^{r-2},\qquad
  H'''(z)=O(z^{r-3}),\qquad A>0.
 \end{equation}
-For Lebesgue-almost every \(g>0\), the number \(N_g(Y)\) of literal full hits for \(\lfloor gU_n\rfloor\) through
-\(Y\) satisfies \(N_g(Y)\sim\log_b Y\). This gives \((\rho-1+o(1))\log_b Y\) full hits in \([Y,Y^\rho]\) for each
-fixed \(\rho>1\). The hypotheses hold for \(U_n=\lfloor\exp(c(\ln n)^r)\rfloor\) for every \(c>0\) and \(r>1\).
+We show that for Lebesgue-almost every \(g>0\), the number \(N_g(Y)\) of literal full hits for \(\lfloor gU_n\rfloor\)
+through \(Y\) satisfies \(N_g(Y)\sim\log_b Y\). This gives \((\rho-1+o(1))\log_b Y\) full hits in \([Y,Y^\rho]\) for
+each fixed \(\rho>1\). The hypotheses hold for \(U_n=\lfloor\exp(c(\ln n)^r)\rfloor\) for every \(c>0\) and \(r>1\).
 
 \subsection{Inverting the literal target} Work on a compact interval \(I\) of \(s=\log_b g\). Put
-\(z(t)=H^{-1}(t)\), \(X(t)=e^{z(t)}\), \(D(t)=X'(t)\), and \(\omega_k=1/(\ln b\,H'(z(k)))\). The literal full
-condition is \(0\le f_n+s-k<\log_b(1+1/n)\). If it holds then \(n=X(k-s)+O(\omega_k)\), by the mean value theorem in
+\(z(t)=H^{-1}(t)\), \(X(t)=e^{z(t)}\), \(D(t)=X'(t)\), and \(\omega_k=1/(H'(z(k))\ln b)\). The literal full-hit
+condition is \(0\le f_n+s-k<\log_b(1+1/n)\). If it holds, then \(n=X(k-s)+O(\omega_k)\), by the mean value theorem in
 the log coordinate. In this corridor, uniformly in \(s\in I\),
 \[
  n\ln b\,(f_n+s-k)=\frac{n-X(k-s)}{\omega_k}+o(1).
 \]
 Here \(z(k-s)-z(k)=O(1/H'(z(k)))\), so replacing the derivative at \(k-s\) by the one at \(k\) makes only a relative
 \(o(1)\) error. For any fixed \(0<\varepsilon<1/4\), a late full hit must have
-\((n-X(k-s))/\omega_k\in[-\varepsilon,1+\varepsilon]\). An integer with this offset in
-\([\varepsilon,1-\varepsilon]\) gives a full hit. Each trial has at most one candidate for large \(k\).
+\((n-X(k-s))/\omega_k\in[-\varepsilon,1+\varepsilon]\). Conversely, for large \(k\), an integer \(n\) with this
+offset in \([\varepsilon,1-\varepsilon]\) gives a full hit. Since \(\omega_k\to0\), each trial level \(k\) has at
+most one candidate integer \(n\) for large \(k\).
 
-\subsection{Uniform oscillation for pairs of trials} For the oscillation estimate take distinct \(k,l\) with \(T\le
-z(k),z(l)\le2T\) and \(k>l\). In this range \(z(k-s),z(l-s)\in[T-1,2T+1]\) at large \(T\). The logarithmic
-derivative \(h(t)=D'(t)/D(t)\) and its derivative satisfy
+\subsection{Uniform oscillation for pairs of trials} For the oscillation estimate, take integers \(k>l\) with \(T\le
+z(k),z(l)\le2T\). In this range, \(z(k-s),z(l-s)\in[T-1,2T+1]\) for all \(s\in I\) once \(T\) is large. The
+logarithmic derivative \(h(t)=D'(t)/D(t)\) and its derivative satisfy
 \[
  h(t)=\frac1{H'(z(t))}-\frac{H''(z(t))}{H'(z(t))^2}>0,
  \qquad h'(t)\sim-\frac{H''(z(t))}{H'(z(t))^3},\qquad -h'(t)\asymp T^{1-2r}.
 \]
-For the last estimate differentiate in \(z\) and multiply by \(1/H'(z)\). The terms involving \(H'''\) and
-\((H'')^2\) are smaller by \(O(1/T)\). Write \(R(s)=D(k-s)/D(l-s)\). Since \(D\) increases, \(R\ge1\), and
+For the derivative \(h'(t)\), differentiate in \(z\) and multiply by \(1/H'(z(t))\); the terms involving \(H'''\) and
+\((H'')^2\) are smaller by a factor \(O(1/T)\). Write \(R(s)=D(k-s)/D(l-s)\). Since \(D\) is increasing, \(R(s)\ge1\),
+and
 \[
  R'(s)=R(s)(h(l-s)-h(k-s))\gg T^{1-2r}.
 \]
-For integers \(u\ne0,v\), the derivative of \(uX(k-s)+vX(l-s)\) is \(-D(l-s)(uR(s)+v)\). The part of \(I\) with
-\(|uR+v|<\delta\) has length \(O(\delta T^{2r-1})\). On each of the at most two remaining intervals, the reciprocal
-derivative has magnitude and total variation \(O((\delta\min_I D(l-s))^{-1})\). This follows by taking the product
-of the two monotone reciprocals. Integrating by parts there and using \(\min_I D(l-s)\gg e^T/T^{r-1}\), take
-\(\delta=e^{-T/3}\) to obtain
+For integers \(u\ne0\) and \(v\), the derivative of \(uX(k-s)+vX(l-s)\) is \(-D(l-s)(uR(s)+v)\). The subset of \(I\)
+with \(|uR(s)+v|<\delta\) has length \(O(\delta T^{2r-1})\). On each of the at most two remaining subintervals, the
+reciprocal derivative has magnitude and total variation \(O((\delta\min_I D(l-s))^{-1})\), as it is the product of
+two monotone reciprocals. Integrating by parts on each remaining subinterval and using
+\(\min_I D(l-s)\gg e^T/T^{r-1}\), we take \(\delta=e^{-T/3}\) to obtain
 \begin{equation}\label{eq:pair}
 \left|\int_I e\big(uX(k-s)+vX(l-s)\big)\,ds\right|\ll_I e^{-T/4}.
 \end{equation}
-The bound is uniform in the integer frequencies. When just one frequency is nonzero it also follows directly from
-the monotone derivative. This estimate uses the separation of the two logarithmic derivatives even when the ordinary
-derivatives cancel at some multiplier.
+The bound \eqref{eq:pair} is uniform in the integer frequencies. When only one frequency is nonzero, it also follows
+directly from the monotone derivative. This estimate uses the separation of the two logarithmic derivatives even when
+the ordinary derivatives cancel at some multiplier.
 
-\subsection{Second moments and the count through a given index} Choose smooth nonnegative functions
-\(\psi^-_\varepsilon,\psi^+_\varepsilon\) bounded by one. The first is supported inside
-\([\varepsilon,1-\varepsilon]\) with integral \(1-O(\varepsilon)\). The second is one on
-\([-\varepsilon,1+\varepsilon]\) and supported in \([-2\varepsilon,1+2\varepsilon]\), with integral
-\(1+O(\varepsilon)\). Periodize \(\psi^\pm_\varepsilon((n-x)/\omega_k)\) by summing over integer \(n\), and evaluate
-at \(x=X(k-s)\). The resulting functions \(B_k^\pm(s)\) bound the literal trial indicator from below and above,
-respectively. The sums of the absolute values of their Fourier coefficients are bounded uniformly in \(k\) for fixed
-\(\varepsilon\), by scaling and rapid decay. The constant coefficients are
-\(m_k^\pm=\omega_k\int\psi^\pm_\varepsilon\). Use \eqref{eq:pair} for each nonconstant term in products of two
-centered functions at distinct levels. Since there are \(O(T^r)\) trials with \(z(k)\in[T,2T]\), their total
-off-diagonal contribution is exponentially small. The diagonal is \(O(\sum_k\omega_k)=O(T)\), since \((B_k^\pm)^2\le
-B_k^\pm\) and the single-phase estimate controls its mean. Thus the centered sum over such a shell has \(L^2(I)\)
+\subsection{Second moments and the count through a given index} Choose smooth functions
+\(\psi^-_\varepsilon,\psi^+_\varepsilon:\mathbb R\to[0,1]\) such that \(\psi^-_\varepsilon\) is supported in
+\([\varepsilon,1-\varepsilon]\) with integral \(1-O(\varepsilon)\), and \(\psi^+_\varepsilon\) equals \(1\) on
+\([-\varepsilon,1+\varepsilon]\) and is supported in \([-2\varepsilon,1+2\varepsilon]\) with integral
+\(1+O(\varepsilon)\). Periodize by summing \(\psi^\pm_\varepsilon((n-x)/\omega_k)\) over integer \(n\), and evaluate
+at \(x=X(k-s)\). For large \(k\), the resulting functions \(B_k^\pm(s)\) bound the literal trial indicator from below
+and above, respectively. For fixed \(\varepsilon\), the sums of the absolute values of the Fourier coefficients of
+these \(1\)-periodic functions of \(x\) are bounded uniformly in \(k\), by scaling and rapid decay. The constant
+coefficients are \(m_k^\pm=\omega_k\int\psi^\pm_\varepsilon\). Apply \eqref{eq:pair} to each nonconstant term in
+products of two centered functions \(B_k^\pm-m_k^\pm\) and \(B_l^\pm-m_l^\pm\) at distinct levels in the shell
+\(z(k),z(l)\in[T,2T]\). Since there are \(O(T^r)\) trials in this shell, their total off-diagonal contribution is
+exponentially small. The diagonal contribution is \(O(\sum_k\omega_k)=O(T)\), since \((B_k^\pm)^2\le B_k^\pm\) and
+the single-phase estimate controls \(\int_I B_k^\pm(s)\,ds\). Thus the centered sum over such a shell has \(L^2(I)\)
 norm \(O_{I,\varepsilon}(\sqrt T)\).
 
-To sum through \(Y=e^T\), decompose the trials with \(z(k)\le T\) into dyadic shells in \(z(k)\). The triangle
-inequality sums those \(L^2\) norms to \(O(\sqrt T)\), with a bounded initial contribution. The sum of the constant
-coefficients is \((\int\psi^\pm_\varepsilon)T/\ln b+O(1)\) by comparison of the sum of \(z'(k)\) with its integral.
-The index cutoff \(n\le e^T\) differs from this trial cutoff by at most a bounded number of hits on \(I\), since
-\(k=H(\ln n)+s+O(1/n)\) at a full hit, and there is at most one index per late trial. At \(T=j^2\) the Chebyshev
-bounds for relative deviations are summable. Borel--Cantelli gives the bounds with lower and upper constants
-\(\int\psi^-_\varepsilon\) and \(\int\psi^+_\varepsilon\), respectively, after division by \(T/\ln b\), for almost
-every \(s\). Let \(\varepsilon\downarrow0\) along a countable sequence and use monotonicity of \(N_g(Y)\) with
-\((j+1)^2/j^2\to1\). This proves the claimed asymptotic for the smooth model. Exhausting compact \(I\) and using the
-locally bi-Lipschitz change of variable to \(g\) gives the result on positive multipliers.
+To count through \(Y=e^T\), decompose the trials with \(z(k)\le T\) into dyadic shells in \(z(k)\). The triangle
+inequality sums those \(L^2\) norms to \(O(\sqrt T)\), with a bounded initial contribution. Since
+\(\omega_k=z'(k)/\ln b\), the sum of the constant coefficients is \((\int\psi^\pm_\varepsilon)T/\ln b+O(1)\) by
+comparing the sum of \(z'(k)\) with its integral. The index cutoff \(n\le e^T\) differs from this trial cutoff by at
+most a bounded number of hits on \(I\), since \(k=H(\ln n)+s+O(1/n)\) at a full hit and there is at most one index
+per late trial. At \(T=j^2\), Chebyshev's inequality gives summable bounds for the relative deviations. The
+Borel--Cantelli lemma yields lower and upper asymptotic constants \(\int\psi^-_\varepsilon\) and
+\(\int\psi^+_\varepsilon\), respectively, after division by \(T/\ln b\), for almost every \(s\in I\). Let
+\(\varepsilon\downarrow0\) along a countable sequence and use the monotonicity of \(N_g(Y)\) together with
+\((j+1)^2/j^2\to1\). This proves the claimed asymptotic for the smooth model. Exhausting \(\mathbb R\) by compact
+intervals \(I\) and applying the locally bi-Lipschitz change of variable \(s=\log_b g\) gives the result for almost
+every \(g>0\).
 
-\subsection{Prescribed windows} Fix \(L>1\) and a prescribed sequence \(Y_j\to\infty\). Restrict the lower sums to
-\(\ln Y_j+c_1\le z(k)\le\ln Y_j+c_2\), with \(0<c_1<c_2<\ln L\) fixed. Their hits are in \([Y_j,LY_j]\) uniformly on
-\(I\), since changing \(s\) shifts \(z(k-s)\) by \(o(1)\). The sum of their means tends to
-\((c_2-c_1)\int\psi^-_\varepsilon/\ln b>0\). The pair estimate gives bounded second moments since
-\(\sum_k\omega_k=O(1)\), and the one-phase estimate gives convergence of the integrals over each interval in \(I\)
-to the claimed constant times its length. This is weak convergence in \(L^2(I)\). On the set with finitely many
-successful windows the lower sums vanish eventually pointwise, so their integrals on that set tend to zero by the
-uniform second-moment bound. Weak convergence then forces that set to have measure zero.
+\subsection{Prescribed windows} Fix \(L>1\) and a prescribed sequence \(Y_j\to\infty\). Restrict the lower sums
+\(\sum B_k^-(s)\) to levels \(k\) with \(\ln Y_j+c_1\le z(k)\le\ln Y_j+c_2\), where \(0<c_1<c_2<\ln L\) are fixed.
+For large \(j\), their hits lie in \([Y_j,LY_j]\) uniformly on \(I\), since varying \(s\in I\) shifts \(z(k-s)\) by
+\(o(1)\). The sum of the constant coefficients \(m_k^-\) tends to \((c_2-c_1)\int\psi^-_\varepsilon/\ln b>0\). The
+pair estimate gives bounded second moments since \(\sum_k\omega_k=O(1)\), and the one-phase estimate shows that the
+integral over each subinterval of \(I\) converges to this constant times the subinterval's length. Together with the
+uniform \(L^2(I)\) bound, this gives weak convergence in \(L^2(I)\) to the constant function. On the subset of \(I\)
+with only finitely many successful windows, the lower sums eventually vanish pointwise, so their integrals over that
+subset tend to zero by the uniform second-moment bound. Weak convergence then forces that subset to have measure zero.
 
 \subsection{A sparse family of binary partition trials}
 
 For the binary partition count, the positive two-step estimates suffice for a sparse choice of trial levels. Let
 \(N_j\) be the nearest even integer to \(\exp(Aj\ln j)\) with fixed \(A>3\), and let \(k_j=\lceil f_{N_j}\rceil\).
-On any fixed compact interval \(I\) of \(s\), trials with even \(n\) relevant for this suffix have \(n\asymp N_j\).
-This follows by summing the two-step estimates of Section~\ref{sec:signed} across a fixed dilation of \(N_j\), whose
-phase increase tends to infinity. Their actual success intervals are
+On any fixed compact interval \(I\) of \(s\), even indices \(n\) relevant for the suffix length \(k_j\) satisfy
+\(n\asymp N_j\). This follows by summing the two-step estimates of Section~\ref{sec:signed} across a fixed dilation
+of \(N_j\), whose phase increase tends to infinity. The corresponding success intervals in \(s\) are
 \[
  [k_j-f_n,\ k_j-f_n+\log_b(1+1/n)).
 \]
-They are disjoint for large \(j\), have lengths \(\asymp N_j^{-1}\), and successive left endpoints have spacing
-\(\asymp (\ln N_j)/N_j\) across and slightly beyond \(I\). Hence in any subinterval \(J\subset I\) their union
-covers measure at least \(c|J|/\ln N_j-C/N_j\), by counting centers whose full intervals lie in \(J\).
+For large \(j\), these intervals are disjoint, have lengths \(\asymp N_j^{-1}\), and have successive left endpoints
+spaced by \(\asymp (\ln N_j)/N_j\) across \(I\) and slightly beyond. Hence, in any subinterval \(J\subset I\), their
+union covers measure at least \(c|J|/\ln N_j-C/N_j\), obtained by counting those intervals lying wholly inside \(J\).
 
-Starting at any fixed late level, the complement of the success intervals from earlier levels has \(O(jN_{j-1})\)
-components. If its measure after level \(j\) is \(M_j\), applying the preceding bound on each component gives
+Starting at any fixed sufficiently large level \(j_0\), the complement in \(I\) of the success intervals from earlier
+levels has \(O(jN_{j-1})\) components. If \(M_j\) denotes its measure after level \(j\), applying the preceding bound
+on each component gives
 \[
  M_j\le(1-c/\ln N_j)M_{j-1}+O(jN_{j-1}/N_j).
 \]
-Since \(jN_{j-1}/N_j=O(j^{1-A})\), the errors are summable and \(\sum_j1/\ln N_j=\infty\). Iterating from any fixed
-level and then bounding the tail of the errors gives \(M_j\to0\). Taking all starting levels and exhausting \(I\)
-proves infinitely many literal full hits for almost every multiplier along these prescribed suffixes. The scale
-ratios tend to infinity, so the hits occur at distinct late indices.
+Since \(jN_{j-1}/N_j=O(j^{1-A})\) and \(A>3\), the error terms are summable while \(\sum_j1/\ln N_j=\infty\).
+Iterating from any fixed starting level \(j_0\) and bounding the tail of the error sum gives \(M_j\to0\). Varying
+\(j_0\) and exhausting \(\mathbb R\) by compact intervals \(I\) proves infinitely many literal full hits for almost
+every positive multiplier along these prescribed suffix lengths. Since \(N_{j+1}/N_j\to\infty\), the hits occur at
+distinct late indices.
 
 \section{Integer slopes for factorials, derangements and Bell numbers}\label{sec:slope}
 
 Suppose \(\log_b(U_n/n)=F(n)+o(n^{-1/2})\) for a smooth function with \(F'(x)\to\infty\) and \(F''(x)\sim 1/(x\ln
-b)\). At each large integer slope \(j\), let \(F'(T_j)=j\). The function \(G(x)=F(x)-jx\) has a local minimum there.
-Put \(\nu=\lfloor G(T_j)\rfloor+2\), so \(1<\nu-G(T_j)\le2\). On \([T_j,T_j+B\sqrt{T_j}]\), integration of the
-curvature gives \(G'(x)=O(T_j^{-1/2})\). Between the first and last integers in this window, \(G\) increases by
-\(B^2/(2\ln b)+o(1)\). With \(B\) fixed and sufficiently large, the actual discrepancy \(\log_b(U_n/n)-jn-\nu\) is
-negative at the first integer and positive at the last. Thus there is an exact zero or an upcrossing between
-consecutive integers, with errors \(|U_n/b^{jn+\nu}-n|\ll\sqrt{T_j}\) at both endpoints. The suffix lengths
-\(jn+\nu\) differ from \(F(n)\) by \(O(1)\). They are positive for all large \(j\).
+b)\). At each large integer slope \(j\), define \(T_j\) by \(F'(T_j)=j\); the function \(G(x)=F(x)-jx\) has a local
+minimum at \(T_j\). Put \(\nu=\lfloor G(T_j)\rfloor+2\), so \(1<\nu-G(T_j)\le2\). On \([T_j,T_j+B\sqrt{T_j}]\),
+integration of the curvature gives \(G'(x)=O(T_j^{-1/2})\). Between the first and last integers in this window,
+\(G\) increases by \(B^2/(2\ln b)+o(1)\). With \(B\) fixed and sufficiently large, the actual discrepancy
+\(\log_b(U_n/n)-jn-\nu\) is negative at the first integer and positive at the last. Thus there is an exact zero or an
+upcrossing between consecutive integers \(n\) and \(n+1\), with errors \(|U_i/b^{ji+\nu}-i|\ll\sqrt{T_j}\) for
+\(i=n,n+1\). The suffix lengths \(ji+\nu\) differ from \(F(i)\) by \(O(1)\), and hence are positive for all large
+\(j\).
 
 Lemma~\ref{lem:cell} gives a shared prefix with \(W\asymp\sqrt{T_j}\), hence \(d_1(n)\ge\tfrac12\ell_b(n)-O(1)\).
-Integrating the curvature between successive slope centers gives \(\ln(T_{j+1}/T_j)\to\ln b\). Each \([T,LT]\),
-\(L>b\), contains a whole such window for large \(T\), and the number of successful indices through \(Y\) is
-\(\gg\ln Y\).
+Integrating the curvature between successive slope centers gives \(\ln(T_{j+1}/T_j)\to\ln b\). For any fixed \(L>b\),
+every interval \([T,LT]\) with \(T\) sufficiently large contains an entire window \(I_j\), and the number of
+successful indices through \(Y\) is \(\gg\ln Y\).
 
-For factorials take \(F(x)=((x-1/2)\ln x-x+\tfrac12\ln(2\pi))/\ln b\) by Stirling's formula with error \(O(1/n)\).
-For derangements subtract \(1/\ln b\) using the alternating sum for the ratio to \(n!\). For Bell numbers take
-\(r=r(x)>0\) with \(r e^r=x\) and
+For factorials, take \(F(x)=((x-1/2)\ln x-x+\tfrac12\ln(2\pi))/\ln b\), which holds by Stirling's formula with error
+\(O(1/n)\). For derangements, subtract \(1/\ln b\) using the alternating sum for the ratio to \(n!\). For Bell
+numbers, take \(r=r(x)>0\) defined by \(r e^r=x\) and
 \[
  F(x)=\frac{x(r-1+1/r)-1-\tfrac12\ln(1+r)-\ln x}{\ln b}.
 \]
 The Moser--Wyman expansion \cite{mw}, in the form of \cite[equation~(12)]{prellberg}, gives a log error
 \(O(e^{-r})=O(\ln n/n)\). The derivative of \(x(r-1+1/r)\) is \(r\), and \(r'=r/(x(1+r))\sim1/x\). The other terms
-have second derivatives \(O(1/x^2)\). These three applications prove partial-prefix infinitude. Full-hit infinitude
-for the unscaled counts is left open by this argument.
+have second derivatives \(O(1/x^2)\). These three applications prove partial-prefix infinitude. The infinitude of
+full hits for the unscaled counts is left open by this argument.
 
 \subsection{The dimension and measure of the limsup}
 
 Write \(s=\log_b g\) and \(f_n=\log_b(U_n/n)\). By the curvature estimate and the sampled error, the values
-\(f_n-jn\) increase by more than two from the first integer to the last for large \(B\). Every adjacent difference
-there is \(O(T_j^{-1/2})\). Thus the points \(-f_n\bmod1\) form an \(O(T_j^{-1/2})\)-net, by crossing an integer
-translate of each prescribed phase between the endpoints. Set \(D_n=\lceil\sigma\ell_b(n)\rceil\). If
-\(W_n=b^{\ell_b(n)-D_n}\) and \(v_n=\lfloor n/W_n\rfloor\), the literal success arcs in \(s\bmod1\) are the
-reductions of
+\(f_n-jn\) increase by more than two from the first integer to the last in \(I_j\) for large \(B\), and every
+adjacent difference in \(I_j\) is \(O(T_j^{-1/2})\). Thus the points \(-f_n\bmod1\) (note that
+\(f_n\equiv f_n-jn\pmod1\)) form an \(O(T_j^{-1/2})\)-net, by crossing an integer translate of each prescribed phase
+between the endpoints. Set \(D_n=\lceil\sigma\ell_b(n)\rceil\). If \(W_n=b^{\ell_b(n)-D_n}\) and
+\(v_n=\lfloor n/W_n\rfloor\), then the literal success arcs in \(s\bmod1\) are the reductions modulo \(1\) of
 \[
  [\log_b(v_nW_n/n)-f_n,\ \log_b((v_n+1)W_n/n)-f_n).
 \]
 On any compact interval of \(s\), the relevant integer translate is a nonnegative suffix length at all sufficiently
 late windows, since \(f_n\to\infty\). The endpoints of the corresponding cylinder in \(gU_n\) are integers, so the
-same half-open condition applies to \(\lfloor gU_n\rfloor\). Since \(W_n/n\asymp T_j^{-\sigma}\), the arcs have
-length \(\asymp T_j^{-\sigma}\) and their centers are within \(O(T_j^{-\sigma})\) of the net points. Hence the arc
-centers are an \(O(T_j^{-1/2})\)-net as well. Covering by \(O(\sqrt{T_j})\) arcs per window on any compact interval
-gives the dimension upper bound by a geometric sum.
+same half-open condition applies to \(\lfloor gU_n\rfloor\). Since \(W_n/n\asymp T_j^{-\sigma}\) and
+\(\sigma\ge1/2\), the arcs have length \(\asymp T_j^{-\sigma}\) and their centers lie within \(O(T_j^{-\sigma})\) of
+the net points; hence the arc centers form an \(O(T_j^{-1/2})\)-net as well. Covering by \(O(\sqrt{T_j})\) arcs of
+length \(O(T_j^{-\sigma})\) per window on any compact interval gives the dimension upper bound \(1/(2\sigma)\) by a
+geometric sum, since \(T_{j+1}/T_j\to b>1\).
 
-For the lower bound, periodically lift the arcs at level \(j\) with centers in \([-j,j]\), and take concentric
-intervals of radius \(c T_j^{-\sigma}\) inside them for a fixed small \(c>0\). Put \(t=1/(2\sigma)\) and \(h(r)=C
-r^t\). In dimension one the mass transference principle states that, for radii tending to zero and \(h(r)/r\)
-monotone, full Lebesgue measure of the limsup of balls of radii \(h(r)\) in every interval gives full \(\mathcal
-H^h\) measure there for the limsup of the original balls. For large fixed \(C\), the enlarged radii \(h(c
-T_j^{-\sigma})=C c^t T_j^{-1/2}\) exceed the net radius. The enlarged intervals cover every bounded interval at all
-sufficiently late levels. There are finitely many intervals per level and the radii tend to zero. The principle
-\cite[Theorem~2]{bv} therefore gives the original limsup full \(\mathcal H^h\) measure in each interval. This is
-infinite \(\mathcal H^t\) measure for \(t<1\) and full Lebesgue measure for \(t=1\). The map \(g\mapsto s\) is
-locally bi-Lipschitz.
+For the lower bound, periodically lift the arcs at level \(j\) to \(\mathbb R\), retain those with centers in
+\([-j,j]\), and take concentric intervals of radius \(c T_j^{-\sigma}\) inside them for a fixed small \(c>0\). Put
+\(t=1/(2\sigma)\) and \(h(r)=C r^t\). In dimension one, the mass transference principle \cite[Theorem~2]{bv} states
+that, for balls whose radii tend to zero and a dimension function \(h\) with \(h(r)/r\) monotone, full Lebesgue
+measure of the limsup of the enlarged balls of radii \(h(r)\) in every interval gives full \(\mathcal H^h\) measure
+there for the limsup of the original balls. For large fixed \(C\), the enlarged radii
+\(h(c T_j^{-\sigma})=C c^t T_j^{-1/2}\) exceed the net radius. The enlarged intervals cover every bounded interval at
+all sufficiently late levels. There are finitely many intervals per level and the radii tend to zero. The mass
+transference principle therefore gives the original limsup set full \(\mathcal H^h\) measure in each bounded open
+interval. This yields infinite \(\mathcal H^t\) measure for \(t<1\) and full Lebesgue measure for \(t=1\). Since the
+map \(g\mapsto s=\log_b g\) is locally bi-Lipschitz on \((0,\infty)\), the same dimension and measure conclusions
+transfer to \(E_\sigma\cap V\).
 
 \section{Finite checks and open questions}
-Table~\ref{tab:checks} records full decimal hits at \(g=1\), starting at \(n=1\). For the power partitions we
-multiplied the Euler factors through degree \(50{,}000\). Logarithmic differentiation gives the independent check
+Table~\ref{tab:checks} records all full decimal hits at \(g=1\), starting at \(n=1\), within the stated ranges. For
+the power partitions, we multiplied the Euler factors through degree \(50{,}000\). Logarithmic differentiation gives
+the independent check
 \[
  n p_s(n)=\sum_{t=1}^n p_s(n-t)\sum_{j^s\mid t}j^s,\qquad p_s(0)=1.
 \]
-We checked this identity through \(250\) for each \(s=2,3,4,5\). Ordinary partition counts used Euler's pentagonal
-recurrence. Multiplying the ordinary partition series by \(\prod_{j\ge1}(1-x^{2j})\) gives the distinct-part counts.
-Logarithmic differentiation of the plane-partition product gives the same recurrence with divisor sum \(\sum_{d\mid
-t}d^2\). For the log-square model the floor was certified by enclosing the logarithm and exponential between
-adjacent decimal numbers at increasing working precision as needed.
+We checked this identity through \(n=250\) for each \(s=2,3,4,5\). Ordinary partition counts were computed with
+Euler's pentagonal-number recurrence. Multiplying the ordinary partition series by \(\prod_{j\ge1}(1-x^{2j})\) gives
+the distinct-part counts. Logarithmic differentiation of the plane-partition product gives the same recurrence with
+divisor sum \(\sum_{d\mid t}d^2\). For the log-square model \(\lfloor n^{\ln n}\rfloor\), the floor was certified by
+enclosing the logarithm and exponential between adjacent decimal numbers at increasing working precision as needed.
 
 \begin{table}[ht]
 \caption{All full decimal index prefixes in the stated finite ranges.}\label{tab:checks}
@@ -568,15 +606,15 @@ Bell numbers & 2,000 & 1, 2, 5, 109, 613, 1880\\
 \end{table}
 
 The endpoint tests made 248 exact comparisons at radix-cell edges. For ordinary partitions, testing both adjacent
-integers at each decimal crossing \(119\le k<238\) gave a longest match of four digits at \(n=28{,}710,\ k=179\).
+integers at each decimal crossing \(119\le k<238\) gave a longest match of four digits at \(n=28{,}710\), \(k=179\).
 For binary partitions through \(300{,}000\), signed crossings gave 96 certificates in radix two and 29 in radix ten.
-For \(\lfloor n^{\ln n}\rfloor\) through \(10{,}000\) the corresponding counts were 109 and 31.
+For \(\lfloor n^{\ln n}\rfloor\) through \(10{,}000\), the corresponding counts were 109 and 31.
 
 The remaining unscaled questions concern substantially smaller targets. For ordinary partitions, does the one-sided
 interval of length asymptotic to \(2/(k\ln b)\) contain an integer giving a full hit infinitely often? Can the digit
 fractions or multiplicities in Theorem~\ref{th:part} be improved? For the decimal log-square model and binary
 partitions, the almost-every-multiplier statements leave \(g=1\) open. For factorials, derangements and Bell
-numbers, full-hit infinitude at \(g=1\) and the size of the multiplier limsup using all indices remain open here.
+numbers, full-hit infinitude at \(g=1\) and the size of the multiplier limsup set using all indices remain open here.
 
 \begin{thebibliography}{99}
 

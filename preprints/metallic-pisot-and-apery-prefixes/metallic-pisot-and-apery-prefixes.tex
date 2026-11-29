@@ -29,12 +29,12 @@ We classify the standard metallic numerations in which failed index-prefix trial
 entropy. Exactly four bases occur. Only Fibonacci numeration admits a correction for which the lengths of sufficiently
 late failure runs on a branch are bounded uniformly over positive multipliers. The rational
 exponents admitting such a correction are exactly \(4/3,3/2,2,3,4\). For every
-positive multiplier the \(\zeta(2)\) Apéry numbers have a full Zeckendorf index prefix between \(X\)
+positive multiplier, the \(\zeta(2)\) Apéry numbers have a full Zeckendorf index prefix between \(X\)
 and \(K_gX^2\) for all large \(X\). The forward and backward shifts have sharp five- and six-trial
 bounds. An infinite family of Legendre values has window exponent \(3/2\). For central Delannoy
 numbers, their squares, large Schröder numbers and the \(\zeta(3)\) Apéry numbers, the multipliers with
 zero lower logarithmic frequency of full Pell prefixes have Hausdorff dimension zero. For classical
-counts in decimal we prove almost-sure full hits on prescribed dyadic scales and determine the local
+counts in decimal, we prove almost-sure full hits on prescribed dyadic scales and determine the local
 crossing exponent in terms of one-sided rational approximation.
 \end{abstract}
 \maketitle
@@ -59,8 +59,8 @@ the branches.
 
 \subsection{The metallic inventory}
 Let \(m\) be an integer and let \(\beta>1\) satisfy \(\beta^2=m\beta+\epsilon\), with \(\epsilon=1,\ m\ge1\), or \(\epsilon=-1,\
-m\ge3\); write \(\alpha=-\epsilon/\beta\) for its conjugate. Use greedy weights
-\(G_0=1,G_1=m,G_{k+2}=mG_{k+1}+\epsilon G_k\), except that the Fibonacci weights at \(m=1\) start
+m\ge3\); write \(\alpha=-\epsilon/\beta\) for its conjugate. We use the greedy weights
+\(G_0=1\), \(G_1=m\), \(G_{k+2}=mG_{k+1}+\epsilon G_k\), except that the Fibonacci weights at \(m=1\) start with
 \(1,2\). At each weight the greedy algorithm takes the largest possible digit consistent with a
 nonnegative remainder. The Pell weights in this paper are \(1,2,5,12,\ldots\). Throughout the resonant
 problem we assume
@@ -68,15 +68,15 @@ problem we assume
  U_n=C\beta^{hn}n^{1-p}\bigl(1-\gamma/n+O(n^{-2})\bigr),
  \qquad C>0,\quad h\in\mathbb Z_{>0},\quad p=P/Q>1,\quad (P,Q)=1 .
 \end{equation}
-Here \(P,Q\) are positive integers and \(\gamma\) is real. Fix an integer trial label \(j\). A full trial tests suffix length \(k=hn-j\ge0\) at each index. At depth \(l\)
+Here \(P,Q\) are positive integers and \(\gamma\) is real. Fix an integer trial label \(j\). A full trial tests suffix length \(k=hn-j\ge0\) at each index, and at depth \(l\)
 it tests suffix length \(k+l\). All hits at large labels have \(n=x+O(1)\), where
 \[
  x=(gC)^{1/p}\beta^{j/p}.
 \]
-A branch is one residue class of \(j\bmod P\). On a branch the centers increase by \(T=\beta^Q\). Sufficiently late trials have disjoint index neighborhoods.
+A branch is one residue class of \(j\bmod P\). On a branch the centers increase by a factor of \(T=\beta^Q\). Sufficiently late trials have disjoint index neighborhoods.
 
 Each failed trial puts its center in a gap adjacent to a digit element \(z=\sum d_s\beta^s\). The
-successive elements along a failed run give a word of carries \(z_1-Tz_0\) in a finite alphabet. We use
+successive elements along a failed run give a word of carries \(z_1-Tz_0\) in a finite alphabet. We measure the single-branch carry entropy by
 the upper exponential growth rate \(\limsup_{k\to\infty}k^{-1}\log\max(1,N_k)\), where \(N_k\) counts
 distinct length-\(k\) carry words of arbitrarily late failed runs across multipliers in a fixed
 relatively compact open multiplier interval. At a shared boundary one may use either compatible gap.
@@ -103,8 +103,8 @@ and every correction have positive single-branch entropy.
 
 For simultaneous avoidance put \(\tau=\beta^{1/p}\), \(\Delta=1/(\beta-\alpha)\). If
 \((\tau-1)(p-1)>p+\Delta\), every positive open multiplier interval contains a multiplier with only
-finitely many full hits across all branches. If \((\tau-1)(p-1)>2p+\Delta\), the avoiding set there has
-dimension at least \(\log2/\log\tau\). In particular \(m\ge10\) and \(m\ge26\), respectively, suffice
+finitely many full hits across all branches. If \((\tau-1)(p-1)>2p+\Delta\), the avoiding set in that interval has
+Hausdorff dimension at least \(\log2/\log\tau\). In particular \(m\ge10\) and \(m\ge26\), respectively, suffice
 at \(p=2\) for either sign. Section~\ref{sec:metal} gives the gap estimates,
 Sections~\ref{sec:small}--\ref{sec:depth} settle the boundary bases and exponents, and
 Appendix~\ref{sec:data} gives the finite word lists.
@@ -121,14 +121,14 @@ Write \(S_n\) for the large Schröder numbers and \(P_n\) for the Legendre polyn
 
 \begin{theorem}[Full Zeckendorf words]\label{th:apery}
 For every \(g>0\) and every sufficiently large \(X\), \(A_n\) has a full hit in \([X,K_gX^2]\) for some
-constant \(K_g\). For every \(\eta>0\), the number in \([X,X^{2+\eta}]\) tends to infinity. The
-multipliers with infinitely many empty \([X,X^2]\) form a residual set of Hausdorff dimension zero. For
+constant \(K_g\). For every \(\eta>0\), the number of full hits in \([X,X^{2+\eta}]\) tends to infinity. The
+multipliers with infinitely many empty intervals \([X,X^2]\) form a residual set of Hausdorff dimension zero. For
 \(A_{n+1}\) and \(A_{n-1}\) a full hit occurs in every five and six sufficiently late trials per
 branch, respectively. On each specified branch both guarantees are sharp on a dense \(G_\delta\) set.
 For \(A_{n-2}^2\) eight trials suffice.
 \par
 For \(a=(\phi^{6s}+\phi^{-6s})/2,\ s\in\mathbb Z_{\ge1}\), the Legendre values \(P_n(a)\) have a full
-hit in every sufficiently late \([X,K_{g,s}X^{3/2}]\). For \(P_{n+1}(a)\) five trials suffice on each
+hit in every sufficiently late interval \([X,K_{g,s}X^{3/2}]\). For \(P_{n+1}(a)\) five trials suffice on each
 branch. The bounded-trial conclusions give bounded multiplicative gaps and \(H_g(Y)\gg_g\log Y\) for
 each fixed sequence.
 \end{theorem}
@@ -140,12 +140,12 @@ respectively, \(1,2,2,2\). At those depths every multiplier has a growing number
 \([X,X^{\rho_*+\eta}]\) for every \(\eta>0\), with \(\rho_*=3/2,2,5/4,5/4\), respectively.
 \end{theorem}
 
-For the five rows consisting of full \(A_n\) and the four Pell counts at their first zero-entropy
+For the five cases consisting of full \(A_n\) and the four Pell counts at their first zero-entropy
 depth, let \(d=P\). The local Hausdorff dimension of the multipliers with arbitrarily late empty
-\([X,X^\rho]\) is \(d/\rho-(d-1)\) for \(1<\rho<d/(d-1)\). Allowing a bounded number of hits gives the
+intervals \([X,X^\rho]\) is \(d/\rho-(d-1)\) for \(1<\rho<d/(d-1)\). Allowing a bounded number of hits gives the
 same spectrum. Sections~\ref{sec:classical} and~\ref{sec:spectrum} prove these assertions.
-Section~\ref{sec:coupled} uses all conjugate branches together to control full Pell hits. Infinitude
-for each of the four particular full-word Pell multipliers \(g=1\) remains open.
+Section~\ref{sec:coupled} uses all conjugate branches together to control full Pell hits. Whether
+infinitely many full Pell hits occur at the unscaled multiplier \(g=1\) remains open for each of the four counts.
 
 \subsection{Decimal dyadic windows and one-sided approximation}
 The decimal growth rates of central binomial, Catalan and fixed-order Franel numbers are
@@ -177,7 +177,7 @@ questions open.
 \subsection{The asymptotic constants}
 
 The parameters governing the full and shortened prefix tests come from \eqref{eq:model}. Write
-\(\beta=\phi=(1+\sqrt5)/2\) or \(\beta=1+\sqrt2\), respectively, and
+\(\beta=\phi=(1+\sqrt5)/2\) for \(A_n\) and \(\beta=1+\sqrt2\) for the four Pell counts, with
 \(U_n=C\beta^{hn}n^{1-p}(1-\gamma/n+O(n^{-2}))\), \(C>0\). The precise value of \(C\) is unnecessary.
 
 \begin{center}\small
@@ -197,8 +197,8 @@ For reproducibility, put \(t=1/n\). The three-term recurrence is \(L(t)U_{n+1}=F
  (1+t)^2&11+11t+3t^2&1\\
  1+t&6+3t&-1\\
  1+2t&6+3t&-1+t\\
- (1+t)^3&34+51t+27t^2+5t^3&-1 .
-\end{array}
+ (1+t)^3&34+51t+27t^2+5t^3&-1
+\end{array}.
 \]
 For the Apéry binomial sums these are Apéry's recurrences. For the path counts the generating functions
 \((1-6z+z^2)^{-1/2}\) and \((1-z-\sqrt{1-6z+z^2})/(2z)\) give the two recurrences by differentiation
@@ -206,17 +206,17 @@ For the Apéry binomial sums these are Apéry's recurrences. For the path counts
 
 We derive the remainder in \eqref{eq:model}. The ratios \(r_n=U_n/U_{n-1}\) are at least one from the
 positive path or sum interpretations (append a step or increase \(n\) in the binomial sums). The
-recurrence then bounds \(r_{n+1}\) below by a constant larger than two for all large \(n\) and bounds
-it above by a constant. On this range the ratio map \(r\mapsto (F+H/r)/L\) has a uniform Lipschitz
+recurrence then bounds \(r_{n+1}\) from below by a constant larger than two and from above by a constant,
+for all large \(n\). On this range the ratio map \(r\mapsto (F+H/r)/L\) has a uniform Lipschitz
 constant less than one for large \(n\). Set \(R=\beta^h\), \(s=1-p\), and \(V_n=R^n n^s(1-\gamma/n)\).
 The expansions of \(V_{n\pm1}/V_n\) are \(R^{\pm1}(1\pm s t+(s(s-1)/2\pm\gamma)t^2+O(t^3))\).
-Substitution in the recurrence through \(t^2\) gives the table; in the \(D^2\) row simply square the
-expansion. Iterating the contraction with residual \(O(n^{-3})\) gives \(r_n-V_n/V_{n-1}=O(n^{-3})\)
+Substituting these expansions into the recurrence and matching terms through \(t^2\) yields the table (for
+the \(D^2\) row, simply square the expansion for \(D_n\)). Iterating the contraction with residual \(O(n^{-3})\) gives \(r_n-V_n/V_{n-1}=O(n^{-3})\)
 (split the geometric sum at \(n/2\)). The sum of the logarithmic ratio errors beyond \(n\) is
-\(O(n^{-2})\), proving the asserted positive constant and remainder. Shifting \(n\) by \(j\) replaces
+\(O(n^{-2})\), yielding the asserted positive constant \(C\) and \(O(n^{-2})\) remainder. Shifting \(n\) by \(j\) replaces
 \(\gamma\) by \(\gamma+(p-1)j\).
 
-For the four Pell counts the least zero-entropy depths, the number of nonzero carries in one failing run there, and the window exponents are as follows.
+For the four Pell counts, the least zero-entropy depths, the number of nonzero carries in one failing run there, and the window exponents are as follows.
 \begin{center}\small
 \begin{tabular}{@{}lcccc@{}}\toprule
 Count & \(p\) & Depth \(l\) & Nonzero carries & \(\rho_*\)\\\midrule
@@ -230,26 +230,26 @@ Count & \(p\) & Depth \(l\) & Nonzero carries & \(\rho_*\)\\\midrule
 
 Let \(m=1,2\), \(\beta^2=m\beta+1\), \(\alpha=-1/\beta\), and write
 \(G_j=\operatorname{Tr}(\lambda\beta^j)\), where \(\lambda=(G_1-\alpha)/(\beta-\alpha)\), \(G_1=2\). A
-word of digits \(d_j\) has element \(z=\sum d_j\beta^j\). In the auxiliary weights
-\(G_0^*=1,G_1^*=m+1\) the legal words have digits \(0,\ldots,m\), and any \(m\) with a following digit
-must be followed by zero. In standard Pell notation the units digit must additionally be \(<m\). Induct
-on word length: each leading digit \(<m\) admits a whole shorter tail and the final slab with leading
+word of digits \(d_j\) has digit element \(z=\sum d_j\beta^j\). For the auxiliary weights
+\(G_0^*=1,G_1^*=m+1\), the legal words have digits \(0,\ldots,m\), and any \(m\) with a following digit
+must be followed by zero. In standard Pell notation the units digit must additionally be \(<m\). This follows by
+induction on word length: each leading digit \(<m\) admits a whole shorter tail and the final slab with leading
 \(m\) has residual range shorter by one more position. The units condition provides the induction base.
 At fixed padded length lexicographic order equals integer order. Truncation of a standard Pell word can
 end in a digit 2, which is why we need the auxiliary system.
 
 For the auxiliary words \(-1<z'<\beta\) by summing the largest possible digits on odd and even powers
-of \(\alpha\); for standard Pell words \(-1<z'<\beta-1\) since the units digit is \(<m\). Endpoints are
-strict because words are finite. Conversely every \(z\in\mathbb Z[\beta]\) of positive trace index for
+of \(\alpha\); for standard Pell words \(-1<z'<\beta-1\) since the units digit is \(<m\). Both inequalities are
+strict because words are finite. Conversely, every \(z\in\mathbb Z[\beta]\) of positive trace index for
 the relevant weights and with \(z'\) in the stated open interval is the greedy element for that index.
-Indeed, for \(z=a+b\beta\) its index is \(a+G_1 b\), and at fixed index the conjugate coordinates
-differ by multiples of \(G_1-\alpha\), precisely the length of the interval in either convention. The
-actual greedy coordinate already belongs to it.
+Indeed, for \(z=a+b\beta\) its index is \(a+G_1 b\) (using \(G_1^*\) in the auxiliary case), and at fixed index the conjugate coordinates
+differ by multiples of \(G_1-\alpha\), precisely the length of the interval in either convention. Since the
+actual greedy coordinate already belongs to this open interval, the two coincide.
 
-With \(l\) digits deleted, use \(\Lambda=\lambda\beta^l\), \(q=\Lambda'\), \(t_z=\Lambda z\),
+With \(l\) digits deleted, set \(\Lambda=\lambda\beta^l\), \(q=\Lambda'\), \(t_z=\Lambda z\),
 \(w_z=qz'\), \(u=t_z+w_z\). For \(l\ge1\), the integer indices having the designated shortened word are
 exactly the block starting at \(u\) with length \(G_l\), or \(G_{l-1}\) if the word ends in \(m\). This
-follows by appending all admissible tails, with an initial forced zero in the latter case. All such
+follows by appending all admissible tails, with a forced initial zero in the latter case. All such
 shortened words occur, in auxiliary word order; they partition the integers above the initial empty
 prefix. The corresponding output cylinder with \(k+l\) trailing digits starts at
 \(\operatorname{Tr}(\Lambda\beta^k z)\); its width is \(G_{k+l}\) or \(G_{k+l-1}\). After division by
@@ -270,21 +270,21 @@ taking the positive \(p\)-th root gives the claim. Thus no distant index can rep
 Different large \(j\) test disjoint index neighborhoods. For \(l\ge1\), as \(n\) ranges over its block,
 the nominal success intervals in \(p x-\gamma\) start at \(t_z+(p-1)n\) and have width
 \(t_{z^+}-t_z=\lambda\beta^l\) or \(\lambda\beta^{l-1}\). They overlap or touch whenever the block has
-several indices in all cases used here: at \(l=1\) a short Pell block has one index and the long width
-is \(>2\); at \(l=2\) both widths exceed 2. In fact the inequality is strict for nontrivial blocks, so
+more than one index in all cases used here: at \(l=1\) a short Pell block has a single index and the long width
+exceeds \(2\), while at \(l=2\) both widths exceed \(2\). In fact the overlap is strict for nontrivial blocks, so
 only the two exterior endpoints need an \(O(1/n)\) allowance. Hence between adjacent blocks the gap
 immediately before the block at \(u\), in the variable \(x\), is
 \[
  \gamma/p+t_z+ [v(w_z-1),v w_z],\qquad v=(p-1)/p .
 \]
-The formula holds for full Fibonacci as well. Uniformly away from the endpoints the gaps give exactly
-literal failures for sufficiently large \(j\), also after flooring the output since the original
+The formula holds for full Fibonacci as well. Uniformly away from the endpoints, these gaps give
+exactly the literal failures for sufficiently large \(j\), even after flooring the output, since the original cylinder
 endpoints are integers.
 
-For full Pell words put \(q=\lambda'=1/(\beta^2+1)>0\); \(w_n\in(-q,q(\beta-1))\). At successive
-integer indices it advances by \(q\) modulo \(q\beta\) by the trace-fiber formula. Thus
+For full Pell words put \(q=\lambda'=1/(\beta^2+1)>0\), so that \(w_n\in(-q,q(\beta-1))\). At successive
+integer indices, \(w_n\) advances by \(q\) modulo \(q\beta\) by the trace-fiber formula. Thus
 \(w_n-w_{n-1}=q\) when \(w_n>0\) and \(q-q\beta\) when \(w_n<0\); \(w_n=0\) is impossible at positive
-\(n\). The upper endpoint of the previous normalized prefix is \(t_{n-1}+\lambda\). Consequently the
+\(n\). The upper endpoint of the previous normalized prefix interval is \(t_{n-1}+\lambda\). Consequently the
 same gap formula holds, with its lower endpoint decreased by \(q\beta/p\) if \(w_n<0\). In particular
 the narrower strip always suffices for a strict failure.
 
@@ -295,8 +295,8 @@ multiplies \(x\) by \(T\). Set \(E=x-\gamma/p-t_z\), \(w=w_z\). Consecutive fail
 \[
  E_1=T E+(T-1)\gamma/p-H,\quad w_1=S w+H',\qquad H=\Lambda(a+b\beta),\quad a,b\in\mathbb Z .
 \]
-The difference of successive digit elements gives this letter. The strip is \(w\in
-W=q(-1,\beta-\mathbf1_{\rm full\,Pell})\), with the endpoints reordered, and \(v(w-1)\le E\le vw\) with
+Here \(a+b\beta=z_1-Tz_0\) is the difference of successive digit elements. The strip is \(w\in
+W=q(-1,\beta-\mathbf1_{\rm full\,Pell})\), with the endpoints reordered when \(q<0\), and \(v(w-1)\le E\le vw\) with
 the additional Pell allowance just derived. Enlarge \textbf{only} the \(E\)-bounds by \(10^{-5}\) when
 bounding long runs of physical failures. No approximation is made on the internal window.
 
@@ -306,10 +306,10 @@ field. To enumerate all possible letters, bound \(E\in[e_0,e_1]\) from the enlar
  H\in [Te_0-e_1,Te_1-e_0]+(T-1)\gamma/p,\qquad H'\in W-SW .
 \]
 The second interval is open. If the resulting intervals for \(a+b\beta,a+b\alpha\) have endpoints
-\(l,h\) and \(l',h'\), enumerate integers \(b\) in \([(l-h')/(\beta-\alpha),(h-l')/(\beta-\alpha)]\),
-then integers \(a\) in \([l-b\beta,h-b\beta]\), testing both bounds. For a word of candidate letters,
-express \(E_i=T^iE_0+e_i,w_i=S^iw_0+d_i\) recursively. Intersect the bounds on \(w_0\), then require
-every affine lower bound on \(E_0\) to be at most every upper bound. These are linear inequalities in
+\(l,h\) and \(l',h'\), we enumerate all integers \(b\) in \([(l-h')/(\beta-\alpha),(h-l')/(\beta-\alpha)]\),
+and for each \(b\) all integers \(a\) in \([l-b\beta,h-b\beta]\), testing both bounds. For a word of candidate letters,
+express \(E_i=T^iE_0+e_i\) and \(w_i=S^iw_0+d_i\) recursively, intersect the bounds on \(w_0\), and require
+every affine lower bound on \(E_0\) to be at most every affine upper bound. These are linear inequalities in
 the single real variable \(w_0\).
 
 For \(A_n,A_{n-1},A_{n+1}\) the counts of surviving words by positive length are respectively \(2,2\);
@@ -323,22 +323,22 @@ state and carry word
 for \(A_{n+1}\) take \((-1/4-9\sqrt5/80,-3/8+\sqrt5/10)\) and three zero letters. Direct substitution
 leaves margin \(>10^{-5}\) throughout. These witnesses realize literal failures. The actual \(w_n\) in
 Fibonacci notation are a rotation by \(\lambda'\) modulo \(|\lambda'|(2-\alpha)\); the rotation is
-irrational and visits every interior interval with bounded gaps. Choose \(w_n\) near the witness and
+irrational and visits every interior interval with bounded gaps. Choose an index \(n\) with \(w_n\) near the witness value \(w_0\) and
 propagate the indicated digit elements. Their positive trace indices and strict internal windows
-identify the actual greedy elements. The initial \(x=t_n+\gamma/p+E_0\) realizes the desired gaps with
+identify the actual greedy elements. The initial center \(x=t_n+\gamma/p+E_0\) realizes the desired gaps with
 positive margin. Within every open interval of parameters, \(x=c\beta^{(Pa+i)/p}\) sweeps an interval
-of length tending to infinity, so arbitrarily late runs occur on open subintervals. Intersection of the
-open dense tails proves the asserted dense \(G_\delta\) sharpness. Adjacent centers on a branch have
+of length tending to infinity, so arbitrarily late runs occur on open subintervals. Taking the intersection over
+these open dense tails proves the asserted dense \(G_\delta\) sharpness. Adjacent centers on a branch have
 ratio \(T\); a hit every \(k\) trials yields a hit in all sufficiently large \([X,DX]\) for each
 \(D>T^k\).
 
 At the tabulated Pell depths the zero letter occurs in every row. The
 additional letter \((2,-1)\) occurs only in the first and last lists. In the first and last rows
 \(S>0\). The nonzero \(H'\) equals the lower endpoint of \(W\) in the first row and the upper endpoint
-in the last. In the first case it requires \(w>0\) and leaves \(w_1<0\) since \(S\sup W+H'<0\); in the
-last it requires \(w<0\) and leaves \(w_1>0\). Zero carries preserve sign. Thus it occurs at most once.
+in the last. In the first case this letter requires \(w>0\) and leaves \(w_1<0\) since \(S\sup W+H'<0\); in the
+last it requires \(w<0\) and leaves \(w_1>0\). Since zero carries preserve the sign of \(w\), the letter \((2,-1)\) occurs at most once in any failed run.
 Polynomial word growth gives zero entropy, and the zero orbit lies strictly inside the narrower strip
-because \(0<\gamma<p-1\). For unshifted Fibonacci Apéry the same interior orbit and bounded initial
+because \(0<\gamma<p-1\). For the unshifted Fibonacci Apéry numbers, the same interior orbit and bounded initial
 transient give zero entropy.
 
 Here are positive-entropy witnesses for every shallower Pell depth. Write \(0=(0,0)\), \(a=(-1,0),
@@ -359,20 +359,20 @@ Count, depth & \(L\) & \(J\) & Block length\\\midrule
 
 To verify free concatenation put \(f=E+\gamma/p\). For a block of length \(N\), \(w\) evolves forward
 by \(w_1=Sw+H'\), and \(f\) backward by \(f=(f_1+H)/T\). Compute the two affine block offsets in each
-coordinate by starting that coordinate at zero. For contraction ratio \(r\), offsets in \([a,b]\), the
+coordinate by starting that coordinate at zero. For a contraction ratio \(r\) and offsets in \([a,b]\), the
 invariant interval is \([a/(1-r),b/(1-r)]\) if \(r>0\), and \([(a+rb)/(1-r^2),(b+ra)/(1-r^2)]\)
 otherwise. Apply this separately to \(S^N,T^{-N}\). Propagating both ends of each invariant interval
 through each block bounds every intermediate rectangle. The seven exact checks place all rectangles
 inside the correct gaps and internal windows with slack \(>10^{-5}\); the additional full-Pell
-allowance is used only when the entire rectangle lies below \(-10^{-5}\). The two backward offsets are
+allowance is used only when the entire \(w\)-interval of the rectangle lies below \(-10^{-5}\). The two backward offsets are
 distinct. The two maps on \(f\) with common ratio \(T^{-N}<1/2\) therefore have disjoint images of
 their invariant hull. This proves entropy at least \((\log2)/N\) per trial, and a single-branch Cantor
-set of phases of dimension \((\log2)/(N\log T)\). Indeed choose any sufficiently large greedy starting
-index with its internal coordinate close to one allowable past (the auxiliary trace-fiber rotation
-again has bounded return gaps). The shrinking stable error preserves the strict margins for every
-future, and the internal-window criterion identifies every propagated word. Each \(f\) in the Cantor
-set then gives a positive \(x\) and a literal avoiding multiplier on that branch. No common-branch
-avoidance is asserted from this construction.
+set of phases of dimension \((\log2)/(N\log T)\). Indeed, choose any sufficiently large greedy starting
+index whose internal coordinate is close to an allowable past (the auxiliary trace-fiber rotation
+again has bounded return gaps). The shrinking stable error preserves the strict margins at every
+future step, and the internal-window criterion identifies every propagated word. Each \(f\) in the Cantor
+set then gives a positive \(x\) and a literal avoiding multiplier on that branch. No simultaneous
+avoidance across all branches is asserted from this construction.
 
 The recurrence and literal tests check 136 binomial-sum identities, 1,000 entire shortened Pell
 cylinders, and 5,373 index/multiplier pairs in each of the five named models. The arithmetic in the
@@ -387,16 +387,16 @@ integer \(s\ge1\) write \(R=\phi^{6s}=a+b\sqrt5\), and put \(M=5(b/2)^2\). Since
  U_n=P_n(a)=[z^n](1+az+Mz^2)^n .
 \]
 The first examples are \(P_n(9),P_n(161),P_n(2889)\). For every fixed \(s\) and \(g>0\), every
-sufficiently large \([X,K_{g,s}X^{3/2}]\) contains an \(n\) whose entire Fibonacci word begins the word
-of \(\lfloor gP_n(a)\rfloor\). The number in \([X,X^{3/2+\eta}]\) tends to infinity for every
+sufficiently large interval \([X,K_{g,s}X^{3/2}]\) contains an \(n\) whose entire Fibonacci word begins the word
+of \(\lfloor gP_n(a)\rfloor\). The number of full hits in \([X,X^{3/2+\eta}]\) tends to infinity for every
 \(\eta>0\). For \(1<\rho<3/2\) the local empty-window and bounded-hit dimensions are \(3/\rho-2\). At
 equality they are zero, and empty windows \([X,k_{g,s}X^{3/2}]\) with a positive constant occur on a
 residual set.
 
 Indeed, taking the constant coefficient of the geometric series in \(t(z^{-1}+a+Mz)\) gives
 \(((1-at)^2-4Mt^2)^{-1/2}\) by the central binomial series. This is the Legendre generating function,
-equal here to \((1-Rt)^{-1/2}(1-R^{-1}t)^{-1/2}\). At the dominant singularity, the latter analytic
-factor is \((1-R^{-2})^{-1/2}[1-(R^{-2}/(2(1-R^{-2})))(1-Rt)+O((1-Rt)^2)]\). The binomial coefficient
+equal here to \((1-Rt)^{-1/2}(1-R^{-1}t)^{-1/2}\). At the dominant singularity \(t=1/R\), the second factor
+is analytic and expands as \((1-R^{-2})^{-1/2}[1-(R^{-2}/(2(1-R^{-2})))(1-Rt)+O((1-Rt)^2)]\). The binomial coefficient
 expansions of the two singular powers give
 \[
  U_n=\frac{R^n}{\sqrt{\pi(1-R^{-2})n}}
@@ -404,13 +404,13 @@ expansions of the two singular powers give
  \gamma=\frac38-\frac{1}{4(1-R^{-2})}.
 \]
 The error follows by the same binomial expansion through one further power, with the residual analytic
-factor of radius greater than \(1/R\). The correction increases with \(R\) and lies in \((3/25,1/8)\),
-by substitution at \(R=9+4\sqrt5\) and passage to the limit \cite{dlmf}.
+factor of radius greater than \(1/R\). The correction \(\gamma\) increases with \(R\) and lies in \((3/25,1/8)\),
+as seen by substituting \(R=9+4\sqrt5\) and letting \(R\to\infty\) \cite{dlmf}.
 
-Use \(p=3/2,T=\phi^2,S=\phi^{-2},v=1/3,f=x-t_z\). For the entire closed correction interval
+Set \(p=3/2\), \(T=\phi^2\), \(S=\phi^{-2}\), \(v=1/3\), and \(f=x-t_z\). For the entire closed correction interval
 \(3/25\le\gamma\le1/8\), the enumeration above with \(H=Tf-f_1\) gives only \(0,\lambda(1-\phi)\),
 including \(10^{-5}\) of slack on either \(f\)-edge. For the second letter, \(H'=\inf W\); hence
-\(w_1=Sw+H'\in W\) forces \(w>0\). The lower initial and upper final bounds imply
+\(w_1=Sw+H'\in W\) forces \(w>0\). Combining the lower bound on \(f\) with the upper bound on \(f_1\) (using \(w>0\) and \(T>S\)) implies
 \[
  H\ \ge\ (T-1)(3/25)/p-v(T+H')-(T+1)10^{-5}.
 \]
@@ -425,10 +425,10 @@ For the shifted family \(P_{n+1}(a)\) the correction increases by \(1/2\). The s
 no length-four carry word anywhere on the resulting range \(31/50\le\gamma\le5/8\). Center the
 computation at \(249/400\) and enlarge the gap edges by \((1/400)/p\) to cover the full range in
 addition to the \(10^{-5}\) edge error. The successive word counts are \(2,2,2,0\). Thus every scale
-gives a full hit in each five consecutive sufficiently late trials on each branch. The classical square
+gives a full hit in every five consecutive sufficiently late trials on each branch. The classical square
 \(A_{n-2}^2\), for \(n\ge2\), gives another finite-depth example. Its exponent is \(p=3\), its
 correction is \(2(\gamma_A-2)=-3-\sqrt5/5\), and the word counts are \(4,5,5,4,3,1,0\). It has a full
-hit in each eight consecutive sufficiently late trials on each branch. Both guarantees give bounded
+hit in every eight consecutive sufficiently late trials on each branch. Both guarantees give bounded
 multiplicative gaps and \(\gg_g\log Y\) full hits for each fixed sequence.
 
 \section{Surviving branches in metallic bases}\label{sec:metal}
@@ -440,10 +440,10 @@ avoidance. Put \(A=\tau\). If
 (A-1)(p-1)>p+\Delta,
 \end{equation}
 there are explicitly constructible \(g>0\) for which only finitely many full prefixes occur on
-\textbf{all} branches together. In every open multiplier interval such choices exist. If
-\((A-1)(p-1)>2p+\Delta\), the avoiding set in every interval has Hausdorff dimension at least \(\log
-2/\log A\). For \(p=2\), \eqref{eq:metal1} holds at all \(m\ge10\) for either sign, and the two-choice
-inequality holds from \(m=26\). These are sufficient thresholds. The centers here differ from the
+\textbf{all} branches together. In every positive open multiplier interval, such choices exist. If
+\((A-1)(p-1)>2p+\Delta\), the avoiding set in every such interval has Hausdorff dimension at least \(\log
+2/\log A\). For \(p=2\), \eqref{eq:metal1} holds for all \(m\ge10\) for either sign, and the two-choice
+inequality holds for all \(m\ge26\). These are sufficient thresholds. The centers here differ from the
 integer-radix centers of \cite{prefix} by contracting-conjugate terms.
 
 \subsection{The two gaps which determine the nesting estimates}
@@ -458,20 +458,20 @@ the forbidden strings are \((m-1)(m-2)^a(m-1)\), \(a\ge0\). Indeed the maximal g
 digit in lexicographic order gives \([0,G_j)\) inductively: the final slab truncates the shorter list
 at the word \((m-2)^{j-1}\), which gives exactly these forbidden strings. The same language works when
 the word is reversed. With \(r=\beta^{-1}\), the suprema of \(\sum d_i r^i\) in the unrestricted and
-restricted states (the latter follows \(m-1\), before a digit \(<m-2\)) are \(\beta,\beta-1\). To check
-upper bounds, note \(m-1+r(\beta-1)=\beta,\ m-2+r(\beta-1)=\beta-1,\ m-3+r\beta=m-2\), and
+restricted states (the latter follows \(m-1\), before a digit \(<m-2\)) are \(\beta\) and \(\beta-1\), respectively. To check
+these upper bounds, note that \(m-1+r(\beta-1)=\beta,\ m-2+r(\beta-1)=\beta-1,\ m-3+r\beta=m-2\), and
 \(m-2+r\beta=m-1<\beta\). Induction from empty tails proves strict upper bounds. The words attaining
 the suprema in the limit are an initial \(m-1\) followed by \(m-2\)'s, and all \(m-2\)'s. Thus \(0\le
-z'_n<\beta\). Multiplication by \(\lambda'=-1/(\beta^2-1)\) gives the required length.
+z'_n<\beta\). Multiplication by \(\lambda'=-1/(\beta^2-1)\) gives the required length \(\Delta\).
 
-For every full index, the large-\(j\) normalized output interval starts at \(t_n\), and has width at
+For every full index, the large-\(j\) normalized output interval starts at \(t_n\) and has width at
 most \(\lambda\). More precisely, at suffix \(k=hn-j\) the lower integer endpoint is
 \(\operatorname{Tr}(\lambda\beta^k z_n)\). The interval consists of consecutive admissible tails and
 has at most \(G_k\) integer elements. In the negative system it has \(G_k\) or \(G_k-G_{k-1}\) elements
 according as the prefix ends in the unrestricted or restricted state, the latter by the maximal suffix
 above. In positive systems it has \(G_k\) or \(G_{k-1}\), depending on whether a zero is forced.
 Distinct full prefix cylinders are ordered even in ordinary Pell notation with its missing terminal
-digit. Thus their nominal normalized widths \(d_n>0\) obey \(d_n\le\lambda,\ t_n+d_n\le t_{n+1}\). In
+digit. Thus their nominal normalized widths \(d_n>0\) obey \(d_n\le\lambda\) and \(t_n+d_n\le t_{n+1}\). In
 the trial coordinate \(x\) the successive success intervals start at
 \[
         R_n=n+(\gamma-w_n)/p
@@ -486,18 +486,18 @@ gaps have length at least \(\ell=v-2\epsilon\); between them the maximum complem
 \(G=\lambda/p+2\epsilon\).
 
 For any dilation \(A>1\) with \((A-1)v>k+\Delta/p\), \(k=1,2\), choose \(\epsilon\) small enough to
-keep the strict inequality with \(\ell\). Any image of a length-\(\ell\) interval then contains at
+keep the strict inequality with \(v\) replaced by \(\ell\). Any image of a length-\(\ell\) interval then contains at
 least \(k\) complete length-\(\ell\) intervals ending at successive trimmed right edges, since its
 range of eligible right edges has length \((A-1)\ell\). Retain one or two and iterate. Starting
-sufficiently late works in any prescribed open interval of \(c=(gC)^{1/p}\), since it expands to cover
+sufficiently late works in any prescribed open interval of \(c=(gC)^{1/p}\), since that interval expands to cover
 a full initial gap. Choosing the leftmost eligible interval at every step gives a specified phase as
 the common point of nested closed intervals pulled back by the successive dilations. With two choices
 this gives a Cantor set of dimension at least \(\log 2/\log A\): the level-\(j\) intervals have length
-\(\ell A^{-j}\) and disjoint interiors, so each interval at that scale meets at most three and each has
+\(\ell A^{-j}\) and disjoint interiors, so any interval at that scale meets at most three of them, and each carries
 mass \(2^{-j}\). For \(A=\tau\) this controls every trial, proving \eqref{eq:metal1}. For \(A=T\) this
 is a single-branch statement. To count words at arbitrarily late levels, fix a compact multiplier interval with
-nonempty interior and a word length \(k\). The alphabet is finite. Beyond some level \(a_k\)
-every length-\(k\) word occurring there belongs to the set of \(N_k\) words occurring arbitrarily late:
+nonempty interior and a word length \(k\). The alphabet is finite. There is a level \(a_k\) such that
+every length-\(k\) word occurring at or beyond \(a_k\) belongs to the set of \(N_k\) words that occur arbitrarily late:
 each of the finitely many remaining words has a last occurrence. Start the surviving Cantor
 family beyond \(a_k\). Its dimension lower bound \(s>0\) from the construction is independent
 of the starting level. For this fixed start there are boundedly many initial gap indices.
@@ -517,7 +517,7 @@ T>2,\qquad (T-2)(p-1)>1+\Delta,\qquad
 \end{equation}
 The middle inequality is the single-child test. Every length-\(\ell\) parent therefore gives a full
 length-\(\ell\) child in its image. It also gives a \textbf{different} surviving interval of length at
-least \(s>G/(T-2)\), with \(s<\ell\), taking \(\epsilon\) sufficiently small. Indeed if only one
+least \(s>G/(T-2)\), with \(s<\ell\), once \(\epsilon\) is taken sufficiently small. Indeed if only one
 trimmed gap met the image in length at least \(s\), the image would span at most
 \(2+\Delta/p-\ell+2s\). This is the spacing of the two neighboring right edges surrounding the full
 child, minus the length of the later gap, plus at most \(s\) from each neighbor. The last inequality of
@@ -525,7 +525,7 @@ child, minus the length of the later gap, plus at most \(s\) from each neighbor.
 together with the middle inequality (or directly from \(\lambda\le1+\Delta\)).
 
 A surviving interval of length \(s\) grows to a length-\(\ell\) descendant after boundedly many steps.
-Its next image either contains that much of one trimmed gap or meets at most two trimmed gaps and one
+Its next image either contains a length-\(\ell\) subinterval of one trimmed gap, or meets at most two trimmed gaps and one
 intervening complementary interval, in which case the largest retained length is at least \((Ts-G)/2\).
 The same lower bound applies if the image only meets one gap and has an end in its complement.
 Iterating this affine lower bound from \(s>G/(T-2)\) reaches \(\ell\) in a fixed number of steps.
@@ -535,27 +535,27 @@ and entropy by the preceding Cantor argument. Strict margins ensure all paths gi
 failures.
 
 For \(p=P/Q\), \(p-1\ge1/Q\) and \((\beta^Q-1)/Q\) increases with \(Q\) by the geometric sum, as does
-\((\beta^Q-2)/Q\). It suffices at \(m=4,+\) and \(m=5,-\) to verify \(\beta-2>1+\Delta\) and
+\((\beta^Q-2)/Q\). It suffices at \(m=4,\ \epsilon=1\) and \(m=5,\ \epsilon=-1\) to verify \(\beta-2>1+\Delta\) and
 \(\beta-1>2+\Delta+2\lambda/(\beta-2)\). Both are strict by substitution. As \(m\) increases the right
 sides decrease or remain bounded by their boundary values: \(\Delta\) decreases, and
 \(\lambda/(\beta-2)=\beta^2/((\beta^2+\epsilon)(\beta-2))\) decreases for \(\beta\ge3\) by
-differentiation. At \(m=3,+\) and \(m=4,-\) the one-child test already holds for all \(p\). The same
-monotonicity proves the all-branch assertions at \(m=10,26\) from \(\beta>(1+2k+\Delta)^2\).
+differentiation. At \(m=3,\ \epsilon=1\) and \(m=4,\ \epsilon=-1\) the one-child test already holds for all \(p\). The same
+monotonicity proves the all-branch assertions at \(m=10,26\) from \(\beta>(1+2k+\Delta)^2\) (with \(k=1,2\), respectively).
 
-Finally all systems have positive single-branch entropy for \(p\ge256\), including \(T\le2\). Every
+Finally, all systems have positive single-branch entropy for \(p\ge256\), including when \(T\le2\). Every
 success is confined, up to vanishing edge error, to a fixed arc modulo one of length at most
-\((\lambda+\Delta)/p\), since its lower endpoint is \(n+(\gamma-w_n)/p\). Always
+\((\lambda+\Delta)/p\), since its lower endpoint is \(n+(\gamma-w_n)/p\). One always has
 \(\lambda+\Delta<1.63\); for large trials take a closed enlarged arc of length \(h=1.63/256\) covering
 all literal successes with slack. Start with a phase interval of length \(a=1/25\) at the current
-scale, and group \(L=12\) future times. Tile all but the end of the parent with disjoint intervals of
+scale, and group \(L=12\) future times. Tile all but a small remainder at the end of the parent with disjoint child intervals of
 length \(a/T^L\). At time \(i\) the parent encounters at most \(aT^i+2\) periodic holes, and each rules
-out no more than \(hT^{L-i}/a+2\) child intervals. Dividing the total removal by \(T^L\) gives the
+out no more than \(hT^{L-i}/a+2\) child intervals. Dividing the total number of removed children by \(T^L\) gives the
 upper bound
 \[
  Lh+\frac{2h}{a(T-1)}+\frac{2aT}{T-1}+\frac{4L}{T^L}<0.97.
 \]
 The worst bound is at \(T=\phi\), where \(\phi^{12}>300\). Even after rounding, at least two children
-pass all twelve tests. Iterate in blocks to get positive dimension.
+pass all twelve tests. Iterating in blocks yields positive Hausdorff dimension and hence positive entropy.
 
 The following table gives the finite residual list after these uniform positive-entropy criteria. At
 fixed \(Q\) keep only \(P\) coprime to \(Q\). The table records the elementary inequalities before the
@@ -571,7 +571,7 @@ negative \(m=3\) & \((1;2\ldots4),(2;3)\)\\
 negative \(m=4\) & \((1;2)\)\\
 \bottomrule\end{tabular}\end{center}
 
-To reproduce the finite cutoff, for \(Q\le9\) test \(P=Q+1,Q+2,\ldots\) against \eqref{eq:metal2}, the
+To reproduce the finite cutoff, for each \(Q\le9\) we test \(P=Q+1,Q+2,\ldots\) against \eqref{eq:metal2}, the
 two-child test, and \(p\ge256\). At each fixed \(Q\), \eqref{eq:metal2} increases in strength with
 \(P\), and the two-child test, if it holds, persists as \(P\) increases. For \(Q\ge10\),
 \eqref{eq:metal2} at \(P=Q+1\) holds for all the listed bases by the same monotonicity in \(Q\),
@@ -592,12 +592,12 @@ This follows from prefix and zero closure of the negative greedy language; all w
 consecutive, so the gap width is exactly \(1/2\). It suffices to find strictly interior trajectories.
 
 Adding the same carry \(H_0\) to every letter of a two-sided word shifts \(w\) by
-\(u_0=H'_0/(1-\alpha)\), and \(f-w/2\) by \(v_0=H_0/(\beta-1)-u_0/2\). These shifts form a full lattice
+\(u_0=H'_0/(1-\alpha)\) and \(f-w/2\) by \(v_0=H_0/(\beta-1)-u_0/2\). These shifts form a full lattice
 in \(\mathbb R^2\). Thus it suffices to treat offsets \((u,v)\) in a compact fundamental parallelogram:
 re-center \((0,-\gamma/2)\) by adding a lattice vector and use the corresponding common carry change on
 returning to the original model. More explicitly, if \((u,v)=(0,-\gamma/2)+(u_0,v_0)\), a template
-certified at \((u,v)\) uses \(H+H_0\) in the physical dynamics. Use the centered parallelogram
-generated by the shifts from \((a,b)=(1,0),(-3,1)\), a unimodular coefficient basis.
+certified at \((u,v)\) uses \(H+H_0\) in the physical dynamics. We use the centered parallelogram
+generated by the shifts from \((a,b)=(1,0)\) and \((-3,1)\), which form a unimodular coefficient basis.
 
 Appendix~\ref{sec:data} lists 93 pairs of distinct equal-length words (maximum length 11) on seven
 quadratic letters. For completeness, a pair is tested as follows. For each word length \(n\), compute
@@ -613,7 +613,7 @@ offsets divided by \(1-\alpha^n\); the backward endpoints are the two backward o
 over every position in both words. The two backward offsets differ for each pair, and
 \(\beta^{-n}<1/2\), so their two images of the invariant principal interval are separated.
 
-Subdivide the coefficient square \([-1/2,1/2]^2\) for the lattice basis into four equal dyadic squares.
+We recursively subdivide the coefficient square \([-1/2,1/2]^2\) for the lattice basis into four equal dyadic subsquares.
 Accept a cell when its affine image, bounded by its coordinate extrema, lies strictly inside a
 certified rectangle, and otherwise subdivide again. The numbers of accepted leaves at depths
 \(2,3,4,5,6,7,8\) are respectively \(2,19,88,184,202,86,8\); their areas sum to one and the closed
@@ -627,8 +627,8 @@ The returns of this rotation to an open neighborhood of a permitted stable past
 have bounded gaps. At arbitrarily late starting levels any prescribed multiplier interval gives
 an interval of trial centers of length tending to infinity; hence it contains an admissible
 starting index with room for the bounded principal offset. Choose that greedy internal coordinate
-and propagate the same letters. Contraction preserves the interior margins. All later digit elements have positive trace by
-taking a sufficiently large initial index (the carried errors remain bounded), and the trace fiber
+and propagate the same letters. Contraction preserves the interior margins. All later digit elements have positive trace once
+the initial index is sufficiently large (since the carried errors remain bounded), and the trace fiber
 identifies them with their greedy words. The two disjoint principal choices give entropy at least
 \((\log2)/11\) and a family of true single-branch avoiding multipliers of dimension at least
 \((\log2)/(11\log\beta)\), for each \(\gamma\).
@@ -637,11 +637,11 @@ identifies them with their greedy words. The two disjoint principal choices give
 
 For positive \(m=2,p=2\), the analogous phase cover only needs one periodic word at each correction. In
 the same coordinates, \(W=(-q,q(\beta-1))\), and a negative \(w\) lowers the permitted lower gap bound
-by \(\Delta/2\), as shown for the full standard Pell words in Section~\ref{sec:classical}. Use the 19
-periodic words in Appendix~\ref{sec:data}, on the fundamental basis of shifts from \((1,0),(-1,1)\).
+by \(\Delta/2\), as shown for the full standard Pell words in Section~\ref{sec:classical}. We use the 19
+periodic words in Appendix~\ref{sec:data} with the fundamental basis of shifts from \((1,0)\) and \((-1,1)\).
 Each forward/backward coordinate for a periodic word is its full-word offset divided by one minus its
-full-word contraction, also when the forward contraction is negative. Propagate the exact periodic
-state. On a candidate dyadic parameter cell allow the extra \(\Delta/2\) at a given letter only when
+full-word contraction, even when the forward contraction is negative. Propagate the exact periodic
+state. On a candidate dyadic parameter cell, we allow the extra \(\Delta/2\) at a given letter only when
 the entire shifted stable interval lies strictly below zero. The accepted leaf counts are
 \(5,25,50,82,80,26,20,16\) at depths \(2,\ldots,9\). Every correction has a strictly interior periodic
 template. The stable rotation again returns to a neighborhood of its initial state
@@ -656,10 +656,10 @@ their \(p=2\) values, after the freely adjustable constant \(\gamma/p-\gamma_0/2
 \[
  \sup_{w\in W}(w-1+\Delta\mathbf1_{w<0})<\inf W:
 \]
-the supremum is \(\max(q(\beta-1)-1,\Delta-1)\), and both entries are less than \(-q\). Thus choose the
-old correction \(\gamma_0\) to fit its entire \(p=2\) strip inside the required new strip across the
+the supremum is \(\max(q(\beta-1)-1,\Delta-1)\), and both entries are less than \(-q\). Thus we can choose the
+\(p=2\) correction \(\gamma_0\) so that its entire \(p=2\) strip fits inside the required new strip across the
 whole internal window. For all \(Q\ge2\), the one-child inequality \((\beta^Q-2)(p-1)>1+\Delta\) holds
-already at \(Q=2,p=3/2\). This proves nonemptiness in standard Pell for all rational \(p>1\) and all
+already at \(Q=2,p=3/2\). This proves nonemptiness in standard Pell numeration for all rational \(p>1\) and all
 \(\gamma\), despite its zero-entropy correction interval. Here nonemptiness is for the single-branch
 obstruction; joint prefixes still occur for every multiplier in that zero-entropy interval.
 
@@ -686,8 +686,8 @@ Negative \(m=3\) & \([49/25,51/25]\) & Constant except at ends\\
 \bottomrule\end{tabular}\end{center}
 
 For standard Pell in the stated interval, every multiplier has a full hit in all sufficiently large
-\([X,K_gX^2]\) for some finite \(K_g\). In the interior of each compact positive multiplier interval a
-dense \(G_\delta\) set has arbitrarily large empty \([X,\kappa X^2]\), with one \(\kappa>0\) for that
+intervals \([X,K_gX^2]\) for some finite \(K_g\). In the interior of each compact positive multiplier interval a
+dense \(G_\delta\) set has arbitrarily large empty intervals \([X,\kappa X^2]\), with one \(\kappa>0\) for that
 interval. Positive \(m=3\) also has the upper \([X,K_gX^2]\) guarantee for \(5/4\le\gamma\le251/200\).
 Throughout its stated zero-entropy interval it has infinitely many full hits for every multiplier.
 
@@ -708,7 +708,7 @@ stable coordinate \(w_u=qz_u'=u-t_u\). The identity \(G_j=\operatorname{Tr}(\lam
 from the initial weights and the recurrence.
 
 For the positive sign, the legal words have digits \(0,\ldots,m\), units digit \(<m\), and every \(m\)
-followed by zero. Induct on the word length by partitioning at the top digit. Each digit \(<m\) has a
+followed by zero. This follows by induction on the word length, partitioning at the top digit. Each digit \(<m\) has a
 whole shorter tail. When the top weight is \(G_j\), the final slab has tail values below \(G_{j-1}\) by
 the recurrence. The sum of odd powers gives \(z'_u>-1\). The units restriction and the sum of the
 remaining even powers give \(z'_u<m-1+1/\beta=\beta-1\). Thus \(w_u\in(-q,q(\beta-1))\).
@@ -733,7 +733,7 @@ of the positive integers, by the irrational rotation with step \(q\) modulo \(|q
 
 Let \(S_k(u)=\operatorname{Tr}(\lambda\beta^k z_u)\) append \(k\) zeros. For the positive sign all
 \(k\)-place tails can follow the units digit \(<m\), so the entire cylinder is \([S_k(u),S_k(u)+G_k)\).
-For the negative sign every prefix extends by zeros and cutting off any \(k\) terminal digits preserves
+For the negative sign every prefix extends by zeros, and cutting off any \(k\) terminal digits preserves
 legality. The increasing lexicographic order of padded words then gives the entire cylinder
 \([S_k(u),S_k(u+1))\). The normalized widths tend to \(d_u=\lambda\) and \(d_u=t_{u+1}-t_u\),
 respectively, uniformly in \(u\). Errors in the normalized boundaries are \(O((|\alpha|/\beta)^k)\), by
@@ -745,8 +745,8 @@ cylinder is within \(O(1)\) of \(n\), so \(gU_n/\beta^k=x_j^2 n^{-1}(1+O(1/n))=n
 every such candidate has \(k=hn-j\ge0\) and the nominal success interval for \(2x_j-\gamma\) is
 \([t_n+n,t_n+n+d_n)\). Its comparison with the actual cylinder has an \(O(1/x_j)\) error. The integer
 cylinder endpoints allow the comparison before flooring \(gU_n\). These estimates hold uniformly on
-compact positive phase intervals. In particular any late failure is in a nominal gap enlarged by
-\(O(1/x_j)\), and a fixed positive margin inside a gap gives a literal failure.
+compact positive phase intervals. In particular, any late failure lies in a nominal gap enlarged by
+\(O(1/x_j)\), and a fixed positive margin inside a gap guarantees a literal failure.
 
 Consider the gap immediately before the success interval at \(u\) and put \(f=x_j-t_u\). For both signs
 the upper edge is \((\gamma+w_u)/2\). For the negative sign the lower edge is \((\gamma+w_u-1)/2\) by
@@ -757,7 +757,7 @@ the consecutive cylinders. For the positive sign \(w_u-w_{u-1}=q\) when \(w_u>0\
 
 \subsection{Finite carry certificates}
 
-On consecutive failures on a branch, the carry is \(a+b\beta=z_{u_1}-\beta z_u\) with \(a,b\in\mathbb
+For consecutive failures on a branch, the carry is \(a+b\beta=z_{u_1}-\beta z_u\) with \(a,b\in\mathbb
 Z\). Write \(H=\lambda(a+b\beta)\) and \(H'=q(a+b\alpha)\). Then \(f_1=\beta f-H\) and \(w_1=\alpha
 w+H'\). The enumeration uses the exact open internal windows. It enlarges the two \(f\)-bounds by
 \(10^{-5}+d/2\), where \(d\) is the half-width of the tested \(\gamma\)-interval around its center.
@@ -766,18 +766,18 @@ below mean \((0,0),(1,0),(2,0)\), and \(b\) as a word symbol means \((0,1)\).
 
 For completeness, let \(f_{\min},f_{\max}\) bound the enlarged strip and let \(W\) denote the internal
 window. The necessary carry bounds are \(H\in[\beta f_{\min}-f_{\max},\beta f_{\max}-f_{\min}]\) and
-\(H'\in W-\alpha W\). Divide by \(\lambda,q\) and reorder the stable endpoints. If the two bounds for
-\(a+b\beta,a+b\alpha\) are \([l,h],[l',h']\), then \(b\) is between \((l-h')/(\beta-\alpha)\) and
-\((h-l')/(\beta-\alpha)\). For each integer \(b\) test all integers \(a\) in \([l-b\beta,h-b\beta]\)
-against both bounds. This enumerates a finite alphabet using even the closure of \(W\) at this first
+\(H'\in W-\alpha W\). Divide by \(\lambda\) and \(q\), and reorder the stable endpoints if \(q<0\). If the two bounds for
+\(a+b\beta\) and \(a+b\alpha\) are \([l,h]\) and \([l',h']\), then \(b\) lies between \((l-h')/(\beta-\alpha)\) and
+\((h-l')/(\beta-\alpha)\). For each integer \(b\) in this range, test all integers \(a\) in \([l-b\beta,h-b\beta]\)
+against both bounds. This enumerates a finite alphabet, even when the closure of \(W\) is used at this first
 step.
 
-For a proposed word use the carry recurrences to write \(f_i=\beta^i f_0+e_i,\ w_i=\alpha^i w_0+d_i\).
-Intersect the open internal bounds on \(w_0\). In the positive systems split at every root \(w_i=0\)
+For a proposed word, use the carry recurrences to write \(f_i=\beta^i f_0+e_i\) and \(w_i=\alpha^i w_0+d_i\).
+Intersect the open internal bounds on \(w_0\); in the positive systems, split at every root \(w_i=0\)
 and omit the cuts themselves. On each piece every lower or upper bound on \(f_0\) is affine in \(w_0\).
 Comparing every lower bound to every upper bound reduces feasibility to an intersection of intervals in
 \(w_0\). The enumeration allows a singleton if it lies in the open piece. The computations use rational
-pairs in the quadratic field. The following are counts for the enlarged strips and the recurrent edges
+pairs in the quadratic field. The following table lists the surviving word counts for the enlarged strips and the recurrent edges
 at the final word length in each row.
 
 \begin{center}\small
@@ -794,38 +794,38 @@ when its endpoint can reach its starting vertex. The positive \(m=2\) length-fou
 \texttt{1b00}, \texttt{b001}. The negative \(m=3\) length-three words are \texttt{011}, \texttt{110},
 \texttt{111}. All three graphs have only simple cycles as recurrent components. A path visits each
 component at most once, so its choices off the cycles and the number of switch positions give
-polynomial word counts. The two graphs with one loop have only carry 1 in the middle of a sufficiently
+polynomial word counts. The two graphs with a single loop have only carry \(1\) in the middle of a sufficiently
 long path. In the positive \(m=3\) graph the second cycle is the period \texttt{0121}. At
 \(\gamma=5/4\) its periodic solution has \(w>0\) at phase \texttt{0} and its \(f\) is more than
-\(1/1000\) below the lower edge. The gap only increases for \(\gamma\ge5/4\). A long repetition
+\(1/1000\) below the lower edge. This shortfall only increases for \(\gamma\ge5/4\). A long repetition
 approaches this periodic solution at its middle, by stable contraction forward for \(w\) and principal
 contraction backward for \(f\). This bounds the number of repetitions uniformly for \(\gamma\ge5/4\) in
 the stated interval.
 
-For all three intervals the enumeration verifies that the stationary carry 1 has a strict margin even
+For all three intervals the enumeration verifies that the stationary carry \(1\) has a strict margin even
 at the two ends of the \(\gamma\)-interval. Its coordinates are \(f_* =\lambda/(\beta-1)\) and \(w_* =
 q/(1-\alpha)\). Starting with an actual \(w_u\) sufficiently close to \(w_*\) realizes an infinite
-failed branch. Indeed the phase with initial \(x=t_u+f_*\) keeps \(f=f_*\), while the carry keeps all
+failed branch. Indeed, the phase with initial center \(x=t_u+f_*\) keeps \(f=f_*\), while the carry keeps all
 stable coordinates close to \(w_*\). Each propagated element is greedy by the internal-window criterion
 and lies at a large positive index.
 
 \subsection{Consequences for full hits on both branches}
 
-Write \(s=1/(\beta-1)\). The carry 1 is homogeneous in the translated element \(z+s\), since \(\beta
+Write \(s=1/(\beta-1)\). The carry \(1\) is homogeneous in the translated element \(z+s\), since \(\beta
 z+1+s=\beta(z+s)\). For negative \(m=3\), \(\tau=\beta-1\) and \(s=\beta-2\), so \(\tau\) is a unit of
-\(\mathbb Z[\beta]\) and \(s\) is integral in that ring. If a branch eventually fails then all
-sufficiently late transitions have carry 1. The difference \(c\tau^i\beta^a/\lambda-(z+s)\) grows by
+\(\mathbb Z[\beta]\) and \(s\) is integral in that ring. If a branch eventually fails, then all
+sufficiently late transitions have carry \(1\). The difference \(c\tau^i\beta^a/\lambda-(z+s)\) grows by
 \(\beta\) on that tail and stays bounded, so it is zero. It follows that \(c/\lambda\in\mathbb
 Z[\beta]\). Conversely, for every positive \(z=c/\lambda\) in this ring use \(z_j=\tau^j z-s\) at every
-trial. The phase has \(f=f_*\), while \(qz_j'\to w_*\) since \(|\tau'|<1\). Thus the trial misses
-literally for every sufficiently large \(j\). The exceptional multipliers form a countable dense set.
+trial. The phase has \(f=f_*\), while \(qz_j'\to w_*\) since \(|\tau'|<1\). Thus every sufficiently large trial \(j\) misses
+literally. The exceptional multipliers form a countable dense set.
 
-In either positive base an eventually failed branch has an eventually periodic carry sequence by the
-simple cycles in the graph. The same expanding-error argument on a whole period shows
+In either positive base, an eventually failing branch has an eventually periodic carry sequence by the
+simple cycles in the graph. The same expanding-error argument over a whole period shows that
 \(c\tau^i/\lambda\in\mathbb Q(\beta)\). Both branches cannot satisfy this since \(\tau\notin\mathbb
 Q(\beta)\) by \(N_{\mathbb Q(\beta)/\mathbb Q}(\beta)=-1\). When the only possible long block is carry
-1, the bound is quantitative. If both branches fail on levels \([a,b]\), trim bounded ends to
-\([a',b']\) so both runs have carry 1 there. At \(a'\) put \(Y_i=m(z_i+s)\in\mathbb Z[\beta]\), since
+\(1\), the bound is quantitative. If both branches fail on levels \([a,b]\), trim bounded ends to
+\([a',b']\) so both runs have carry \(1\) there. At \(a'\) put \(Y_i=m(z_i+s)\in\mathbb Z[\beta]\), since
 \(ms=1-\alpha\). Translating the carries and dividing the bounded final error by \(\beta^{b'-a'}\)
 gives
 \[
@@ -835,10 +835,10 @@ The nonzero algebraic integer \(Y_1-\tau Y_0\) has norm of absolute value at lea
 embedding is \(O(\beta^{a'-b'})\), the embedding changing the sign of \(\tau\) is \(O_g(\beta^{a'})\),
 and the two embeddings over \(\alpha\) are bounded. Thus \(b\le2a+O_g(1)\). To infer a physical hit,
 choose \(a=\log_\beta X+O_g(1)\) with an upward buffer putting both trial neighborhoods above \(X\).
-Take \(b=2a\) plus a fixed constant exceeding the norm bound. Both neighborhoods through level \(b\)
+Take \(b=2a\) plus a fixed constant exceeding the implied constant in the norm bound. Both neighborhoods through level \(b\)
 are below \(K_gX^2\) for a sufficiently large \(K_g\), giving the claimed guarantee.
 
-For sharpness in standard Pell put \(v=2s=\sqrt2\) and work in \(\mathcal A=\mathbb
+For sharpness in standard Pell notation, put \(v=2s=\sqrt2\) and work in \(\mathcal A=\mathbb
 Z[\beta]+\tau\mathbb Z[\beta]\). The unit \(\xi=\beta(v+\tau)^2>1\) has inverse \(\beta(v-\tau)^2\)
 because \(2-\beta=-1/\beta\). It is congruent to \(\beta^2\equiv1\pmod{2\mathcal A}\). Relative
 conjugation \(\tau\mapsto-\tau\) exchanges \(\xi,\xi^{-1}\). In the two complex embeddings \(|\xi|=1\),
@@ -856,21 +856,21 @@ late such centers in every open phase interval. On any compact positive phase in
 \(\xi^{-k}\asymp\beta^{-a}\) at these centers. The principal error from the translated target is zero
 on the first branch and \(O(\beta^{-a})\) on the second. The internal displacement from \(w_*\) is
 \(O(|\alpha|^S)\). By choosing \(S\) large and propagating with carry 1, leaving a fixed buffer \(B\),
-both branches stay strictly in failure through levels \(a,\dots,2a-B\). The result persists for
+both branches stay strictly in failure through levels \(a,\ldots,2a-B\). The result persists for
 \(|c-c_0|\ll\beta^{-2a}\) with a small fixed comparison constant. On a given compact interval one can
 take \(X=d\beta^a\) with \(d>0\) large enough to exceed all earlier trial indices, and then take
 \(\kappa>0\) small enough that \(\kappa X^2\) precedes all later trial indices. Here the fixed buffers
-and constants are uniform on the compact interval. The unions of these open failure neighborhoods over
-\(a\ge A\) are dense for every \(A\). Their intersection has the asserted property.
+and constants are uniform on the compact interval. The union of these open failure neighborhoods over
+\(a\ge A\) is dense for every \(A\), and their intersection over \(A\) has the asserted property.
 
 \subsection{Strict positive entropy at \(\gamma=8/5\)}
 
 The two equal-length blocks are \texttt{1}, \texttt{2} for positive \(m=3\), \texttt{011}, \texttt{101}
-for negative \(m=3\), and \texttt{11}, \texttt{12} for negative \(m=4\). For a block of length \(L\)
-compute its forward affine map on \(w\) with ratio \(\alpha^L\) and its backward affine map on \(f\)
-with ratio \(\beta^{-L}\). If the two offsets lie in \([u,v]\), the invariant hull is
+for negative \(m=3\), and \texttt{11}, \texttt{12} for negative \(m=4\). For a block of length \(L\),
+compute its forward affine map on \(w\) (with ratio \(\alpha^L\)) and its backward affine map on \(f\)
+(with ratio \(\beta^{-L}\)). If the two offsets lie in \([u,v]\), the invariant hull is
 \([u/(1-r),v/(1-r)]\) for \(r\ge0\) and \([(u+rv)/(1-r^2),(v+ru)/(1-r^2)]\) for \(r<0\). Propagate both
-ends of each hull through both blocks. The exact checks give margin \(>1/100\) at every internal
+ends of each hull through both blocks. The exact checks give a margin \(>1/100\) at every intermediate
 rectangle. This permits arbitrary concatenations. The two backward offsets differ and
 \(\beta^{-L}<1/2\), so there are two disjoint principal choices at each block. Starting with a
 sufficiently large actual greedy index with \(w_u\) close to an allowed past realizes all forward
@@ -893,7 +893,7 @@ For \(p=2\) or \(p=3\), every \(\gamma\in\mathbb R\), every branch \(j=pa+i\), a
 multiplier interval, there is a multiplier \(g\) for which no sufficiently late trial on that branch
 gives a full prefix hit. A full hit means the entire greedy word for \(n\) starts the greedy word for
 \(\lfloor gU_n\rfloor\). In particular no correction gives an empty single-branch failure language at
-any finite depth. The \(p=2\) proof combines periods at most four with a threshold rule on the stable
+any finite depth. The \(p=2\) proof combines periods of length at most four with a threshold rule on the stable
 coordinate. For \(p=3\), the exact gap spacing gives a direct nesting proof.
 
 \subsection{Physical gaps and carries}
@@ -922,12 +922,12 @@ On a branch, \(x\) multiplies by \(\beta\). The step sends \((f,r)\) to \((\beta
 \[
  \mathcal L=\{(\lambda z,-\alpha z'):z\in\mathbb Z[\beta]\}.
 \]
-Subtracting the lattice vector for \(z=d\) means that the next digit element is \(\beta z_u+d\).
+Subtracting the lattice vector corresponding to \(z=d\) means that the next digit element is \(\beta z_u+d\).
 Consequently any proposed sequence of bounded states related by this step is realizable if the initial
 stable coordinate is \(r_0=\alpha z_0'\) with \(z_0\in\mathbb Z[\beta]\) large positive and all the
 stable coordinates stay in \((0,1)\). Set \(x_0=\lambda z_0+f_0\) and propagate the indicated carries.
 All trace indices are large positive since \(x_a=\beta^a x_0\), and the internal-window test identifies
-every digit element. Fixed horizontal margin gives an entire literal failed tail on the chosen branch.
+every digit element. A fixed horizontal margin gives an entire literal failed tail on the chosen branch.
 
 \subsection{Reduction for \(p=2\)}
 
@@ -976,7 +976,7 @@ After translating back the stable coordinate is in \(\mathbb Z[\alpha]\) with ar
 positive conjugate at the start. In this construction the exact choice of lift guarantees the
 internal-window condition even when \(r_a\) approaches the threshold.
 
-The following bands give a uniform-in-time margin \(e-1<E_a<e\) for every phase in the band. The stable intervals are closed and the \(e\)-intervals are open.
+The following bands give a uniform-in-time margin \(e-1<E_a<e\) for every parameter pair \((R,e)\) in the band. The stable intervals are closed and the \(e\)-intervals are open.
 
 \begin{center}\small
 \begin{tabular}{@{}lc@{}}\toprule
@@ -989,24 +989,24 @@ The following bands give a uniform-in-time margin \(e-1<E_a<e\) for every phase 
 \bottomrule\end{tabular}\end{center}
 
 Here are the bounds used in the exact check. Write \([L,H]\) for the stable interval in a row. In the
-first two rows put \(s=2,1\), respectively. Since \(H<\alpha^s\), a one forces at least \(s\) zeros
+first two rows put \(s=2\) and \(s=1\), respectively. Since \(H<\alpha^s\), a one forces at least \(s\) zeros
 after it. In \eqref{eq:negative1} this gives the upper bounds
 \[
  \Delta\left(\alpha(1+H)+\frac{2\alpha}{1-\alpha^{s+1}}\right),\qquad
  \Delta\left(1+H+\frac{2\alpha^{s+1}}{1-\alpha^{s+1}}\right)
 \]
-at a zero and one, respectively. The lower bound is zero for row one. In row two a zero is followed
+at a zero and a one, respectively. The lower bound is zero for row one. In row two a zero is followed
 within two steps by a one because \(\alpha^2\alpha(1+H)<L\). The lower bound is then
 \(\Delta\min(L+2\alpha^2,1+\alpha L)\).
 
-In row three a zero is immediately followed by a one since \(\alpha\rho<L\). There are no three
+In row three a zero is immediately followed by a one since \(\alpha\rho<L\). There cannot be three
 consecutive ones because \(\alpha+\alpha^2+\alpha^3L>H\), using \(r_a\ge\alpha R\) before the first
-one. Thus \(B_a\le(1+\alpha)/(1-\alpha^3)\) by grouping positions in triples. The upper bounds at zero
-and one are \(3\Delta\rho\) and \(\Delta(2(1+\alpha)/(1-\alpha^3)+H-1)\). The lower bound is
+one. Thus \(B_a\le(1+\alpha)/(1-\alpha^3)\) by grouping positions in triples. The upper bounds at a zero
+and a one are \(3\Delta\rho\) and \(\Delta(2(1+\alpha)/(1-\alpha^3)+H-1)\). The lower bound is
 \(\Delta\min(L+2\alpha,1+\alpha L)\).
 
 In the last two rows a zero is followed by at least two ones, since \(\alpha\rho<L\) and
-\(\alpha(1+\alpha\rho)<L\). The upper bounds are \(3\Delta\rho\) and \(\Delta(1+H+2\rho)\). At zero the
+\(\alpha(1+\alpha\rho)<L\). The upper bounds are \(3\Delta\rho\) and \(\Delta(1+H+2\rho)\). At a zero the
 lower bound is \(\Delta(L+2(\alpha+\alpha^2))\). At a one followed by a one it is \(\Delta(1+\alpha
 L+2\alpha)\). At a one followed by a zero, \(1+r_a\ge\beta R\) and the zero is followed by a one,
 giving the lower bound \(\Delta(\beta L+2\alpha^2)\). In each row the maximum of the upper bounds is
@@ -1026,13 +1026,13 @@ contains an admissible initial center with strict gap margin.
 The enumeration uses exact signs in \(\mathbb Q(\sqrt5)\) for all the bounds above. For period
 \(n=1,2,3,4\), the torus points fixed by \(A^n\) have denominators dividing
 \(D_n=|\det(A^n-I)|=1,5,16,45\), respectively. Test the two coordinates modulo \(D_n\) in the kernel of
-\(A^n-I\). There are \(1,2,5,10\) orbits of exact period \(n\), respectively. Enumerate the lifts with \(-1<Y<2\), \(-1<V<3\). Retain a lift
+\(A^n-I\). There are \(1,2,5,10\) orbits of exact period \(n=1,2,3,4\), respectively. Enumerate the lifts with \(-1<Y<2\), \(-1<V<3\). Retain a lift
 only if its coordinates obey \(0<r_*<2\) and \(-\Delta-1<E_*<2\). These strict conditions
 are necessary anywhere in the reduced domain, and imply the stated bounds on \(Y,V\).
 Each retained lift gives the open parameter rectangle
 \((r_*-1,r_*)\times(E_*,E_*+1)\).
 
-For each orbit intersect the unions of lift rectangles, discarding empty open intersections. The 58
+For each orbit, intersect the unions of lift rectangles across the points of the orbit, discarding empty open intersections. The 58
 resulting periodic rectangles and the six other bands cover the reduced domain at all needed \(R\). To
 verify coverage, cut the \(R\)-axis at the stable endpoints of the rectangles and bands and where
 either slanted target edge \(-\Delta R\) or \(2-\Delta R\) meets one of their horizontal bounds. On
@@ -1071,9 +1071,9 @@ rounding the model counts to positive integers.
 For negative \(m=3\), Section~\ref{sec:negative} supplies an indefinitely surviving single branch for
 every correction at \(p=2,3\). The one-child inequality covers all \(Q\ge2\), since
 \((\beta^2-2)/2>1+\Delta\), and all integers \(p\ge4\), since \(3(\beta-2)>1+\Delta\). The positive
-\(m=2\) result above and the general one-child bounds cover the other non-Fibonacci bases.
+\(m=2\) result of Section~\ref{sec:metal} and the general one-child bounds cover the other non-Fibonacci bases.
 
-For Fibonacci put \(\beta=\phi,\ \alpha=-1/\phi,\ \lambda=\phi^2/\sqrt5,\ q=-\phi^{-2}/\sqrt5\). At
+For Fibonacci numeration, put \(\beta=\phi,\ \alpha=-1/\phi,\ \lambda=\phi^2/\sqrt5,\ q=-\phi^{-2}/\sqrt5\). At
 full depth \(W=(q\phi,-q)\). Its length is \(\Delta=1/\sqrt5\). The stable coordinate advances by \(q\)
 modulo \(\Delta\) as the index increases by one; its increment is \(q\) or \(q+\Delta\). Thus the
 maximum spacing of consecutive failure-gap right endpoints is \(1-q/p\). The one-child argument now
@@ -1083,14 +1083,14 @@ applies when
 \]
 For \(Q\ge4\) this follows at \(Q=4,p=5/4\), since \((\phi^Q-2)/Q\) increases. At \(Q=3\) it holds for \(p\ge5/3\).
 
-For \(Q=2\) the dilation and conjugate are exactly those of negative \(m=3,\ Q=1\). Both bases have the
+For \(Q=2\), the dilation and conjugate are exactly those of the negative \(m=3,\ Q=1\) system. Both bases have the
 same trace weights \(\lambda,q\) and the same ring \(\mathbb Z[\phi]\). Sending the negative-system
 digit element \(z\) to \(z-1\) moves its stable window \((q\phi^2,0)\) to the Fibonacci window \(W\).
 In coordinates \(w=qz',\,f=x-\lambda z\) it adds \((-q,\lambda)\). The nominal inequalities are
 \[
        \gamma/p+v(w-1)< f <\gamma/p+v w,\qquad v=(p-1)/p.
 \]
-At width parameter \(v=1/2\), take the Fibonacci center to be the negative-system center plus
+At width parameter \(v=1/2\), take the Fibonacci center \(\gamma/p\) to be the negative-system center plus
 \(\lambda+q/2\). Every trajectory from the negative-system theorem then fits the Fibonacci
 inequalities, with the same positive horizontal margin. When \(v'>v\), the center for the old strip can
 be chosen to put the entire old strip inside a new strip with any specified center. Indeed \(\sup
@@ -1107,13 +1107,13 @@ moves \(w,f-vw\) by
     u=H'/(1-\alpha),\qquad z=H/(\phi-1)-vu .
 \]
 Take the two generating pairs \((1,0),(-1,1)\). For each of the 65 periodic words in
-Appendix~\ref{sec:data}, compute its stationary \(w,f\) by the forward and backward geometric sums. In
+Appendix~\ref{sec:data}, compute its stationary state \((w,f)\) by the forward and backward geometric sums. In
 terms of the extrema over one period the admissible offset rectangle is
 \[
  (\inf W-\min w,\ \sup W-\max w)\ \times\
  (-v-\min(f-vw),\ -\max(f-vw)).
 \]
-The same dyadic fundamental-domain test used above covers the coefficient square strictly, with
+The same dyadic fundamental-domain test used in Section~\ref{sec:metal} covers the coefficient square strictly, with
 \(2,18,59,274,299,364,32\) leaves at depths two through eight. Appendix~\ref{sec:data} gives the word
 list and the subdivision algorithm. Irrational-rotation return and stable contraction give literal
 avoiding tails in every open multiplier interval. The previous strip containment applies for every
@@ -1135,19 +1135,19 @@ surviving list is empty.
 \bottomrule\end{tabular}\end{center}
 
 A run of \(k+1\) failed trials has \(k\) consecutive carries. Thus these certificates give a full hit
-in every \(k+1\) sufficiently late trials on each branch and logarithmically many full hits through
+in every \(k+1\) sufficiently late trials on each branch and hence logarithmically many full hits through
 \(Y\). The inventory of feasible base/exponent pairs is exact. The correction subsets within those
 pairs and the zero-to-positive entropy transitions at every correction are further questions.
 
 \section{Arithmetic of empty and bounded-hit windows}\label{sec:spectrum}
 
-Use the five sequences, bases and shortest zero-entropy deletion depths \(l\) in
+Use the five sequences, bases and shortest zero-entropy deletion depths \(l\) from
 Section~\ref{sec:classical}, including \(l=0\) for the unshifted Fibonacci \(\zeta(2)\) Apéry sequence.
 Put \(p=P/Q\) in lowest terms, \(T=\beta^Q,\ \tau=\beta^{Q/P},\ c=(gC)^{1/p}\), and \(d=P\). A level
 \(a\) tests the \(d\) distinct positions \(x_i=cT^a\tau^i\), \(0\le i<d\), to within bounded index
-rounding. Fix a relatively compact open interval of positive multipliers. Let \(E_\rho\) be the
-multipliers with arbitrarily late empty physical windows \([X,X^\rho]\), \(E_\rho^*\) those with a
-bounded number in such windows, where the bound may depend on the multiplier. We count distinct
+rounding. Fix a relatively compact open interval of positive multipliers. Let \(E_\rho\) be the set of
+multipliers with arbitrarily late empty physical windows \([X,X^\rho]\), and \(E_\rho^*\) the set of those with a
+bounded number of hits in such windows, where the bound may depend on the multiplier. We count distinct
 indices. Then locally on this interval
 \[
  \dim_H E_\rho=\dim_H E_\rho^*=d/\rho-(d-1)
@@ -1159,10 +1159,10 @@ The same \textbf{lower} dimension and category statements hold for the full Pell
 counts. The inclusion follows because a full hit implies a hit after deletion at the same index.
 
 For each of these five depths, \(H_g(Y)/\log\log Y\to\infty\), where \(H_g\) counts hits through \(Y\).
-For full \(A_n\), for \(D_n^2\) with two deletions and \(S_n\) with two deletions, every large
-\([X,C_gX^{d/(d-1)}]\) contains a hit. For all five rows critical-order empty windows with a fixed
+For full \(A_n\), for \(D_n^2\) with two deletions, and for \(S_n\) with two deletions, every sufficiently large
+interval \([X,C_gX^{d/(d-1)}]\) contains a hit. For all five rows critical-order empty windows with a fixed
 positive coefficient occur on a dense \(G_\delta\). For full Fibonacci \(A_n\) this holds with
-coefficient one: \(E_2\) itself is locally residual and has dimension zero.
+coefficient one: \(E_2\) itself is locally residual and has Hausdorff dimension zero.
 
 \subsection{Bounded carries and simultaneous approximation}
 
@@ -1171,13 +1171,13 @@ Let \(K=\mathbb Q(\beta), F=K(\tau)\). In both fields \(\beta\) is a fundamental
 \(y'=\pm1/y\), whereas nonrational algebraic integers have \(|y-y'|\ge\sqrt5\) or \(2\sqrt2\),
 respectively. These are exactly \(\beta+1/\beta\). A rational integer unit has absolute value 1. The
 ring of integers is \(\mathbb Z[\beta]\) in both cases. Here \(P=2,3,5\) is prime. If
-\([K(\tau):K]=k<P\), the positive absolute value \(u=|N_{F/K}\tau|\) belongs to \(K\) and
+\([K(\tau):K]=k<P\), the positive real number \(u=|N_{F/K}(\tau)|\) belongs to \(K\) and
 \(u^P=\beta^{Qk}\). Since \(\gcd(P,Qk)=1\), this would give a \(P\)-th root of \(\beta\) in \(K\), an
 integral unit in \((1,\beta)\). Thus \(d=P\), and \(v=(1,\tau,\ldots,\tau^{d-1})\) is a basis of
 \(F/K\).
 
 Set \(\Lambda=\lambda\beta^l\). At an unsuccessful trial select the digit element \(z\) of the gap
-testing \(x\); at a successful trial take the start of a nearby index block, for instance that
+testing \(x\); at a successful trial take the start of a nearby index block, for instance, the block
 containing the integer nearest \(x\). In both cases \(|\Lambda z-x|=O(1)\) and \(|z'|=O(1)\), uniformly
 on compact multiplier intervals. Write \(Z_a\in\mathcal O_K^d\) for these choices across the \(d\)
 branches. Then \(Z_a=cT^a v/\Lambda+O(1)\), its conjugate is bounded, and all transition vectors
@@ -1218,33 +1218,33 @@ polynomially many lists in \(a\) for fixed \(H\). For two starting tuples giving
 \]
 Distinct tuples therefore require \(|c-\tilde c|T^a\gg T^{(d-1)(b-a)}\) by \eqref{eq:spectrum1} at
 large \(a\). Each list has \(O(1+T^{da-(d-1)b})\) starting tuples on a compact interval, and a fixed
-tuple and list restrict \(c\) to diameter \(O(T^{-b})\) by the final-level error. Summing over \(a\)
-gives the asserted Hausdorff upper bounds through equality. The finite \(H\) and compact intervals can
+tuple and list restrict \(c\) to an interval of diameter \(O(T^{-b})\) by the final-level error. Summing over \(a\)
+gives the asserted Hausdorff dimension upper bounds through \(\rho=d/(d-1)\). The finite \(H\) and compact intervals can
 be exhausted countably; \(c\mapsto g\) is locally bi-Lipschitz.
 
 For the supercritical assertion we recall the sparse-transition argument. Suppose there were infinitely
 many level intervals from \(a\) to \(b=\lfloor\eta a\rfloor\) with boundedly many nonzero transitions,
 where \(\eta>d/(d-1)\). Pass to a subsequence fixing their values and grouping those whose positions
-differ by bounded amounts (fix those offsets). Other groups have pairwise divergent gaps. At the last
+differ by bounded amounts (fix those offsets). Distinct groups are separated by gaps tending to infinity. At the last
 position of each group, collapse all its innovations to a fixed integral vector \(h_j\), discarding
 zero groups. Then
 \[
  Z_b=Y+\sum_j h_j P_j,\qquad Y=T^{b-a}Z_a,\qquad P_j=T^{b-r_j},\quad r_j>a .
 \]
-The \(P_j\) are units. On the vector \((Y,P)\) take at the principal real place the linear forms
-\(F_0,F_i-v_iF_0\ (1\le i<d),P_j\), where \(F=Y+\sum h_j P_j\). At the other real place use coordinate
-forms. Each system is independent. In the product, before the common local exponent \(1/2\), the
-distinguished \(F\) factors contribute \(O(T^b)\), the other \(Y\) factors contribute
-\(O(T^{-d(b-a)})\), and the \(P_j\)'s cancel. The product is exponentially small in \(b\), hence
+The \(P_j\) are units. On the vector \((Y,P)\), take at the principal real place the linear forms
+\(F_0\), \(F_i-v_iF_0\ (1\le i<d)\), and \(P_j\), where \(F=Y+\sum h_j P_j\). At the other real place use coordinate
+forms. Each system is independent. In the product of these linear forms (before applying the common local exponent \(1/2\)), the
+distinguished \(F\) factors contribute \(O(T^b)\), the conjugate \(Y\) factors contribute
+\(O(T^{-d(b-a)})\), and the \(P_j\) factors cancel. The product is exponentially small in \(b\), hence
 smaller than a negative power of the projective height bound \(T^{O(b)}\). All coordinates are integral
 away from the archimedean places. Dividing by the product of the local vector norms yields the usual
 projective Subspace Theorem inequality (the height is at most the product of those norms). The
 algebraic-local-coefficient version over \(K\) gives a fixed nonzero \(K\)-linear relation on an
 infinite subsequence; bounded height gives the same conclusion by projective finiteness. Equivalently
 use a normal extension with conjugated coefficients at \textbf{all} places above the principal place of
-\(K\). Dividing the relation by \(T^b\), the \(P_j/T^b\to0\), while \(Y/T^b\to cv/\Lambda\).
+\(K\). Dividing the relation by \(T^b\), we see that \(P_j/T^b\to0\), while \(Y/T^b\to cv/\Lambda\).
 Independence of \(v_i\) over \(K\) kills the coefficients of \(Y\). Diverging gaps preclude a
-nontrivial fixed relation among the remaining powers, by dividing by the largest. Taking
+nontrivial fixed relation among the remaining powers \(P_j\), as seen by dividing by the largest. Taking
 \(d/(d-1)<\eta<\rho\) gives the supercritical conclusion in physical windows. Partitioning on the
 \(\log\log\)-scale by \(Y_j=2^{\eta^j}\) with any fixed supercritical \(\eta\), the counts in
 successive windows tend to infinity; double-counting endpoints costs at most one per window. This
@@ -1254,14 +1254,14 @@ proves the count assertion \cite{es}.
 
 All five rows have \(0<\gamma<p-1\). The point \(w=0,\ E=-\gamma/p\) is strictly inside the narrower
 gap. Thus if \(x_i-\Lambda z_i\) and all \(z_i'\) are sufficiently small, these are actual failures,
-including for all successors with the zero carry as long as the same bounds hold. Positive main
+as well as for all successors under the zero carry as long as the same bounds hold. Positive main
 embedding and tiny internal embedding identify the actual word by the trace-fiber test, including the
 auxiliary word convention for a deletion. Fix the tolerated errors sufficiently small throughout. They
 are independent of level on compact phase intervals.
 
 We give the lattice details proving local abundance, using the standard Dirichlet unit theorem in the
-field \(F\). Regard its ring of integers in its real Minkowski space, counting each conjugate complex
-pair by two real dimensions. The set of algebraic integers \(y\) with \(|\sigma y|\le\epsilon\) at all
+field \(F\). Regard its ring of integers in its real Minkowski space, counting each complex-conjugate
+pair as two real dimensions. The set of algebraic integers \(y\) with \(|\sigma y|\le\epsilon\) at all
 embeddings except the identity is relatively dense in the principal real line. In fact the line of the
 first coordinate is dense modulo the Minkowski lattice: a dual-lattice character is given by the trace
 of a codifferent element, and vanishing on that line would force that element's first embedding to
@@ -1272,17 +1272,17 @@ bounds may depend on the fixed internal radius \(\epsilon>0\).
 
 Given \(b>a\), the logs of units (one coordinate per real or complex place, with multiplicities in the
 sum) are a full lattice in the weighted sum-zero hyperplane. Choose a unit \(u\) within bounded log
-distance of the vector \(((d-1)(b-a)\log T,-(b-a)\log T,\ldots,-(b-a)\log T,0,\dots,0)\): its \(d-1\)
+distance of the vector \(((d-1)(b-a)\log T,-(b-a)\log T,\ldots,-(b-a)\log T,0,\ldots,0)\): its \(d-1\)
 small entries count all the other embeddings above the principal \(K\)-place with complex
 multiplicities, and the zeros count the embeddings above the other \(K\)-place. These coordinates
 respect conjugation. Multiplication by \(-1\) if necessary makes its principal embedding positive.
-Equivalently round the coefficients in a unit-log lattice basis; all implied comparison constants are
-independent of \(a,b\).
+Equivalently, round the coordinates in a basis of the unit-log lattice; all implied comparison constants are
+independent of \(a\) and \(b\).
 
 Take \(z_i=\operatorname{Tr}_{F/K}(\tau^i u y)\in\mathbb Z[\beta]\), \(0\le i<d\), and \(c_0=\Lambda
 (uy)_{\rm id}/T^a\). The distinguished term in \(z_i\) is \(\tau^i (uy)_{\rm id}\); the other terms are
 \(O(\epsilon T^{a-b})\). All \(z_i'\) are \(O(\epsilon)\), since at these places the unit is bounded.
-Choose \(\epsilon\) sufficiently small once. At \(|c-c_0|\le c_1T^{-b}\) with sufficiently small
+Choose \(\epsilon\) sufficiently small once and for all. At \(|c-c_0|\le c_1T^{-b}\) with sufficiently small
 \(c_1>0\), the elements \(T^jz_i\) therefore give strictly interior failed trials on every branch for
 \(0\le j\le b-a\). Their conjugates shrink, and their principal errors are bounded by
 \(O(\epsilon+c_1)\). All actual rounded edge perturbations are then negligible. Selecting all positive
@@ -1296,13 +1296,13 @@ interval, cover every possible index of a successful trial in \([X,X^\rho]\). Th
 and spacings are comparable to \(r_a=T^{-\rho a}\) and \(s_a=T^{-[d-(d-1)\rho]a}\). The centers become
 dense as \(a\to\infty\); their strict open failure intervals give the category assertion.
 
-Here are details of the Hausdorff lower bound. In each parent interval of radius \(r_{\rm old}\),
+We now give the details of the Hausdorff dimension lower bound. In each parent interval of radius \(r_{\rm old}\),
 choose at the next level \(\asymp r_{\rm old}/s_a\) children strictly inside it, uniformly separated by
 \(\gg s_a\). Use the same number in each parent. Set the radii to a fixed small constant times \(r_a\)
-and give equal mass to children. For \(t<t'<[d-(d-1)\rho]/\rho\), pass to sufficiently rapid levels so
+and assign equal mass to the children of each parent. For \(t<t'<[d-(d-1)\rho]/\rho\), pass to sufficiently rapid levels so
 that each child has mass \(\le r_a^{t'}\), using \(s_a=o(r_a^{t'})\) at every new choice. An interval
 of length \(r_a\le r\le r_{\rm old}\) meets boundedly many parents. For \(r<s_a\) it meets boundedly
-many children; otherwise it meets at most \(O(r/s_a)\) in each, giving mass \(O(r_{\rm old}^{t'}
+many children; otherwise it meets at most \(O(r/s_a)\) children in each parent, giving mass \(O(r_{\rm old}^{t'}
 r/r_{\rm old})\). Both estimates are \(O(r^t)\). The mass distribution principle proves the lower
 bound.
 
@@ -1312,7 +1312,7 @@ For the unshifted Apéry row put \(\tau=\sqrt\phi\). The unit
 \[
  U=(\tau+1)/(\tau-1)=\phi^3+2\phi\tau,\qquad U^{-1}=\phi^3-2\phi\tau
 \]
-belongs with its inverse to \(\mathbb Z[\phi,\tau]\). The relative conjugation \(\tau\mapsto-\tau\)
+belongs, together with its inverse, to \(\mathbb Z[\phi,\tau]\). The relative conjugation \(\tau\mapsto-\tau\)
 exchanges \(U,U^{-1}\); the two nonreal embeddings have absolute value one on \(U\). In particular
 \(\log_\phi U\) is irrational, since \(U^k=\phi^h\) for \(k>0\) contradicts relative conjugation.
 
@@ -1329,7 +1329,7 @@ Perturbations of \(c_0\) on a small open interval of radius \(\asymp\phi^{-2a}\)
 This gives empty physical intervals \([X,k_J X^2]\) with \(X\asymp_J\phi^a\) and \textbf{one} positive
 \(k_J\) for the entire compact phase interval \(J\), by trimming fixed level buffers. The union of
 these open failure sets over \(a\ge N\) is dense in the interior of \(J\). Intersect over \(N\) and
-localize on a countable cover, equivalently use a locally bounded choice of \(K\), to obtain the dense
+localize on a countable cover, or equivalently use a locally bounded choice of \(K\), to obtain the dense
 \(G_\delta\) assertion. This sharpness statement concerns varying multipliers. It does not determine
 the gap exponent of the specific \(g=1\).
 
@@ -1337,7 +1337,7 @@ the gap exponent of the specific \(g=1\).
 
 The critical-order lower bound with a constant extends to every row. Let \(H\) be the space of
 logarithmic vectors whose multiplicity-weighted sums vanish separately above each of the two real
-places of \(K\). The absolute-log vectors of relative units of norm of absolute value one form a full
+places of \(K\). The absolute-log vectors of relative units of absolute relative norm one form a full
 lattice \(\Gamma\) in \(H\). Indeed the log lattice of all units projects under partial sums to the
 discrete log lattice of units of \(K\), with image of full rank there since it contains \(d\) times
 that latter lattice. Subtracting the ranks gives the claimed relative lattice. Let \(v\in H\) have
@@ -1348,7 +1348,7 @@ group. Some \(w\in W\) has principal coordinate 1: otherwise a positive multiple
 supplies a relative unit of principal magnitude \(T^j\), necessarily \(\pm T^j\) by injectivity of the
 real embedding, contrary to the absolute relative norm being one. For every \(r\in\mathbb R\) the point
 \([-r w]\) therefore belongs to the orbit closure, and every positive tail of the orbit is dense there.
-There are arbitrarily large \(a\) with a relative unit of log vector \(a v+r w+o(1)\). Choose its
+Thus there are arbitrarily large \(a\) with a relative unit whose log vector is \(a v+r w+o(1)\). Choose its
 principal sign positive.
 
 Multiply this unit by \(T^L\) for a fixed large \(L\); begin at level \(A=a+L\). For \(r\) in a fixed
@@ -1358,7 +1358,7 @@ on the bounded range and \(L\). As in the trace-coefficient construction, the st
 \(c_0=\Lambda(T^L u)_{\rm id}/T^A\) tends to \(\Lambda e^r\). The trace digits give strict failures
 through levels \(dA/(d-1)-O(1)\) on every branch. The constants are uniform on a compact parameter
 interval; perturbing \(c_0\) by a sufficiently small open interval preserves the run. The same Baire
-argument gives actual empty \([X,k_g X^{d/(d-1)}]\) for a dense \(G_\delta\) of multipliers, with a
+argument gives actual empty intervals \([X,k_g X^{d/(d-1)}]\) for a dense \(G_\delta\) of multipliers, with a
 fixed positive coefficient on each compact interval. These also give full-word empty windows at this
 order in all four Pell examples.
 
@@ -1383,8 +1383,8 @@ U^{-k}\), with opposite signs. At every later trial with a possible index \(n\le
  \qquad
  \frac{16}{25}\,\frac{(1-t\tau)\lambda^2}{2}+o(1)<\frac{\gamma}{2}.
 \]
-Here \(X_0/U^k\to\lambda/2\). For instance the left constants are below \(0.336,0.105\), whereas the
-right sides exceed \(0.36,0.138\). The narrower gap is \((\gamma+w-1)/2 < x-\lambda z_i
+Here we used \(X_0/U^k\to\lambda/2\). Explicitly, the left-hand constants are below \(0.336\) and \(0.105\), whereas the
+right-hand sides exceed \(0.36\) and \(0.138\). The narrower gap is \((\gamma+w-1)/2 < x-\lambda z_i
 <(\gamma+w)/2\). At any fixed initial number of levels both errors tend uniformly to zero, giving a
 strict margin from the bound on \(|w|\). On all later levels \(|w|\) can be made small compared with
 the strict differences in the last display. The few trials within \(O(1)\) of the physical edges obey
@@ -1406,11 +1406,11 @@ index word is a prefix of \(\lfloor gU_n\rfloor\). Take \(U_n\) in turn to be th
 number, its square, the large Schröder number, and the \(\zeta(3)\) Apéry number, as defined in
 Section~\ref{sec:intro}.
 
-For each of the four counts the set of \(g>0\) with \(\liminf H_g(Y)/\log Y=0\) has Hausdorff dimension
+For each of the four counts, the set of \(g>0\) with \(\liminf_{Y\to\infty} H_g(Y)/\log Y=0\) has Hausdorff dimension
 zero. Despite the single-branch positive entropy and the single-branch Cantor avoidance sets, outside
 this exceptional set the literal full hit count is \(\gg_g\log Y\). The status of each particular
 unscaled parameter \(g=1\) is open. For \(\rho>1\), the dimension of the set giving boundedly many full
-hits in infinitely many \([X,X^\rho]\) is at most
+hits in infinitely many intervals \([X,X^\rho]\) is at most
 \begin{equation}\label{eq:coupled1}
 \frac{1-(d-1-ds_0)\min\{\rho-1,1/(d-1)\}}{\rho},
  \qquad s_0=\frac{\log M}{200\log T}<\frac{d-1}{d}.
@@ -1428,17 +1428,17 @@ selected at \textbf{each} position according as \(w>0\) or \(w<0\). Genuine \(w\
 positive index. Enumerate all length-\(k\) words feasible with an \(E\)-slack of \(10^{-5}\) by linear
 inequalities. Starting with \((w_0,E_0)\), substitute \(w_i=S^iw_0+w_i^*, E_i=T^iE_0+E_i^*\) and impose
 both the chosen sign subinterval of \(W\) and the enlarged bounds on \(E_i\). Each lower affine bound
-for \(E_0\) must lie below every upper. The resulting one-dimensional intersection in \(w_0\) must have
+for \(E_0\) must lie below every upper bound. The resulting one-dimensional intersection in \(w_0\) must have
 positive length. Indeed at sufficiently late actual failures the \(E\)-error is smaller than half the
 chosen slack and the \(w\)- and sign constraints are strict; perturbing the starting coordinates
 slightly preserves all enlarged inequalities. Thus dropping collapsed intervals cannot omit a late
 physical word. Bound the full alphabet by the same two embedding intervals as in the carry theorem.
 
 Each accepted word gives a directed edge from its prefix of length \(k-1\) to its suffix of length
-\(k-1\); unite all sign choices before forming the graph. The exact graph check starts all vertex
-counts at 1, and replaces each by the sum over its successors 200 times. Write \(M\) for the resulting
+\(k-1\); unite all sign choices before forming the graph. The exact graph check initializes all vertex
+counts at \(1\) and replaces each by the sum over its successors \(200\) times. Write \(M\) for the resulting
 maximum. The following size data and strict comparisons suffice.
- 
+
 \begin{center}\small
 \begin{tabular}{@{}lccccc@{}}\toprule
 Full count & \(k\) & words & vertices & \(d\) & certified inequality\\\midrule
@@ -1448,7 +1448,7 @@ Full count & \(k\) & words & vertices & \(d\) & certified inequality\\\midrule
 \(B\) & 4 & 491 & 128 & 5 & \(M^5<T^{800}\)\\
 \bottomrule\end{tabular}\end{center}
 
-By submultiplicativity of maximum row sum, an uninterrupted run of \(L\) carries has at most
+By submultiplicativity of the maximum row sum, an uninterrupted run of \(L\) carries has at most
 \(O(T^{s_0L})\) words. Its block displacement is \(H=z_L-T^Lz_0\); it satisfies \(|H|\ll T^L\), and
 \(|H'|\ll1\) uniformly from the bounded letters and conjugate contraction. Unequal displacements at
 fixed \(L\) are separated by a fixed constant at the principal embedding, by the quadratic norm.
@@ -1464,8 +1464,8 @@ algebraic coordinates linearly independent over \(K\). For each real \(q>1\),
 D_q(A_*\nu^{\otimes n})\ \ge\ \min(k,(k+1)s).
 \end{equation}
 For \(k=n-1\) there is equality, since ambient dimension and similarity dimension give upper bounds. If
-\(m=1\) this is immediate. The dimension used here is the dyadic \(L^q\)-dimension: divide
-\(-\log\sum_C\mu(C)^q\) at mesh \(2^{-j}\) by \((q-1)j\log2\). The homogeneous self-similar measures in
+\(m=1\) this is immediate. The dimension used here is the dyadic \(L^q\)-dimension, defined by dividing
+\(-\log\sum_C\mu(C)^q\) at mesh \(2^{-j}\) by \((q-1)j\log2\); the homogeneous self-similar measures in
 the proof have a limit. Linear changes in the target preserve it by bounded overlap. Adding an
 independent convolution factor cannot decrease it, by convexity on translated mesh cells and bounded
 overlap of translates.
@@ -1479,28 +1479,28 @@ dimension. For the higher-dimensional assertion use the constant-environment spe
 \cite[Theorem~1.11]{shmerkin}.
 
 We detail the separation issues for arbitrary real \(A\). A level-\(j\) difference in one source
-coordinate lies in \(K\) and has multiplicative height \(\le e^{Cj}\). Clear a fixed denominator to
-power \(O(j)\) in the digit sum and bound every conjugate by \(e^{Cj}\). Nonzero coordinates of this
-kind are \(\ge e^{-C'j}\) in absolute value. These two assertions apply in any fixed finite number
+coordinate lies in \(K\) and has multiplicative height \(\le e^{Cj}\). Clear a fixed denominator to a
+power \(O(j)\) in the digit sum and bound every conjugate by \(e^{Cj}\); nonzero coordinates of this
+kind then have absolute value at least \(e^{-C'j}\). These two assertions apply in any fixed finite number
 field and persist for boundedly many sums, products and nonzero quotients after changing constants.
 
 If \(\theta\) lies outside a fixed real number field \(F\), there are arbitrarily large levels \(j\) on
-which every \(u+w\theta\) with \(u,w\in F\) of heights at most \(e^{Cj}\), \((u,w)\ne(0,0)\), has
+which every \(u+w\theta\) with \(u,w\in F\) of height at most \(e^{Cj}\), \((u,w)\ne(0,0)\), has
 absolute value \(\ge e^{-C'j}\). To see this, consider successive records in approximating \(\theta\)
 by elements of \(F\) in increasing height. There are finitely many candidates of bounded height, and
 the records tend to zero in error. At a new record of height \(H\), its difference from the previous
 record is at most twice the old error and at least \(H^{-C_F}\) by the height lower bound for a
 difference. Thus all smaller-height approximants have error \(\gg H^{-C_F}\). Choose the largest
-integer \(j\) with \(e^{C_1j}<H\), with \(C_1\) absorbing the height of the quotient \(-u/w\); use the
-lower bound on \(|w|\) or treat \(w=0\) separately. If \(\theta\in F\) all \textbf{nonzero} such forms
+integer \(j\) with \(e^{C_1j}<H\), with \(C_1\) chosen to absorb the height of the quotient \(-u/w\); then use the
+lower bound on \(|w|\) (treating \(w=0\) separately). If \(\theta\in F\) all \textbf{nonzero} such forms
 already have the same exponential lower bound at all levels. These estimates give common scales across
 the finitely many forms in one fixed parameter used below.
 
 Discard any column of \(A\) that is a \(K\)-linear combination of the others. This discards an
-independent convolution factor; rank is preserved. If its coefficients in that combination are \(a_i\),
+independent convolution factor while preserving the rank. If its coefficients in that combination are \(a_i\),
 the new matrix kills the vector with entries \(v_i+a_i v_{\rm discarded}\), still algebraic and
-linearly independent over \(K\). Continue until the kernel contains no nonzero vector of \(K^n\), using
-\(n\) now for the remaining column count. There are still at least \(k+1\) columns. Strong source
+linearly independent over \(K\). Continue until the kernel contains no nonzero vector of \(K^n\); we continue to write
+\(n\) for the remaining column count. There are still at least \(k+1\) columns. Strong source
 separation makes each nontrivial product word difference a nonzero vector of \(K^n\). The proof is by
 induction on target rank.
 
@@ -1514,12 +1514,12 @@ spanned by \((-c,-e,1)\). The plane has exponential separation: in the first coo
 use good scales for \(c\notin K\); if \(x_1=x_3=0\) the remaining nonzero coordinate is in \(K\). Every
 scalar projection of the triple admits an irrational-over-\(K\) pair by the rank-one argument, which
 uses only linear independence of that kernel vector, even for transcendental \(c,e\). If its dimension
-were below \(\min(2,3s)\), it would be below \(1+\min(1,2s)\). The plane theorem would give \(3s\), a
+were below \(\min(2,3s)\), it would be below \(1+\min(1,2s)\), so the plane theorem would give \(3s\), a
 contradiction.
 \item In the remaining plane case every additional column belongs to a \(K\)-affine line, so write it
 as \(u_i+t_i l_i\) with \(u_i,l_i\in K^2\). A column entirely in \(K^2\) would already have been
 discarded. The directions \(l_i\) span \(K^2\), since otherwise a nonzero covector over \(K\)
-perpendicular to all these directions makes a nonzero \(K\)-row annihilating \(v\). There are at most
+perpendicular to all these directions yields a nonzero \(K\)-row annihilating \(v\). There are at most
 three parameters \(t_i\). The equation \(Av=0\) imposes two affine equations with coefficients in the
 fixed field \(F=K(v_i:1\le i\le n)\); their rank is two since no \(v_i\) vanishes. All columns are
 therefore affine over \(F\) in at most one real parameter. Apply the good-scale lemma to both
@@ -1527,7 +1527,7 @@ coordinates. If this parameter belongs to \(F\) use the usual field bound. A non
 cannot vanish in both output coordinates since the kernel has no \(K\)-vector. This gives exponential
 separation of the plane system. All its scalar projections have dimension \(\ge\min(1,2s)\) by
 induction. If its dimension were below \(\min(2,3s)\), the plane theorem would instead give
-\(ns\ge3s\).
+\(ns\ge3s\), a contradiction.
 \item For \(k\ge3\), the kernel has dimension at most two. Quotient first by \(\mathbb R v\) using
 coordinates in \(F\), for instance by subtracting multiples \(v_i/v_1\) of the first coordinate. A
 nontrivial \(K\)-product difference has nonzero image (a \(K\)-vector cannot span \(v\)); nonzero
@@ -1535,11 +1535,11 @@ nontrivial \(K\)-product difference has nonzero image (a \(K\)-vector cannot spa
 Otherwise take the further quotient by a real line, normalizing one direction entry to 1. If all
 entries lie in \(F\), the combined map has coordinates in \(F\) and no \(K\)-kernel vector. Otherwise
 use an entry \(\theta\notin F\). For a difference \(y\) after the first quotient use the coordinate
-\(y_i-\theta y_1\). On good scales it separates unless \(y_i=y_1=0\); then a different nonzero \(y_j\in
+\(y_i-\theta y_1\). On good scales it separates nonzero differences unless \(y_i=y_1=0\), in which case a different nonzero \(y_j\in
 F\) survives as a quotient coordinate. These quotient coordinates and \(A\) differ by an invertible
 target change. All hyperplane projections of the reduced measure satisfy the lower-rank hypothesis
-because the same algebraic \(v\) remains in their kernel. If the dimension is \(<\min(k,(k+1)s)\), it
-is \(<1+\min(k-1,ks)\) since \(0\le s\le1\). The theorem forces \(ns\), a contradiction.
+because the same algebraic \(v\) remains in their kernel. If the dimension were \(<\min(k,(k+1)s)\), it
+would be \(<1+\min(k-1,ks)\) since \(0\le s\le1\), and the theorem would force \(ns\ge(k+1)s\), a contradiction.
 \end{itemize}
 
 This proves \eqref{eq:coupled2}. The five-coordinate bound is used in the plane case to leave at most
@@ -1553,7 +1553,7 @@ overcovers, \(|H'|\ll1\) by contraction of the finite alphabet. Encode a sequenc
 transitions followed by a fixed number \(G\) of intervening transitions; put \(N=T^{L+G}\). Splitting
 off the intervening letters gives a common translation for each specification of them. In the
 initial-coordinate expansion the core digits are \(T^{-L}H\), contracted by \(1/N\) per block. Their
-spacing is \(\gg T^{-L}\) and their diameter is bounded. Choose \(G\) fixed, independent of \(L\), so
+spacing is \(\gg T^{-L}\) and their diameter is bounded. Choose \(G\) fixed and independent of \(L\) so that
 the full future tail of this core system has diameter smaller than half this spacing. This ensures
 strong separation despite any exact coincidences between original carry words. Repeated displacements
 are counted only once.
@@ -1563,31 +1563,31 @@ Let \(s=\log_N|\mathcal A_L|\le s_0+O(1/L)\), so \(ds<d-1\) for sufficiently lar
 finite \(q>1\). At depth \(j\), the number of symbolic product cylinders projecting within
 \(O(N^{-j})\) of a fixed point is \(O_\delta(N^{\delta j})\) for every \(\delta>0\), uniformly in the
 point. Indeed a ball at that scale meets boundedly many comparable mesh cells, each of mass \(\ll
-N^{-j((1-1/q)ds-\epsilon)}\) by the \(q\)-moment. Each counted product cylinder contributes its whole
+N^{-j((1-1/q)ds-\epsilon)}\) by the \(q\)-moment bound. Each counted product cylinder contributes its whole
 mass \(|\mathcal A_L|^{-dj}\) in an enlarged ball. Choose \(q\) large and \(\epsilon\) small. If
 \(\mathcal A_L\) is a singleton the bound is immediate.
 
-At a fixed sufficiently late starting level the possible tuples \(Z_a\) for \(c\) on a compact interval are finite. The recurrence telescopes to
+At a fixed sufficiently late starting level \(a\), the set of possible tuples \(Z_a\) for \(c\) in a compact interval is finite. The recurrence telescopes to
 \[
        cT^a v/\lambda= Z_a+
        \sum_{i=1}^{j(L+G)} T^{-i}(Z_{a+i}-TZ_{a+i-1})+O(N^{-j}).
 \]
 Thus the product cylinders meet a translate of the line, to this accuracy. The intervening letters cost
-at most \(\exp(O(Gj))\) specifications. A block with a genuine success at either end or inside can have
+at most \(\exp(O(Gj))\) specifications. A block with a genuine success at either end or in the interior can have
 arbitrary core digits from the finite transition alphabet, of total cost \(\exp(O(L))\) per such block.
 Fix their positions and those digits and replace them by a fixed allowed core in every coordinate. This
 only translates the line by a fixed amount for the given specification. With at most \(\eta j\) bad
-cores the choices add at most \(\exp(j(H(\eta)+O(\eta L)+o(1)))\), using binary entropy for their
-positions. Thus for fixed \(L,G\) and \(o(j)\) successes, all possible phases have covers by
+cores, these choices add at most \(\exp(j(H(\eta)+O(\eta L)+o(1)))\), using binary entropy for their
+positions. Thus for fixed \(L,G\) and \(o(j)\) successes, all possible phases can be covered by
 \(O(N^{\delta j}\exp(O(Gj)+o_L(j)))\) intervals of length \(O(N^{-j})\), in the sense of first bounding
 by \(\eta j\) and then letting \(\eta\downarrow0\). Each cylinder restricts the first phase coordinate
-to such a length. A zero lower logarithmic frequency gives precisely such a subsequence, since the
+to such a length. A zero lower logarithmic frequency yields precisely such a subsequence, since the
 number of full blocks through \(Y\) is proportional to \(\log Y\) at fixed \(L\). Sum the covers over
 all depths and then let \(\delta\to0,\ L\to\infty\). This proves dimension zero.
 
 For moving windows use levels \(a=\log_T X+O(1)\), \(b=\rho a+O(1)\) with inward buffers as in
 Section~\ref{sec:spectrum}. In particular there are \(O(T^a)\) possible joint starting tuples on a
-compact \(c\) interval, by its partition into \(O(T^a)\) pieces of width \(T^{-a}\), each giving
+compact \(c\)-interval, obtained by partitioning it into \(O(T^a)\) pieces of width \(T^{-a}\), each giving
 bounded boxes in both embeddings and hence \(O(1)\) tuples. The preceding argument gives final
 intervals of length \(O(T^{-b})\) and a cost \(T^{o(b)}\) per initial tuple in the limiting exponent
 sense; a fixed hit count allows only boundedly many bad cores. This alone gives \(1/\rho\).
@@ -1597,7 +1597,7 @@ split them into boundedly many failed runs, with polynomially many interruption 
 of joint carry lists is at most \(T^{d s_0m+o(a)}\). Each list forces the projection of the initial
 tuple into one ball of radius \(O(T^{-m})\) by telescoping. Distinct initial projections are \(\gg
 T^{-a/(d-1)}\) apart: for their difference all small conjugates are bounded and its principal vector is
-\(Av+O(\delta)\), where \(|A|\ll T^a\) and \(\delta\) is distance to the line (if \(\delta>1\) there is
+\(Av+O(\delta)\), where \(|A|\ll T^a\) and \(\delta\) is the distance to the line (if \(\delta>1\) there is
 nothing to prove). The relative trace-dual norm inequality in Section~\ref{sec:spectrum} gives this
 separation. Hence a ball contains \(O(T^{a-(d-1)m})\) tuples by packing in \(d-1\) dimensions. Multiply
 by the preceding cost per tuple and sum over \(a\); this proves \eqref{eq:coupled1}, after countable
@@ -1664,11 +1664,11 @@ length \(O(X/h)\), containing \(O(1+X/h)\) integers. Summing the pair counts giv
 The functions \(S_X\) converge weakly in \(L^2\) to the constant \(\eta\). Their mean is \(\eta\). For
 each nonzero integer \(r\), the Fourier coefficient is at most \(\eta/X\) times the modulus of
 \(\sum_{X\le n<2X}\exp(2\pi i r f_n)\). This sum is \(O_r(1)\). Partial summation uses the bounded
-geometric sums for \(\exp(2\pi i r\alpha n)\) and the bounded variation of \(x^{ -2\pi i r\lambda}\) on
+geometric sums for \(\exp(2\pi i r\alpha n)\) and the bounded variation of \(x^{-2\pi i r\lambda}\) on
 the dyadic interval. Replacing the smooth phase by the true \(f_n\) costs \(O_r(\sum_{X\le
-n<2X}n^{-1})=O_r(1)\). Use density of trigonometric polynomials and the uniform \(L^2\) bound to obtain
+n<2X}n^{-1})=O_r(1)\). Using the density of trigonometric polynomials and the uniform \(L^2\) bound yields
 weak convergence. On the set \(D\) of multipliers with only finitely many successful windows, \(S_X\)
-vanishes eventually pointwise. The uniform second moment and Cauchy--Schwarz give \(\int_D S_X\to0\),
+vanishes pointwise for all sufficiently large \(X\). The uniform second moment and Cauchy--Schwarz give \(\int_D S_X\to0\),
 whereas weak convergence gives \(\int_D S_X\to\eta |D|\). Thus \(|D|=0\).
 
 \end{proof}
@@ -1686,8 +1686,8 @@ The bounded pair count also follows under \(\sum_{r\ge0}1/q(2^r)<\infty\), where
 largest convergent denominator at most \(H\). Use the dyadic argument of Yesha's Lemma 5.1 with a block
 length adapted to this condition. In \eqref{eq:decimal1}, \(H\le h<2H\) implies \(\|\alpha h\|\ll
 H/X\). Put \(q=q(H)\). Within a block of length \(q\), \(\alpha h\bmod1\) approximates a translate of
-the convergent grid with error \(\le1/q\). Each block contributes \(O(1+qH/X)\) eligible differences.
-The derivative estimate bounds the total pairs in this range by \(O(H+X/q(H))\). Summing over dyadic
+the convergent grid with error \(\le1/q\). Each block of length \(q\) contributes \(O(1+qH/X)\) eligible differences.
+The derivative estimate then bounds the total number of pairs in this range by \(O(H+X/q(H))\). Summing over dyadic
 \(H\) gives \(O(X)\) pairs, and the same weak convergence proof applies. Finite type gives \(q(H)\gg
 H^\epsilon\) for some \(\epsilon>0\) by the bound on successive convergent denominators \cite{yesha}.
 
@@ -1702,7 +1702,7 @@ reduced rationals, by the usual continued-fraction criterion for \(|\alpha-A/Q|<
 phase has an interior minimum only for \(\delta>0\), since its derivative is \(\delta-\lambda/x\). For
 an upper approximant, the log jump on a \(Q\)-step is at most \(-\lambda\ln(1+Q/n)+O(1/n)\). When
 \(Q\to\infty\) and \(n\gg Q\), any crossing has combined log error \(\gg Q/n\) across its two
-endpoints, hence one endpoint must have \(|y_n-n|\gg Q\). The small paired jumps use the quality of the
+endpoints, hence one endpoint must have \(|y_n-n|\gg Q\). The small paired jumps rely on the quality of the
 lower convergents.
 
 Here is a detailed lower-side calculation. Let
@@ -1710,17 +1710,17 @@ Here is a detailed lower-side calculation. Let
  F(x)=\delta x-\lambda\ln x+\log_b(gC),\qquad
  F(X(1+t))-F(X)=\lambda(t-\ln(1+t)).
 \]
-Choose \(\nu=\lfloor QF(X)\rfloor+2\), solve \(Qj-As=\nu\) with \(0\le s<Q\), and on that residue use
+Choose \(\nu=\lfloor QF(X)\rfloor+2\), solve \(Qj-As=\nu\) with \(0\le s<Q\), and on that residue class use
 \(k=A(n-s)/Q+j\). Then \(\log_b(y_n/n)=F(n)-\nu/Q+O(1/n)\), with \(k\ge0\) in the test range. The mesh
 deficit \(\nu/Q-F(X)\) is between \(1/Q\) and \(2/Q\). At the point of the progression nearest \(X\)
 the log discrepancy is negative, since \(X\gg Q^2\). Take a large inner constant \(K_0<K\).
 At the progression points nearest \(X(1\pm K_0/\sqrt Q)\) the discrepancy is positive,
 by the quadratic expansion of \(t-\ln(1+t)\). Rounding costs at most \(Q\), which is
 \(o(X/\sqrt Q)\); these points and the intervening progression steps lie in the stated
-window. At an exact zero \(y_n=n\), giving a full hit. Otherwise there is a downcrossing
+window. At an exact zero we have \(y_n=n\), giving a full hit. Otherwise there is a downcrossing
 and an upcrossing at adjacent progression positions. The
 derivative in this interval is \(O(1/(X\sqrt Q))\), so both jumps have log magnitude \(O(\sqrt Q/X)\),
-including the actual \(O(1/n)\) errors. Each of the four positions therefore has \(|y_n-n|\ll\sqrt Q\).
+including the actual \(O(1/n)\) errors. Each of the four crossing positions therefore satisfies \(|y_n-n|\ll\sqrt Q\).
 
 The exact residue constraint is useful even at small digit widths. Write \(d>0\) for the sum of the two
 absolute errors on the downcrossing and \(u>0\) for the analogous sum on the upcrossing. If \(d\le W\)
@@ -1728,10 +1728,10 @@ and both downcrossing positions fail, then
 \[
              0<Q\bmod W<d.
 \]
-Indeed the positive-error position has residue \(r\) with \(W-r\le y_n-n\), and the following
-negative-error position has residue \(r'<n+Q-y_{n+Q}\). Thus \(r'<r\) and \(Q\bmod W=W-r+r'<d\).
+Indeed, the positive-error position has residue \(r=n\bmod W\) with \(W-r\le y_n-n\), and the following
+negative-error position has residue \(r'=(n+Q)\bmod W<n+Q-y_{n+Q}\). Thus \(r'<r\) and \(Q\bmod W=W-r+r'<d\).
 Similarly if \(u\le W\), failure at both upcrossing positions forces \(W-u<Q\bmod W<W\). Consequently
-\(W\ge d+u\) suffices, with equality allowed. Residue zero or exclusion from either interval can
+\(W\ge d+u\) suffices, with equality allowed. A zero residue or exclusion from either interval can
 certify a hit for a smaller power \(W\). This proof accounts for the strict upper edge in a digit cell.
 
 Choosing \(W\asymp\sqrt Q\) yields \(\log_b X-\tfrac12\log_b Q-O(1)\) shared digits within the stated
@@ -1740,7 +1740,7 @@ is at least
 \begin{equation}\label{eq:decimal2}
 1-\frac{1}{2\mu_-}.
 \end{equation}
-A lower-side exponent above \(2\) would give a strict gain over three quarters at the original
+A lower-side exponent \(\mu_->2\) would give a strict gain over three quarters at the original
 multiplier. More weakly, if the successor denominator is \(Q'\), then \(X\asymp QQ'\) and the bound at
 that window is \(\tfrac34\log_b X+\tfrac14\log_b(Q'/Q)-O(1)\). An unbounded lower-convergent successor
 ratio would give an unbounded additive gain. Positive rational scaling of \(\alpha\) preserves
@@ -1753,7 +1753,7 @@ QF(X)\rceil-QF(X)\). If \(X^{-1}+(Q/X)^2=o(\theta/Q)\), use that ceiling in plac
 the same estimates at \(t=\pm K\sqrt{\theta/Q}\) gives a successful width \(W\ll 1+\sqrt{Q\theta}\).
 The needed inhomogeneous approximation is from below to the next grid level \(j/Q\), so that two
 crossings still exist. For example with \(X\asymp Q^2\), infinitely many deficits \(\theta\asymp
-Q^{-\epsilon}\) with \(0<\epsilon<1\) would raise the fraction to \(3/4+\epsilon/4\). For each fixed
+Q^{-\epsilon}\) with \(0<\epsilon<1\) would raise the shared fraction to \(3/4+\epsilon/4\). For each fixed
 \(\epsilon>0\) the small-deficit events \(\theta\le Q^{-\epsilon}\) are summable in Lebesgue measure of
 \(\log_b g\bmod1\), since \(QF(X)\) depends on that parameter with integer slope \(Q\). This condition
 is exceptional in the multiplier and remains unchecked for the actual unscaled counts.
@@ -1776,22 +1776,22 @@ cannot give a larger coefficient for almost every multiplier. This is a statemen
 compatible with the full metric theorem at \(Q^2\)-scale windows.
 
 For the upper bound assume \(\mu_-<\infty\), and fix \(1-1/(2\mu_-)<\sigma\le1\). Sharing at least
-\(\sigma\log_b X\) digits at an index in the window puts \(n\) and \(y_n\) in a cell of width \(W\ll
+\(\sigma\log_b X\) digits at an index in the window puts \(n\) and \(y_n\) in the same cell of width \(W\ll
 X^{1-\sigma}\). Therefore \(\|c+f_n\|\ll X^{-\sigma}\), a set of \(c\)'s of measure \(O(X^{-\sigma})\)
-for each \(n\). The whole window contributes \(O(X^{1-\sigma}/\sqrt Q)\). Since \(X\le Q^{\mu_-+\xi}\)
+for each \(n\). The whole window therefore contributes measure \(O(X^{1-\sigma}/\sqrt Q)\). Since \(X\le Q^{\mu_-+\xi}\)
 eventually for every fixed \(\xi>0\), take \(\xi\) small enough to make this a negative power of \(Q\).
-The lower-convergent denominators grow at least geometrically, so Borel--Cantelli applies. Intersect
-over a countable set of thresholds \(\sigma\) tending to \eqref{eq:decimal2}. When \(\mu_-=\infty\) the
+The lower-convergent denominators grow at least geometrically, so Borel--Cantelli applies. Intersecting
+over a countable set of thresholds \(\sigma\) tending to \eqref{eq:decimal2} gives the upper bound. When \(\mu_-=\infty\) the
 upper fraction \(1\) is immediate. More generally, windows of radius \(O(XQ^{(\gamma-1)/2})\) for fixed
 \(0\le\gamma<1\) have metric upper threshold \(1-(1-\gamma)/(2\mu_-)\) by the same union bound. The
 fixed parameter \(g=1\) is outside the conclusions of the measure argument.
 
 \subsubsection*{Dimension of improved local matches} Put \(s_0=1-1/(2\mu_-)\). For \(0<\sigma\le1\),
-let \(\mathcal L_\sigma\) be the multipliers sharing the first \(D_n=\lceil\sigma\ell_b(n)\rceil\)
+let \(\mathcal L_\sigma\) be the set of multipliers sharing the first \(D_n=\lceil\sigma\ell_b(n)\rceil\)
 digits at some index \(n\) in infinitely many of the fixed local windows. In every positive open
 multiplier interval,
 \[
-                    \dim_{\rm H}\mathcal L_\sigma=\min(1,s_0/\sigma).
+                    \dim_H\mathcal L_\sigma=\min(1,s_0/\sigma).
 \]
 At \(\sigma=1\) this gives dimension \(s_0\) for genuine full words, including at radix boundaries. For
 a countable family of these targets, with possibly different sequences, radices and fractions, the
@@ -1808,13 +1808,13 @@ On compact positive multiplier intervals the required suffix length is nonnegati
 large \(n\). The arc length is \(\log_b(1+1/v_n)\asymp X^{-\sigma}\), and its midpoint lies within
 \(O(X^{-\sigma})\) of \(-f_n\bmod1\). In particular, when \(\sigma=1\) it has \(W_n=1\) for every
 index. For the upper bound use these \(O(X/\sqrt Q)\) arcs per window. At dimension parameter
-\(t>s_0/\sigma\), the sum of the \(t\)-powers is finite by the same geometric estimate whenever
+\(t>s_0/\sigma\), the sum of the \(t\)-powers of their lengths is finite by the same geometric estimate whenever
 \(s_0/\sigma<1\).
 
 For the lower bound work in \(c=\log_b g\bmod1\) and use only indices \(n\ge X\). For each \(c\), start
 the progression at its first index at or above \(X\), where the discrepancy is negative by the same
 estimate as at the nearest index, since this index is at distance at most \(Q\). At the right-hand
-outer test it is positive. Thus an exact zero or the upcrossing supplies an index on this side with
+outer test point it is positive. Thus an exact zero or the upcrossing supplies an index on this side with
 \(\|c+f_n\|=O(\sqrt Q/X)\), uniformly in \(c\). Allow a fixed margin in the choice of the common window
 constant \(K\) for rounding the outer point.
 
@@ -1833,7 +1833,7 @@ child intervals from the new net, with centers separated by at least \(R_Q\). Th
 equally spaced test points well inside the parent and choosing a center within \(R_Q\) of each. Assign
 equal mass among the children of each parent. The next level can be chosen so that the common child
 mass is at most \(r_Q^{t'}\), since \(R_Q/r_Q^{t'}\to0\) along the selected subsequence of that family.
-To bound the mass of an interval of length \(d\) with \(r_Q\le d<r_{\rm old}\), it meets only boundedly
+To bound the mass of an interval of length \(d\) with \(r_Q\le d<r_{\rm old}\), observe that it meets only boundedly
 many parents. If \(d<R_Q\), it meets boundedly many children per parent and its mass is
 \(O(r_Q^{t'})\). If \(d\ge R_Q\), the proportion of children met in each parent is \(O(d/r_{\rm
 old})\), giving mass \(O(r_{\rm old}^{t'}d/r_{\rm old})\). Both bounds are \(O(d^t)\). The intersection
@@ -1842,7 +1842,7 @@ distribution principle. The logarithm is locally bi-Lipschitz in \(g\).
 
 \subsection{Exact checks}
 
-The finite verification obtains trial positions using floating roots and then tests signs, residue
+The finite verification obtains trial positions using floating-point roots and then tests signs, residue
 certificates and all smaller powers of ten using integer or rational comparisons. Across 14
 paired-crossing tests for six counts, the residue certificate reduces the guaranteed width in 11 cases.
 The multiplier-overlap check clips exact intervals \([10^k n/U_n,10^k(n+1)/U_n)\) to \([1,10)\). For
@@ -1852,7 +1852,7 @@ rotations and earlier localized crossings see \cite{kim,paper7}.
 
 \section{Open questions}
 The classification in Theorem~\ref{th:inventory} determines which bases admit a correction with zero
-entropy and which base/exponent pairs admit finite elimination. Within the four exceptional bases,
+entropy and which base/exponent pairs admit finite-depth elimination. Within the four exceptional bases,
 determine the full sets of corrections giving zero entropy and quantify the entropy of the other
 parameters. The simultaneous-avoidance inequalities give sufficient thresholds. Finding their sharp
 counterparts requires control of all trial branches at a common multiplier.
@@ -1867,8 +1867,8 @@ full-word theorem concerns larger windows.
 \appendix
 \section{Word lists for the finite covers}\label{sec:data}
 All entries in the following lists specify integer coefficients \(a,b\) of \(H=\lambda(a+b\beta)\).
-Each paragraph has its own alphabet. For arithmetic in \(\mathbb Q(\sqrt D)\) store rational pairs
-\((u,v)\) for \(u+v\sqrt D\). When \(u,v\) have opposite signs, determine the sign from \(u^2-Dv^2\)
+Each paragraph has its own alphabet. For arithmetic in \(\mathbb Q(\sqrt D)\), store rational pairs
+\((u,v)\) representing \(u+v\sqrt D\). When \(u,v\) have opposite signs, determine the sign from \(u^2-Dv^2\)
 and the sign of \(u\). All inclusions used in the covers are strict. Together with the bounds and
 window recursions in the text, the lists specify the finite computations without external input.
 
@@ -1881,9 +1881,9 @@ Propagate \(w_{i+1}=Sw_i+H_i'\) and \(f_{i+1}=Tf_i-H_i\). For paired words, take
 two backward invariant intervals as in Section~\ref{sec:classical}. Given basis vectors \(b_1,b_2\) of
 shifts in the \((w,f-vw)\)-plane, the parameter cell at depth \(k\) and indices \(0\le i,j<2^k\) has
 center \(x b_1+y b_2\), where \(x=(2i+1)/2^{k+1}-1/2\) and \(y=(2j+1)/2^{k+1}-1/2\). Its coordinate
-radii are \((|b_{1,r}|+|b_{2,r}|)/2^{k+1}\). Accept it if the two intervals of coordinate extrema fit a
-certified rectangle strictly; for the sign-dependent Pell lower edge, test each state with the sign
-condition throughout the cell. Otherwise test its four children. The leaf counts in the proofs give
+radii are \((|b_{1,r}|+|b_{2,r}|)/2^{k+1}\) for \(r=1,2\). Accept the cell if the two intervals of coordinate extrema lie strictly inside a
+certified rectangle; for the sign-dependent Pell lower edge, test each state with the sign
+condition throughout the cell. Otherwise, subdivide and test its four children. The leaf counts in the proofs give
 complete covers of the closed starting square.
 
 \subsection{The 93 pairs for the negative base of trace four}
@@ -1891,7 +1891,7 @@ Use symbols \(0,\ldots,6\) in the order
 \[
 (-2,0),\ (-1,0),\ (0,0),\ (1,0),\ (2,-1),\ (3,-1),\ (4,-1).
 \]
-Each entry below is a pair, separated by a slash. The basis of common shifts uses \((1,0),(-3,1)\).
+Each entry below is a pair of words, separated by a slash. The basis of common shifts uses \((1,0)\) and \((-3,1)\).
 
 {\raggedright\footnotesize\ttfamily 151541515/151515415 1515125/1512515 222222/212222 455455/454545
 55555/52555 4654646/4646546 44445/44444 1212112/1211212

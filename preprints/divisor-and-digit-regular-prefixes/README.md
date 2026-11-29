@@ -15,8 +15,8 @@ In decimal, the number of integers through $X$ beginning with their divisor coun
 ## SHA-256
 
 ```text
-f5a9c403f5b48964fcb22466ad80352b9732a5c1f6233cb43ee50b88bb794322  divisor-and-digit-regular-prefixes.tex
-172d67d0af6bd1e3dcaa40dbd0d925c6e2fd4917bfa5bc342d596cd6ad7e05d8  divisor-and-digit-regular-prefixes.pdf
+5a5644755adac3ef733870e65867470f2caa8a717ad61fff496fbda9d8ec00b5  divisor-and-digit-regular-prefixes.tex
+55d07889273b19a62987fac8ae9ac0caa0b8a017db4e22de1bb90f484823dd97  divisor-and-digit-regular-prefixes.pdf
 ```
 
 ## Citation

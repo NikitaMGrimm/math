@@ -15,8 +15,8 @@ No positive integer begins its indexed prime while that prime begins its own ind
 ## SHA-256
 
 ```text
-ed724b6e4ebcdb7aa5c68f70f3ae3b4121c2bf92d0dc2e6472b9e360b0e28b1e  iterated-prefix-chains.tex
-13a73b3ac6799340e7fbab07add5a81ebc37f0cb3698af2381d6c2c168085d52  iterated-prefix-chains.pdf
+0906264dc001ec93809fe6574d57c2ee7b06f371e6310817564a2fa2b292d275  iterated-prefix-chains.tex
+ff3ef30f41228ee04948eac0c82bfc5871e437f677a4c77d66dab8e4e59de1b7  iterated-prefix-chains.pdf
 ```
 
 ## Citation

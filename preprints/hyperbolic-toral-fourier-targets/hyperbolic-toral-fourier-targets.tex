@@ -37,10 +37,10 @@ prescribed decay rate.
 \maketitle
 
 \section{Centers and hitting parameters}\label{sec:intro}
-Let \(A\in{\rm GL}_2(\mathbb Z)\) be hyperbolic, let \(\lambda>1\) be its
+Let \(A\in\mathrm{GL}_2(\mathbb Z)\) be hyperbolic, let \(\lambda>1\) be its
 spectral radius, and fix \(c>0\). For a parametrized arc
 \(\gamma:I\to\mathbb T^2=\mathbb R^2/\mathbb Z^2\) on a nondegenerate
-compact interval and times \(S\subset\mathbb N\), put
+compact interval and times \(S\subseteq\mathbb N\), put
 \[
  E_y=\{x\in I:\operatorname{dist}(A^n\gamma(x),y)<r_n
                   \text{ for infinitely many } n\in S\},
@@ -55,11 +55,11 @@ Only \(V\) allows the witness to change at every visit.
 Let \(\tau>1\), \(S=\mathbb N\), and \(d_0=1+1/\tau\).
 For each geometry below, \(D,P,V\) have Hausdorff dimension \(d_0\) in
 every nonempty open target patch and Fourier dimension zero. Write \(L=L(\xi)=
-\log(e+|\xi|)\). In every patch there is a probability on a compact
-subset of \(D\) attaining the middle column at all real frequencies in a
+\log(e+|\xi|)\). In every patch there is a probability measure supported on a compact
+subset of \(D\) attaining the decay in the middle column at all real frequencies in a
 local lift, with finite \(s\)-energy simultaneously for all \(0<s<d_0\).
 For any \(\epsilon>0\), every finite positive torus measure satisfying the
-last column on integer frequencies gives \(V\) zero mass.
+bound in the last column on integer frequencies gives \(V\) zero mass.
 \[
 \begin{array}{lll}
 \toprule
@@ -85,8 +85,8 @@ a countable basis of open intervals in the interior of \(I\), one has
  D=\bigcap_{J\in\mathcal J}\bigcap_{N\ge1}
        \bigcup_{\substack{n\in S\\ n\ge N}}U_n(J).
 \end{equation}
-Indeed every open tail union in parameter space is dense for such \(y\).
-Their intersection is dense by Baire's theorem. This identity allows the
+Indeed, for such \(y\), every open tail union in parameter space is dense,
+so their intersection is dense by Baire's theorem. This identity allows the
 construction to visit a different parameter interval at each stage while
 retaining infinitely many visits by each parameter in a dense set.
 
@@ -96,7 +96,7 @@ eventual monotonicity suffices after a bounded initial redefinition. Write
 \(H(\xi)=h(L(\xi))\), and let \(\mathcal B(S)\) be the indices of the
 dyadic time blocks \([2^j,2^{j+1})\) meeting \(S\). Fourier transforms use
 \(e(t)=\exp(2\pi i t)\) and the negative sign in the exponent. We use
-\(I_s(\mu)=\iint |y-z|^{-s}\,d\mu(y)d\mu(z)\) in a local Euclidean chart. Fourier
+\(I_s(\mu)=\iint |y-z|^{-s}\,d\mu(y)\,d\mu(z)\) in a local Euclidean chart. Fourier
 dimension is the supremum of \(s\) up to the ambient dimension for which a
 nonzero measure carried by the set has decay \(O((1+|\xi|)^{-s/2})\).
 
@@ -107,32 +107,32 @@ For the unstable and mixed lines the respective tests are
 \begin{equation}\label{eq:tests}
         \sum_{j\in\mathcal B(S)}h(2^j),\qquad \sum_{n\in S}h(n).
 \end{equation}
-Divergence gives a compactly supported probability as in
+Divergence gives a compactly supported probability measure as in
 Theorem~\ref{thm:planar} with decay \(o(H)\) and the same energies.
 Convergence forces every finite positive measure with decay \(O(H)\)
 to give \(V\) zero mass.
 
 For curved arcs, convergence of \(\sum_{n\in S}h(n)^{2/3}\) forces the
-same zero-mass conclusion. Either of the following conditions gives the
-compact probability with decay \(o(H)\) and all the stated energies:
+same zero-mass conclusion. Either of the following conditions gives a
+compactly supported probability measure with decay \(o(H)\) and all the stated energies:
 \begin{enumerate}
 \item \(\sum_{n\in S}h(n)=\infty\);
 \item for each \(K>0\) there is \(T\subseteq S\) with
 \(\sum_{n\in T}h(n)^{2/3}=\infty\) and \(m-n\ge K\log(e+n)\)
-at successive \(n<m\) in \(T\).
+for successive \(n<m\) in \(T\).
 \end{enumerate}
 In particular, \(\sum_{n\in S}h(n)^{2/3}/\log(e+n)=\infty\)
 suffices. All three local Hausdorff dimensions are \(d_0\).
 \end{theorem}
 
-For all times the first test in \eqref{eq:tests} is equivalent to
+For \(S=\mathbb N\), the first test in \eqref{eq:tests} is equivalent to the
 divergence of \(\sum_n h(n)/n\) by dyadic summation. For the curved
 endpoint \(h(n)=n^{-3/2}\), the last sufficient sum is the divergent
 harmonic logarithmic series. The distinction between \(D\) and \(P\)
 becomes visible on a single regular \(C^2\) arc: in eigenvector coordinates
 take a small positive dilation of \(t\mapsto(t,t+\varepsilon(t-1/2)_+^3)\)
 on \([0,1]\) with \(\varepsilon>0\). Its straight half forces the sharp logarithmic power
-on \(D\) to be 1. Its curved half attains power \(3/2\) on \(P\) and \(V\).
+on \(D\) to be \(1\). Its curved half attains power \(3/2\) on \(P\) and \(V\).
 We prove these assertions in Section~\ref{sec:curves}.
 
 \begin{theorem}[One critical center]\label{thm:critical}
@@ -141,7 +141,7 @@ Fix \(A\), an infinite \(S\), and a positive nonincreasing function
 segment transverse to the stable direction the parameter fiber along \(S\)
 at radius \(c\lambda^{-n}\), for every \(c>0\), is a dense \(G_\delta\)
 of dimension zero. Every nonempty open subinterval of the parameter interval
-contains a compact subset of the fiber carrying a Rajchman probability.
+contains a compact subset of the fiber carrying a Rajchman probability measure.
 Every finite positive measure on the parameter line with
 \(\widehat\mu(\xi)=O(g(L(\xi)))\) gives the fiber zero mass. The same
 \(y\) works for open eigenrectangles of stable half-width \(c_s\lambda^{-n}\)
@@ -208,16 +208,16 @@ reach the exponent \(3/2\).
 \section{Measures on centers with dense fibers}\label{sec:construction}
 We work on \(\mathbb T^m\), with normalized Haar measure \(dy\). It
 suffices to construct measures in arbitrarily small patches. In a chart
-of diameter less than \(1/4\) Euclidean and torus distances coincide.
+of diameter less than \(1/4\), Euclidean and torus distances coincide.
 For smooth densities \(F\), use the two norms
 \[
  \|F\|_H=\sup_{k\in\mathbb Z^m}\frac{|\widehat F(k)|}{H(k)},\qquad
  \|F\|_s^2=\sum_{k\in\mathbb Z^m}(1+|k|)^{s-m}|\widehat F(k)|^2,
  \qquad 0<s<m.
 \]
-The latter squared norm is comparable, for positive measures, to energy
-with kernel \(1+\operatorname{dist}(x,y)^{-s}\). Indeed integrate the
-periodized heat kernel at times \(0<t<1\) against \(t^{(m-s)/2-1}dt\).
+The latter squared norm is comparable, for positive measures, to the energy
+with kernel \(1+\operatorname{dist}(x,y)^{-s}\). Indeed, integrate the
+periodized heat kernel over \(0<t<1\) against \(t^{(m-s)/2-1}\,dt\).
 Termwise Fourier transformation gives coefficients comparable to the
 weights above. In its Gaussian representation, substitution
 \(u=\operatorname{dist}(x,y)^2/t\) in the nearest translate gives the
@@ -228,37 +228,38 @@ and monotone convergence justify the comparison for measures.
 \begin{lemma}[Localization and compact support]\label{lem:compact}
 Suppose \(0<d_0\le m\). For every basis interval \(J\), time tail,
 \(s\in(0,d_0)\) and \(\delta>0\), suppose there is a smooth nonnegative
-\(Q\) supported in a finite union of \(U_n(J)\) from that tail with
+function \(Q\) supported in a finite union of \(U_n(J)\) from that tail with
 \(\|Q-1\|_H+\|Q-1\|_s<\delta\). In every open target patch there is a
-probability on a compact subset of \(D\) with \(\widehat\mu(\xi)=o(H(\xi))\)
-and finite \(I_s\) simultaneously for \(0<s<d_0\).
+probability measure \(\mu\) supported on a compact subset of \(D\) with
+\(\widehat\mu(\xi)=o(H(\xi))\) and finite \(I_s(\mu)\) simultaneously for all
+\(0<s<d_0\).
 \end{lemma}
 \begin{proof}
 Multiplication by a fixed smooth function \(F\) is bounded on each norm.
-For the first norm use \(H(k-\ell)/H(k)\ll(1+|\ell|)^C\), from doubling
-and \(L(k)\le L(k-\ell)+\log(1+|\ell|)\). For the second norm the ratio
+For the first norm, use \(H(k-\ell)/H(k)\ll(1+|\ell|)^C\), from doubling
+and \(L(k)\le L(k-\ell)+\log(1+|\ell|)\). For the second norm, the ratio
 of the square-root weights has polynomial growth in \(\ell\), so Young's
 inequality applies to convolution with the rapidly decreasing coefficients
 of \(F\).
 
-Start with a smooth probability in a compact subpatch. Let \(s_j\uparrow d_0\)
+Start with a smooth probability density supported in a compact subpatch. Let \(s_j\uparrow d_0\)
 and choose a sequence of basis intervals containing every member
 infinitely often. At step \(j\) replace the previous density \(F\) by
 \(FQ/\int FQ\), using the next interval and levels later than all earlier
-ones. Evaluation at zero bounds the change in mass. By choosing \(\delta\)
-after \(F,s_j\), the mass stays positive and normalization leaves errors
+ones. Evaluating the Fourier transform at zero bounds the change in mass. By choosing \(\delta\)
+depending on \(F\) and \(s_j\), the mass stays positive and normalization leaves errors
 at most \(2^{-j}\) in both norms. The new smooth densities have nested
 compact supports. The transforms converge in the weighted supremum norm,
-so their limit divided by \(H\) vanishes at infinity. A weak cluster
-probability has exactly these coefficients. The \(s_j\)-norm bounds the
-\(s\)-norm whenever \(s\le s_j\), hence the summable errors and Fatou give
+so their limit divided by \(H\) vanishes at infinity. Any weak cluster
+point \(\mu\) is a probability measure with these exact Fourier coefficients. The \(s_j\)-norm bounds the
+\(s\)-norm whenever \(s\le s_j\), so the summable errors and Fatou's lemma yield
 every asserted energy. The limit support meets the condition in
 \eqref{eq:dense} point by point, since it lies in every stage support.
 
 For \(\xi=k+t\) with \(t\in[0,1]^m\), multiply the measure in its local
 lift by a chart cutoff equal to one on the support times \(e(-t\cdot y)\).
 Its multiplier has uniformly rapidly decreasing Fourier coefficients.
-Split convolution into a bounded range of shifts and its uniformly
+Split the convolution into a bounded range of shifts and a uniformly
 summable tail to transfer the little-\(o\) bound to real \(\xi\).
 \end{proof}
 
@@ -268,7 +269,7 @@ Fix \(J\). Let \(G_n\) be smooth probability densities supported in
 \(\int_{B(y,R)}G_n\ll_J R^{d_0}\) for \(0<R\le1\). If bounded
 nonnegative weights of divergent sum satisfy
 \begin{equation}\label{eq:weighted}
- \sum_{n\in S}w_n\big|\widehat G_n(k)-{\bf1}_{k=0}\big|
+ \sum_{n\in S}w_n\big|\widehat G_n(k)-\mathbf 1_{k=0}\big|
        \ll_J H(k)\qquad(k\in\mathbb Z^m),
 \end{equation}
 then these levels provide the multipliers in Lemma~\ref{lem:compact}.
@@ -278,7 +279,7 @@ A normalized finite average \(Q=\sum w_nG_n/\sum w_n\) in a fresh tail
 has \(\|Q-1\|_H\ll_J1/\sum w_n\). For \(s<s'<d_0\) its ball bound gives
 a uniform \(s'\)-energy bound by integration in the radius. Above
 frequency \(K\) the squared \(s\)-norm of the error is \(O_J(K^{s-s'})\).
-Take \(K\) large, then the sum of weights large to control the remaining
+Take \(K\) large, and then take the sum of weights large to control the remaining
 finite set of modes.
 \end{proof}
 
@@ -288,26 +289,26 @@ Use unit right eigenvectors \(e_u,e_s\) for the real signed eigenvalues
 A complex conjugate pair would have modulus one. A rational
 eigenvalue would be an integral unit, so the characteristic polynomial
 is irreducible. Write \(z=z_u e_u+z_s e_s\) in primal coordinates and
-write \(k_u=k\cdot e_u,\ k_s=k\cdot e_s\) for integer characters.
+write \(k_u=k\cdot e_u\), \(k_s=k\cdot e_s\) for integer characters.
 The two coordinate systems are dual even when the eigenvectors are oblique.
 For nonzero \(k,z\in\mathbb Z^2\),
 \begin{equation}\label{eq:norm}
              |k_u k_s|\gg_A1,\qquad |z_u z_s|\gg_A1.
 \end{equation}
-Indeed \(\det[z,Az]\) is a fixed nonzero multiple of \(z_u z_s\),
+Indeed, \(\det[z,Az]\) is a fixed nonzero multiple of \(z_u z_s\),
 and is a nonzero integer by irreducibility. Apply the same argument to
 \(A^{\mathsf T}\) in the dual eigenbasis for the character estimate.
 
 On a graph portion \(u\mapsto u e_u+f(u)e_s\) of an arc, choose a
 probability \(\sigma\) with a smooth compactly supported density in \(u\).
-For a nonnegative smooth probability \(\chi\) supported in the Euclidean
+For a nonnegative smooth probability density \(\chi\) supported in the Euclidean
 ball of radius \(1/4\), write \(\chi_r\) for its periodized rescaling.
 Define
 \begin{equation}\label{eq:tube}
  G_n=\chi_{r_n}*(A^n_*\sigma),\qquad
  \widehat G_n(k)=\widehat\chi(r_n k)\widehat\sigma((A^n)^{\mathsf T} k).
 \end{equation}
-Here the transform of \(\chi\) on the right is Euclidean. The support
+Here the Fourier transform of \(\chi\) on the right is Euclidean. The support
 lies compactly inside the tube from the chosen parameter interval.
 
 \begin{lemma}[Ball mass of a graph tube]\label{lem:ball}
@@ -324,8 +325,8 @@ point a translate of the unit-area fundamental parallelogram
 by \(O(1+R\lambda^n)\). Each passage has parameter mass
 \(O_\sigma(R\lambda^{-n})\) by projection on the unstable coordinate.
 Thus the total mass is \(O_\sigma(R^2+R\lambda^{-n})\).
-For \(R\ge r_n\) smoothing costs only a fixed enlargement, and
-\(\lambda^{-n}\ll R^{1/\tau}\). At smaller \(R\) the unsmoothed estimate
+For \(R\ge r_n\), smoothing costs only a fixed enlargement, and
+\(\lambda^{-n}\ll R^{1/\tau}\). At smaller \(R\), the unsmoothed estimate
 at \(r_n\) bounds the smoothed density by \(O_\sigma(r_n^{1+1/\tau-2})\);
 multiplication by \(O(R^2)\) finishes the proof.
 \end{proof}
@@ -334,14 +335,14 @@ multiplication by \(O(R^2)\) finishes the proof.
 The image of any fixed compact \(C^1\) arc has length \(O(\lambda^n)\).
 Its tube is covered by \(O(1+\lambda^n/r_n)\) balls of radius \(2r_n\).
 The resulting Hausdorff sum gives the upper dimension \(d_0\) for \(V\).
-Conversely any infinite schedule admits a regular \(h\) for which even
+Conversely, any infinite schedule admits a regular \(h\) for which even
 the occupied-block sum in \eqref{eq:tests} diverges: take successive
 ranges of dyadic indices containing at least \(2^i\) occupied blocks
 and set \(h=2^{-i}\) on the corresponding time ranges. Doubling crosses
 at most one boundary. The positive constructions below with this \(h\)
 give local dimension at least \(d_0\) on \(D\) by finite energy. A convergent
-gauge such as \(h(t)=(1+t)^{-3}\) bounds every positive power of Fourier
-decay, so the converses give Fourier dimension zero. For a fixed center
+gauge such as \(h(t)=(1+t)^{-3}\) dominates every positive power decay rate,
+so the converses give Fourier dimension zero. For a fixed center
 when \(\tau>1\), pulling back its ball gives width
 \(O(\lambda^{-(\tau-1)n})\) even along the longer inverse axis.
 Only boundedly many lifts can meet the bounded lifted arc. A regular
@@ -373,20 +374,20 @@ At least \(M/16^m\) of the indices \(j=1,\ldots,M\) put
 \(j(z_1,\ldots,z_m)\) in the same cube. Denote them by \(F\). For
 \(t\) in any test interval the phases \((j-j_0)t\), \(j,j_0\in F\),
 are within \(1/8\) of zero modulo one. Thus
-\(\left||F|^{-1}\sum_{j\in F}e(jt)\right|^2\ge1/2\).
+\(\bigl|\,|F|^{-1}\sum_{j\in F}e(jt)\bigr|^2\ge1/2\).
 This polynomial has nonnegative coefficients of sum one and constant
 term \(1/|F|\). Integration at \(t=k\cdot y\), or at \(t=Qx\), gives
 the estimate.
 \end{proof}
 
 \subsection{The obstruction}
-For a mixed line take \(0<\delta<\tau-1\). For any \(w\ne0\) and \(T>2\),
+For a mixed line, take \(0<\delta<\tau-1\). For any \(w\ne0\) and \(T>2\),
 Dirichlet approximation to the ratio of its smaller coordinate to its
 larger gives \(k\in\mathbb Z^2\setminus\{0\}\) with \(|k|\ll T\) and
 \(|k\cdot w|\ll |w|/T\). Apply this with \(w=A^nv\) and
-\(T=\lambda^{(1+\delta)n}\). For \(|k|\le\lambda^{n/3}\) the fast
+\(T=\lambda^{(1+\delta)n}\). For \(|k|\le\lambda^{n/3}\), the fast
 term \(|a^nv_uk_u|\gg_v\lambda^{2n/3}\) dominates the slow term
-by \eqref{eq:norm}; hence our normal has \(|k|>\lambda^{n/3}\) eventually.
+by \eqref{eq:norm}; hence our normal has \(|k|>\lambda^{n/3}\) for all sufficiently large \(n\).
 Throughout \(U_n(I)\),
 \[
  \|k\cdot(y-A^np)\|\ll_I
@@ -394,7 +395,7 @@ Throughout \(U_n(I)\),
 \]
 Lemma~\ref{lem:majorant} with one phase and \(M\) comparable to the
 inverse width bounds the mass by \(O(e^{-cn}+h(n))\) under the stated
-Fourier hypothesis (here and below exponential savings may use different
+Fourier hypothesis (here and below, exponential savings may use different
 positive constants). Summing over \(S\) proves the mixed converse.
 
 When \(v=v_u e_u\), fix \(\kappa=(\tau-1)/2\). Apply the same
@@ -429,11 +430,11 @@ coefficients with any bounded weights: in the first range the exponential
 tail starts at \(n\gg L(k)\); in the second there are \(O(L(k))\)
 terms. Regularity gives \(h(t)\gg t^{-C}\).
 
-In the intervening range \(n\asymp L(k)\). On an unstable line use
+In the intervening range, \(n\asymp L(k)\). On an unstable line use
 one representative of each occupied dyadic block, weighted by \(h(n)\).
 There are \(O(1)\) representatives in this middle range. On a mixed line
 use all available levels with weight \(h(n)\). To bound their contribution
-put \(X=v_uk_u,\ Y=v_sk_s\), and \(t_*=\tfrac12\log_\lambda|Y/X|\).
+put \(X=v_uk_u\), \(Y=v_sk_s\), and \(t_*=\tfrac12\log_\lambda|Y/X|\).
 The larger of \(|a^n X|\) and \(|b^nY|\) equals
 \(\sqrt{|XY|}\lambda^{|n-t_*|}\), with \(|XY|\gg_v1\).
 For \(|n-t_*|\ge1\) their signed sum has modulus at least
@@ -465,7 +466,7 @@ only the tail of \(h\).
 \begin{lemma}[Fourier mass of a smoothed neighborhood]\label{lem:arc-majorant}
 Let \(\Gamma\subset\mathbb T^2\) be the image of a rectifiable arc.
 For all sufficiently small \(\rho>0\), there is a smooth nonnegative
-\(F_\rho\) that equals one on the open \(\rho\)-neighborhood of \(\Gamma\)
+function \(F_\rho\) that equals one on the open \(\rho\)-neighborhood of \(\Gamma\)
 and satisfies
 \begin{equation}\label{eq:curve-majorant}
  \widehat F_\rho(0)\ll \rho,\qquad
@@ -477,13 +478,13 @@ and satisfies
 \end{equation}
 \end{lemma}
 \begin{proof}
-Write \(N_t(\Gamma)\) for the open \(t\)-neighborhood. An arclength cover
+Write \(N_t(\Gamma)\) for the open \(t\)-neighborhood of \(\Gamma\). An arclength cover
 uses \(O_\Gamma(\rho^{-1})\) balls of radius \(O(\rho)\), so
 \(|N_{2\rho}(\Gamma)|\ll_\Gamma\rho\). For a smooth probability bump
 \(\psi\) supported in the Euclidean unit ball, let
 \(F_\rho=\mathbf 1_{N_{2\rho}(\Gamma)}*\psi_{\rho/2}\), with periodized
-rescaling. Every translate by a vector of length at most \(\rho/2\)
-of a point of \(N_\rho(\Gamma)\) belongs to \(N_{2\rho}(\Gamma)\).
+rescaling. Translating any point of \(N_\rho(\Gamma)\) by a vector of
+length at most \(\rho/2\) stays inside \(N_{2\rho}(\Gamma)\).
 This gives the asserted value on \(N_\rho(\Gamma)\), and the mean is
 \(|N_{2\rho}(\Gamma)|\).
 
@@ -513,7 +514,7 @@ Put \(\Gamma=\gamma(I)\). Since \(\|A^{-n}\|\ll\lambda^n\), the
 pullback \(A^{-n}U_n(I)\) lies in a neighborhood of \(\Gamma\) of
 width \(O(c\lambda^{-(\tau-1)n})\). With \(\rho=h(n)^{2/3}\), this
 width is less than \(\rho\) for large \(n\), by the polynomial lower
-bound on \(h\). Test against \(F_\rho\circ A^{-n}\).
+bound on \(h\). Integrate \(F_\rho\circ A^{-n}\) against \(\mu\).
 The automorphism makes \((A^{-n})^{\mathsf T}\ell\) integral. For
 \(0<|\ell|\le\lambda^{n/2}\), its stable dual coordinate and
 \eqref{eq:norm} give
@@ -527,8 +528,8 @@ Thus \(L((A^{-n})^{\mathsf T}\ell)\gg n\), and monotonicity and doubling
 give a bound \(O(h(n))\) for the corresponding coefficients of \(\mu\).
 The Fourier series of the test function is absolutely convergent by
 \eqref{eq:curve-majorant}. The constant term contributes \(O(\rho)\),
-and the nonzero terms up to the cutoff contribute
-\(O(h(n)\rho^{-1/2})\). Above the cutoff use the mass of \(\mu\) to
+and the nonzero terms up to the cutoff \(|\ell|\le\lambda^{n/2}\) contribute
+\(O(h(n)\rho^{-1/2})\). Above the cutoff, use the mass of \(\mu\) to
 bound its coefficients. The tail in \eqref{eq:curve-majorant} there is
 exponentially small, since \(\rho^{-1}\) grows at most polynomially in
 \(n\). Substituting \(\rho=h(n)^{2/3}\) yields \eqref{eq:curve-upper}.
@@ -543,7 +544,7 @@ of \(J\). On that subinterval, a stable tangency
 \(\widetilde\gamma'_u=0\) has \(\widetilde\gamma''_u\ne0\), by the
 nonvanishing determinant of the first two derivatives. Such a tangency
 is isolated there. We can therefore choose a smaller graph portion
-\(u\mapsto u e_u+f(u)e_s\), on which \(|f''|\) is bounded below. This
+\(u\mapsto u e_u+f(u)e_s\), on which \(|f''|\) is bounded away from zero. This
 follows also from the determinant of the two derivatives of the graph.
 An unstable tangency corresponds to \(f'=0\) and is allowed on this
 portion. Take a nonnegative smooth density \(g(u)\) of integral one,
@@ -551,7 +552,7 @@ compactly supported in the graph interval, and let \(\sigma\) be its
 image measure. For the graph transform we use the lift, so at real
 \(\ell\),
 \[
- \widehat\sigma(\ell)=\int g(u)e(-\ell_u u-\ell_s f(u))\,du .
+ \widehat\sigma(\ell)=\int g(u)e(-\ell_u u-\ell_s f(u))\,du.
 \]
 At integer frequencies this agrees with the transform on the torus.
 
@@ -594,9 +595,9 @@ of Lemma~\ref{lem:ball} gives
 \begin{equation}\label{eq:curve-balls}
    \int_{B(y,R)}G_n\ll R^{d_0}\qquad(0<R\le1,\ \tau\ge1).
 \end{equation}
-It is preserved by convolution with any probability, by integrating
+This bound is preserved under convolution with any probability measure, by integrating
 the bound over translates of the ball. The original graph measure
-satisfies \(\sigma(B(y,R))\ll R\) for \(0<R\le1\). Indeed only boundedly
+satisfies \(\sigma(B(y,R))\ll R\) for \(0<R\le1\). Indeed, only boundedly
 many lifts of such a ball can meet its bounded lifted graph, and each
 ball projects to an interval of length \(O(R)\) in the \(u\)-coordinate.
 
@@ -604,8 +605,8 @@ Here is the energy consequence of \eqref{eq:curve-balls} that we will
 use for both positive densities and signed errors. If a positive
 density \(F\) of bounded mass satisfies the ball bound and
 \(|f_0|\le qF\), then \(\|f_0\|_s\ll_s q\) for \(0<s<d_0\), with the
-norms of Section~\ref{sec:construction}. In fact its positive heat
-kernel representation bounds \(\|f_0\|_s^2\) by a constant times
+norms of Section~\ref{sec:construction}. In fact, the positive heat
+kernel representation of \(\|\cdot\|_s^2\) bounds \(\|f_0\|_s^2\) by a constant times
 \(q^2\iint (1+\operatorname{dist}(x,y)^{-s})F(x)F(y)\,dx\,dy\).
 The integral is bounded by the ball estimate, since the singular part
 is controlled by \(\int_0^1 R^{d_0-s-1}\,dR\).
@@ -631,7 +632,7 @@ these \(O(L)\) times. If \(n\ge C_2 L\), with \(C_2\log\lambda>2\),
 then \(\lambda^n|k_u|\gg \lambda^n/|k|\gg e^{n\log\lambda/2}\).
 The radial graph estimate gives an exponentially summable tail.
 The polynomial lower bound on \(H(k)\) absorbs both contributions.
-On the intervening range \(h(n)\asymp H(k)\), so the uniform unweighted
+On the intervening range, \(h(n)\asymp H(k)\), so the uniform unweighted
 sum suffices. The bounded range of \(L\) follows from the same
 unweighted sum and positivity of \(H\) at each of the finitely many
 corresponding lattice points.
@@ -647,7 +648,7 @@ the \(s\)-norm of \(Q-1\) is then \(O((1+X)^{-(s'-s)/2})\).
 At bounded frequencies the \(H\)-norm controls the \(s\)-norm of
 the error. Taking \(X\) large and then the total weight large makes
 both errors small, as in Lemma~\ref{lem:average}. Lemma~\ref{lem:compact}
-gives the compact probability on \(D\) with decay \(o(H)\) at real
+gives a compactly supported probability measure on \(D\) with decay \(o(H)\) at real
 frequencies and all subcritical energies.
 
 \subsection{A square sum over a thin frequency strip}
@@ -663,12 +664,12 @@ Then
  W(B,w,p)\ll \sqrt w+\sqrt p
  \begin{cases}
       |B|^{1/2}, & |B|<1,\\
-      \min\{(p|B|)^{1/2},(p|B|)^{-1/2}\}, & |B|\ge1 .
+      \min\{(p|B|)^{1/2},(p|B|)^{-1/2}\}, & |B|\ge1.
  \end{cases}
 \end{equation}
 For all sufficiently small \(|B|+w\), one also has
 \begin{equation}\label{eq:curve-strip-small}
-                  W(B,w,p)\ll |B|+w .
+                  W(B,w,p)\ll |B|+w.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -682,7 +683,7 @@ Since \(|\ell|\ll X\) in this region, its contribution to \(W^2\) is
 \[
                O\bigl(\min(1,pX)^2(X^{-1}+w)\bigr).
 \]
-Choose \(C'\) large enough that \(|\ell_u|>C'X\) is in the nonstationary
+Choose \(C'\) large enough that \(|\ell_u|>C'X\) lies in the nonstationary
 region of \eqref{eq:curve-oscillation}. There \(|\ell|\asymp|\ell_u|\),
 and the compensated transform is \(O(\min\{p,|\ell_u|^{-1}\})\).
 On either side of the origin a sum of a decreasing function of
@@ -703,13 +704,13 @@ roots of the preceding general bounds are
 \(O(\sqrt w+X^{-1/2}\min\{1,pX\})\), giving the second profile in
 \eqref{eq:curve-strip}. For \(|B|<1\), the general bound is
 \(O(p+\sqrt w)\). Together with \eqref{eq:curve-strip-small} it gives
-\(O(\sqrt w+\min\{p,x\})\), also when \(x\) is bounded below since
+\(O(\sqrt w+\min\{p,x\})\), also when \(x\) is bounded away from zero, since
 \(p\le1\). Finally \(\min\{p,x\}\le\sqrt{px}\le\sqrt p\,|B|^{1/2}
 +\sqrt w\), giving the first profile.
 \end{proof}
 
 \subsection{Compensated multipliers on separated schedules}
-Take a nonnegative Schwartz probability \(\eta\) on \(\mathbb R^2\)
+Take a nonnegative Schwartz probability density \(\eta\) on \(\mathbb R^2\)
 with compactly supported Fourier transform. For example, normalize the
 squared modulus of the inverse transform of a nonzero smooth
 compactly supported function. The transform of this square is a
@@ -774,7 +775,7 @@ product of the factors \(1-c_0p_m D_{m,p_m}\) at earlier used times
 Stop before using the first trial with \(p_n>p_0\). At all used
 levels write \(D_n=D_{n,p_n}\). Each factor lies between \(1/2\)
 and one, so \(M_n>0\), \(0\le R_{<n}\le1\), and
-\(\|R_{<n}\|_2\le\sqrt{M_n}\) at every trial. In particular
+\(\|R_{<n}\|_2\le\sqrt{M_n}\) at every trial. In particular,
 \(p_n\ge v h(n)^{2/3}\).
 
 \medskip
@@ -783,8 +784,8 @@ By \eqref{eq:curve-band}, both the norm and the absolute stable
 coordinate of every index in the Fourier support of \(R_{<n}\) are
 at most
 \[
-        Y_n=C_3\sum_{\substack{m<n\\m\ {\rm used}}}\frac{\lambda^m}{p_m},
-        \qquad w_n=\lambda^{-n}Y_n ,
+        Y_n=C_3\sum_{\substack{m<n\\m\ \mathrm{used}}}\frac{\lambda^m}{p_m},
+        \qquad w_n=\lambda^{-n}Y_n,
 \]
 with a fixed sufficiently large \(C_3\). For any prescribed
 \(L_0>2\beta/3\), we can arrange
@@ -803,13 +804,13 @@ bound \(h(n)^{-2/3}\ll n^{2\beta/3}\) therefore gives
 for fixed \(v\). We may increase \(L_0\) before choosing \(K\) and
 \(N\), as needed in the estimates below.
 
-At a used level, \(w_n\) is smaller than the fixed constant in the
-lower bound \(|k_s|\gg\lambda^n p_n\) of \eqref{eq:curve-band}, times
-\(p_n\), by \eqref{eq:curve-adapt} and \eqref{eq:curve-width}.
+By \eqref{eq:curve-adapt} and \eqref{eq:curve-width}, at a used level
+\(w_n\) is smaller than \(p_n\) times the fixed constant in the
+lower bound \(|k_s|\gg\lambda^n p_n\) of \eqref{eq:curve-band}.
 Thus the Fourier pairing \(\int R_{<n}D_n\) has just the constant
 term \(M_n\). For the next trial \(n'\) this gives
 \[
-          \int R_{<n}D_n=M_n,\qquad M_{n'}=(1-c_0p_n)M_n .
+          \int R_{<n}D_n=M_n,\qquad M_{n'}=(1-c_0p_n)M_n.
 \]
 Concavity of the cube root shows
 \(M_{n'}^{1/3}\le M_n^{1/3}-(c_0v/3)h(n)^{2/3}\).
@@ -824,19 +825,19 @@ satisfies \(p_n\le p_0\).
 
 Set
 \[
-   Q=\sum_{n\ {\rm used}} c_0p_n R_{<n}G_n,\qquad
+   Q=\sum_{n\ \mathrm{used}} c_0p_n R_{<n}G_n,\qquad
    E_n=c_0p_n R_{<n}(G_n-D_n).
 \]
 This \(Q\) is smooth, nonnegative, and supported compactly in the
 finite union of the selected \(U_n(J)\). Telescoping the successive
 differences of \(R_{<n}\) gives
 \begin{equation}\label{eq:curve-telescope}
-                       Q-1=\sum_{n\ {\rm used}} E_n-R_{<n_*}.
+                       Q-1=\sum_{n\ \mathrm{used}} E_n-R_{<n_*}.
 \end{equation}
 On the residual Fourier support, \(|k|\le Y_{n_*}\le\lambda^{n_*}\),
 so \(H(k)\gg h(n_*)\) by gauge regularity. Nonnegativity of the
 residual bounds each coefficient by \(M_{n_*}\). Its \(s\)-norm
-is at most its \(L^2\)-norm since \(s<2\). In particular
+is at most its \(L^2\)-norm since \(s<2\). In particular,
 \begin{equation}\label{eq:curve-residual}
  \|R_{<n_*}\|_H\ll v^3 h(n_*),\qquad
  \|R_{<n_*}\|_s\le\sqrt{M_{n_*}}\ll v^{3/2}h(n_*).
@@ -844,8 +845,8 @@ is at most its \(L^2\)-norm since \(s<2\). In particular
 
 \medskip
 \noindent\emph{Weighted Fourier bound.}
-In the Fourier convolution for \(E_n\), let \(l\) be an index of
-\(R_{<n}\) and put \(\ell=(A^n)^{\mathsf T}(k-l)\) and
+In the Fourier convolution for \(E_n\), let \(l\) be an index in the
+Fourier support of \(R_{<n}\) and put \(\ell=(A^n)^{\mathsf T}(k-l)\) and
 \(B_n=b^n k_s\). These \(\ell\) are distinct integer points with
 \(|\ell_s-B_n|\le w_n\). The term \(\ell=0\) vanishes by compensation.
 Using \eqref{eq:curve-cancel}, Cauchy--Schwarz, and Parseval gives
@@ -858,14 +859,14 @@ Here \(\sqrt{M_n}\) bounds the \(\ell^2\)-norm of the coefficients of
 
 Use \(L=L(k)\) and the constants \(\kappa,C_2\) from the weighted
 graph sum, enlarging \(C_2\) if needed. For \(n\le\kappa L\),
-\(Y_n\le\lambda^n\) implies \(|k-l|\ge|k|/2\) for all relevant \(l\)
+the bound \(Y_n\le\lambda^n\) implies \(|k-l|\ge|k|/2\) for all relevant \(l\)
 and all large \(L\). Then \(r_n|k-l|\gg_c e^{L/2}\), and the bump
 supremum is \(O(e^{-\nu L})\) for some \(\nu>0\). The strip bound
 is uniform, so the sum in this range divided by \(H(k)\) is
 \(O(L^{1+\beta}e^{-\nu L})\). A nonempty early range has
 \(L\ge N/\kappa\), hence this tends to zero uniformly as \(N\) increases.
 
-For \(n\ge C_2 L\), \(|B_n|\le |k|\lambda^{-n}\ll e^{-\nu' n}\)
+For \(n\ge C_2 L\), we have \(|B_n|\le |k|\lambda^{-n}\ll e^{-\nu' n}\)
 for some \(\nu'>0\). The small-strip estimate
 \eqref{eq:curve-strip-small} gives
 \(W(B_n,w_n,p_n)\ll e^{-\nu'n}+n^{-L_0}\). Since \(H(k)^{-1}\ll n^\beta\)
@@ -873,7 +874,7 @@ in this range, the sum divided by \(H(k)\) is bounded by the tail of
 \(\sum_n n^\beta(e^{-\nu'n}+n^{-L_0})\), convergent for
 \(L_0>\beta+1\).
 
-In the middle range \(\kappa L<n<C_2 L\), \(h(n)\asymp H(k)\).
+In the middle range \(\kappa L<n<C_2 L\), we have \(h(n)\asymp H(k)\).
 The \(\sqrt{w_n}\) term in \eqref{eq:curve-strip}, after division by
 \(H(k)\), contributes at most a constant times the tail of
 \(\sum_n n^{\beta-L_0/2}\). For the remaining terms,
@@ -884,14 +885,14 @@ by \eqref{eq:curve-adapt}. The profiles accompanying this factor have
 bounded sum over the used times, uniformly in \(k\). For \(|B_n|<1\),
 the sum of \(|B_n|^{1/2}\) is geometric because \(|B_n|\) decreases
 by at least the factor \(\lambda^{-1}\) at each successive time.
-For the other profile let \(z_n=p_n|B_n|\). At consecutive used
+For the other profile, let \(z_n=p_n|B_n|\). At consecutive used
 times \(n<n'\), monotonicity of \(h\) and the exact mass recurrence
 give \(p_{n'}\le\theta p_n\), hence \(z_{n'}\le(\theta/\lambda)z_n\).
 The sum of \(\min\{z_n^{1/2},z_n^{-1/2}\}\) on \(|B_n|\ge1\) is
 bounded by the geometric sums before and after \(z_n\) crosses one.
 Taking \(L_0>2(\beta+1)\) in these three ranges gives
 \begin{equation}\label{eq:curve-error-H}
-              \left\|\sum_{n\ {\rm used}}E_n\right\|_H
+              \left\|\sum_{n\ \mathrm{used}}E_n\right\|_H
                  \ll v^{3/2}+o_{N\to\infty}(1).
 \end{equation}
 The convergence of the error is uniform in the stopping time for
@@ -928,9 +929,9 @@ tail. This proves the proposition.
 \subsection{The logarithmic endpoint and a mixed arc}
 \begin{corollary}[Thinning a schedule]\label{cor:curve-log-gaps}
 For \(\tau\ge1\), the compact-support conclusion on \(D\) with decay
-\(o(H)\) and all \(0<s<d_0\) energies holds whenever
+\(o(H)\) and finite \(s\)-energy for all \(0<s<d_0\) holds whenever
 \[
-                   \sum_{n\in S}\frac{h(n)^{2/3}}{\log(e+n)}=\infty .
+                   \sum_{n\in S}\frac{h(n)^{2/3}}{\log(e+n)}=\infty.
 \]
 \end{corollary}
 \begin{proof}
@@ -957,7 +958,7 @@ sum in Proposition~\ref{prop:curve-upper}. This proves the sharp
 power in Theorem~\ref{thm:planar}, including its little-\(o\) endpoint.
 For schedules whose successive gaps divided by \(\log(e+n)\) tend
 to infinity, every prescribed gap condition holds on a tail of \(S\).
-Consequently convergence or divergence of \(\sum_{n\in S}h(n)^{2/3}\)
+Consequently, convergence or divergence of \(\sum_{n\in S}h(n)^{2/3}\)
 decides the corresponding alternatives of Theorem~\ref{thm:sparse}
 on these schedules. The estimates leave open the full-time
 refinements \(h(t)=t^{-3/2}(\log(e+t))^{-q}\) for \(0<q\le3/2\),
@@ -974,7 +975,7 @@ dimension of \(V\) by \(d_0\), and the pullback cover there gives
 \(\dim_H E_y=0\) for all \(y\) when \(\tau>1\), with the stated
 convention for empty fibers. Proposition~\ref{prop:curve-upper}
 excludes any positive power Fourier decay for a measure carried by
-\(V\), since it implies the bound for every \(h(t)=t^{-q}\).
+\(V\), since any positive power decay implies the bound \(O(H(k))\) for every \(h(t)=t^{-q}\).
 These observations give the asserted dimensions for \(D,P,V\).
 
 \begin{example}[A mixed straight portion joined to a curved portion]
@@ -992,7 +993,7 @@ straight first half and nonzero curvature on \((1/2,1)\).
 Fix a closed interval \(J\) of positive length inside the straight
 half. Every dense fiber meets \(J\), so \(D\) lies in the swept
 limsup for the mixed segment \(\gamma(J)\). By Theorem~\ref{thm:sparse},
-every finite positive torus measure with decay \(O(L^{-q})\), \(q>1\), gives that limsup
+every finite positive torus measure with decay \(O(L^{-q})\) with \(q>1\) gives that limsup
 zero mass. Conversely, every open parameter interval contains a smaller
 curved or mixed straight portion. The curved portion gives
 \eqref{eq:curve-weighted}; on the straight portion the mixed-line
@@ -1014,10 +1015,10 @@ persists in every target patch at the same local Hausdorff dimension.
 \subsection{The radius \texorpdfstring{\(\tau=1\)}{tau = 1}}
 For the curved arcs of Theorem~\ref{thm:planar}, at \(\tau=1\) the
 sets \(D,P,V\) are Haar-conull along any fixed infinite \(S\). To see
-this, in each basis interval \(J\) take a transverse graph portion.
-Its translates by stable displacements \(u e_s\) with \(|u|<c/2\)
-form a nonempty open strip in the pullback torus, using an open
-graph interval. Call its projection \(O_J\). If \(A^{-n}y\in O_J\),
+this, in each basis interval \(J\) take a transverse graph portion
+over an open parameter interval. Its translates by stable displacements
+\(u e_s\) with \(|u|<c/2\) form a nonempty open strip in the pullback torus.
+Call its projection \(O_J\). If \(A^{-n}y\in O_J\),
 then \(y\in U_n(J)\), since the displacement after applying \(A^n\)
 has Euclidean length less than \((c/2)\lambda^{-n}\).
 
@@ -1028,8 +1029,8 @@ those of the constant terms, and \(L^2\)-approximation extends this
 to all \(L^2(m)\) functions. Enumerate \(S=\{n_1<n_2<\cdots\}\).
 The averages of \(\mathbf 1_{O_J}(A^{-n_j}y)\) over the first \(N\)
 times converge in \(L^2(m)\) to \(m(O_J)>0\): for every tolerance
-\(\epsilon>0\), mixing bounds the covariances in the variance sum
-with \(|n_i-n_j|\ge K\) by \(\epsilon\) for large enough \(K\).
+\(\epsilon>0\) and all sufficiently large \(K\), mixing bounds by \(\epsilon\)
+the covariances in the variance sum with \(|n_i-n_j|\ge K\).
 The remaining ordered pairs number \(O(KN)\) because the \(n_i\)
 are distinct integers. Dividing by \(N^2\) and taking \(N\) large
 gives convergence. An almost everywhere convergent subsequence of
@@ -1040,8 +1041,8 @@ center. Intersecting over the countable basis yields the claim by
 Every smooth probability density in a target patch therefore gives
 \(D\) full mass. Inner regularity gives a compact subset of \(D\) of
 positive Haar measure in each patch. Its normalized Haar restriction
-has bounded density and every \(0<s<2\) energy. The multiplier proofs
-also give their compact Fourier lower conclusions at \(\tau=1\),
+has bounded density and finite \(s\)-energy for every \(0<s<2\). The multiplier proofs
+also give their compactly supported Fourier decay conclusions at \(\tau=1\),
 with \(d_0=2\) by Lemma~\ref{lem:ball}. The optimal decay for compact
 supports at this radius remains open here.
 
@@ -1051,7 +1052,7 @@ has Hausdorff dimension zero. The inverse image of a target ball has
 stable width \(O(1)\) and unstable width \(O(\lambda^{-2n})\).
 It has only \(O(1)\) lattice lifts meeting the bounded lifted arc.
 On each parameter chart where \(|\widetilde\gamma'_u|\) is bounded
-below, the hits at time \(n\) are covered by \(O(1)\) intervals of
+away from zero, the hits at time \(n\) are covered by \(O(1)\) intervals of
 length \(O(\lambda^{-2n})\), by projection onto the unstable axis.
 A countable cover by such charts and the countable set of
 tangencies therefore give dimension zero.
@@ -1059,7 +1060,7 @@ tangencies therefore give dimension zero.
 
 \section{A fixed center at the stable threshold}\label{sec:critical}
 
-Throughout this section \(A\in GL_2(\mathbb Z)\) is hyperbolic,
+Throughout this section \(A\in\mathrm{GL}_2(\mathbb Z)\) is hyperbolic,
 \(\lambda>1\) is its expanding modulus, and \(\chi=\log\lambda\).
 Write \(a,b\) for the signed eigenvalues, so that
 \(|a|=\lambda\) and \(|b|=\lambda^{-1}\), and \(e_u,e_s\) for unit right
@@ -1084,7 +1085,7 @@ infinite \(S\), one has
 \dim_H E=
 \begin{cases}
 (\chi-\beta)/(\chi+\alpha),&0<\beta<\chi,\\
-0,&\beta\ge\chi .
+0,&\beta\ge\chi.
 \end{cases}
 \]
 We use \(\dim_H\varnothing=0\). In the positive-dimensional case
@@ -1101,7 +1102,7 @@ about the lifts of \(q_n=A^{-n}y_n\) of half-widths
 \begin{equation}\label{eq:inverse-slice-widths}
  u_n=c_u e^{-(\chi+\alpha)n},\qquad W_n=c_s e^{(\chi-\beta)n}.
 \end{equation}
-For bounded \(W_n\) there are only
+For bounded \(W_n\), there are only
 boundedly many relevant lifts, uniformly in \(q_n\), since the lifts
 lie in a fixed bounded neighborhood of the segment. Each gives a
 parameter interval of length at most \(2u_n/|v_u|\).
@@ -1116,7 +1117,7 @@ lifts are separated by \(\gg W_n^{-1}\). Their unstable range is
 bounded, yielding \(O(W_n)\) parameter intervals of diameter
 \(O(u_n)\). These covers give both upper bounds.
 
-For the lower bound take a covering radius \(C_0\) of the lattice in
+For the lower bound, take a covering radius \(C_0\) of the lattice in
 the eigen-coordinate maximum norm. Choose \(m\) so that
 \(C_0\lambda^m\le W_n/4\) and \(\lambda^m\asymp W_n\).
 Apply \(A^m\) to \(p+xv\) and to the translated lattice of lifts of
@@ -1125,7 +1126,7 @@ Apply \(A^m\) to \(p+xv\) and to the translated lattice of lifts of
 unstable discrepancy \(O(W_n^{-1})\) and stable discrepancy at most
 \(W_n/4\). Moving the parameter to the exact unstable match changes
 the stable coordinate by \(O_v(W_n^{-1})\). On compact intervals in
-the interior of \(I\) this yields an \(O(W_n^{-1})\)-net of
+the interior of \(I\), this yields an \(O(W_n^{-1})\)-net of
 parameters around which intervals of radius \(u_n/(2|v_u|)\) lie
 in \(H_n\) for large \(n\). The net centers have separation
 \(\gg W_n^{-1}\) by the preceding lattice bound.
@@ -1143,7 +1144,7 @@ for the original intervals \cite[Theorem~2]{BV}. The ball statements
 follow by the rectangle inclusions.
 \end{proof}
 
-For full times the subcritical ball dimension also follows by stable
+For full times, the subcritical ball dimension also follows by stable
 saturation from the ambient theorem of Hu, Persson, Wu and Zhang
 \cite[Theorem~2.1]{HPWZ}. Let \(F_\eta\) be the ambient limsup for
 balls of radius \(e^{-\eta n}\) with the given centers. Fix
@@ -1153,7 +1154,7 @@ by \(O(e^{-\chi n})\). For sufficiently small \(\varepsilon>0\), the
 saturation of the slice at radius \(c e^{-\alpha n}\) is contained
 in \(F_{\alpha-\varepsilon}\). Conversely, \(F_{\alpha+\varepsilon}\)
 in the box is contained in that saturation. In the bi-Lipschitz
-product coordinates the saturation has dimension equal to the slice
+product coordinates, the saturation has dimension equal to the slice
 dimension plus one. The ambient dimension and local lower bound
 from the large-intersection conclusion squeeze this sum between
 \(2\chi/(\chi+\alpha+\varepsilon)\) and
@@ -1188,7 +1189,7 @@ almost surely to the positive Haar measure of \(O\), and a countable
 basis gives density. The same argument applies to forward samples
 of \(A\).
 
-In the dense case the ambient critical limsup has dimension one.
+In the dense case, the ambient critical limsup has dimension one.
 Its inverse rectangles are covered at each time by \(O(u_n^{-1})\)
 balls of radius \(O(u_n)\). A hit infinitely often for a narrower
 stable half-width gives a short stable segment hitting infinitely
@@ -1203,7 +1204,7 @@ the fiber consists exactly of the finitely many parameters with an
 exact unstable match to a lift of a retained orbit point and stable
 discrepancy strictly less than \(c_s\). For critical balls the exact
 stable threshold is \(c\), since \(e_s\) is a unit vector. For
-\(\beta>\chi\) both coordinates must match. To see necessity, pass
+\(\beta>\chi\), both coordinates must match. To see necessity, pass
 to one residue and one bounded lift along infinitely many hits, and
 use \eqref{eq:inverse-slice-widths}. After an exact unstable match,
 equality at the critical stable boundary fails the open test.
@@ -1228,10 +1229,10 @@ The following bound applies to arbitrary center sequences, with
 integer.
 
 \begin{lemma}\label{lem:parameter-block}
-Let \(N\le K\le(1+\delta)N\) and
-\(Q_K=(A^Kv)_i\), where \(i\) is an ordinary coordinate for which
-\((e_u)_i\ne0\). There is a \(\delta>0\) depending on the exponents
-such that, for some \(\eta>0\) and all sufficiently large \(N\),
+Let \(i\) be a standard coordinate for which \((e_u)_i\ne0\), and put
+\(Q_K=(A^Kv)_i\). There is a \(\delta>0\) depending on the exponents
+such that, for some \(\eta>0\), all sufficiently large \(N\), and every
+integer \(K\) with \(N\le K\le(1+\delta)N\),
 \[
  \mu\left(\bigcup_{n\in S\cap[N,K]}H_n\right)
  \ll e^{-\eta N}\mu(\mathbb R)
@@ -1302,8 +1303,8 @@ dense along \(S\).
 
 Fix any transverse affine segment and any critical widths and
 unstable exponent. By \eqref{eq:critical-open-box} and
-Proposition~\ref{prop:transverse-slices}, its fiber is dense
-\(G_\delta\) of dimension zero. Critical hits infinitely often
+Proposition~\ref{prop:transverse-slices}, its fiber is a dense
+\(G_\delta\) set of dimension zero. Critical hits infinitely often
 outside the windows force
 \(p+xv\in[-c_s,c_s]e_s\pmod{\mathbb Z^2}\) by
 \eqref{eq:inverse-slice-widths} and \(q_n\to0\) there. This is a
@@ -1326,13 +1327,13 @@ For the qualitative assertion, restrict to a nondegenerate closed
 interval inside any prescribed open parameter subinterval. The
 fiber is comeager there, and that closed interval is the support
 of a Rajchman measure, namely interval Lebesgue measure.
-Matheron and Zelený's category result implies that the fiber
+Matheron and Zelen\'y's category result implies that the fiber
 carries a nonzero Rajchman measure
 \cite[Corollary~4.5]{MZ}. Take a compact subset of positive
-measure and restrict and normalize. Restriction preserves Rajchman
+measure, restrict to it, and normalize. Restriction preserves Rajchman
 decay, by approximation in \(L^1\) of the restricting density by
 finite linear combinations of characters. This gives a compactly
-supported Rajchman probability in each open parameter subinterval.
+supported Rajchman probability measure in each open parameter subinterval.
 \end{proof}
 
 \subsection{Stable slices and affine origins}
@@ -1342,7 +1343,7 @@ converges uniformly to zero. For a fixed nonzero center the fiber
 is empty. For \(y=0\) it is \(I\) when \(\beta<\chi\), the set
 \(\{x\in I:|xv_s|<c_s\}\) when \(\beta=\chi\), and \(I\cap\{0\}\)
 when \(\beta>\chi\). These statements follow from the exact forward
-stable displacement \(b^n x v_s e_s\). For balls the exponent
+stable displacement \(b^n x v_s e_s\). For balls, the exponent
 \(\beta\) is the radius exponent and the critical test is
 \(|xv_s|<c\).
 
@@ -1366,10 +1367,10 @@ Thus \(V\), and hence \(D,P\), have Hausdorff dimension zero.
 If \(A^n p\) is dense along \(S\), each open parameter subinterval
 gives a dense target tail union, since one fixed parameter in that
 subinterval has forward images within \(o(1)\) of \(A^n p\).
-Consequently \(D\) is dense \(G_\delta\) in the torus and has local
-compact Rajchman probabilities by \cite[Corollary~4.5]{MZ} and
-Fourier localization. When \(p=0\) and \(\tau>1\), \(D\) is empty
-and \(P=V=\{0\}\) if \(0\in I\), while \(P=V=\varnothing\) if
+Consequently, \(D\) is a dense \(G_\delta\) set in the torus and carries
+compactly supported Rajchman probability measures in every open target patch
+by \cite[Corollary~4.5]{MZ} and Fourier localization. When \(p=0\) and \(\tau>1\),
+the set \(D\) is empty and \(P=V=\{0\}\) if \(0\in I\), while \(P=V=\varnothing\) if
 \(0\notin I\).
 
 \section{A cubic example and the limits of the planar law}
@@ -1382,9 +1383,9 @@ For every \(\tau>1\), consider lines with nonzero expanding component. A line us
 \end{example}
 
 \begin{theorem}\label{thm:higher}
-Let \(A\in\mathrm{GL}_d(\mathbb Z)\), \(d\ge3\), have an irreducible characteristic polynomial with all roots real, distinct in modulus, and off the unit circle. Choose unit eigenvectors \(e_i\) with eigenvalues \(\lambda_i\), ordered by decreasing modulus. Set \(\Lambda=|\lambda_1|\), \(a_i=\log_{\Lambda}|\lambda_i|\), \(b_*=-a_d\), and \(\sigma=(1-a_2)/(4d)\). Consider the affine segment \(\gamma(x)=z+xv\pmod{\mathbb Z^d}\), \(x\in[0,1]\), with \(v=\sum_i v_i e_i\) and \(v_1\ne0\). Use the same sets \(D\subset P\subset V\) of target centers, defined on \(\mathbb T^d\) with open balls of radius \(c\Lambda^{-\tau n}\), \(c>0\), along any infinite schedule \(S\subseteq\mathbb N\).
+Let \(A\in\mathrm{GL}_d(\mathbb Z)\), \(d\ge3\), have an irreducible characteristic polynomial with all roots real, distinct in modulus, and off the unit circle. Choose unit eigenvectors \(e_i\) with eigenvalues \(\lambda_i\), ordered by decreasing modulus. Set \(\Lambda=|\lambda_1|\), \(a_i=\log_{\Lambda}|\lambda_i|\), \(b_*=-a_d\), and \(\sigma=(1-a_2)/(4d)\). Consider the affine segment \(\gamma(x)=z+xv\pmod{\mathbb Z^d}\), \(x\in[0,1]\), with \(v=\sum_i v_i e_i\) and \(v_1\ne0\). Use the same sets \(D\subseteq P\subseteq V\) of target centers, defined on \(\mathbb T^d\) with open balls of radius \(c\Lambda^{-\tau n}\), \(c>0\), along any infinite schedule \(S\subseteq\mathbb N\).
 
-With exactly one expanding eigenvalue assume \(\tau>b_*\). With several expanding eigenvalues assume
+With exactly one expanding eigenvalue, assume \(\tau>b_*\). With several expanding eigenvalues, assume
 \[
  \tau>\max\left\{b_*,\frac{b_*}{(d-1)\sigma},\frac1{d-1}\right\}.
 \]
@@ -1395,13 +1396,13 @@ All three sets have Hausdorff dimension \(s_0=1+1/\tau\) in every nonempty open 
  \displaystyle\sum_{\substack{j\ge0:\ S\cap[2^j,2^{j+1})\ne\varnothing}} h(2^j), & v_i=0\text{ for some }i.
 \end{cases}
 \]
-If the relevant series converges, every finite positive torus measure with \(|\widehat\mu(k)|=O(h(L(k)))\) on integer frequencies satisfies \(\mu(V)=0\). If it diverges, each nonempty open target patch contains a compact subset of \(D\) supporting a probability with \(|\widehat\mu(\xi)|=o(h(L(\xi)))\) at real frequencies in a local lift and finite \(s\)-energy for every \(0<s<s_0\), simultaneously.
+If the relevant series converges, every finite positive torus measure with \(|\widehat\mu(k)|=O(h(L(k)))\) on integer frequencies satisfies \(\mu(V)=0\). If it diverges, each nonempty open target patch contains a compact subset of \(D\) supporting a probability measure with \(|\widehat\mu(\xi)|=o(h(L(\xi)))\) at real frequencies in a local lift and finite \(s\)-energy for every \(0<s<s_0\), simultaneously.
 \end{theorem}
 
 The proof is in Appendix~\ref{app:higher}. The rate condition with several expanding directions is sufficient. The optimal range for several expanding directions and the case of an irreducible polynomial with complex conjugate roots remain open here.
 
 \begin{example}[A reducible automorphism]\label{ex:higher-reducible}
-Let \(C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)\) be the cat matrix, and use \(A=\operatorname{diag}(C,C)\) on \(\mathbb T^4\). A through-origin segment with direction \((v',0)\), where \(v'\in\mathbb R^2\) has a nonzero expanding component for \(C\), stays in \(\mathbb T^2\times\{0\}\) at every time. For any radii tending to zero, \(V\) is contained in this rational subtorus. Every nonzero positive measure carried by \(V\) has Fourier coefficient equal to its mass on every character \((0,k')\), \(k'\in\mathbb Z^2\). Consequently there is no probability carried by \(V\) with Fourier transform tending to zero at infinity, including in a local lift.
+Let \(C=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)\) be the cat matrix, and use \(A=\operatorname{diag}(C,C)\) on \(\mathbb T^4\). A through-origin segment with direction \((v',0)\), where \(v'\in\mathbb R^2\) has a nonzero expanding component for \(C\), stays in \(\mathbb T^2\times\{0\}\) at every time. For any radii tending to zero, \(V\) is contained in this rational subtorus. Every nonzero positive measure carried by \(V\) has Fourier coefficient equal to its mass on every character \((0,k')\), \(k'\in\mathbb Z^2\). Consequently there is no probability measure carried by \(V\) with Fourier transform tending to zero at infinity, including in a local lift.
 \end{example}
 
 \subsection{Non-unimodular planar saddles}\label{sec:nonunit}
@@ -1422,7 +1423,7 @@ series is \(\sum_{j\in\mathcal B(S)}h(2^j)\). For a mixed line
 convergence forces \(\mu(V)=0\) for every finite positive torus
 measure with \(|\widehat\mu(k)|=O(h(L(k)))\) for a regular gauge
 \(h\). Under divergence, every open target patch contains a compact
-subset of \(D\) carrying a probability with
+subset of \(D\) carrying a probability measure with
 \(|\widehat\mu(\xi)|=o(h(L(\xi)))\) at real frequencies in a lift
 and finite \(s\)-energy simultaneously for all \(0<s<d_*\), where
 \[
@@ -1444,19 +1445,19 @@ For \(0<|k|\le\lambda^{n/3}\), the unstable term has modulus
 \(O_v(\rho^n\lambda^{n/3})\). This is the dominance needed
 in the Dirichlet strip test of Section~\ref{sec:lines}.
 The remaining ingredients there are the bound
-\(|A^n v|\ll_v\lambda^n\), and, on the pure line, the single
+\(|A^n v|\ll_v\lambda^n\) and, on the pure line, the single
 normal to \(e_u\) on each short block. Both estimates apply
 here. Lemma~\ref{lem:majorant} therefore gives the same mixed
 level bound \(O_\mu(e^{-\eta n}+h(n))\) and pure block bound
-\(O_\mu(e^{-\eta N}+h(N))\), proving convergence.
+\(O_\mu(e^{-\eta N}+h(N))\), proving the convergence case by Borel--Cantelli.
 
 Use the tube densities \(G_n\) of \eqref{eq:tube} formed with
 \(f_J(x)\,dx\) on the segment. The low and high frequency
 estimates from \eqref{eq:linefourier} apply by the same dominance
 and bump decay. In the middle range \(n\asymp L(k)\), the
 pure-line count of selected dyadic representatives is unchanged.
-For a mixed line put
-\(X=v_u k_u,\ Y=v_s k_s\), and
+For a mixed line, put
+\(X=v_u k_u\), \(Y=v_s k_s\), and
 \(t_*=\log(|Y/X|)/\log(\lambda/\rho)\). The larger term in the
 parameter frequency has magnitude
 \[
@@ -1481,12 +1482,12 @@ passages and \(t=|x-x'|\), the product bound yields
  c_0\le |(z-z')_u(z-z')_s|
  \ll_v \Delta^n t^2+\lambda^nRt+R^2
 \end{equation}
-for the two center lifts \(z,z'\). For \(R\) sufficiently small
+for the two center lifts \(z,z'\). For \(R\) sufficiently small,
 this forces \(t\gg(\Delta^{n/2}+\lambda^nR)^{-1}\). A passage
 occupies a parameter interval of length \(O(R\lambda^{-n})\),
 by the unstable projection. With bounded parameter density the
 ball mass is therefore \(O_J(R^2+R\lambda^{-n}\Delta^{n/2})\).
-For a pure line the quadratic term vanishes and the ball mass
+For a pure line, the quadratic term vanishes and the ball mass
 is \(O_J(R^2+R\lambda^{-n})\), allowing one passage when
 \(\lambda^nR<1\). These bounds extend to \(R\le1\) by increasing
 constants.
@@ -1494,19 +1495,19 @@ constants.
 For \(R\ge r_n\), the same bounds for \(G_n\) follow by
 enlarging the ball by \(r_n/4\). In either case the mass is
 \(O_J(R^{d_*})\) since the second term has the form
-\(R\) times \(O(r_n^{d_*-1})\). At \(R<r_n\) use the density
+\(R\) times \(O(r_n^{d_*-1})\). For \(R<r_n\), use the density
 bound \(O_J(r_n^{d_*-2})\), obtained from the unsmoothed mass
 at scale \(r_n\) and the maximum of the bump density. This gives
 the same \(O_J(R^{d_*})\) estimate. Apply Lemma~\ref{lem:average}
 to the weighted coefficient bound and these uniform ball
 bounds. Divergence gives arbitrarily large total weight in
 every tail. Lemma~\ref{lem:compact} then gives the probability
-on \(D\), with all the claimed energies, by cycling the parameter
+measure on \(D\), with all the claimed energies, by cycling the parameter
 intervals \(J\).
 
 The \(r_n\)-neighborhood of the segment is covered by
 \(O(\lambda^n/r_n)\) balls of radius \(2r_n\), proving the
-dimension upper bound. For each infinite \(S\) one can choose a
+dimension upper bound. For each infinite \(S\), one can choose a
 regular gauge with divergent occupied-block sum. Group successive
 dyadic indices into finite consecutive ranges with at least \(2^j\)
 occupied indices in the \(j\)-th range, and put
@@ -1539,15 +1540,15 @@ If \(v=t w\), where \(w\) is a primitive integer vector and
  \gamma_A=\sum_{\mathfrak p\mid\Delta}
  \min\left\{v_{\mathfrak p}(\operatorname{tr} A),
             \tfrac12 v_{\mathfrak p}(\det A)\right\}
- \log\mathfrak p ,
+ \log\mathfrak p,
 \]
 where the sum is over primes and \(v_{\mathfrak p}(0)=+\infty\).
 Then \(\log g_n=n\gamma_A+O_{A,w}(1)\). In every open target
-patch the Hausdorff dimensions of \(D,P,V\) all equal
+patch, the Hausdorff dimensions of \(D,P,V\) all equal
 \begin{equation}\label{eq:rational-winding-dimension}
  d_{\mathrm{rat}}=1+\frac{\chi-\gamma_A}{\tau\chi}.
 \end{equation}
-For the divergent mixed series the probability in
+When the mixed series diverges, the probability measure in
 Proposition~\ref{prop:nonunit-gauge} can be taken to have finite
 \(s\)-energy for all \(0<s<d_{\mathrm{rat}}\).
 \end{proposition}
@@ -1577,7 +1578,7 @@ minimum eigenvalue valuation and proves eventual periodicity of the
 valuation increments \cite[Theorems~2.4--2.5]{Noferini}.
 
 The primitive vector \(w_n=A^nw/g_n\) has length comparable
-to \(e^{(\chi-\gamma_A)n}\), since \(w_u\ne0\). In particular
+to \(e^{(\chi-\gamma_A)n}\), since \(w_u\ne0\). In particular,
 \(0\le\gamma_A\le\tfrac12\log\Delta<\chi\).
 The closed geodesic in direction \(w_n\) has lifts spaced by
 \(1/|w_n|\), from the primitive integer normal to \(w_n\).
@@ -1597,7 +1598,7 @@ whole geodesic is covered by \(O(|w_n|/r_n)\) balls of radius
 origin, nondegenerate segment, and infinite schedule.
 \end{proof}
 
-For the whole closed geodesic through the origin the earlier
+For the whole closed geodesic through the origin, the earlier
 restricted-linear-form results also give the dimensions of \(V\).
 If \(q_n\) is the primitive integer normal, its width in the
 linear-form test is \(|q_n|r_n\). Squeezing this width by powers
@@ -1617,10 +1618,10 @@ dimension remains open here.
 Take \(A=2A_{\mathrm{cat}}\) where
 \[
  A_{\mathrm{cat}}=\begin{pmatrix}2&1\\1&1\end{pmatrix},
- \qquad \lambda_{\mathrm{cat}}=(3+\sqrt5)/2 .
+ \qquad \lambda_{\mathrm{cat}}=(3+\sqrt5)/2.
 \]
 Here \(\lambda=2\lambda_{\mathrm{cat}}\), \(\rho=2/\lambda_{\mathrm{cat}}<1\),
-and \(\Delta=4\). For \(w=(1,0)\), \(g_n=2^n\) exactly,
+and \(\Delta=4\). For \(w=(1,0)\), we have \(g_n=2^n\) exactly,
 since \(A_{\mathrm{cat}}^nw\) stays primitive.
 The rational dimension in \eqref{eq:rational-winding-dimension}
 attains the mixed lower bound in Proposition~\ref{prop:nonunit-gauge}
@@ -1649,16 +1650,16 @@ full measure for their limsup, and mass transference gives the
 lower bound \cite[Theorem~2]{BV}.
 
 The stable multiplier gives the contraction threshold \(r_n=c\rho^n\).
-For this map it occurs at \(\tau=-\log\rho/\chi<1\).
+For this map, this occurs at \(\tau=-\log\rho/\chi<1\).
 Fix any center \(y\) and take
-\(p=0,\ v=w\). The distance from \(y\) to the closed geodesic
+\(p=0\) and \(v=w\). The distance from \(y\) to the closed geodesic
 in direction \(w_n\) is \(O(|w_n|^{-1})=o(r_n)\). Let \(u_n\)
 be the circle coordinate of a nearest point. For a fixed
 sufficiently small \(C>0\), hits contain all the windows
 \(\|2^n x-u_n\|_{\mathbb R/\mathbb Z}<C r_n/|w_n|\) at large
 times. For every regular gauge \(g\) with
 \(\sum_{j\in\mathcal B(S)} g(2^j)=\infty\), these windows give a
-compactly supported probability in the fiber in every open
+compactly supported probability measure in the fiber in every open
 parameter subinterval, with real-frequency decay \(o(g(L))\).
 In particular, on full times a single such gauge works for every
 \(y\), so the prescribed-envelope obstruction of
@@ -1675,10 +1676,10 @@ absolute coefficient sum is \(O(\delta_n^{-1})\). For a fixed
 smooth compactly supported probability density \(f\) in the
 parameter interval, this gap and rapid decay of \(\widehat f\)
 give \(\widehat{fP_n-f}(s)=O_{f,M}(e^{-Mn})\) for every \(M\)
-on \(|s|\le e^{\kappa n}\), \(0<\kappa<\log2\). At
-\(|s|\ge e^{Kn}\) for \(K\) sufficiently large the difference
+on \(|s|\le e^{\kappa n}\), \(0<\kappa<\log2\). For
+\(|s|\ge e^{Kn}\) with \(K\) sufficiently large, the difference
 is \(O_f((1+|s|)^{-2})\) by repeated integration by parts.
-Indeed the order-\(j\) derivative is bounded in \(L^1\)
+Indeed, the order-\(j\) derivative is bounded in \(L^1\)
 by \(O_{f,j}(\delta_n^{-1}(2^n/\delta_n)^j)\).
 In between, positivity and the mass estimate at zero give a
 constant bound.
@@ -1687,7 +1688,7 @@ Select one time from each occupied dyadic block with weights
 \(g(n)\). Only boundedly many selected times satisfy
 \(e^{\kappa n}<|s|<e^{Kn}\), and there \(g(n)\asymp g(L(s))\).
 The two tails are summable with error \(O_f(g(L(s)))\), by the
-exponential estimates and doubling. Therefore normalized
+exponential estimates and doubling. Therefore, normalized
 multiplication of \(f\) by a finite weighted average of the
 \(P_n\) changes its Fourier transform in the weighted supremum
 norm by \(O_f(W^{-1})\), where \(W\) is the total weight.
@@ -1703,17 +1704,17 @@ bound for the limit.
 
 \subsection{Questions at the boundary}
 The sparse straight-line criteria classify every regular gauge. For a
-curved arc an arbitrary schedule may lose divergence of
+curved arc, an arbitrary schedule may lose divergence of
 \(\sum h(n)^{2/3}\) on passage to logarithmically separated times.
 It remains to decide whether divergence of the unthinned series suffices.
-Even at full time the estimates leave open the refinements
+Even at full time, the estimates leave open the refinements
 \(h(t)=t^{-3/2}(\log(e+t))^{-q}\), \(0<q\le3/2\).
 
 The critical center in Theorem~\ref{thm:critical} is chosen for a
 specified envelope. The optimal parameter-space decay for a Haar-typical
-critical center remains undetermined. For a non-unimodular saddle the
+critical center remains undetermined. For a non-unimodular saddle, the
 dimension of the center set for an arbitrary irrational mixed direction
-is another open case of these estimates. Finally a nonreal conjugate pair
+is another open case of these estimates. Finally, a nonreal conjugate pair
 introduces rotating phases of equal modulus. The distinct-real-modulus
 argument below leaves the sharp mixed-direction gauge for such spectra open.
 
@@ -1739,24 +1740,24 @@ This comparison uses moduli and holds with either sign of each eigenvalue.
 
 \subsection{Upper bounds for target mass}
 
-In both rate ranges \(\tau>1/(d-1)\). In the one-expanding case this follows because the \(d-1\) contraction exponents sum to \(1\). Fix \(1/(d-1)<t<\tau\) and \(0<\eta<(d-1)t-1\). In a real orthonormal frame with first axis parallel to \(A^n v\), use the centered box with first half-width \(\Lambda^{-\eta n}/|A^n v|\) and the other half-widths \(\Lambda^{tn}\). Since \(|A^n v|\asymp\Lambda^n\), its volume grows as \(\Lambda^{((d-1)t-1-\eta)n}\) up to constants. Minkowski's convex body theorem gives a nonzero integer point \(k\) for large \(n\), with \(|k|\ll\Lambda^{tn}\) and \(|k\cdot A^n v|\le\Lambda^{-\eta n}\). By \eqref{eq:higher-gap}, \(|k|>\Lambda^{2\sigma n}\). Each \(y\in U_n([0,1])\) satisfies
+In both rate ranges, \(\tau>1/(d-1)\). In the one-expanding case this follows because the \(d-1\) contraction exponents sum to \(1\). Fix \(1/(d-1)<t<\tau\) and \(0<\eta<(d-1)t-1\). In a real orthonormal frame with first axis parallel to \(A^n v\), use the centered box with first half-width \(\Lambda^{-\eta n}/|A^n v|\) and the other half-widths \(\Lambda^{tn}\). Since \(|A^n v|\asymp\Lambda^n\), its volume grows as \(\Lambda^{((d-1)t-1-\eta)n}\) up to constants. Minkowski's convex body theorem gives a nonzero integer point \(k\) for large \(n\), with \(|k|\ll\Lambda^{tn}\) and \(|k\cdot A^n v|\le\Lambda^{-\eta n}\). By \eqref{eq:higher-gap}, \(|k|>\Lambda^{2\sigma n}\). Each \(y\in U_n([0,1])\) satisfies
 \begin{equation}\label{eq:higher-one-phase}
  \|k\cdot y-k\cdot A^n z\|_{\mathbb R/\mathbb Z}
  \le \Lambda^{-\eta n}+c\rho_n|k|\ll e^{-\beta n}
 \end{equation}
 for some \(\beta>0\). The single-phase instance of Lemma~\ref{lem:majorant} gives mass \(O(e^{-\beta' n}\|\mu\|+\sup_{\ell\ne0}|\widehat\mu(\ell k)|)\) for some \(\beta'>0\). Under the stated Fourier bound this is \(O(e^{-\beta' n}\|\mu\|+h(n))\), using the lower bound on \(|k|\), eventual monotonicity and doubling. The sum over \(S\) gives the individual-level converse. The same test applies to any direction under consideration, so a positive power bound on \(|\widehat\mu(k)|\) makes the masses summable for every schedule and proves zero Fourier dimension.
 
-For the occupied-block converse, put \(I_v=\{i:v_i\ne0\}\) and suppose \(I_v\ne\{1,\ldots,d\}\). Fix \(b_*<t<\tau\). Choose \(\eta>0\) small enough that \(\sum_{i\notin I_v}(a_i+t)-|I_v|\eta>0\). In the dual coordinates take the box
+For the occupied-block converse, put \(I_v=\{i:v_i\ne0\}\) and suppose \(I_v\ne\{1,\ldots,d\}\). Fix \(b_*<t<\tau\). Choose \(\eta>0\) small enough that \(\sum_{i\notin I_v}(a_i+t)-|I_v|\eta>0\). In the dual coordinates, take the box
 \[
  |k_i|\le
  \begin{cases}
  \Lambda^{(-a_i-\eta)N},&i\in I_v,\\
- \Lambda^{tN},&i\notin I_v .
+ \Lambda^{tN},&i\notin I_v.
  \end{cases}
 \]
 The exponent of its volume is the positive number just displayed, by \(\sum_i a_i=0\). The coordinate change contributes only a fixed determinant. Minkowski gives a nonzero integer vector for large \(N\). Since every \(-a_i\le b_*<t\), its norm is \(O(\Lambda^{tN})\). Also \(1\in I_v\), so \eqref{eq:higher-norm} and \(|k_1|\le\Lambda^{-(1+\eta)N}\) give \(|k|\gg\Lambda^{(1+\eta)N/(d-1)}\).
 
-Choose \(\delta>0\) with \(\delta\max_i |a_i|\le\eta/2\). For every integer \(N\le n\le(1+\delta)N\) the cap on each active coordinate gives \(|k_i\lambda_i^n|\le\Lambda^{-\eta N/2}\), and \(c\rho_n|k|\ll\Lambda^{-(\tau-t)N}\). Thus the phase test in \eqref{eq:higher-one-phase} holds throughout the block with error \(\epsilon_N\ll e^{-\beta N}\), where \(\beta>0\) is independent of further decreases in \(\delta\). The phases \(\theta_n=k\cdot A^nz\bmod 1\) can vary with \(n\).
+Choose \(\delta>0\) with \(\delta\max_i |a_i|\le\eta/2\). For every integer \(N\le n\le(1+\delta)N\), the cap on each active coordinate gives \(|k_i\lambda_i^n|\le\Lambda^{-\eta N/2}\), and \(c\rho_n|k|\ll\Lambda^{-(\tau-t)N}\). Thus the phase test in \eqref{eq:higher-one-phase} holds throughout the block with error \(\epsilon_N\ll e^{-\beta N}\), where \(\beta>0\) is independent of further decreases in \(\delta\). The phases \(\theta_n=k\cdot A^nz\bmod 1\) can vary with \(n\).
 
 To apply Lemma~\ref{lem:majorant}, let \(M=\lfloor e^{\beta N/2}\rfloor\) and let \(m\le\delta N+1\) be the number of times tested in the block. The vectors \((q\theta_n)_n\) modulo one, \(1\le q\le M\), fall into \(16^m\) boxes of side \(1/16\). In the most populated box the indices form a set \(F\) of size at least \(M/16^m\). Taking \(\delta\log16<\beta/4\) makes \(|F|\) exponentially large. On any of the tests \(\|u-\theta_n\|_{\mathbb R/\mathbb Z}\le\epsilon_N\), the points \(qu\bmod1\) for \(q\in F\) lie within \(M\epsilon_N\) of an arc of length \(1/16\). Thus \(\big|\,|F|^{-1}\sum_{q\in F}e^{2\pi iqu}\big|^2\) has a fixed positive lower bound there. This polynomial has constant coefficient \(|F|^{-1}\) and absolute coefficient sum \(1\). Applied to \(u=k\cdot y\) and integrated, it bounds the mass of the union by
 \[
@@ -1774,22 +1775,22 @@ Fix an open parameter interval \(J\) from a countable basis in \((0,1)\). Choose
  =e^{-2\pi i k\cdot A^nz}\widehat\chi(\rho_n k)
                    \widehat f_J(k\cdot A^n v).
 \end{equation}
-For \(0<|k|\le\Lambda^{2\sigma n}\), the gap \eqref{eq:higher-gap} and rapid decay of \(\widehat f_J\) give \(O_B(\Lambda^{-Bn})\) for any \(B>0\). For \(|k|\ge\Lambda^{(\tau+1)n}\) we have \(\rho_n|k|\ge |k|^{1/(\tau+1)}\), so the bump factor gives \(O_B(|k|^{-B})\). For a fixed \(k\ne0\) there are \(O(L(k))\) times in the latter range, and the low-frequency estimate sums over a geometric tail starting at \(n\gg L(k)\) for large \(|k|\). A regular gauge has a polynomial lower bound as a function of its argument, by doubling. With bounded weights the sum of the two tails is therefore \(O(h(L(k)))\).
+For \(0<|k|\le\Lambda^{2\sigma n}\), the gap \eqref{eq:higher-gap} and rapid decay of \(\widehat f_J\) give \(O_B(\Lambda^{-Bn})\) for any \(B>0\). For \(|k|\ge\Lambda^{(\tau+1)n}\), we have \(\rho_n|k|\ge |k|^{1/(\tau+1)}\), so the bump factor gives \(O_B(|k|^{-B})\). For a fixed \(k\ne0\), there are \(O(L(k))\) times in the latter range, and the low-frequency estimate sums over a geometric tail starting at \(n\gg L(k)\) for large \(|k|\). A regular gauge has a polynomial lower bound as a function of its argument, by doubling. With bounded weights, the sum of the two tails is therefore \(O(h(L(k)))\).
 
 In the intermediate range \(n\asymp L(k)\), doubling gives \(h(n)\asymp h(L(k))\). If a component of \(v\) vanishes, choose one representative from \(S\) in each occupied dyadic block. Only boundedly many representatives can lie in the intermediate range for a fixed \(k\). Give each representative weight \(h(n)\). The coefficient bound \(|\widehat G_{n,J}(k)|\le1\) handles this range.
 
-If all components of \(v\) are nonzero, use every \(n\in S\) with weight \(h(n)\). For fixed \(k\ne0\) put \(T_i(n)=|v_i k_i|\Lambda^{a_i n}\) and \(M(n)=\max_i T_i(n)\). The product of the \(T_i(n)\) is uniformly bounded below by a positive constant by \eqref{eq:higher-norm} and \(\sum_i a_i=0\). For each pair \(i\ne j\), the condition \(T_i(n)/T_j(n)\in[1/(2d),2d]\) holds on a real interval of bounded length, since the slope of the logarithm of that ratio is nonzero and independent of \(k\). Thus outside \(O_A(1)\) integer times the largest term exceeds each other by a factor \(2d\), giving
+If all components of \(v\) are nonzero, use every \(n\in S\) with weight \(h(n)\). For fixed \(k\ne0\), put \(T_i(n)=|v_i k_i|\Lambda^{a_i n}\) and \(M(n)=\max_i T_i(n)\). The product of the \(T_i(n)\) is uniformly bounded below by a positive constant by \eqref{eq:higher-norm} and \(\sum_i a_i=0\). For each pair \(i\ne j\), the condition \(T_i(n)/T_j(n)\in[1/(2d),2d]\) holds on a real interval of bounded length, since the slope of the logarithm of that ratio is nonzero and independent of \(k\). Thus, outside \(O_A(1)\) integer times, the largest term exceeds every other term by a factor \(2d\), giving
 \[
- |k\cdot A^n v|\ge M(n)/2 .
+ |k\cdot A^n v|\ge M(n)/2.
 \]
-If \(M(n)\le H\), \(H\ge2\), then \(T_1(n)\in[c_v H^{-(d-1)},H]\) for a fixed \(c_v>0\). As \(T_1(n)\) grows by a factor \(\Lambda\) each time, this accounts for \(O_{A,v}(1+\log H)\) integer times. Summing the rapid decay of \(\widehat f_J\) on dyadic ranges of \(M(n)\), and bounding the exceptional times by \(1\), yields \(\sum_{n\ge1}|\widehat f_J(k\cdot A^n v)|\ll_{A,J,v}1\) uniformly in \(k\ne0\). This controls the weighted intermediate range in the all-component case as well.
+If \(M(n)\le H\) with \(H\ge2\), then \(T_1(n)\in[c_v H^{-(d-1)},H]\) for a fixed \(c_v>0\). As \(T_1(n)\) grows by a factor \(\Lambda\) each time, this accounts for \(O_{A,v}(1+\log H)\) integer times. Summing the rapid decay of \(\widehat f_J\) on dyadic ranges of \(M(n)\), and bounding the exceptional times by \(1\), yields \(\sum_{n\ge1}|\widehat f_J(k\cdot A^n v)|\ll_{A,J,v}1\) uniformly in \(k\ne0\). This controls the weighted intermediate range in the all-component case as well.
 
 Writing \(S'\) for the selected times in either case, we have obtained
 \begin{equation}\label{eq:higher-average}
  \sum_{n\in S'}h(n)|\widehat G_{n,J}(k)|
        \ll_{A,J,v,h} h(L(k))\qquad(k\ne0).
 \end{equation}
-The zero mode is exactly \(1\) at each level, as required for the normalized averages of Lemma~\ref{lem:average}. In the block case the sum of the weights on \(S'\) diverges precisely when the occupied-block series does, by doubling.
+The zero mode is exactly \(1\) at each level, as required for the normalized averages of Lemma~\ref{lem:average}. In the block case, the sum of the weights on \(S'\) diverges precisely when the occupied-block series does, by doubling.
 
 \subsection{Volume bounds and the compact construction}
 
@@ -1813,11 +1814,11 @@ If \(R<R_0\), each lifted \(R\)-ball that meets the segment with \(x\in[0,1]\) c
 
 For the smoothed density \(G_{n,J}\), ball mass at \(R\ge\rho_n\) is bounded by the unsmoothed mass at \(R+c\rho_n/4\), hence is \(O_J(R^{s_0})\). At smaller \(R\), the unsmoothed estimate at a fixed multiple of \(\rho_n\) and the bump's sup norm give density \(O_J(\rho_n^{s_0-d})\). Ball mass is then \(O_J(R^d\rho_n^{s_0-d})\), which is \(O_J(R^{s_0})\). All these estimates are uniform in the center \(y\).
 
-Now take a regular gauge satisfying the corresponding divergence condition. Each finite weighted mean \(Q\) from a fresh tail of \(S'\) has the same ball bounds. Its mass is one, and \eqref{eq:higher-average} bounds the weighted Fourier norm of \(Q-1\) by a constant divided by the total weight. For \(0<s<s'<s_0\), integrating the ball masses against \(R^{-s'-1}\,dR\) gives a uniform bound on the \(s'\)-energy. In the torus energy norm of Lemma~\ref{lem:average} this bounds the contribution of \(|k|>K\) to the squared \(s\)-norm of \(Q-1\) by \(O(K^{s-s'})\), using \((1+|k|)^{s-d}\le (1+K)^{s-s'}(1+|k|)^{s'-d}\) there. The low modes tend to zero as the total weight grows. This verifies the averaging hypotheses in dimension \(d\).
+Now take a regular gauge satisfying the corresponding divergence condition. Each finite weighted mean \(Q\) from a fresh tail of \(S'\) has the same ball bounds. Its mass is one, and \eqref{eq:higher-average} bounds the weighted Fourier norm of \(Q-1\) by a constant divided by the total weight. For \(0<s<s'<s_0\), integrating the ball masses against \(R^{-s'-1}\,dR\) gives a uniform bound on the \(s'\)-energy. In the torus energy norm of Lemma~\ref{lem:average}, this bounds the contribution of \(|k|>K\) to the squared \(s\)-norm of \(Q-1\) by \(O(K^{s-s'})\), using \((1+|k|)^{s-d}\le (1+K)^{s-s'}(1+|k|)^{s'-d}\) there. The low modes tend to zero as the total weight grows. This verifies the averaging hypotheses in dimension \(d\).
 
-Lemma~\ref{lem:compact} now gives a probability in any lifted target chart inside the prescribed open patch. The compact support lies in \(D\), since each support point has hits in every basis interval in every time tail and the corresponding parameter tail unions are open. The same probability has finite energy at each \(s<s_0\) and little-\(o\) decay at real frequencies by the energy iteration and chart localization in that lemma.
+Lemma~\ref{lem:compact} now gives a probability measure in any lifted target chart inside the prescribed open patch. The compact support lies in \(D\), since each support point has hits in every basis interval in every time tail and the corresponding parameter tail unions are open. The same probability measure has finite energy at each \(s<s_0\) and little-\(o\) decay at real frequencies by the energy iteration and chart localization in that lemma.
 
-Finally the \(n\)-th tube can be covered by \(O(\Lambda^n/\rho_n)\) balls of radius \(O(\rho_n)\) because the lifted segment has length \(O(\Lambda^n)\). The resulting Hausdorff sum converges at every order above \(s_0\). For the lower bound along any infinite schedule, there is a regular gauge for which even the occupied-block sum diverges. Choose successive cutoffs \(2^{j_m}\), \(j_{m+1}\ge j_m+2\), so the intervening range contains at least \(2^m\) occupied dyadic blocks. Assign \(h(t)=2^{-m}\) on that range and a fixed positive value below the first cutoff. Doubling holds since doubling \(t\) crosses at most one cutoff, and each range contributes at least one to the block series. This also implies divergence of the individual-level sum. The compact probability just constructed in any patch gives the dimension lower bound by its energies. The inclusions \(D\subset P\subset V\) complete the dimension claims.
+Finally, the \(n\)-th tube can be covered by \(O(\Lambda^n/\rho_n)\) balls of radius \(O(\rho_n)\) because the lifted segment has length \(O(\Lambda^n)\). The resulting Hausdorff sum converges at every order above \(s_0\). For the lower bound along any infinite schedule, there is a regular gauge for which even the occupied-block sum diverges. Choose successive cutoffs \(2^{j_m}\), \(j_{m+1}\ge j_m+2\), so the intervening range contains at least \(2^m\) occupied dyadic blocks. Assign \(h(t)=2^{-m}\) on that range and a fixed positive value below the first cutoff. Doubling holds since doubling \(t\) crosses at most one cutoff, and each range contributes at least one to the block series. This also implies divergence of the individual-level sum. The compactly supported probability measure just constructed in any patch gives the dimension lower bound by its energies. The inclusions \(D\subseteq P\subseteq V\) complete the dimension claims.
 
 \begin{thebibliography}{99}
 \bibitem{AB} D. Allen and S. Baker, \href{https://doi.org/10.1007/s00029-019-0484-9}{A general mass transference principle}, Selecta Math. (N.S.) \textbf{25} (2019).

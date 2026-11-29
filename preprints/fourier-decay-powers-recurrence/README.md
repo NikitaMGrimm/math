@@ -15,8 +15,8 @@ At radius $3^{-\tau n}$, $0 < \tau < 1$, simultaneous targets for $2^n, 3^n$ and
 ## SHA-256
 
 ```text
-961f3550a55474df9ae7b5208bc6da2b24deb7fa37169df8b4598faca5f87f0d  fourier-decay-powers-recurrence.tex
-c02f111c80dc9cd871ddf2e4120ce95faddfb2a60a7e9de1b64b2ea5979d42ac  fourier-decay-powers-recurrence.pdf
+ce15bb21a1cb171b9edf7fb01e5d457bb89ea178b0931fedef0e41da70d25299  fourier-decay-powers-recurrence.tex
+98ef889cb94d0249512eceb5d62da7fc122a95551810415426a566bb37eefca3  fourier-decay-powers-recurrence.pdf
 ```
 
 ## Citation

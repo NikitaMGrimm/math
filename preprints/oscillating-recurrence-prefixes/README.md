@@ -15,8 +15,8 @@ Let $u_n=\Re((3+4i)^n)$. In base five, $|u_n|$ and $|u_{2n}|$ never both begin w
 ## SHA-256
 
 ```text
-c73c0cd8b3cf3457a1c2f1942854e685264211386178616a48f5fadee2855495  oscillating-recurrence-prefixes.tex
-e941c2a99dad3f0a9bdfcb9588d4bb31bc253a5563aa730d0a369156167e7d21  oscillating-recurrence-prefixes.pdf
+723cc6a646e32d20470e6ca313954511579f70a46e64a1fd2779f479e7299ed4  oscillating-recurrence-prefixes.tex
+4eb7a17b453f54643f2be56e224c0a3a2867e01d6c87da11e0264bea6e89294b  oscillating-recurrence-prefixes.pdf
 ```
 
 ## Citation

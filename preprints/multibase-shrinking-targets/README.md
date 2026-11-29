@@ -1,6 +1,6 @@
 # [Simultaneous shrinking targets on the diagonal in several integer bases](multibase-shrinking-targets.pdf)
 
-**Pages:** 21 · **Date:** 2026-11-25 · **Files:** [PDF](multibase-shrinking-targets.pdf) · [TeX](multibase-shrinking-targets.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/multibase-shrinking-targets/
+**Pages:** 22 · **Date:** 2026-11-25 · **Files:** [PDF](multibase-shrinking-targets.pdf) · [TeX](multibase-shrinking-targets.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/multibase-shrinking-targets/
 
 ## Abstract
 
@@ -15,8 +15,8 @@ We determine the local Hausdorff dimension of simultaneous shrinking targets for
 ## SHA-256
 
 ```text
-c000e0c7317642cc752897ecf0758faa401ab4d41d39f2085ce60b8d8bc4ae94  multibase-shrinking-targets.tex
-16bf5b6514c0a47f2fdb4ad1796a17682dc4812f7e71019becd0a6857bdf1b6b  multibase-shrinking-targets.pdf
+7930ea34772113aea2f4a56597fb022fd66b6bd3e9b1d84aee5b67fa6001a849  multibase-shrinking-targets.tex
+29f34160ff9407c9b4d8dff925ce2827a08358488a80b71e8347d074f35d6afc  multibase-shrinking-targets.pdf
 ```
 
 ## Citation

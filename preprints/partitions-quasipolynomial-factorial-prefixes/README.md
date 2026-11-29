@@ -15,8 +15,8 @@ In every integer radix, ordinary and distinct-part partitions share at least fiv
 ## SHA-256
 
 ```text
-f4807827b5487c1428456c8f72abd066b13a0891c3564ebc3d47b40ef4970cb2  partitions-quasipolynomial-factorial-prefixes.tex
-52f1a564c276dcb4ca2ee116e217e58c7f79d92ffc3ac8673f024c8f74424dc9  partitions-quasipolynomial-factorial-prefixes.pdf
+1c0f4821415e2223aad9fdd2d793a3f003ff0f4bb70a16c02195daaadb2cf657  partitions-quasipolynomial-factorial-prefixes.tex
+830ed8cad72a29ecc4fa391dc3ee66cae204990e456cd54e4d601d6b55d47cd2  partitions-quasipolynomial-factorial-prefixes.pdf
 ```
 
 ## Citation

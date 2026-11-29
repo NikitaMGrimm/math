@@ -15,8 +15,8 @@ An escaping positive quadratic orbit eventually has at most four consecutive ter
 ## SHA-256
 
 ```text
-bd40cd3054b00a05fec4af748f3f43d8e295601bdea990ea2cb5d05c0f5e8c2e  doubly-exponential-orbit-prefixes.tex
-c18dac3ecdaadf9bf653bc312fd414fae5367646720ffdc22e62b0235edeac1c  doubly-exponential-orbit-prefixes.pdf
+e3b38c107b44ae3642ef34a32ea766797ee1ae7445b69edacd2199d98fdd5e6f  doubly-exponential-orbit-prefixes.tex
+7c954eb7c17ed1e616bac8fcddeb3b97ea7af58cd87bc5499ce914107d07a7d8  doubly-exponential-orbit-prefixes.pdf
 ```
 
 ## Citation

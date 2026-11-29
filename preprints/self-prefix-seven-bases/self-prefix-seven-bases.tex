@@ -20,7 +20,7 @@
 \raggedbottom
 \setlist[enumerate,1]{leftmargin=*,label=\textup{(\roman*)}}
 \title[Full index prefixes and digit windows]{Full index prefixes in combinatorial sequences\\ and simultaneous digit windows}
-\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\thanks{\raggedright Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
 \date{}
 \begin{document}
 \begin{abstract}
@@ -28,7 +28,7 @@ For every fixed pair of integers \(s,t\), the binary expansion of
 \(\binom{2n+s}{n+t}\) begins with the entire expansion of \(n\) at a number
 of indices in \([X,X^{3/2+\varepsilon}]\) tending to infinity. An
 analogous result holds for centered, strongly aperiodic planar lattice
-walks with a power of two labeled steps. Up to \(X\) both families have
+walks whose number of labeled steps is a power of two. Up to \(X\), both families have
 at least a constant times \((\log\log X)(\log\log\log X)\) matches.
 For counts asymptotic to
 \(Cb^{hn}n^{1-p}(1-\gamma/n+O(n^{-2}))\), we classify the integer
@@ -37,8 +37,8 @@ map. There are exactly seven, each realized by an unshifted count.
 The arithmetic argument also yields exact Hausdorff dimensions for long
 simultaneous zero blocks on an algebraic line. Synchronizing two
 multiplicatively independent radices strictly lowers the critical block
-exponent. For integer-valued polynomials we decide when the index occurs
-as both prefix and suffix infinitely often. In Zeckendorf notation the
+exponent. For integer-valued polynomials, we decide when the index occurs
+as both prefix and suffix infinitely often. In Zeckendorf notation, the
 large indices prefixing \(n^2+c\) are exactly the Lucas numbers \(L_k\)
 with \(c+2(-1)^k\ge0\).
 \end{abstract}
@@ -51,7 +51,7 @@ Erd\H{o}s asked whether this happens at infinitely many indices; see
 van de Lune~\cite{vdl} and Fang~\cite{fang}. The target changes with
 the index. Prescribing the entire expansion of an integer of size \(n\)
 amounts to prescribing an interval of relative width \(1/n\).
-In this paper a polynomial factor in an exponential count makes it
+In this paper, a polynomial factor in an exponential count makes it
 possible to convert this shrinking interval into a fixed arc on the
 circle. We first give the resulting prefix theorems, then classify the
 arcs used by the proof and determine the size of the exceptional sets
@@ -77,19 +77,19 @@ for every \(\varepsilon>0\). Set
  \(W_2(\binom{2n+s}{n+t};3/2)\) holds on the eventually defined sequence.
  For \(r=3,5,7\) the assertions \(W_2(F_r;2)\),
  \(W_2(F_r;3/2)\), \(W_2(F_r;4/3)\) hold, respectively.
- For integer \(r\ge2\) the corresponding binary survivor has positive
+ For integer \(r\ge2\), the corresponding binary survivor has positive
  entropy exactly at even orders \(r\ge4\) and odd orders \(r\ge9\).
-\item Let a centered list of \(2^h\) lattice steps in the plane have
- pairwise differences generating its rank-two lattice of positions \(\Lambda\), with \(h\ge1\).
+\item Let \(h\ge1\), and let a centered list of \(2^h\) lattice steps in the plane have
+ pairwise differences generating its rank-two lattice of positions \(\Lambda\).
  For every fixed \(z\in\Lambda\), the count \(U_n(z)\) of
  \(n\)-step walks from \(0\) to \(z\) satisfies \(W_2(U(z);2)\).
  Repeated steps count as distinct choices. In ternary, \(W_3(T_n^2;2)\) holds.
 \item There are infinitely many full prefixes for \(B_n^2\) in base four,
  \(F_3(n)^2\) in base eight, \(T_n^2\) in base nine, and \(F_4(n)^2\)
- in each of bases two, four and sixteen. In base \(32\) there are
+ in each of bases two, four, and sixteen. In base \(32\) there are
  infinitely many for the following return count on \(\mathbb Z^8\).
- Arrange the coordinate labels on a disjoint triangle and pentagon;
- choose an edge and change both its coordinates by independent signs.
+ Arrange the eight coordinate labels on a disjoint triangle and pentagon;
+ at each step choose an edge and change both of its coordinates by independent signs.
 \end{enumerate}
 \end{theorem}
 
@@ -106,10 +106,10 @@ these three branches and the other multibranch examples.
 For the general construction suppose that
 \begin{equation}\label{eq:aligned}
  U_n=Cb^{hn}n^{1-p}\bigl(1-\gamma/n+O(n^{-2})\bigr),
- \qquad C>0,\ h\in\mathbb N,\quad p=P/Q>1
+ \qquad C>0,\quad h\in\mathbb N,\quad p=P/Q>1,
 \end{equation}
 with \(P,Q\) coprime positive integers. Factor \(b=g^u\) with \(g\)
-an integer which is not a perfect power. Define
+an integer that is not a perfect power. Define
 \begin{equation}\label{eq:branch}
  l=\gcd(P,u),\qquad e=P/l,\qquad \tau=b^{1/p},\qquad B=\tau^e=g^{uQ/l}.
 \end{equation}
@@ -134,10 +134,10 @@ If \(e>1\), \(\gamma\) is rational, and \(K_B(I)\) has zero entropy,
 then \(W_b(U;e/(e-1))\) holds for every sequence satisfying
 \eqref{eq:aligned}. The same implication holds for real \(\gamma\)
 if an open arc \(J\) with rational endpoints, \(\overline J\subset I\),
-has zero-entropy survivor.
+has a zero-entropy survivor.
 
-If \(e=1\), assume such an inner arc \(J\) exists and
-\(\alpha=C^{1/p}\) is irrational. There are infinitely many full
+If \(e=1\), assume that such an inner arc \(J\) exists and that
+\(\alpha=C^{1/p}\) is irrational; then there are infinitely many full
 matches. If \(\alpha\) has finite irrationality exponent \(\mu\), let
 \(s\) be the maximum number of cyclic components visited by a path in
 the finite graph for \(J\) defined in Section~\ref{sec:transfer}.
@@ -176,8 +176,8 @@ linearly independent over \(\mathbb Q\), with \(d\ge2\). Use digits after
 the radix point, choosing the terminating expansion when available.
 For a base \(B_1\), a start \(u\in\mathbb N\), and \(\rho>1\), a zero
 window for a scale \(c>0\) means that digits \(u+1,\ldots,\lfloor\rho u\rfloor\)
-of every \(cv_i\) vanish. In a second base \(B_2\) synchronize the
-start \(u_2=\lfloor u\log_{B_2}B_1\rfloor\) and end at
+of every \(cv_i\) vanish. In a second base \(B_2\), synchronize the
+start at \(u_2=\lfloor u\log_{B_2}B_1\rfloor\) and end at
 \(\lfloor\rho u_2\rfloor\). Denote the sets of multipliers satisfying
 these conditions for infinitely many \(u\) by \(E_1(\rho)\) in one
 base and \(E_{12}(\rho)\) in both. Write \(x_+=\max(x,0)\).
@@ -189,7 +189,7 @@ The Hausdorff dimensions in every nonempty open subinterval of
  \dim_H E_1(\rho)&=\bigl(d/\rho-(d-1)\bigr)_+,\\
  \dim_H E_{12}(\rho)&=\rho^{-1}\max\{0,\,2d-(2d-1)\rho,\,
                                       d\lambda-(d-1)\rho\},\\
- \lambda&=\sum_{\ell\ {\rm prime}}
+ \lambda&=\sum_{\ell\ \mathrm{prime}}
      \min\left\{\frac{\nu_\ell(B_1)\log\ell}{\log B_1},
                  \frac{\nu_\ell(B_2)\log\ell}{\log B_2}\right\}.
 \end{align*}
@@ -200,11 +200,11 @@ At the one-base endpoint \(d/(d-1)\), if the \(v_i\) form a basis
 of a degree-\(d\) number field under a real embedding, the exceptional
 set contains a dense \(G_\delta\) on some half-line.
 
-For \(1<\rho<3/2\), the positive \(g\) for which
+For \(1<\rho<3/2\), the set of positive \(g\) for which
 \(H_2(\lfloor gB_n\rfloor;X,X^\rho)=0\) at arbitrarily large \(X\)
-have local dimension \(3/\rho-2\). The same dimension holds if one
+has local dimension \(3/\rho-2\). The same dimension holds if one
 requires only that these counts fail to tend to infinity. At \(\rho=3/2\)
-both dimensions are zero, and the empty-window parameters contain a
+both dimensions are zero, and the set of empty-window parameters contains a
 dense \(G_\delta\) in \((0,\infty)\). Above \(3/2\) both sets are empty.
 \end{theorem}
 
@@ -216,7 +216,7 @@ For comparison, still in dimension two, take \(B_1=2^{10}\) and
 \(B_2=3\cdot 2^{10}\). Here \(\lambda=\log(2^{10})/\log(3\cdot 2^{10})>2/3\).
 Their joint cutoff is \(2\lambda\), strictly between \(4/3\) and \(2\).
 
-Section~\ref{sec:polynomials} also tests the last digits of a polynomial.
+Section~\ref{sec:polynomials} studies prefixes of polynomial values and also tests their last digits.
 For example, \(n^2-n+1\) begins and ends with \(n\) at \(n=b^m+1\)
 for every sufficiently large \(m\), whereas \(n^d+c\) does this only
 finitely often for each fixed \(b,d\ge2\) and integer \(c\).
@@ -231,7 +231,7 @@ continuous index is \(x=\alpha\tau^j\). If \(x-n\) is bounded, then
 \begin{equation}\label{eq:residual}
  b^{-k}U_n-n=p(x-n)-\gamma+O(x^{-1}).
 \end{equation}
-Indeed \(Cb^j=x^p\), and expansion of
+Indeed, \(Cb^j=x^p\), and expansion of
 \(n(x/n)^p(1-\gamma/n+O(n^{-2}))\) gives the formula.
 For \(n=\lfloor x-\gamma/p\rfloor\), the right side is
 \(p\{x-\gamma/p\}+O(x^{-1})\); also \(k\) is eventually positive.
@@ -241,10 +241,11 @@ first gives \(x/n=1+O(1/n)\) by taking a \(p\)-th root, and then
 \begin{equation}\label{eq:inverse}
  x=n+(\gamma+f)/p+O(n^{-1}).
 \end{equation}
-The latter inclusion need not select the same floor at an endpoint.
+Near an endpoint, the error term in \eqref{eq:inverse} can prevent \(n\)
+from coinciding with \(\lfloor x-\gamma/p\rfloor\).
 
 The positive number \(\tau\) in \eqref{eq:branch} has degree exactly
-\(e\). If its degree is \(d'\), norms in \(\tau^e=B\) give
+\(e\). If its degree is \(d'\), taking field norms in \(\tau^e=B\) gives
 \(e\mid d'\nu_\ell(B)\) for each prime \(\ell\mid g\).
 The gcd of the valuations of \(g\) is one and
 \(\gcd(e,uQ/l)=1\), so \(e\mid d'\). The equation \(T^e-B=0\)
@@ -264,7 +265,7 @@ only stay at bounded distance from the line.
 \begin{lemma}\label{lem:transitions}
 Let \(B\ge2,\ d\ge2\) be integers, let \(v_1,\ldots,v_d\) be
 positive real algebraic numbers linearly independent over \(\mathbb Q\),
-and fix \(c\ne0\). If \(W_m\in\mathbb Z^d\) satisfies
+set \(v=(v_1,\ldots,v_d)\), and fix \(c\ne0\). If \(W_m\in\mathbb Z^d\) satisfies
 \(W_m=cB^m v+O(1)\) coordinatewise, then for every \(\eta>d/(d-1)\),
 \[
  \#\{u<m\le\lfloor\eta u\rfloor:W_m\ne BW_{m-1}\}\longrightarrow\infty .
@@ -283,7 +284,7 @@ Telescoping yields
  W_w=Y+\sum_{i=1}^s h_i P_i,\qquad
  Y=B^{w-u}W_u,\qquad P_i=B^{w-a_i}.
 \]
-The vectors \(h_i\) are fixed integers: contributions from earlier
+The \(h_i\) are fixed integer vectors: contributions from earlier
 times of a group are multiplied by fixed nonnegative powers of \(B\).
 Discard zero group contributions. The remaining \(a_i\)'s are ordered
 with pairwise gaps tending to infinity.
@@ -308,7 +309,7 @@ a vector of forms, and choose
      \qquad P_1,\ldots,P_s .
 \]
 These forms are independent. The differences evaluated at \(Z\)
-are \(O(1)\); \(F_1=O(B^w)\). Each \(Y_r\) contributes at most
+are \(O(1)\), and \(F_1(Z)=O(B^w)\). Each \(Y_r\) contributes at most
 \(B^{-(w-u)}\) at the finite places, and each \(P_i\) has product
 one over all selected places. Thus the full product is
 \(O(B^{du-(d-1)w})\). Since \(\|Z\|_\infty\asymp B^w\), this is a
@@ -316,7 +317,7 @@ negative power of the height. An infinite subsequence satisfies
 one fixed nontrivial rational linear relation. Divide it by \(B^w\).
 The \(Y\) terms tend to \(cv\), and all \(P_i/B^w\) tend to zero.
 Independence of the \(v_r\)'s kills every coefficient of \(Y\).
-Among the remaining powers, divide by the largest with nonzero
+Among the remaining powers, divide by the largest \(P_i\) with a nonzero
 coefficient. All smaller powers disappear in the limit, a contradiction.
 \end{proof}
 
@@ -329,8 +330,8 @@ outside \(J\). Draw the edges
 \[
              i\longrightarrow Bi+t\bmod D,\qquad 0\le t<B,
 \]
-between retained states, retaining multiplicities and labels \(t\).
-Indeed for \(V_m=\lfloor D x_m\rfloor\), \(x_{m+1}=Bx_m\),
+between retained states, keeping multiplicities and edge labels \(t\).
+Indeed, for \(V_m=\lfloor D x_m\rfloor\) with \(x_{m+1}=Bx_m\),
 one has \(V_{m+1}=BV_m+t_m\), where \(t_m\) is the next radix digit
 of \(\{D x_m\}\). A cyclic strongly connected component is a component
 containing a directed cycle.
@@ -341,12 +342,12 @@ words from a vertex with different initial edges, which can be repeated
 to give two distinct equal-length return words. Simple cyclic components
 give polynomially many paths of each length, since a path can change
 components only boundedly often. This criterion gives the entropy-zero
-test for \(K_B(J)\). Indeed an infinite graph path gives a point of the
+test for \(K_B(J)\). Indeed, an infinite graph path gives a point of the
 closed survivor by intersecting its nested closed itinerary intervals.
 For positive-entropy paths the coding by the digits of \(Dx\) identifies
 at most the two expansions at a radix endpoint for a fixed initial cell.
 Conversely a survivor missing the grid visits only retained cells. Points
-which ever visit the grid form a countable set of eventually periodic
+that ever visit the grid form a countable set of eventually periodic
 points. More formally one may code the closed survivor in the full
 one-sided radix shift, using both codes of a terminating expansion.
 The coding is a finite-to-one factor and preserves entropy (the fibers
@@ -355,29 +356,29 @@ no mass to the countable grid preimages. The variational principle
 therefore identifies positivity on either side, including holes which
 wrap around zero.
 
-Suppose first \(e>1\) and \(I\) itself is rational with a zero-entropy
+Suppose first that \(e>1\) and that \(I\) has rational endpoints and a zero-entropy
 graph. Work on one of the \(e\) branches \(x_m=\alpha B^m\tau^r\),
 on \([u,w]\) with \(w=\lfloor\eta u\rfloor\) and fixed
 \(\eta>e/(e-1)\). At a failed test in a nonretained cell,
-\eqref{eq:residual} gives distance \(O(B^{-m})\) to a grid endpoint,
+\eqref{eq:residual} gives distance \(O(B^{-m})\) from \(x_m\) to a grid endpoint,
 since phases in the interior of the success arc farther than this
 quantity from both ends give a true hit. This includes a grid boundary
-assigned to a nonretained cell. If such a failure occurs at \(a\),
-\(\|D x_a\|_{\mathbb R/\mathbb Z}\ll B^{-a}\). For
+assigned to a nonretained cell. If such a failure occurs at time \(a\),
+then \(\|D x_a\|_{\mathbb R/\mathbb Z}\ll B^{-a}\). For
 \(a\le m\le\min(2a-K,w)\), the nearest integer to \(D x_m\)
 is \(B^{m-a}\) times that at \(a\); choose \(K\) so that the propagated
 error stays strictly below \(1/2\). Cover these failures in increasing
-order, beginning a new interval at the first uncovered one. New starts
-are at least \(2a-K+1\). Thus \(O_\eta(1)\) intervals suffice.
+order, beginning a new interval at the first uncovered one. Each new start
+is at least \(2a-K+1\), where \(a\) is the preceding start. Thus \(O_\eta(1)\) intervals suffice.
 
 Delete those intervals and all successful tests for the moment. If at
 most \(H\) tests succeeded, the remaining \(O_\eta(H+1)\) runs follow
 retained paths. On each stretch within a cyclic component let
 \(\theta_i\in[0,1]\) be the radix fraction read by continuing around
 its unique cycle from state \(i\). An edge \(i\to i'\) with digit
-\(t\) satisfies \(\theta_{i'}=B\theta_i-t\), also for the constant
+\(t\) satisfies \(\theta_{i'}=B\theta_i-t\), including for the constant
 word of digits \(B-1\), which gives \(\theta_i=1\).
-Let \(A\) be a common multiple of the \(B^q-1\), \(1\le q\le D\).
+Let \(A\) be a positive common multiple of \(B^q-1\) for \(1\le q\le D\).
 Use the integer \(A(V_m+\theta_i)\) at a cyclic state on a retained
 run. It multiplies exactly by \(B\) on each internal cycle edge.
 Use \(A\) times the nearest integer to \(D x_m\) everywhere else.
@@ -402,7 +403,7 @@ If a rational inner arc \(J\) is used in place of \(I\), every point
 in its closure succeeds eventually, and the same argument applies
 without exceptional intervals. This proves the multibranch transfer.
 
-Finally suppose \(e=1\) and use the rational inner arc. If \(\alpha\)
+Finally, suppose \(e=1\) and use the rational inner arc \(J\). If \(\alpha\)
 is irrational, its orbit avoids rational grid points. An infinite
 run of failures must eventually traverse a single periodic cycle.
 The base-\(B\) digits of \(D\alpha\) would then be eventually periodic,
@@ -424,7 +425,7 @@ open arc from \(\gamma/p\) to \((\gamma+1)/p\) in the positive
 direction, \(J\) its closed complement, and
 \(K=\bigcap_{j\ge0}T_B^{-j}J\). Put \(w=1/p\) and \(L=1-w\).
 For a closed invariant set of \(T_B\), its Hausdorff dimension is
-\(h_{\rm top}/\log B\). This is the constant-derivative case of the
+\(h_{\mathrm{top}}/\log B\). This is the constant-derivative case of the
 pressure formula in \cite[Theorem~3]{app-urbanski}. We will use dimension
 and entropy interchangeably when testing positivity.
 
@@ -444,12 +445,13 @@ at depth \(n\). For any two of these points, at the last time before
 their orbits meet they are distinct inverse images of the same point
 and are separated by at least \(1/B\). Thus
 \begin{equation}\label{eq:app-inverse-tree}
- h_{\rm top}(T_B|_K)\ge \log\lfloor BL\rfloor \qquad(BL\ge2).
+ h_{\mathrm{top}}(T_B|_K)\ge \log\lfloor BL\rfloor \qquad(BL\ge2).
 \end{equation}
 
 For an admissible branch multiplier, write \(p=P/Q\) in lowest terms,
-\(b=g^u\) with \(g\) not a perfect power, and \(\ell=\gcd(P,u)\), so that
-\(B=g^{uQ/\ell}\). In particular \(B\) is a \(Q\)-th power. For \(Q\ge3\),
+\(b=g^u\) with \(g\) not a perfect power, and \(l=\gcd(P,u)\), so that
+\(B=g^{uQ/l}\). In particular \(B\) is a \(Q\)-th power. Since \(P\ge Q+1\)
+and \(B\ge 2^Q\), for \(Q\ge3\) we have
 \[
  BL\ \ge\ \frac{2^Q}{Q+1}\ \ge\ 2.
 \]
@@ -499,12 +501,12 @@ If \(p=2\), the restriction of \(T_2\) to the closed allowed
 semicircle has only one possible image with two allowed preimages,
 the common image of the endpoints. For each \(j\), the set of
 depth-\(j\) preimages of either specified endpoint that stay in \(J\)
-through that time has at most \(j+1\) elements. Indeed each
+through that time has at most \(j+1\) elements. Indeed, each
 backward step adds at most one element, because at most one target
 at the preceding depth can have two allowed preimages. These
 preimages for \(0\le j<n\) divide the set surviving \(n\) tests into
-\(O(n^2)\) intervals and cut points. To see this, on each complementary
-interval the first \(n\) membership tests cannot change from all
+\(O(n^2)\) intervals and cut points. Indeed, on each complementary
+interval, the first \(n\) membership tests cannot change from all
 allowed to a failed test without meeting a first boundary preimage.
 On a surviving interval all of its first \(n\) images are arcs in
 \(J\) and have lengths \(2^j\) times its own length. Its length is
@@ -513,7 +515,7 @@ contain only \(O_\delta(1)\) points of an \((n,\delta)\)-separated
 set. The resulting polynomial bound gives entropy zero at every
 \(\gamma\).
 
-Now \(p\ge3\), so \(w\le1/3\). A hole whose closure contains \(0\)
+Now suppose \(p\ge3\), so \(w\le1/3\). A hole whose closure contains \(0\)
 is contained in one of width \(1/3\) whose closure also contains
 \(0\). After reflection the latter hole has complement
 \([v,v+2/3]\) in \([0,1]\) for some \(0\le v\le1/6\).
@@ -595,7 +597,7 @@ closed range \([23/12,25/12]\bmod 5\) in \(\gamma\).
 
 For \(p\ge6\), the universal positive-dimension width of
 \cite[Corollary~3.9]{app-glendinning-sidorov} is strictly greater
-than \(1/6\). Indeed
+than \(1/6\). Indeed,
 \[
  \frac14\prod_{j\ge1}(1-2^{-2^j})
  \ \ge\ \frac14\left(1-\frac14-\frac1{16}
@@ -609,10 +611,10 @@ wrapping argument covers the rest. This proves Table~\ref{tab:zones}.
 
 For \(Q=1\) and \(B=2\), we have \(g=2\) and \(u\mid p\).
 The rows \(p=2,3,4,5\) therefore give
-\(\{2,4\},\{2,8\},\{2,4,16\},\{2,32\}\), respectively.
-For \(Q=1,\ B=3,\ p=2\) the same divisibility gives \(3,9\).
+\(\{2,4\}\), \(\{2,8\}\), \(\{2,4,16\}\), and \(\{2,32\}\), respectively.
+For \(Q=1,\ B=3,\ p=2\) the same divisibility gives \(3\) and \(9\).
 For \(P=3,\ Q=2,\ B=4\) we have \(g=2\) and \(u\mid3\), giving
-\(2,8\). Their union is \(\{2,3,4,8,9,16,32\}\). The argument
+\(2\) and \(8\). Their union is \(\{2,3,4,8,9,16,32\}\). The argument
 classifies the entropy of the survivor for admissible branches.
 Actual prefix matches for a specified sequence depend on its
 particular branch orbits.
@@ -638,10 +640,10 @@ for \(\binom{2n}{n}\) gives
 \end{equation}
 For the unshifted expansion with error bounds, see \cite{app-brent}.
 The numerator \((s-2t)^2+s\) is even. Thus
-\(\gamma=1/8\bmod 1/2\), the endpoint of the quadrupling zone.
+\(\gamma\equiv 1/8\pmod{1/2}\), the endpoint of the quadrupling zone.
 For the binary numeral radix, \(p=3/2\), \(e=3\), \(B=4\), and
 Theorem~\ref{thm:transfer} gives the growing hit counts in
-\([X,X^{3/2+\varepsilon}]\) asserted in Theorem~\ref{thm:headline}. Fixed negative shifts are allowed since
+\([X,X^{3/2+\varepsilon}]\) asserted in Theorem~\ref{thm:headline}(i). Fixed negative shifts are allowed since
 all the factorial arguments are nonnegative for sufficiently large
 \(n\).
 
@@ -670,7 +672,7 @@ with \(\gamma\in\mathbb Q\). For a symmetric step law and \(a=0\),
 Work first in a lattice basis, so \(\Lambda=\mathbb Z^d\). The
 generation hypothesis makes \(\Sigma\) positive definite. It also
 implies \(|\phi(t)|<1\) off \(0\) on the Fourier torus, where
-\(\phi(t)=\mathbb E e^{it^\top S}\). In fact equality in the triangle
+\(\phi(t)=\mathbb E e^{it^\top S}\). In fact, equality in the triangle
 inequality would make \(e^{it^\top S}\) the same on every step, forcing
 \(t\) to annihilate all of \(\Lambda\). Fourier inversion gives
 \[
@@ -698,7 +700,7 @@ terms in the exponent beyond the quadratic term tend uniformly to
 zero on this ball. The exponential remainder is therefore bounded
 by \(n^{-2}\) times a polynomial after the Gaussian is factored out.
 The rest of the neighborhood contributes a Gaussian tail. The odd
-terms integrate to zero. For \(Y\) a centered Gaussian of covariance
+terms integrate to zero. For a centered Gaussian vector \(Y\) of covariance
 \(\Sigma^{-1}\), the relative coefficient is
 \begin{equation}\label{eq:app-walk-correction}
  -\gamma=\mathbb E_Y\left[
@@ -715,7 +717,7 @@ determinant normalization by \(\operatorname{covol}(\Lambda)\).
 If the law is symmetric and \(a=0\), then \(A=0\).
 Writing \(R=S^\top\Sigma^{-1}S\), the Gaussian fourth moment gives
 \(\mathbb E_Y M_4(Y)=3\mathbb E R^2\), and
-\(\mathbb E_Y M_2(Y)^2=d(d+2)\). Since \(\mathbb ER=d\),
+\(\mathbb E_Y M_2(Y)^2=d(d+2)\). Since \(\mathbb E R=d\),
 \eqref{eq:app-walk-correction} gives \eqref{eq:app-symmetric-correction}.
 The quadratic form defining \(R\) is invariant under the change
 of basis.
@@ -731,7 +733,7 @@ lists with zero mean. For the eight king moves in \(\mathbb Z^2\),
 the mean is zero by symmetry and differences of steps include both
 coordinate unit vectors.
 
-For the central trinomial \(T_n=[x^n](1+x+x^2)^n\), take one
+For the central trinomial \(T_n=[z^n](1+z+z^2)^n\), take one
 coordinate with step law uniform on \(\{-1,0,1\}\). Its variance
 is \(2/3\) and \(R=3S^2/2\) has variance \(1/2\). By
 \eqref{eq:app-symmetric-correction} the one-coordinate correction is
@@ -751,7 +753,7 @@ For fixed \(r\ge2\) let \(F_r(n)=\sum_{j=0}^n\binom nj^r\), the
 Franel family studied in \cite{app-straub-zudilin}. The expansion
 below is a special case of the binomial-sum expansions of
 McIntosh~\cite{app-mcintosh}. We give the calculation of its first
-correction since it determines the hole.
+correction since it determines the hole:
 \begin{equation}\label{eq:app-franel}
  F_r(n)=
  \frac{(2/\pi)^{(r-1)/2}}{\sqrt r}\,
@@ -794,9 +796,9 @@ The leading Gaussian integral is \(\sqrt{\pi/(2r)}\), giving
 Here \(p=(r+1)/2\) and \(\gamma=(r-1)^2/(4r)\).
 When \(r=2\), Vandermonde's identity gives the unshifted central
 binomial coefficient. For \(r=3,5,7\) the respective pairs
-\((p,\gamma)\) are \((2,1/3),(3,4/5),(4,9/7)\), all in the
+\((p,\gamma)\) are \((2,1/3)\), \((3,4/5)\), and \((4,9/7)\), all in the
 doubling zones. They give \(e=p\) and window exponents
-\(2+\varepsilon,3/2+\varepsilon,4/3+\varepsilon\), respectively.
+\(2+\varepsilon\), \(3/2+\varepsilon\), and \(4/3+\varepsilon\), respectively.
 For even \(r\ge4\), the branch map is quadrupling and \(p\ge5/2\),
 so \eqref{eq:app-inverse-tree} gives positive entropy. At
 \(r=9\) we have \(p=5,\ \gamma=16/9<23/12\), and for odd \(r\ge11\)
@@ -811,7 +813,7 @@ eight-dimensional walk. Partition the coordinate labels into a
 triangle and a pentagon. For each of the eight graph edges
 \(\{i,j\}\), allow the four distinct moves \(\pm e_i\pm e_j\)
 with independent signs. The step lattice consists of integer
-vectors with even coordinate sum on each block. Indeed the edge
+vectors with even coordinate sum on each block. Indeed, the edge
 differences \(e_i-e_j\) generate the zero-sum lattice on each
 connected block, and combining two signs on an incident edge
 gives \(2e_i\) for any vertex. The block parity conditions are
@@ -831,7 +833,7 @@ Lemma~\ref{lem:app-walk-expansion} gives
  W_n=\frac{64\,32^n}{\pi^4 n^4}
        \left(1-\frac2n+O(n^{-2})\right).
 \end{equation}
-In particular the base-\(32\) parameters are \(h=1,p=5,\gamma=2\).
+In particular, the base-\(32\) parameters are \(h=1\), \(p=5\), and \(\gamma=2\).
 The other square expansions needed below are
 \begin{align*}
  \binom{2n}{n}^2&=\frac{16^n}{\pi n}
@@ -841,8 +843,8 @@ The other square expansions needed below are
  F_4(n)^2&=\frac{2\,256^n}{\pi^3 n^3}
                   \left(1-\frac9{8n}+O(n^{-2})\right).
 \end{align*}
-The last square has \(p=4,\gamma=9/8\), and \((B,e)\) equals
-\((2,4),(2,2),(2,1)\) in numeral bases \(2,4,16\), respectively.
+The last square has \(p=4\), \(\gamma=9/8\), and \((B,e)\) equals
+\((2,4)\), \((2,2)\), \((2,1)\) in numeral bases \(2\), \(4\), and \(16\), respectively.
 Its exact success arc is \((9/32,17/32)\), with
 \(\gamma\) in the zero-entropy zone for \(p=4\). Theorem~\ref{thm:transfer}
 gives counts tending to infinity in windows of exponents
@@ -861,6 +863,11 @@ realizations in the two smallest radices.
 
 \begin{table}[ht]
 \centering
+\caption{Cyclic components for the grid hole \((l/D,r/D)\), listed
+in cycle order. The last row uses the exact success arc. The
+integer \(s\) is the largest number of distinct cyclic components
+on a directed path.}
+\label{tab:app-inner}
 \small
 \begin{tabular}{@{}rcllcl@{}}
 \toprule
@@ -874,11 +881,6 @@ realizations in the two smallest radices.
 4  & 2 & \(F_4(n)^2\)        & \((9,17,32)\)      & 2 & \((0), (2,4,8,17), (31)\) \\
 \bottomrule
 \end{tabular}
-\caption{Cyclic components for the grid hole \((l/D,r/D)\), listed
-in cycle order. The last row uses the exact success arc. The
-integer \(s\) is the largest number of distinct cyclic components
-on a directed path.}
-\label{tab:app-inner}
 \end{table}
 
 The table can be reproduced by retaining cells
@@ -887,7 +889,7 @@ edge list \(i\to(Bi+t)\bmod D\) over \(0\le t<B\), whenever the
 target is retained. For each retained \(i\), start with \(R_i=\{i\}\)
 and repeatedly add targets of outgoing edges from \(R_i\) until
 it stabilizes. The component of \(i\) consists of \(j\in R_i\)
-with \(i\in R_j\). Counting internal labelled edges gives one
+with \(i\in R_j\). Counting internal labeled edges gives one
 per vertex in each listed component. For \(s\), order distinct
 cyclic components by reachability between representatives and take
 the longest chain. In the first three rows the lower loop reaches
@@ -902,7 +904,7 @@ so we use the displayed hole for the window estimate.
 If \(\beta=c/\alpha^d\) with \(c>0\) rational and \(d\) a
 positive integer, then
 \(\mu(\alpha)\le d\,\mu(\beta)\) for irrational \(\alpha,\beta>0\).
-Indeed any rational approximant \(a/q\) sufficiently close to
+Indeed, any rational approximant \(a/q\) sufficiently close to
 \(\alpha\) gives an approximant \(c(q/a)^d\) with denominator
 \(O(q^d)\), and the map \(x\mapsto c/x^d\) is locally Lipschitz
 at \(\alpha\). The irrationality-exponent inequality follows by
@@ -937,12 +939,12 @@ entropy. Then for all sufficiently large \(X\),
 \begin{equation}\label{eq:app-counting}
  H_b(U;1,X)\gg(\log\log X)(\log\log\log X).
 \end{equation}
-In particular this holds in base two for \(B_n\) and its fixed shifts
+In particular, this holds in base two for \(B_n\) and its fixed shifts
 \(\binom{2n+s}{n+t}\), and for \(F_3,F_5,F_7\). It holds in base
 three for \(T_n^2\) and in bases two and four for \(F_4^2\).
 It also holds in base two for the length-\(n\) walk count \(U_n(z)\)
 from \(0\) to any fixed \(z\in\Lambda\) for a centered list of
-\(2^h\) steps in a rank-two lattice \(\Lambda\), with integer \(h\ge1\),
+\(2^h\) steps in a rank-two lattice \(\Lambda\), with an integer \(h\ge1\),
 whose pairwise differences generate \(\Lambda\). Repeated steps
 count as distinct choices.
 \end{theorem}
@@ -997,10 +999,9 @@ with a uniform constant at infinity and unit constant at finite places.
  \ell\nmid B & 0\ \text{each} & 0
  \end{array}
 \]
-Indeed \(F_1(Z)=O(B^w)\), the other \(F\)-forms on \(Z\) are
+Indeed, \(F_1(Z)=O(B^w)\), the other \(F\)-forms on \(Z\) are
 \(O(1)\), and \(Y\) is divisible by \(B^{w-u}\). The sum of all
 entries is \(S=-\zeta+sg\le-3\zeta/4\).
-
 
 Take a fixed Galois number field \(K\subset\mathbb C\) containing
 the \(v_r\). For each infinite place \(\nu\), take an embedding
@@ -1071,7 +1072,7 @@ least \(1\) if necessary. There is an integer relation
 coefficients of magnitude at most \(D_N\). Indeed, a primitive
 integer Pl\"ucker vector of \(T\) has Euclidean norm \(H_2(T)\).
 Take a coordinate of its wedge with \((Y,P)\) which is nonzero
-on some coordinate vector in \(Y_0\). For \(T=0\) a \(Y\)-coordinate
+on some coordinate vector in \(Y_0\). For \(T=0\), a \(Y\)-coordinate
 itself suffices. By rational independence \(a\cdot v\ne0\).
 After clearing the fixed denominators of the \(v_i\), its
 algebraic norm is a nonzero integer with all other conjugate
@@ -1099,7 +1100,7 @@ point of twisted height at most \(Q^{-\delta}\) outside \(T\) in
 intervals of the form \([Q_*,Q_*^\omega]\), where
 \(\omega=\delta^{-1}\log(3R)\). The logarithm of the cutoff for
 the initial interval is \(O(N\log(2N))\). This cutoff, the
-small-height threshold and the threshold for \(Z\notin T\) together
+small-height threshold, and the threshold for \(Z\notin T\) together
 omit at most \(O(N)\) early starts, since \(u_j=A^j\).
 Each other interval contains at most \(1+\log_A\omega\) of the
 parameters \(B^{4w_j}\), since \(w_{j+1}\ge A w_j\). Thus at most
@@ -1226,7 +1227,8 @@ two-base cutoff
  \rho_*=\max\left\{\frac{2d}{2d-1},\frac{d\lambda}{d-1}\right\}
 \]
 is strictly smaller than \(d/(d-1)\) for multiplicatively independent
-bases. 
+bases.
+
 \subsection{Dual bounds and counting along a segment}
 
 We apply the Subspace Theorem in the form used in the proof of
@@ -1266,7 +1268,7 @@ in the implicit constant.
 
 For \eqref{eq:met-two-dual} let \(N'=N/G\) and \(M'=M/G\), which are
 coprime and each \(\asymp Q^{1-\lambda}\). Suppose infinitely many
-levels violate the estimate. During the descent the two blocks \(k,h\)
+levels violate the estimate. During the descent, the two blocks \(k,h\)
 range in fixed rational subspaces of ranks \(m_1,m_2\), initially
 both \(d\). Project each onto integral coordinates as above, denoted
 by \(k',h'\), and set \(m=m_1+m_2\). Apply the Subspace Theorem to
@@ -1301,12 +1303,12 @@ Let \(Q=Q_u\) grow at least geometrically with \(u\). Suppose
  \delta=Q^{\beta-\rho},
  \qquad D=k\beta-(k-1)\rho.
 \]
-Assume \(D>0\) and, for every fixed \(C,\eta>0\), that
+Assume \(D>0\) and that, for every fixed \(C,\eta>0\),
 \[
  |a\cdot z|\geq Q^{D-\eta}\qquad
  (0\ne z\in\mathbb Z^k,\ \|z\|_\infty\leq C/\delta)
 \]
-eventually in \(u\). For any compact parameter interval and any
+holds eventually in \(u\). For any compact parameter interval and any
 translate of a box of side lengths \(O(\delta)\) modulo
 \(\mathbb Z^k\), the condition that \(ca\) lands in the box can be
 covered by \(O(Q^D)\) intervals of length \(O(Q^{-\rho})\), uniformly
@@ -1340,8 +1342,8 @@ the first integer translate \(x+z\) in \(K\) from the finite list of
 possible \(z\). This selects one representative per integer coset
 and preserves volume one. The translates of this domain by the
 relevant lattice points are disjoint and are contained in the
-displayed set plus \(K\). Its extent parallel to \(a\) is
-\(O(Q^\beta)\) and its orthogonal projection is contained in a ball
+displayed set plus \(K\). The displayed set plus \(K\) has extent
+\(O(Q^\beta)\) parallel to \(a\) and orthogonal projection contained in a ball
 of radius \(O(\delta)\). Its volume is therefore
 \(O(Q^\beta\delta^{k-1})=O(Q^D)\). Each lattice point contributes
 at most one interval, since the box is convex, and one coordinate
@@ -1363,14 +1365,14 @@ Then \(r^s/L\to\infty\), and the intervals enlarged to radius
 \(r^s\) cover the sampled subinterval at every sufficiently large
 selected level. The one-dimensional Mass Transference Principle
 of Beresnevich and Velani \cite[Theorem~2]{met-mtp} gives dimension
-at least \(s\) for the limsup of the original intervals inside it.
-Let \(s\) tend to \(D/\rho\).
+at least \(s\) for the limsup of the original intervals inside the
+sampled subinterval. Let \(s\) tend to \(D/\rho\).
 \end{proof}
 
 For \(a=Hv\) and \(H\asymp Q^\beta\), the first assertion of
 Lemma~\ref{lem:met-dual} gives the hypothesis of
 Lemma~\ref{lem:met-segment} with \(k=d\) and
-\(D=d\beta-(d-1)\rho>0\). Indeed for \(\|z\|_\infty\ll1/\delta\)
+\(D=d\beta-(d-1)\rho>0\). Indeed, for \(\|z\|_\infty\ll1/\delta\)
 it gives
 \[
  H|z\cdot v|\gg Q^{D-\eta'(\rho-\beta)}
@@ -1449,7 +1451,7 @@ joint zero-window dimension
   \frac{\max\{0,D_f,D_g\}}{\rho}.
 \]
 It gives the same upper bound for all subexponential families,
-and equality for families which include the joint zero word
+and equality for families that include the joint zero word
 at infinitely many levels. These lower bounds hold along any
 infinite subsequence of levels. In particular, one or two
 windows with \(o(u)\) nonzero vector positions allowed have the
@@ -1497,7 +1499,7 @@ take \(\ell=0\). Adjoin integer rows to obtain a basis of
 \(\mathbb Q^d\), and call the transformed direction \(v'\).
 Its coordinates are still linearly independent over \(\mathbb Q\).
 The shared coordinates have denominators dividing \(G\), since
-each has denominators dividing both \(N\) and \(M\). Keep a single
+each has a denominator dividing both \(N\) and \(M\). Keep a single
 copy of each of these \(\ell\) coordinates and keep both copies
 of each remaining coordinate. The resulting \(m=2d-\ell\)
 rationals have designated denominators \(H_i=G,N,M\) in the
@@ -1516,7 +1518,7 @@ At infinity use \(Y_1\) and the \(m-1\) independent differences
  O\!\left(Q^{\,2(d-\ell)+\lambda\ell-(2d-\ell-1)\rho}\right)
  = O\!\left(Q^{(1-\ell/d)D_f+(\ell/d)D_g}\right)
 \]
-for the full product. If \(\rho>\rho_*\), both \(D_f,D_g<0\).
+for the full product. If \(\rho>\rho_*\), then both \(D_f<0\) and \(D_g<0\).
 As \(\|Y\|_\infty\asymp J\) grows at most polynomially in \(Q\),
 the Subspace Theorem supplies a fixed nontrivial rational relation
 along an infinite subsequence. Dividing by \(J\) and taking the
@@ -1543,7 +1545,7 @@ The dimension follows from Theorem~\ref{thm:dimension}. Choose
 one representative of each complex conjugate pair of embeddings.
 Let \(V\) be the hyperplane in the resulting logarithmic
 coordinates with weighted sum zero, using weight \(1\) at real
-and \(2\) at complex places. Use the distinguished real embedding
+places and \(2\) at complex places. Use the distinguished real embedding
 as the first coordinate. By Dirichlet's unit theorem
 \cite[Chapter~I, \S7]{met-neukirch}, the logarithms of absolute
 values of squared units form a full lattice \(\Lambda\) in \(V\).
@@ -1573,7 +1575,7 @@ cannot be a unit. Choose \(h\in U\) with first coordinate \(1\).
 
 In the compact torus \(V/\Lambda\), the closure of each forward
 tail of \(u w\) equals the closure of the cyclic group generated by
-\(w\). Indeed a convergent subsequence with increasing gaps gives,
+\(w\). Indeed, a convergent subsequence with increasing gaps gives,
 by taking differences, positive integers \(n_j\to\infty\) with
 \(n_j w\to0\) in the torus. Then \((n_j+m)w\to mw\) for every
 integer \(m\). Consequently, for each \(t\in[0,\log B]\) there
@@ -1609,7 +1611,7 @@ claimed dense \(G_\delta\).
 \end{proof}
 
 The restriction to a tail can matter. For \(v=(1,\sqrt2)\) and
-\(\rho=2\) let \(q=\lfloor B^u c\rfloor\) and
+\(\rho=2\), let \(q=\lfloor B^u c\rfloor\) and
 \(p=\lfloor B^u c\sqrt2\rfloor\). A critical zero window implies
 \(|q\sqrt2-p|\leq\sqrt2/B^u\). At large \(u\), we have
 \(p+q\sqrt2<4q\). The nonzero integer \(p^2-2q^2\) then gives
@@ -1661,7 +1663,7 @@ Choose a fixed integer \(L\) sufficiently large in terms of the
 compact interval and \(\rho\). The candidates
 \(n=\lfloor c4^m\tau^r\rfloor\), \(u\leq m\leq w\),
 \(0\leq r\leq2\), then belong to \([X,X^\rho]\) for all large
-\(X\). Indeed \(c4^u\geq X+1\) and
+\(X\). Indeed, \(c4^u\geq X+1\) and
 \(c4^w\tau^2\leq B\tau^2\,4^{-L}(4(X+1)/A)^\rho\).
 They are distinct for large \(X\), since the unrounded candidates
 in increasing \(j\) have ratio \(\tau>1\).
@@ -1736,7 +1738,7 @@ These parameters have actual empty windows. Letting
 \paragraph{The critical and supercritical exponents.}
 For \(\rho=3/2\), the exceptional sets for bounded counts are
 contained in those for every smaller exponent. The upper bounds
-just proved give dimension zero. For \(\rho>3/2\) choose
+just proved give dimension zero. For \(\rho>3/2\), choose
 \(3/2<\sigma<\min(\rho,2)\) and apply the candidate construction
 with \(\sigma\) in place of \(\rho\). A bounded count along
 arbitrarily late windows would give boundedly many transitions
@@ -1786,8 +1788,9 @@ hits on an open neighborhood of \(c_0\). Indeed, for \(c\)
 satisfying \(|c/c_0-1|<1/(1000(X^{3/2}+2))\), a hypothetical
 hit would have \(c\tau^j\in[X+1/24,X^{3/2}+1]\) by
 \eqref{eq:met-bin-inverse}. Then \(c_0\tau^j\in[X,X^{3/2}+2]\)
-and \(|c\tau^j-c_0\tau^j|\leq1/500\). Its distance bound is
-still strictly below the necessary one for large \(h\).
+and \(|c\tau^j-c_0\tau^j|\leq1/500\). The resulting upper bound on
+\(\|c\tau^j\|_{\mathbb R/\mathbb Z}\) is still strictly below the lower
+bound in \eqref{eq:met-bin-inverse} for large \(h\).
 
 Taking field norms in a putative relation \(U_0^q=4^p\) with
 \(p,q>0\) gives \(1=4^{3p}\), so \(\log_4 U_0\) is irrational.
@@ -1803,9 +1806,10 @@ positive open interval for arbitrarily large \(h\).
 For each \(X_0>0\), the union of the neighborhoods just proved
 empty for some \(X>X_0\) is open and dense. The intersection
 over positive integer cutoffs \(X_0\) is the claimed dense
-\(G_\delta\). The bi-Lipschitz change on compact intervals
-transfers the dimension conclusions to \(g\), and its
-homeomorphism transfers the dense \(G_\delta\).
+\(G_\delta\). The change of variable between \(c\) and \(g\) is
+bi-Lipschitz on compact intervals, which transfers the dimension
+conclusions to \(g\), and is a homeomorphism of \((0,\infty)\), which
+transfers the dense \(G_\delta\).
 
 \subsection{Relation to earlier work}
 
@@ -1938,7 +1942,7 @@ irrational binary expansion. In radix \(3\), infinitude is
 equivalent to recurrence of the ternary digit \(2\) in
 \(\sqrt3\). A tail beginning with \(2\) exceeds
 \(1/2=0.\overline{1}_3\), whereas a tail consisting only of \(0\)
-and \(1\) cannot exceed it. This entry remains open. An eventual
+and \(1\) cannot exceed it. This case remains open. An eventual
 tail over \(0,1\) would yield a quadratic irrational in the
 middle-third Cantor set upon doubling that tail, a special
 case of the issue raised by Mahler~\cite[\S2]{pol-mahler}.
@@ -1946,7 +1950,7 @@ The conjecture that every finite word recurs in each irrational
 algebraic expansion would give infinitude in precisely the
 non-perfect-\(q\)-th-power radices in part~(iii).
 For example, when \(d=5\) and \(b=4\), the odd lengths give
-\(2^m\sqrt2\) and the arc is \((3/4,1)\). This entry asks
+\(2^m\sqrt2\) and the arc is \((3/4,1)\). This case asks
 whether \(11\) recurs in the binary expansion of \(\sqrt2\).
 
 \begin{proposition}\label{prop:pol-pascal-prefix}
@@ -1981,7 +1985,7 @@ For \(d=3\), the exact inequalities at \(n\ge3\) read
 The integer \((n-2)^2+1\) is never divisible by \(3\), so
 these are equivalent to \(n-2<x<n-\tfrac32\). This excludes
 integral \(x\) and gives the exact arc. For \(d=5\), the
-arithmetic and geometric mean inequality on \(n-1,\ldots,n-4\)
+arithmetic--geometric mean inequality on \(n-1,\ldots,n-4\)
 forces \(n>x+5/2\) at a match. If \(x\) is integral, it is
 divisible by \(30\) and \(n\ge x+3\). At \(n=x+3\),
 \[
@@ -2004,7 +2008,7 @@ irrational-branch tests. For example, for \(\binom n3\) in
 radix \(9\), infinitude is equivalent to recurrence of the
 ternary digit \(0\) in \(\sqrt6\), using
 \(1/2=0.\overline{1}_3\). In radix \(3\) the two branches give
-the same question for at least one of \(\sqrt6,\sqrt2\).
+the same question for at least one of \(\sqrt6\) and \(\sqrt2\).
 
 \begin{proposition}\label{prop:pol-necklace-complement}
 Fix \(h\ge1\), and let \(L_{b^h}(n)\) count primitive necklaces
@@ -2102,7 +2106,7 @@ To perform the decision, enumerate the rational \(\beta_r\)
 and rational roots \(\gamma\) of \(F\). For each pair, use
 the following three tests.
 \begin{enumerate}
-\item For a common denominator \(M\) of \(\beta_r,\gamma\),
+\item For a common denominator \(M\) of \(\beta_r\) and \(\gamma\),
 integrality of \(n\) is the condition
 \(M\beta_r b^m+M\gamma\equiv0\pmod M\).
 Powers of \(b\) modulo \(M\) follow an eventual finite cycle.
@@ -2115,7 +2119,7 @@ coefficient determines the sign, with sign zero for the
 zero polynomial.
 \item Eventually \(\ell_b(n)=m+J\). If
 \(b^{J-1}<\beta_r<b^J\), this determines \(J\). At
-\(\beta_r=b^j\) use \(J=j\) for \(\gamma<0\) and \(J=j+1\)
+\(\beta_r=b^j\), use \(J=j\) for \(\gamma<0\) and \(J=j+1\)
 otherwise. Let \(h\) be the multiplicity of \(\gamma\)
 and \(C_h\) the coefficient of \(u^h\) in \(F(\gamma+u)\).
 For every \(p\mid b\) that term has uniquely smallest
@@ -2137,7 +2141,7 @@ the rational families. The Subspace Theorem argument gives
 no effective cutoff for the exceptional matches outside them.
 
 \begin{corollary}\label{cor:pol-joint-powers}
-For every fixed \(b\ge2\), \(d\ge2\) and \(c\in\mathbb Z\),
+For every fixed \(b\ge2\), \(d\ge2\), and \(c\in\mathbb Z\),
 the polynomial \(n^d+c\) has only finitely many joint matches.
 For \(n^2\) the only joint match is \(n=1\).
 \end{corollary}
@@ -2147,7 +2151,7 @@ On a family from Theorem~\ref{thm:pol-joint}, a rational
 forces \(\gamma\in\mathbb Z\). Put \(x=\beta_r b^m\).
 The prefix residual at \(n=x+\gamma\) tends to
 \((d-1)\gamma\in[0,1]\). Thus \(\gamma=0\) except
-possibly when \(d=2,\gamma=1\). In that case \(F(1)=0\)
+possibly when \(d=2\) and \(\gamma=1\). In that case \(F(1)=0\)
 gives \(c=0\), and \((x+1)^2>(x+2)x\) violates the
 upper bound. If \(\gamma=0\) then \(F(0)=0\) gives \(c=0\).
 For large \(m\), each \(p\mid b\) divides \(n=x\) and
@@ -2179,7 +2183,7 @@ are integers. Infinitude of prefix matches requires \(a=b^k\)
 and \(0\le c<a\), since the possible \(k\) are bounded and
 the prefix residual is \((a-b^k)n+c\). For \(a=1\) this
 gives \(P(n)=n\), with every index a joint match. For
-\(a=b^k>1\), \(c=0\) fails the suffix because \(a-1\) is
+\(a=b^k>1\), \(c=0\) fails the suffix condition because \(a-1\) is
 coprime to \(b\). If \(c=a-1\), then \(n=b^\ell-1\) works
 for every \(\ell\ge1\). For \(0<c<a-1\), choose a cyclic
 rotation \(j\) of the \(k\)-digit padded word of \(c\) with
@@ -2205,9 +2209,9 @@ word for \(R_2(n)\). In base four, \((2\cdot4^t+1)^4\) begins with
 \(4^t+2=R_4(2\cdot4^t+1)\) for all sufficiently large \(t\).
 \end{proposition}
 \begin{proof}
-Put \(N=2^L\), \(E=A2^t\), and \(n=N-1-E\).
-Choose \(A=3\) for odd \(L\) and \(A=5\) for even \(L\), and set
-\(L=2t+a+1\), where \(a\) is the binary length of \(A\).
+Choose \(A=3\) for odd \(L\) and \(A=5\) for even \(L\), let \(a\) be
+the binary length of \(A\), and define \(t=(L-a-1)/2\). Put
+\(N=2^L\), \(E=A2^t\), and \(n=N-1-E\).
 The word for \(E\), padded to length \(L\), consists of \(t+1\) zeros,
 the palindromic word for \(A\), and \(t\) zeros. Its reversal represents
 \(2E\). Complementing all digits commutes with reversal, so
@@ -2218,7 +2222,7 @@ reversal differs from \(n\). Now
  =N-2(E+1)+\left\lfloor(E+1)^2/N\right\rfloor.
 \]
 The last quotient tends to \(9/8\) or \(25/16\); hence its floor is
-one in both parities. In base four, putting \(u=4^t\) gives
+one for both parities of \(L\). In base four, putting \(u=4^t\) gives
 \((2u+1)^4/(16u^3)=u+2+3/(2u)+1/(2u^2)+1/(16u^3)\).
 Its integer part is \(u+2\) for large \(t\), as required.
 \end{proof}
@@ -2234,7 +2238,7 @@ removed at the right. Set \(x=b^{k/q}\). The prefix inequality implies
 \(n\ge x\). If \(n\ge x+1\), then
 \((n+1)x^q\le(n+1)(n-1)^q<n^{q+1}\), contrary to the strict upper
 inequality. Thus \(n=\lceil x\rceil\). When \(x\) is integral and
-\(k\ge q\), \(b\mid x\), as is seen from the prime valuations.
+\(k\ge q\), we have \(b\mid x\), as is seen from the prime valuations.
 Such an \(n\) cannot be a palindrome.
 
 On any remaining irrational branch,
@@ -2261,8 +2265,8 @@ irrational numbers in an integer base
 \cite[Theorem~5]{rev-complexity}; see also their symmetric-pattern
 criterion \cite[Theorem~4 and \S6]{pol-sym}.
 
-On each infinite branch successive such lengths therefore have ratio
-tending to infinity. Above a branch-dependent cutoff they increase
+On each branch with infinitely many such lengths, successive lengths
+therefore have ratio tending to infinity. Above a branch-dependent cutoff they increase
 by at least any prescribed factor \(K>1\). Since \(L\ll\log X\),
 their count is at most \(O_K(1)+\log\log X/\log K\) on each branch.
 There are only \(q\) branches. Letting \(K\to\infty\) proves the claim.
@@ -2355,12 +2359,12 @@ The pair \((L_k,L_{k+1})\bmod A\) is purely periodic, since
 \(m\) is found by iterating from \((2,1)\bmod A\) until the pair
 returns, then taking the least common multiple of the period and \(2\).
 Fix \(s\) and \(i\) and take \(k\equiv i\pmod m\). Retain for testing
-only integral \(n=(D L_k+s)/A\), an integrality test independent of \(k\)
-on the class. Eventual integrality of \(P\) implies integrality at every
+only pairs \((s,i)\) for which \(n=(D L_k+s)/A\) is integral; this
+condition depends only on \(s\) and \(i\). Eventual integrality of \(P\) implies integrality at every
 integer since its numerator is periodic modulo \(D\).
 
-Let \(r\in\{0,\ldots,A-1\}\) be the residue of \(D L_{k+1}\), and
-\(\varepsilon=(-1)^i\). For \(j=0,1\), use
+Let \(r\in\{0,\ldots,A-1\}\) be the residue of \(D L_{k+1}\) modulo \(A\),
+and set \(\varepsilon=(-1)^i\). For \(j=0,1\), use
 \(\phi L_k-L_{k+1}=\sqrt5\,\psi^k\) to write
 \[
  \phi(n+j)+\phi^{-1}
@@ -2377,7 +2381,7 @@ valid once \(D\sqrt5/(AX)\) is less than the distance from
 
 Substituting in \eqref{eq:zeck-shift} makes both differences
 \(P(n)-S_k(n+j)\), \(j=0,1\), Laurent polynomials in \(X\) over
-\(\mathbb Q(\sqrt5)\). Indeed \(n=(D(X+\varepsilon/X)+s)/A\),
+\(\mathbb Q(\sqrt5)\). Indeed, \(n=(D(X+\varepsilon/X)+s)/A\),
 and \(F_k,F_{k-1},L_{k+1}\) are linear combinations of \(X\)
 and \(X^{-1}\) by Binet's formula. Each nonzero polynomial has
 the sign of its highest-degree nonzero coefficient once \(X>1\)
@@ -2439,7 +2443,7 @@ Other growth laws lead to different index sets. We record the precise
 scope of four comparisons. The linked companion notes give the proofs.
 
 \paragraph{Euler products.}
-Fix \(b\ge2,\ q=b^h,\ h\ge1\), and let \(E_q=\prod_{i\ge1}(1-q^{-i})\).
+Fix \(b\ge2\), \(h\ge1\), and \(q=b^h\), and let \(E_q=\prod_{i\ge1}(1-q^{-i})\).
 For the Gaussian binomial \(\genfrac{[}{]}{0pt}{}{2n}{n}_{\!q}\) and the Dyck-path
 area polynomial \(\sum_P q^{\operatorname{area}(P)}\) of semilength
 \(n\), all sufficiently large base-\(b\) matching indices are exactly
@@ -2455,12 +2459,12 @@ radical as \(R/J(R)=\prod_i M_{d_i}(\mathbb F_{q_i})\), and put
 \[
  r_n=\prod_i\prod_{t=1}^{d_i n}(1-q_i^{-t}),\qquad C_R=\prod_i E_{q_i}.
 \]
-At each sufficiently large scale \(j=n^2-k\) put
-\(s=\lceil C_R b^j\rceil,\ \Delta=s-C_Rb^j\), and
+At each sufficiently large scale \(j=n^2-k\), put
+\(s=\lceil C_R b^j\rceil\), \(\Delta=s-C_Rb^j\), and
 \(a_n=b^j(r_n-C_R)\). The list includes \(s-1\) exactly when
 \(\Delta>a_{s-1}\) and \(s\) exactly when \(\Delta\le a_s\).
 These two candidates exhaust the scale.
-For \(R=\mathbb F_q\) in radix \(q\) the two complete
+For \(R=\mathbb F_q\) in radix \(q\), the two complete
 eventual lists are \(\lfloor E_q q^j\rfloor\) and
 \(\lfloor(1-E_q)q^j\rfloor\). See
 \companion{gaussian-and-catalan-prefixes} and
@@ -2475,7 +2479,7 @@ matching degrees \(n\ge2\) are exactly those with
  \{p^m\sqrt p\}<\tfrac12,\qquad
  rn-(2m+1)\in v\mathbb Z_{\ge0}\quad(m\ge0).
 \]
-Degree one matches precisely when \(v\mid r\). For \(p=2,v=1\) the
+Degree one matches precisely when \(v\mid r\). For \(p=2\) and \(v=1\), the
 test reads a zero digit in the binary expansion of \(\sqrt2\).
 In this binary case, for every extension degree \(r\ge1\) and every
 \(\varepsilon>0\), the number of matches in \([X,X^{1+\varepsilon}]\)
@@ -2501,7 +2505,7 @@ for the unscaled primes in a fixed radix remains unresolved here.
 See \companion{nth-prime-prefix-crossings}.
 
 \paragraph{Three fixed sequences and the decimal obstruction.}
-For \(B_n\) in radix four the branch multiplier is \(16\), and the
+For \(B_n\) in radix four, the branch multiplier is \(16\), and the
 method leaves infinitude open. For the ordinary Catalan number
 \(B_n/(n+1)\), finiteness in binary is equivalent to all five numbers
 \(\pi^{-1/5}4^{r/5}\), \(0\le r<5\), eventually using only \(0,1\)
@@ -2514,8 +2518,8 @@ digit condition has been decided here. See
 
 Finally, in the decimal \(p=2\) model the common multiplier really
 can keep both branches away from success. Inside the complementary
-semicircle choose a closed arc of width \(w\) satisfying
-\(1/(\sqrt{10}-1)<w<1/2\). On the real line the dilation by \(\sqrt{10}\)
+semicircle, choose a closed arc of width \(w\) satisfying
+\(1/(\sqrt{10}-1)<w<1/2\). On the real line, the dilation by \(\sqrt{10}\)
 of each lifted interval contains an integer translate of the entire
 interval, since the range of eligible translates has length greater
 than one. Nesting gives \(c>0\) with \(c(\sqrt{10})^j\bmod1\) confined

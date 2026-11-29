@@ -27,11 +27,11 @@ No positive integer begins its indexed prime while that prime begins its own
 indexed prime, in any integer radix. For an integral polynomial of degree at
 least two, every sufficiently large start with three consecutive prefix edges
 continues forever. The threshold is sharp in every degree, including in the
-complex radices $-1+i$ and $2i$. For a floored power $gn^d$ we determine
+complex radices $-1+i$ and $2i$. For a floored power $gn^d$, we determine
 the suffix lengths and, for rational $d>1$, the exact cell of multipliers at
-every finite depth. For depth $k\ge2$ the multipliers with infinitely many
-starts have local Hausdorff dimension $d^{1-k}$. At a polynomial with
-infinitely many three-edge starts the map is a translated monomial, and each
+every finite depth. For depth $k\ge2$, the multipliers with infinitely many
+starts have local Hausdorff dimension $d^{1-k}$. For a polynomial with
+infinitely many three-edge starts, the map is a translated monomial, and each
 new suffix consists of repeated copies of the preceding digit block.
 \end{abstract}
 \maketitle
@@ -40,15 +40,16 @@ new suffix consists of repeated copies of the preceding digit block.
 \section{Consecutive edges}\label{sec:main}
 Write $u\preceq_b v$ when the ordinary base-$b$ expansion of the positive
 integer $v$ begins with the entire expansion of $u$. Given a map $T$, put
-$x_0=n$, $x_{i+1}=T(x_i)$. A chain of depth $k$ has $k$ edges
-$x_i\preceq_b x_{i+1}$, $0\le i<k$. In an integer base $b\ge2$ each edge
-has a unique suffix length $s\ge0$. For positive real $V$ the test is
+$x_0=n$ and $x_{i+1}=T(x_i)$. A chain of depth $k$ has $k$ edges
+$x_i\preceq_b x_{i+1}$ for $0\le i<k$. In an integer base $b\ge2$, each edge
+has a unique suffix length $s\ge0$. For positive real $V$, the test is
 \begin{equation}\label{eq:p1}
  u\preceq_b\lfloor V\rfloor\quad\Longleftrightarrow\quad
  u b^s\le V<(u+1)b^s\quad\text{for some integer }s\ge0.
 \end{equation}
-Both endpoints are integers. Length zero permits equality of words.
-In the complex systems below the prefix relation is defined by literal
+Since both endpoints $ub^s$ and $(u+1)b^s$ are integers, the floor drops out;
+length zero permits equality of words.
+In the complex systems below, the prefix relation is defined by literal
 concatenation of the unique digit words.
 
 \begin{theorem}\label{th:head}
@@ -70,7 +71,7 @@ are polynomials with infinitely many starts of depth exactly two.
 \end{theorem}
 
 The prime obstruction comes from the growth of two successive prime-to-rank
-ratios. For $T(n)=\lfloor gn^d\rfloor$ the ratio of two successive suffix
+ratios. For $T(n)=\lfloor gn^d\rfloor$, the ratio of two successive suffix
 lengths approaches $d$ so accurately that three such lengths satisfy an
 integer determinant identity. For rational $d$, a single half-open
 multiplier cell then controls any number of edges
@@ -89,11 +90,10 @@ Put $R(n)=p_n/n$. The two prime inequalities used here are
 R(n)\ge\ln n+\ln\ln n-1\quad(n\ge2),\qquad
 R(n)<\ln n+\ln\ln n-\tfrac12\quad(n\ge20).
 \end{equation}
-
 The lower bound is due to Dusart~\cite[Th.~3]{dusart99}. The upper bound is due to Rosser and
 Schoenfeld~\cite[Th.~3, (3.11)]{rosser}.
 
-Take $n\ge21$ and set $y=\ln n>3$. Then $R(n)>y$, so \eqref{eq:p3} at the two ranks yields
+Take $n\ge21$ and set $y=\ln n>3$. Then $R(n)>y$, so \eqref{eq:p3} at the ranks $p_n$ and $n$ yields
 \begin{equation}\label{eq:p4}
 R(p_n)-R(n)>\ln R(n)+\ln(1+\ln R(n)/y)-\tfrac12>\tfrac12.
 \end{equation}
@@ -105,8 +105,8 @@ R(p_n)<\frac{49}{40}y+\ln(49y/40)(1+1/y)
 <\left(\frac{49}{40}+\frac{16}{27}\right)y
 =\frac{1963}{1080}y.
 \end{equation}
-
-For the last bound, $\ln(49y/40)/y$ decreases for $y\ge3$ and $\ln(147/40)<4/3$. The elementary
+For the last bound, $\ln(49y/40)/y$ decreases for $y\ge3$, $\ln(147/40)<4/3$, and
+$1+1/y\le4/3$. The elementary
 numerical comparisons used here follow from $5/2<e<11/4$, $e^{3/2}>40/9$, and $e^{4/3}>147/40$.
 The two lower exponential bounds follow from Taylor sums through degrees five and four
 respectively. The upper bound on $e$ follows by summing the series through degree three and
@@ -117,18 +117,17 @@ n)/n\le49/(40e)<1/2$, \eqref{eq:p4} gives the lower inequality in
 \begin{equation}\label{eq:p6}
 A(1+1/n)<R(p_n)<\frac{2A}{1+1/n}.
 \end{equation}
-
 The upper inequality follows from $1963/1080<2/(1+1/21)^2$ and $y<A(1+1/n)$. The second edge
 cannot use a power at most $A$, since its largest possible upper endpoint is
 $A(1+1/p_n)<A(1+1/n)$. Every larger power is at least $bA\ge2A$. This excludes the adjacent
 chain. For a fixed initial word tested at both iterates, the output ratio at the second iterate
-is $R(n)R(p_n)$. By \eqref{eq:p6} it is strictly between $A^2(1+1/n)$ and $2A^2\le bA^2$, so the
-original full word cannot occur there either.
+is $p_{p_n}/n=R(n)R(p_n)$. By \eqref{eq:p6} and $A\le R(n)<A(1+1/n)$, this ratio lies strictly
+between $A^2(1+1/n)$ and $2A^2\le bA^2$, so the original full word cannot occur there either.
 
-\smallskip\noindent Through rank 20, the largest output needed is $p_{p_{20}}=p_{71}=353$. The
-same check gives $p_n<4n$ throughout this range. Since $p_n>n$ and $p_n$ is integral, $k=0$ in
-\eqref{eq:p1} is impossible. Thus only bases two and three can have a first edge in the finite
-range. Table~\ref{tab:small} lists their first edges.
+\smallskip\noindent Through rank $n=20$, the largest output needed is $p_{p_{20}}=p_{71}=353$, and
+direct inspection gives $p_n<4n$ throughout this range. Since $p_n>n$ and $p_n$ is integral,
+suffix length $s=0$ in \eqref{eq:p1} is impossible. Thus only bases two and three can have a first
+edge in this finite range. Table~\ref{tab:small} lists their first edges.
 
 \begin{table}[htbp]\centering\small
 \caption{All first edges at ranks through 20.}\label{tab:small}
@@ -142,27 +141,26 @@ $b$ & $n$ & $p_n$ & $p_{p_n}$ & $p_n\preceq_b p_{p_n}$ & $n\preceq_b p_{p_n}$\\\
 3 & 14 & 43 & 191 & no & no\\
 3 & 15 & 47 & 211 & no & no\\
 \bottomrule\end{tabular}\end{table}
-Trial division to $353$ and literal radix strings suffice for the table. A binary word of any
-positive integer begins with one, which verifies all iterates of the exceptional fixed word. The
-prime iterates of $1$ occur in OEIS A007097~\cite{oeis7}.
+Trial division up to $353$ and literal base-$b$ expansions verify Table~\ref{tab:small}. The binary
+expansion of any positive integer begins with $1$, which verifies the exceptional solution
+$(b,n)=(2,1)$ at all iterates. The prime iterates of $1$ occur in OEIS A007097~\cite{oeis7}.
 \end{proof}
 \subsection{Single prime edges}
 
 The second-edge condition $p_n\preceq_b p_{p_n}$ is the single-edge condition $m\preceq_b p_m$
-restricted to prime ranks $m=p_n$. In particular it may hold at a seed that fails the first
+restricted to prime ranks $m=p_n$. In particular, it may hold at a seed that fails the first
 edge. Size and counting estimates for prime-indexed primes and their higher iterates are given
 in~\cite{broughan,bayless}. For $m\ge2$ and $A=b^k\ge2$, the two endpoints $Am$ and $A(m+1)$ are
 composite. In terms of $D_A(m)=\pi(Am)-m$, the exact test at this scale is
 \begin{equation}\label{eq:p13}
 D_A(m)\le-1,\qquad D_A(m+1)\ge-1.
 \end{equation}
-
-Indeed $\pi(Am)<m\le\pi(A(m+1))$ is equivalent to $Am<p_m<A(m+1)$. For each fixed integer
+Indeed, $\pi(Am)<m\le\pi(A(m+1))$ is equivalent to $Am<p_m<A(m+1)$. For each fixed integer
 $A\ge3$, $p_1<A$ and $p_m/m>A$ eventually by \eqref{eq:p3}. The first crossing rank is the entry
-at index $A$ in Vasiliy Danilov's A038606. If that crossing misses the cell, then
-$p_{m-1}<A(m-1)$ and $p_m>A(m+1)$, so $p_m-p_{m-1}>2A$. At $A=16$, the first crossing occurs at
-$m=1{,}617{,}175$, with primes $25{,}874{,}773$ and $25{,}874{,}843$ on either side and gap
-$70>32$. Thus the first crossing can skip the entire cell~\cite{oeis38}.
+at index $A$ in Vasiliy Danilov's sequence A038606. If that first crossing rank $m$ misses the
+cell $[Am,A(m+1))$, then $p_{m-1}<A(m-1)$ and $p_m>A(m+1)$, so $p_m-p_{m-1}>2A$. At $A=16$, the
+first crossing occurs at $m=1{,}617{,}175$, with primes $25{,}874{,}773$ and $25{,}874{,}843$ on
+either side and gap $70>32$. Thus the first crossing can skip the entire cell~\cite{oeis38}.
 
 \subsection{Complete finite scales}
 
@@ -184,12 +182,12 @@ $b$ & $A$ & All $m$ with $Am\le p_m<A(m+1)$ & Seeds $n$ at $m=p_n$\\\midrule
 \bottomrule\end{tabular}\end{table}
 Let $F(m)=\ln m+\ln\ln m-1$, the increasing lower bound in \eqref{eq:p3}. Rational logarithm
 bounds give $F(10^4)>10.43>10(1+10^{-4})$ and $F(2\cdot10^6)>16.18>16(1+1/(2\cdot10^6))$ by the
-series below. For each displayed scale $A$, with cap $c=10^4$ for $A\le10$ and $c=2\cdot10^6$
-for $A=16$, this yields $R(m)\ge F(c)>A(1+1/c)\ge A(1+1/m)$ for $m\ge c$. It excludes the entire
-prefix cell there. Sieving the odd integers through $33\cdot10^6$ gives
-$p_{2{,}000{,}000}=32{,}452{,}843$. Retain $m$ exactly when $\lfloor p_m/A\rfloor=m$. Among
-these ranks, each prime $m$ contributes the seed $\pi(m)$ to the last column. Joseph L. Pe's
-sequence A067928 records the decimal list~\cite{oeis67}.
+series in Section~\ref{sec:slow}. For each displayed scale $A$, with cap $c=10^4$ for $A\le10$ and
+$c=2\cdot10^6$ for $A=16$, this yields $R(m)\ge F(c)>A(1+1/c)\ge A(1+1/m)$ for all $m\ge c$,
+excluding the entire prefix cell $[Am,A(m+1))$ there. Sieving the odd integers through
+$33\cdot10^6$ gives $p_{2{,}000{,}000}=32{,}452{,}843$. We retain $m<c$ precisely when
+$\lfloor p_m/A\rfloor=m$. Among these ranks, each prime $m$ contributes the seed $\pi(m)$ to the
+last column. Joseph L. Pe's sequence A067928 records the decimal list~\cite{oeis67}.
 
 The powers in Table~\ref{tab:scales} include every possible power through the corresponding rank
 cutoff $M$ in Table~\ref{tab:cutoffs}. Table~\ref{tab:cutoffs} gives all original seeds through
@@ -207,69 +205,70 @@ Dusart~\cite[Prop.~6.6]{dusart10} gives, for integers $m>688383$,
 \begin{equation}\label{eq:p14}
 R(m)\le V(m):=\ln m+\ln\ln m-1+\frac{\ln\ln m-2}{\ln m}.
 \end{equation}
-
 As a function of the log-rank, written $y$, the right side has derivative $1+1/y+(3-\ln
 y)/y^2>0$ by $\ln y\le y-1$. Taking rational upper bounds $y>\ln M$ and $z>\ln y$ gives
-$V(M)<y+z-1+(z-2)/y<B$. Use $(y,z)=(29.56255,3.38651),(24.73060,3.20805),(96.40341,4.56855)$
-respectively. For $20\le m\le688383$, \eqref{eq:p3} is below twenty since $\ln688383<14$ and
+$V(M)<y+z-1+(z-2)/y<B$. For the three rows of Table~\ref{tab:cutoffs}, we use
+$(y,z)=(29.56255,3.38651)$, $(24.73060,3.20805)$, and $(96.40341,4.56855)$, respectively. For
+$20\le m\le688383$, the upper bound in \eqref{eq:p3} is below $20$, since $\ln688383<14$ and
 $\ln14<3$. For $m<20$, the finite check gives $R(m)<4$. Thus $R(m)<B$ for $m\le M$. If $n\le
-M/B$, then $p_n<Bn\le M$, so the prime rank $p_n$ has to occur in Table~\ref{tab:scales}. In
-decimal the six entries at $A=10$ are all composite, with proper divisors $5,2,11,3,2,2$,
-respectively. The decimal bound $M$ improves Robert Gerbicz's cutoff $4\cdot10^{41}$ for another
-term of the one-step sequence A067928~\cite{oeis67}.
+M/B$, then $p_n<Bn\le M$; hence any second-edge hit $p_n\preceq_b p_{p_n}$ uses a suffix power
+below $B$, so the prime rank $m=p_n$ must occur in Table~\ref{tab:scales}. In decimal, the six
+entries at $A=10$ are all composite, with proper divisors $5,2,11,3,2,2$, respectively. The
+decimal bound $M$ improves Robert Gerbicz's cutoff $4\cdot10^{41}$ for another term of the
+one-step sequence A067928~\cite{oeis67}.
 
 \subsection{An unconditional upper count for single edges}
 
-For fixed $b$, each of $n\preceq_b p_n$ and $p_n\preceq_b p_{p_n}$ has at most
-$O_b(X\exp[-\tfrac34\sqrt{\ln X}])$ seeds through $X$. This is an upper bound obtained by
+For fixed $b$, each of $n\preceq_b p_n$ and $p_n\preceq_b p_{p_n}$ has
+$O_b(X\exp(-\tfrac34\sqrt{\ln X}))$ seeds $n\le X$. This upper bound is obtained by
 locating possible ranks near smooth crossovers. Infinitude of either single-edge set at fixed
 radix is left open here.
 
 Let $Q$ be the inverse of $I(v)=\int_2^v dx/\ln x$ for $v\ge2$, and put $R_0(t)=Q(t)/t$. Use the
 unconditional bound $|\pi(v)-\operatorname{li}(v)|\le9.59 v(\ln v)^{0.515}\exp(-0.8274\sqrt{\ln
-v})$ for $v\ge2$ from Johnston and Yang, arXiv version 2, Corollary 1.3. The change from
-$\operatorname{li}$ to $I$ adds a constant~\cite{johnston}.
+v})$ for $v\ge2$ from Johnston and Yang~\cite{johnston} (arXiv version~2, Corollary~1.3); the
+change from $\operatorname{li}$ to $I$ adds a constant.
 
 Both $Q(n)$ and $p_n$ are asymptotic to $n\ln n$, by elementary integration and \eqref{eq:p3},
 respectively. The mean value theorem for $I$ between $p_n$ and $Q(n)$ therefore gives
-$|p_n-Q(n)|\ll n(\ln n)^{2.515}\exp(-0.8274\sqrt{\ln n})$. Absorbing the logarithmic factor
-gives
+$|p_n-Q(n)|\ll n(\ln n)^{2.515}\exp(-0.8274\sqrt{\ln n})$. Dividing by $n$ and absorbing the
+logarithmic factor gives
 \begin{equation}\label{eq:p15}
 R(n)=R_0(n)+O(E(n)),\qquad E(n)=\exp(-\tfrac34\sqrt{\ln n}).
 \end{equation}
 
 By integration by parts twice, $I(v)=v/\ln v+v/(\ln v)^2+O(v/(\ln v)^3)$. Thus $R_0(t)=\ln
-Q(t)-1+O(1/\ln t)$ and $dR_0(t)/d\ln t=\ln Q(t)-R_0(t)=1+O(1/\ln t)$. Equation \eqref{eq:p15},
-this derivative bound and $|\ln(p_n/Q(n))|=O(E(n))$ give $R(p_n)=R_0(Q(n))+O(E(n))$. The latter
+Q(t)-1+O(1/\ln t)$ and $dR_0(t)/d\ln t=\ln Q(t)-R_0(t)=1+O(1/\ln t)$. Equation~\eqref{eq:p15},
+this derivative bound, and $|\ln(p_n/Q(n))|=O(E(n))$ give $R(p_n)=R_0(Q(n))+O(E(n))$. The latter
 proxy also has derivative $1+O(1/\ln t)$ with respect to $\ln t$, since $d\ln Q(t)/d\ln t=\ln
 Q(t)/R_0(t)=1+O(1/\ln t)$.
 
 For large $A=b^k$, let $t_A$ solve $R_0(t_A)=A$ and set $s_A=I(t_A)$, so $R_0(Q(s_A))=A$. These
-centres are unique on a sufficiently late interval by the derivative bounds. Since $\ln
+centers are unique on a sufficiently late interval by the derivative bounds. Since $\ln
 Q(t_A)=A+1+O(1/A)$ and $Q(t_A)=At_A$, they satisfy $t_A\sim e^{A+1}/A$ and $s_A\sim
 e^{A+1}/A^2$. A literal hit at scale $A$ forces $n=t_A+O(t_A E(t_A))$ for the first edge, or
-$n=s_A+O(s_A E(s_A))$ for the edge at rank $p_n$. Indeed its proxy differs from $A$ by
-$O(E(n))$, since the cell width is $O(\ln n/n)$. The derivative bounds give a log-distance
-$O(E(n))$ from the corresponding centre, and $E$ at those log-distances is asymptotically
-constant.
+$n=s_A+O(s_A E(s_A))$ for the edge at rank $p_n$. Indeed, the corresponding proxy differs from $A$
+by $O(E(n))$, since the cell width is $O(\ln n/n)$. The derivative bounds give a log-distance
+$O(E(n))$ from the corresponding center, and $E$ is asymptotically constant over those
+log-distances.
 
 On $X/2\le n\le X$, each proxy spans an interval of bounded length at values of order $\ln X$.
 There is at most one candidate radix power per proxy on each dyadic block for large $X$ and
-fixed $b$. The derivative bound puts all possible seeds in an interval of length $O(XE(X))$. Sum
-over dyadic blocks above $\sqrt X$, using $uE(u)/(XE(X))\le (u/X)^{1/2}$ for sufficiently large
-$X$ and $\sqrt X\le u\le X$. The smaller ranks and rounding errors contribute $O(\sqrt X+\ln
-X)$.
+fixed $b$. The derivative bound confines all possible seeds on the block to an interval of length
+$O(XE(X))$. Summing over dyadic blocks above $\sqrt X$, using $uE(u)/(XE(X))\le (u/X)^{1/2}$ for
+sufficiently large $X$ and $\sqrt X\le u\le X$, gives $O_b(XE(X))$. The smaller ranks and rounding
+errors contribute $O(\sqrt X+\ln X)$.
 
 \section{Excluded iterate depths and logarithmic crossovers}\label{sec:slow}
 
-The prime map and the map $f(n)=\lfloor g n(\ln n)^\beta\rfloor$, with fixed $g>0,\beta>0$,
+The prime map and the map $f(n)=\lfloor g n(\ln n)^\beta\rfloor$, with fixed $g>0$ and $\beta>0$,
 admit the same estimates below. Denote either map by $T$, put $n_i=T^i(n)$, and set $L=\ln n$
-and $\lambda=\ln L$. For the prime map use $\beta=1$ in these formulas. \pagebreak[3]
+and $\lambda=\ln L$. For the prime map, use $\beta=1$ in these formulas. \pagebreak[3]
 \begin{theorem}\label{th:slow}
-Suppose the seed has a full first edge at $A=b^k$.
+Suppose the seed $n$ has a full first edge at $A=b^k$.
 \begin{enumerate}
 
-\item For each fixed $0<\epsilon<\sqrt{2\ln b}/\beta$, and every sufficiently large such seed,
+\item For each fixed $0<\epsilon<\sqrt{2\ln b}/\beta$ and every sufficiently large such seed,
 $n$ fails to prefix $n_j$ for all integers
   \begin{equation}\label{eq:p7}
 2\le j\le (\sqrt{2\ln b}/\beta-\epsilon)\sqrt{L/\lambda}.
@@ -286,21 +285,20 @@ the full edge $n_i\preceq_b n_{i+1}$ fails for every integer
 These times measure the first crossing of the next power. The estimates apply along any sequence
 of first-edge seeds tending to infinity.
 
-\begin{proof} Write $u(t)=\ln(T(t)/t)$. On large integer ranks, with $Y=\ln t$, both maps have
+\begin{proof} Write $u(t)=\ln(T(t)/t)$. On large integer ranks, with $Y=\ln t$, both maps satisfy
 \begin{equation}\label{eq:p9}
 u(t)=\gamma+\beta\ln Y+\eta\frac{\ln Y}{Y}+O(1/Y).
 \end{equation}
-
 For primes this follows by taking the logarithm in \eqref{eq:p3}, with
-$(\gamma,\beta,\eta)=(0,1,1)$. For the smooth map use $(\gamma,\beta,\eta)=(\ln g,\beta,0)$.
+$(\gamma,\beta,\eta)=(0,1,1)$. For the map $f$, use $(\gamma,\beta,\eta)=(\ln g,\beta,0)$.
 Flooring introduces an error $O(1/(t(\ln t)^\beta))$ in its logarithm. Both maps have $T(t)>t$
 for all sufficiently large $t$.
 
-Let $L_i=\ln n_i$. Then $L_{i+1}-L_i=u(n_i)$. Uniformly for $i\le C L/\lambda$ with fixed $C$,
-one has $L\le L_i\le (1+2\beta C+o(1))L$, by induction using $u(n_i)\le (2\beta+o(1))\lambda$ as
-long as the logarithms stay in this bounded multiple of $L$. Consequently
-$u(n_i)=\beta\lambda+O_C(1)$ and $L_i=L+\beta i\lambda+O_C(i)$. Substituting in \eqref{eq:p9}
-gives
+Let $L_i=\ln n_i$. Then $L_{i+1}-L_i=u(n_i)$. Uniformly for $0\le i\le C L/\lambda$ with fixed
+$C>0$, one has $L\le L_i\le (1+2\beta C+o(1))L$, by induction using $u(n_i)\le (2\beta+o(1))\lambda$
+as long as $L_i$ stays bounded by this multiple of $L$. Consequently
+$u(n_i)=\beta\lambda+O_C(1)$ and $L_i=L+\beta i\lambda+O_C(i)$. Substituting into \eqref{eq:p9},
+subtracting $u(n)$, and exponentiating gives
 \begin{equation}\label{eq:p10}
 \frac{n_{i+1}/n_i}{n_1/n}=\left(1+\frac{\beta i\lambda}{L}\right)^\beta+o(1)
 \quad(0\le i\le C L/\lambda),
@@ -310,40 +308,36 @@ uniformly for fixed $C$. For short depths $i\le C\sqrt{L/\lambda}$, the same for
 u(n_i)-u(n)=\frac{\beta^2 i\lambda}{L}
 +O_C\left(\frac{i+1}{L}+\frac{(i+1)^2\lambda^2}{L^2}\right).
 \end{equation}
+Indeed, expanding $\ln(L_i/L)$ using $L_i-L=\beta i\lambda+O_C(i)$ yields the main term; the
+derivative of $(\ln Y)/Y$ is $O(\lambda/L^2)$ on that range, and the two $O(1/Y)$ remainders
+contribute $O(1/L)$. In particular, $u(n_1)-u(n)\sim\beta^2\lambda/L>0$. As this holds at every
+sufficiently large rank, the ratios $n_{i+1}/n_i$ increase along each such orbit.
 
-Indeed expand $\ln(L_i/L)$ using $L_i-L=\beta i\lambda+O_C(i)$. The derivative of $(\ln Y)/Y$ is
-$O(\lambda/L^2)$ on that range, and the two $O(1/Y)$ remainders contribute $O(1/L)$. In
-particular $u(n_1)-u(n)\sim\beta^2\lambda/L>0$. As this holds at every sufficiently large rank,
-the ratios $n_{i+1}/n_i$ increase along each such orbit.
-
-The first edge gives $0\le u(n)-\ln A<\ln(1+1/n)$. Summing \eqref{eq:p11} proves, uniformly for
-$2\le j\le C\sqrt{L/\lambda}$,
+The first edge gives $0\le u(n)-\ln A<\ln(1+1/n)$. Summing \eqref{eq:p11} over $0\le i<j$ proves,
+uniformly for $2\le j\le C\sqrt{L/\lambda}$,
 \begin{equation}\label{eq:p12}
 \ln\frac{n_j}{nA^j}=(1+o(1))\frac{\beta^2j(j-1)\lambda}{2L}.
 \end{equation}
-
-In fact the summed error is $O_C(j^2/L+j^3\lambda^2/L^2+j/n)$, which is smaller than the main
-term uniformly even at $j=2$. For \eqref{eq:p7} the right side is above $\ln(1+1/n)$ and below
+In fact, the summed error is $O_C(j^2/L+j^3\lambda^2/L^2+j/n)$, which is smaller than the main
+term uniformly even at $j=2$. For \eqref{eq:p7}, the right side is above $\ln(1+1/n)$ and below
 $\ln b$ for all sufficiently large seeds. For depths on either side of $(\sqrt{2\ln
 b}/\beta)\sqrt{L/\lambda}$ with any fixed positive fractional slack, it lies respectively below
-and above $\ln b$. The log ratio in \eqref{eq:p12} increases with $j$ because successive
-$u(n_j)-\ln A$ are positive. This proves the first crossing assertion. For \eqref{eq:p8}, use
+and above $\ln b$. The log ratio in \eqref{eq:p12} increases with $j$ because each increment
+$u(n_j)-\ln A$ is positive. This proves the first crossing assertion. For \eqref{eq:p8}, use
 \eqref{eq:p10} to place $n_{i+1}/n_i$ below $bA$. The increase already at $i=1$ in
-\eqref{eq:p11} puts all these ratios above $A(1+1/n)$, hence outside the narrow cells at their
-own ranks. Equation \eqref{eq:p10} on either side of the stated threshold also proves the second
-crossing assertion.\end{proof}
+\eqref{eq:p11} puts all these ratios above $A(1+1/n)>A(1+1/n_i)$, hence outside the prefix cells
+at their own ranks. Equation~\eqref{eq:p10} on either side of the stated threshold also proves
+the second crossing assertion.\end{proof}
 
 \subsection{Runs for a logarithmic multiplier}
 
-
 Let $f(n)=\lfloor gn(\ln n)^\beta\rfloor$ on integer ranks $n\ge2$, with fixed $g>0$ and
-$\beta>0$. Put $q=b^{1/\beta}$, $L_k=(b^k/g)^{1/\beta}$ and $x_k=e^{L_k}$. At suffix power
+$\beta>0$. Put $q=b^{1/\beta}$, $L_k=(b^k/g)^{1/\beta}$, and $x_k=e^{L_k}$. At suffix power
 $b^k$, the full one-step hits are exactly the integers $n\ge2$ in $[x_k,y_k)$, where $y_k$ is
 the unique real solution above $x_k$ of
 \begin{equation}\label{eq:p16}
 y_k\left((\ln y_k/L_k)^\beta-1\right)=1.
 \end{equation}
-
 In particular, every sufficiently late crossover has a consecutive run of $L_k/\beta+O(1)$ full
 hits. All such late seeds fail the second consecutive edge by \eqref{eq:p8}, even though the
 one-step runs grow indefinitely. The fixed initial word also fails the test at the second
@@ -355,38 +349,33 @@ to infinity. For $0\le u\le2L_k/\beta$, expansion of $\ln(x_k+u)$ and then of th
 \[
 H(x_k+u)=\frac{\beta u}{L_k}+O_\beta\left(\frac{u^2}{x_kL_k}\right).
 \]
-
-Thus $y_k-x_k=L_k/\beta+O_\beta(L_k^2/x_k)$ for large $k$, giving the integer count $\lceil
-y_k\rceil-\lceil x_k\rceil$ there. The real intervals for different $k$ are disjoint even before
-rounding, since $b^k(1+1/t)<b^{k+1}$ for $t>1$.
+Thus $y_k-x_k=L_k/\beta+O_\beta(L_k^2/x_k)$ for large $k$, giving the integer count
+$\lceil y_k\rceil-\lceil x_k\rceil=L_k/\beta+O(1)$ in $[x_k,y_k)$. The real intervals for
+different $k$ are disjoint even before rounding, since $b^k(1+1/t)<b^{k+1}$ for $t>1$.
 
 Let $S_f(X)$ count the hits at $2\le n<X$. For $x_k\le X<x_{k+1}$, sum the previous widths using
 $L_{k+1}=qL_k$ and include the possibly partial final run. This yields
 \begin{equation}\label{eq:p17}
 S_f(X)=\frac{L_k}{\beta(q-1)}+\min\{X-x_k,L_k/\beta\}+O_{b,g,\beta}(1+k).
 \end{equation}
-
 Each completed run contributes an $O(1)$ rounding error, and the same bound covers the last
 cutoff. Within the last run, $\ln X=L_k+o(1)$ and the count increases. In the gap after it, the
-count is constant and $\ln X$ grows towards $qL_k$. Thus $S_f(X)/\ln X$ has lower and upper
-limits $1/(\beta(q-1))$ and $q/(\beta(q-1))$, approached at $X=x_k$ and $X=y_k$ respectively. At
+count is constant and $\ln X$ grows toward $qL_k$. Thus $S_f(X)/\ln X$ has lower and upper
+limits $1/(\beta(q-1))$ and $q/(\beta(q-1))$, approached at $X=x_k$ and $X=y_k$, respectively. At
 $X=x_k+sL_k/\beta$ with fixed real $s$, the limit is
 \[
 \frac{1}{\beta(q-1)}+\frac{\min(1,\max(0,s))}{\beta}.
 \]
+For $s<0$, the count uses only completed earlier runs, giving the same formula.
 
-For $s<0$ the count uses only completed earlier runs, giving the same formula. If $\beta<0$,
-eventually $g(\ln n)^\beta<1$ and there is no first edge. If $\beta=0$, all ranks and all
-adjacent iterates hit when $g=b^k$ for an integer $k\ge0$. The case $k=0$ is stationary. For
-$g<1$ there are no hits. For $g>1$ between radix powers, take the largest power $A<g$. By
-\eqref{eq:p1} the hit ranks are exactly $2\le n<A/(g-A)$, because the upper threshold $A/(g-A)$
+If $\beta<0$, eventually $g(\ln n)^\beta<1$ and there is no first edge. If $\beta=0$, all ranks
+and all adjacent iterates hit when $g=b^k$ for an integer $k\ge0$. The case $k=0$ is stationary.
+For $g<1$ there are no hits. For $g>1$ between radix powers, take the largest power $A<g$. By
+\eqref{eq:p1}, the hit ranks are exactly $2\le n<A/(g-A)$, because the upper threshold $A/(g-A)$
 increases with $A$ for $A<g$.
 
-
-
-
 Table~\ref{tab:runs} uses inclusive cutoffs and begins at $n=2$. Unlisted suffix lengths give no
-hits in the tested range. Every listed two-edge seed is stationary. Rational log enclosures
+hits in the tested range. Every listed two-edge seed is stationary. Rational logarithm enclosures
 certify the floors.
 
 \begin{table}[htbp]\centering\small
@@ -404,104 +393,105 @@ $2,2,1/2$ & 2000 & $1/3$--$4,\ 2/55$--$62$ & ---\\
 For rational logarithm enclosures, reduce $x\ge1$ to $x=2^jv$ with $1\le v<2$. With
 $t=(v-1)/(v+1)$, bound $\ln v$ by the first $r$ terms of $2\sum_{i\ge0}t^{2i+1}/(2i+1)$ and add
 an upper tail $2t^{2r+1}/((2r+1)(1-t^2))$. The same formula at $t=1/3$ bounds $\ln 2$.
-Increasing $r$ until the two bounds give the same floor certifies the tabulated iterations,
-including the square-root case $\beta=1/2$.
-
-
+Increasing $r$ until the lower and upper bounds give the same floor certifies the tabulated
+iterations, including the square-root case $\beta=1/2$.
 
 \section{Suffix lengths for floored powers}\label{sec:power}
 
-Fix an integer radix $b\ge2$, $g>0$, $d>1$ and $f(n)=\lfloor gn^d\rfloor$. Start at a positive
+Fix an integer radix $b\ge2$, $g>0$, $d>1$, and $f(n)=\lfloor gn^d\rfloor$. Start at a positive
 integer $x_0=n$ and put $x_{i+1}=f(x_i)$. A chain of depth $k$ means $k$ successive edges, each
 satisfying
 \[
 x_i b^{s_i}\le x_{i+1}<(x_i+1)b^{s_i},\qquad s_i\in\mathbb Z_{\ge0}.
 \]
-By~\eqref{eq:p1} these are also the inequalities for the unfloored output $g x_i^d$. All orbits
-from sufficiently large starts increase to infinity. We call a chain escaping when
-$x_i\to\infty$.
+By~\eqref{eq:p1}, these inequalities hold equivalently with the unfloored output $g x_i^d$ in place
+of $x_{i+1}$. All orbits from sufficiently large starts increase to infinity. We call a chain
+escaping when $x_i\to\infty$.
 
 \subsection{An integer determinant}
 
 \begin{theorem}\label{th:lengths}
-At all sufficiently large starts of depth $k\ge2$ the suffix exponents form an exact geometric
+At all sufficiently large starts of depth $k\ge2$, the suffix exponents form an exact geometric
 progression of positive integers. If its common ratio in lowest terms is $P/Q$, then
 $Q^{k-1}\mid s_0$. Uniformly on compact positive $g$-intervals and compact $d$-intervals inside
 $(1,\infty)$, each adjacent pair satisfies
 \begin{equation}\label{eq:w1}
 |s_{i+1}-d s_i|\le C/x_i.
 \end{equation}
-In particular an infinite escaping chain requires an integer degree. If $d$ is irrational and
-infinitely many large starts have two edges, it has exponentially good rational approximations.
-The set of such irrational degrees, even allowing a different fixed multiplier for each degree,
-has Hausdorff dimension zero. For each such fixed degree and multiplier, the depth of long
-chains at $n$ is $o(\ln\ln n)$ as $n\to\infty$. At $g=1$ there is a dense residual set of
-transcendental degrees having arbitrarily late chains of every finite depth.
+In particular, an infinite escaping chain requires an integer degree. If $d$ is irrational and
+infinitely many large starts have two edges, then $d$ has exponentially good rational
+approximations. The set of such irrational degrees, even allowing a different fixed multiplier
+for each degree, has Hausdorff dimension zero. For each such fixed degree and multiplier, the
+depth of long chains at $n$ is $o(\ln\ln n)$ as $n\to\infty$. At $g=1$, there is a dense residual
+set of transcendental degrees having arbitrarily late chains of every finite depth.
 \end{theorem}
 \begin{proof}
-At an edge write $g x_i^{d-1}=b^{s_i}(1+\epsilon_i)$ and $x_{i+1}=x_i b^{s_i}(1+\delta_i)$ with
+At each edge, write $g x_i^{d-1}=b^{s_i}(1+\epsilon_i)$ and $x_{i+1}=x_i b^{s_i}(1+\delta_i)$ with
 $0\le\delta_i\le\epsilon_i<1/x_i$. Then
 \[
 b^{s_{i+1}-d s_i}=
  (1+\epsilon_i)(1+\delta_i)^{d-1}/(1+\epsilon_{i+1}).
 \]
-Taking logarithms proves~\eqref{eq:w1}. At each edge $s_i=(d-1)\log_b x_i+O_g(1)$ and
-$x_{i+1}\asymp_g x_i^d$. At three successive exponents the integer $s_i s_{i+2}-s_{i+1}^2$ has
-absolute value at most $C(s_i/x_{i+1}+s_{i+1}/x_i)=o(1)$. This holds uniformly on the stated
-compact sets, independently of chain depth. Since all adjacent ratios agree, integrality of the
-final term $s_0P^{k-1}/Q^{k-1}$ gives the divisibility. In an infinite chain the common ratio
-equals $d$ by \eqref{eq:w1}, and the divisibility for all $k$ forces $Q=1$.
+Taking logarithms proves~\eqref{eq:w1}. At each edge, $s_i=(d-1)\log_b x_i+O_g(1)$ and
+$x_{i+1}\asymp_g x_i^d$. At three successive exponents, the integer
+$s_i s_{i+2}-s_{i+1}^2=s_i(s_{i+2}-ds_{i+1})-s_{i+1}(s_{i+1}-ds_i)$ has absolute value at most
+$C(s_i/x_{i+1}+s_{i+1}/x_i)=o(1)$, so it vanishes for sufficiently large starts. This holds
+uniformly on the stated compact sets, independently of chain depth. Since all adjacent ratios
+agree, integrality of the final term $s_0P^{k-1}/Q^{k-1}$ gives the divisibility. In an infinite
+chain, the common ratio equals $d$ by \eqref{eq:w1}, and the divisibility for all $k$ forces $Q=1$.
 
 On compact parameter intervals, \eqref{eq:w1} gives $|d-s_1/s_0|\ll\exp(-c s_0)/s_0$ for some
-$c>0$. For each $s_0$ there are $O(s_0)$ numerators to consider. The tail covering costs a
-convergent series for every positive dimension exponent. Countable exhaustion proves the
-dimension bound. For a fixed irrational $d$, the reduced denominator of such ratios must tend to
-infinity along increasing starts, since their values tend to $d$. Thus $k\le1+\ln s_0/\ln
-Q=o(\ln\ln n)$ along starts of at least two edges. Ordinary algebraic irrationals already have a
-polynomial lower bound for rational approximation by evaluation of their minimal polynomial.
+$c>0$. For each $s_0$, there are $O(s_0)$ numerators $s_1$ to consider, and the resulting tail
+covering has a convergent sum for every positive dimension exponent. Countable exhaustion proves
+the dimension bound. For a fixed irrational $d$, the reduced denominator $Q$ of such ratios
+$s_1/s_0$ must tend to infinity along increasing starts, since their values tend to $d$. Thus
+$k\le1+\ln s_0/\ln Q=o(\ln\ln n)$ along starts of at least two edges. Note that algebraic
+irrationals cannot occur here, as they already satisfy a polynomial lower bound for rational
+approximation by evaluation of their minimal polynomial.
 
 For density at $g=1$, choose a rational degree $p/q>1$ in any given open degree interval. For
-any desired depth $k$ take $n=b^{q^k m}$ arbitrarily large. At $d=p/q$ the first $k$ iterates
+any desired depth $k$, take $n=b^{q^k m}$ arbitrarily large. At $d=p/q$, the first $k$ iterates
 are exact radix powers with increasing exponents. Keeping those finitely many integer inputs
 fixed, all the floors have the same values on a nonempty interval immediately to the right of
 $p/q$, since at $p/q$ their unfloored values are integers and are increasing continuous
-functions of the degree. The unions of these open intervals for starts beyond any bound are
-dense for each $k$. Baire's theorem, intersecting also the complements of the algebraic degrees,
-proves the assertion. \end{proof}
+functions of the degree. The unions of these open intervals over starts beyond any bound are
+dense for each $k$. Baire's theorem, intersecting also with the complements of the algebraic
+degrees, proves the assertion. \end{proof}
 
 \subsection{Rational degree}
 
-Write $d=p/q>1$ in lowest terms, $D=p-q$, and $S_i=1+d+\cdots+d^{i-1}$, $S_0=0$. In the next
-theorem the start is sufficiently large for fixed $b,d,g$, uniformly for $g$ in compact subsets
-of $(0,\infty)$.
+Write $d=p/q>1$ in lowest terms, $D=p-q$, and $S_i=1+d+\cdots+d^{i-1}$ with $S_0=0$. In the next
+theorem, the start $n$ is sufficiently large for fixed $b,d,g$, uniformly for $g$ in compact
+subsets of $(0,\infty)$.
 
 \begin{theorem}\label{th:cell}
-For $k\ge2$ the chain exists precisely when there is an integer $s\ge1$ for which
+For $k\ge2$, the chain exists precisely when there is an integer $s\ge1$ for which
 \begin{equation}\label{eq:w2}
 q^{k-1}\mid s,\qquad
  0\le\epsilon=\frac{g n^{d-1}}{b^s}-1
  <\frac1{n b^{s S_{k-1}}}.
 \end{equation}
 The inputs through $x_{k-1}$ are exactly $z_i=n b^{sS_i}$. Only the final edge can append a
-nonzero suffix. When $q=1$ a late start has an infinite chain precisely at $g=b^s/n^{d-1}$. When
+nonzero suffix. When $q=1$, a late start has an infinite chain precisely at $g=b^s/n^{d-1}$. When
 $q>1$, the maximum possible depth at exponent $s$ is at most $1+\max\{h:q^h\mid s\}$ and this
-bound is attained at every sufficiently large exact alignment $gn^{d-1}=b^s$. In particular at
+bound is attained at every sufficiently large exact alignment $gn^{d-1}=b^s$. In particular, at
 $g=1$ there are chains of length $\asymp\ln\ln n$ for $q>1$.
 \end{theorem}
 \begin{proof}
 The denominator of $d s_i$ divides $q$, so \eqref{eq:w1} forces $s_{i+1}=d s_i$ for each
 adjacent pair. If $x_{i+1}\ge x_i b^{s_i}+1$, then $\epsilon_i\ge 1/(x_i b^{s_i})\ge1/x_{i+1}$.
-The identity used in Theorem~\ref{th:lengths} gives $1+\epsilon_{i+1}\ge1+\epsilon_i$,
-contradicting the strict upper edge. Thus all but possibly the last edge append only zeros. For
-$0\le i\le k-1$, $g z_i^d=z_{i+1}(1+\epsilon)$, and the final edge at $z_{k-1}$ imposes exactly
-the strict bound in \eqref{eq:w2}. Conversely that bound implies $\epsilon z_i<1$ for $1\le i\le
-k-1$, so the earlier floors are exact. The divisibility condition makes $s d^{k-1}$ an integer,
-giving the final prefix. The same calculation for a single edge uses the threshold $1/n$, with
-no divisibility. Sending $k$ to infinity proves the alignment assertion for $q=1$. For $g=1$,
-take $n=b^{q^k}$, giving $s=D q^{k-1}$ and maximal depth $k$. \end{proof}
+Since $s_{i+1}=ds_i$, the identity used in Theorem~\ref{th:lengths} gives
+$1+\epsilon_{i+1}\ge1+\epsilon_i$, contradicting the strict upper edge $\epsilon_{i+1}<1/x_{i+1}$.
+Thus all but possibly the last edge append only zeros. For $0\le i\le k-1$, we have
+$g z_i^d=z_{i+1}(1+\epsilon)$, and the final edge at $z_{k-1}$ imposes exactly the strict bound in
+\eqref{eq:w2}. Conversely, that bound implies $\epsilon z_i<1$ for $1\le i\le k-1$, so the earlier
+floors are exact. The divisibility condition makes $s d^{k-1}$ an integer, giving the final prefix
+edge. The same calculation for a single edge uses the threshold $1/n$, with no divisibility.
+Sending $k$ to infinity proves the alignment assertion for $q=1$. For $g=1$, take $n=b^{q^k}$,
+giving $s=D q^{k-1}$ and maximal depth $k$. \end{proof}
 
 \begin{corollary}\label{cor:algebraic}
-Fix algebraic $g>0$ and $k\ge2$. For $0\le j<D$ put $c_j=(b^j/g)^{q/D}$. Retain just the
+Fix algebraic $g>0$ and $k\ge2$. For $0\le j<D$, put $c_j=(b^j/g)^{q/D}$. Retain just the
 rational $c_j$ whose reduced denominator divides a power of $b$. Apart from finitely many
 starts, the depth-$k$ list consists precisely of
 \[
@@ -509,64 +499,66 @@ n=c_j b^{q l},\qquad s=Dl+j,\qquad q^{k-1}\mid Dl+j
 \]
 on the retained branches, for sufficiently large $l$. With $J$ the number of retained branches,
 the count through $X$ is $(J/q^k)\log_b X+O(1)$. No effective cutoff is asserted here. In
-particular algebraic $g$ need not be rational for nonintegral degrees.
+particular, algebraic $g$ need not be rational for nonintegral degrees.
 \end{corollary}
 \begin{proof}
-The cell \eqref{eq:w2} gives $0\le n-(b^s/g)^{1/(d-1)}\ll n^{1-d^{k-1}}$. Here $z_{k-1}\asymp
-n^{d^{k-1}}$ for fixed parameters and depth. Dividing by $b^{ql}$ approximates $c_j$ to
-$O(b^{-ql d^{k-1}})$ by rationals with denominator dividing $b^{ql}$. Ridout's
-theorem~\cite{ridout} says that an algebraic irrational has only finitely many reduced
-approximants of denominator supported on a fixed prime set with error $<\mathrm{den}^{-1-\eta}$,
-for any $\eta>0$. Bounded denominators cannot approximate it arbitrarily closely either. For
-rational $c_j$ the unscaled difference belongs to a discrete rational lattice and tends to zero.
-Equality then suffices in \eqref{eq:w2}. Finally $(D,q)=1$ gives one residue of $l$ modulo
-$q^{k-1}$, and the length variable $l$ runs up to $(1/q)\log_b X+O(1)$.
+The cell \eqref{eq:w2} gives $0\le n-(b^s/g)^{1/(d-1)}\ll n/z_{k-1}\asymp n^{1-d^{k-1}}$, since
+$z_{k-1}\asymp n^{d^{k-1}}$ for fixed parameters and depth. Writing $s=Dl+j$ with $0\le j<D$ and
+dividing by $b^{ql}$ approximates $c_j$ within $O(b^{-ql d^{k-1}})$ by rationals $n/b^{ql}$ with
+denominator dividing $b^{ql}$. Ridout's theorem~\cite{ridout} says that an algebraic irrational
+has only finitely many reduced approximants of denominator supported on a fixed prime set with
+error $<\mathrm{den}^{-1-\eta}$, for any $\eta>0$. Bounded denominators cannot approximate it
+arbitrarily closely either. For rational $c_j$, the unscaled difference $n-c_j b^{ql}$ belongs to
+a fixed discrete rational lattice and tends to zero, so equality $n=c_j b^{ql}$ holds eventually
+and gives $\epsilon=0$ in \eqref{eq:w2}. Finally, $(D,q)=1$ gives one residue class of $l$ modulo
+$q^{k-1}$, and the index $l$ runs up to $(1/q)\log_b X+O(1)$.
 \end{proof}
 
 \section{Hausdorff and Fourier dimensions}\label{sec:spectrum}
 \begin{theorem}\label{th:dim}
-For fixed rational $d$ and integer $k\ge2$ let $E_k$ be the set of multipliers for which
+For fixed rational $d$ and integer $k\ge2$, let $E_k$ be the set of multipliers for which
 infinitely many starts have depth at least $k$. Put $r=d^{k-1}$. In every open multiplier
-interval $E_k$ has dimension $1/r$ and infinite $\mathcal H^{1/r}$ measure. $E_k\setminus
-E_{k+1}$ has the same two properties. The multipliers permitting arbitrarily late starts of
-every finite depth form a residual set of dimension zero. Removing all algebraic numbers still
-leaves a residual set there, with no infinite escaping orbit. At each fixed depth $k\ge2$ the
-local Fourier dimension of $E_k$ is positive in $g$, and zero in the linearizing coordinate
-$g^{-1/(d-1)}$.
+interval, $E_k$ has Hausdorff dimension $1/r$ and infinite $\mathcal H^{1/r}$ measure;
+$E_k\setminus E_{k+1}$ has the same two properties. The multipliers permitting arbitrarily late
+starts of every finite depth form a residual set of dimension zero. Removing all algebraic
+numbers still leaves a residual set there, with no infinite escaping orbit. At each fixed depth
+$k\ge2$, the local Fourier dimension of $E_k$ is positive in $g$, and zero in the linearizing
+coordinate $g^{-1/(d-1)}$.
 \end{theorem}
 \begin{proof}[Hausdorff measure and category]
-On a compact positive interval each level $s$ in \eqref{eq:w2} gives $O(N)$ cells with
-$N=b^{s/(d-1)}$, lengths comparable to $N^{-r}$ and neighboring left endpoints $g_0=b^s/n^{d-1}$
+On a compact positive interval, each level $s$ in \eqref{eq:w2} gives $O(N)$ cells with
+$N=b^{s/(d-1)}$, lengths comparable to $N^{-r}$, and neighboring left endpoints $g_0=b^s/n^{d-1}$
 spaced comparably to $1/N$. These estimates follow directly from \eqref{eq:w2} using $n\asymp N$
-on a slightly larger compact interval. Summing the powers of the diameters gives zero measure at
-exponents $>1/r$. At infinitely many levels $q^{k-1}\mid s$, take central balls of radii $c
-N^{-r}$ inside the cells, locally. Enlarging their radii to a sufficiently large constant times
-the $1/r$ power covers each compact interior interval eventually at every such level, by the
-spacing estimate. The one-dimensional mass transference principle~\cite[Th.~2]{bv} gives
-infinite $\mathcal H^{1/r}$ measure locally. Explicitly the principle transfers full Lebesgue
-measure of the enlarged limsup to full Hausdorff measure of the original balls, for gauges $h$
-for which $h(t)/t$ is monotone. Multiplication of this gauge by a fixed positive constant
-preserves the conclusion. Now $E_{k+1}$ has strictly smaller dimension. The unions of the
-interiors at levels beyond any bound are dense open locally, so the intersection over depths
-contains a residual set and has dimension at most $\inf_{k\ge2}d^{1-k}=0$. For integer degrees
+on a slightly larger compact interval. Summing the $t$-th powers of the diameters gives zero
+$\mathcal H^t$-measure at exponents $t>1/r$. At infinitely many levels $q^{k-1}\mid s$, take
+central balls of radii $c N^{-r}$ inside the cells, locally. Enlarging their radii to a
+sufficiently large constant multiple of their $(1/r)$-th power covers each compact interior
+interval eventually at every such level, by the spacing estimate. The one-dimensional mass
+transference principle~\cite[Th.~2]{bv} gives infinite $\mathcal H^{1/r}$ measure locally.
+Explicitly, the principle transfers full Lebesgue measure of the enlarged limsup set to full
+Hausdorff measure of the original balls, for gauges $h$ such that $h(t)/t$ is monotone. Scaling
+this gauge by a fixed positive constant preserves the conclusion. Since $E_{k+1}$ has strictly
+smaller Hausdorff dimension, removing it leaves both properties unchanged. The unions of the cell
+interiors at levels beyond any bound are dense and open locally, so the intersection over depths
+contains a residual set and has dimension at most $\inf_{k\ge2}d^{1-k}=0$. For integer degrees,
 any escaping infinite orbit has a late exactly aligned start, which makes $g$ rational. For
-noninteger degrees Theorem~\ref{th:lengths} already excludes an infinite escaping chain.
+noninteger degrees, Theorem~\ref{th:lengths} already excludes an infinite escaping chain.
 \end{proof}
 \begin{proof}[Fourier dimension]
 Use $\widehat\mu(\xi)=\int e^{-2\pi i\xi x}\,d\mu(x)$. A set has positive Fourier dimension when
 a nonzero finite measure supported on the set has $|\widehat\mu(\xi)|\ll(1+|\xi|)^{-\delta}$ for
-some $\delta>0$. In the coordinate $x=g^{-1/(d-1)}$, write $s=Dl+j$, $N_0=b^{ql}$. A hit in a
-fixed compact interval forces $\|b^{j/(d-1)}N_0 x\|\ll N_0^{1-r}$, distance to the nearest
-integer. A periodized smooth majorant of an arc of radius $h=C N_0^{1-r}$ has mean $O(h)$ and
-coefficients bounded by $O(h(1+|m|h)^{-2})$, by scaling and two integrations by parts.
-Integrating this majorant against any probability with power Fourier decay costs
-$O(h+N_0^{-\delta})$. This is summable in $l$ on each branch. Borel--Cantelli and countable
-localization (or integrating the periodic bound globally for each fixed compact set of hits)
-give zero mass on the limsup.
+some $\delta>0$. In the coordinate $x=g^{-1/(d-1)}$, write $s=Dl+j$ and $N_0=b^{ql}$. A hit in a
+fixed compact interval forces $\|b^{j/(d-1)}N_0 x\|\ll N_0^{1-r}$, where $\|\cdot\|$ denotes the
+distance to the nearest integer. A periodized smooth majorant of an arc of radius $h=C N_0^{1-r}$
+has mean $O(h)$ and Fourier coefficients bounded by $O(h(1+|m|h)^{-2})$, by scaling and two
+integrations by parts. Integrating this majorant against any probability measure with power
+Fourier decay gives $O(h+N_0^{-\delta})$. This is summable in $l$ on each branch. Borel--Cantelli
+and countable localization (or integrating the periodic bound globally for each fixed compact set
+of hits) give zero mass to the limsup set.
 
-In the multiplier coordinate $g$ the centers form the image of a grid under a curved map. Fix a
+In the multiplier coordinate $g$, the centers form the image of a grid under a curved map. Fix a
 compact interval inside the requested open interval and put $N=b^{s/(d-1)}$ on allowed levels.
-With $y=n/N$ the left endpoint is $y^{1-d}$. On a slightly larger compact range of $y>0$, fixed
+With $y=n/N$, the left endpoint is $y^{1-d}$. On a slightly larger compact range of $y>0$, fixed
 constants $0<c_1<c_2$ make
 \[
 F_t(y)=y^{1-d}+t N^{-r},\qquad c_1<t<c_2,
@@ -575,18 +567,19 @@ strictly interior points of the corresponding cells at grid positions $y=n/N$ by
 bound. Starting from a smooth compactly supported nonnegative density $\psi$ on the working
 multiplier interval, replace it by the smooth measure defined on test functions $v$ by
 \[
-\nu_N(v)=N^{-1}\sum_n\int w(t)(v\psi)(F_t(n/N))|F_t'(n/N)|\,dt
+\nu_N(v)=N^{-1}\sum_n\int w(t)(v\psi)(F_t(n/N))|F_t'(n/N)|\,dt,
 \]
 where $w$ is a smooth probability density compactly supported in $(c_1,c_2)$, and the $y$ range
-contains all relevant inverse images. The support is contained in that of $\psi$ and in strict
-cells. The continuum integral in $y$ is the old measure. Riemann summation therefore gives
-Fourier error $O_\psi((1+|\xi|)/N)$. At $|\xi|>N^{r+1}$ repeated integration in $t$ bounds the
-new transform by $O_{\psi,H}((N^r/|\xi|)^H)$ for any integer $H$.
+contains all relevant inverse images. The support of $\nu_N$ is contained in that of $\psi$ and in
+the interiors of the cells. The continuum integral in $y$ recovers the original measure. Riemann
+summation therefore gives Fourier error $O_\psi((1+|\xi|)/N)$. At $|\xi|>N^{r+1}$, repeated
+integration by parts in $t$ bounds the new transform by $O_{\psi,H}((N^r/|\xi|)^H)$ for any
+integer $H$.
 
-In the middle range $N^{1/2}\le|\xi|\le N^{r+1}$ the normalized exponential sum with phase $\xi
+In the middle range $N^{1/2}\le|\xi|\le N^{r+1}$, the normalized exponential sum with phase $\xi
 F_t(n/N)$ over any subinterval is $O(N^{-\gamma})$ for some $\gamma>0$ depending on $d,k$. We
 give the differencing argument to specify the frequency range. For frequency $V$ between
-$N^{1/2}$ and $N^{3/2}$ the second derivative in the integer variable has constant sign and size
+$N^{1/2}$ and $N^{3/2}$, the second derivative in the integer variable has constant sign and size
 comparable to $V/N^2$. The second derivative test gives $O(\sqrt V/N+1/\sqrt V)$ after
 normalization. For larger $V$, apply van der Corput's differencing inequality with $H=\lfloor
 N^{1/4}\rfloor$. This bounds the squared normalized sum by $O(1/H)$ plus a constant times the
@@ -600,16 +593,17 @@ of the amplitude of bounded variation, prove the estimate~\cite{robert}.
 
 Choose $0<\delta<\min(1/4,\gamma/(2r+2))$. The three frequency ranges and rapid Fourier decay of
 $\psi$ give $\sup_\xi(1+|\xi|)^\delta|\widehat\nu_N-\widehat\psi|\to0$ (in the high range choose
-$H>(r+1)\delta$). Iterate from a smooth probability, choosing increasing levels with successive
-weighted errors $<2^{-j-2}$, $j\ge1$. A weak limit along a subsequence on the working compact
-interval has positive mass by the errors at zero, has power decay by summing the errors, and is
-supported in the nested compact supports. Every such point meets infinitely many cells of
-\eqref{eq:w2}. The exact Fourier dimension in $g$ remains open here.\end{proof}
+$H>(r+1)\delta$). Iterate from a smooth probability density, choosing increasing levels with
+successive weighted errors $<2^{-j-2}$ for $j\ge1$. A weak limit along a subsequence on the
+working compact interval has positive mass by the errors at zero, has power decay by summing the
+errors, and is supported in the nested compact supports. Every point of its support meets
+infinitely many cells of \eqref{eq:w2}. The exact Fourier dimension in $g$ remains open
+here.\end{proof}
 
 \section{Polynomials and repeated digit blocks}\label{sec:poly}
 
-Use the digit systems of Table~\ref{tab:digits}. In the first case starts are positive and the
-leading coefficient is positive. In the other two cases size means complex modulus, with no
+Use the digit systems of Table~\ref{tab:digits}. In the first case, starts are positive and the
+leading coefficient is positive. In the other two cases, size means complex modulus, with no
 restriction on direction.
 
 \begin{table}[htbp]\centering\small
@@ -620,92 +614,94 @@ $b\in\mathbb Z_{\ge2}$ & $\mathbb Z$ & $0,\ldots,b-1$ & $1$\\
 $-1+i$ & $\mathbb Z[i]$ & $0,1$ & $8$\\
 $2i$ & $\mathbb Z+2i\mathbb Z$ & $0,1,2,3$ & $4$\\
 \bottomrule\end{tabular}\end{table}
-Integral positions in base $2i$ give the displayed subring. The block of two digits there is a
-pair of ordinary digits in the real and $2i$ coordinates with block radix $-4$. Each pair of
-integers has a unique negabase-$4$ expansion after zero padding. For $\beta=-1+i$ the least
+Nonnegative digit positions in base $2i$ give the displayed subring. The block of two digits there
+is a pair of ordinary digits in the real and $2i$ coordinates with block radix $-4$. Each pair of
+integers has a unique negabase-$4$ expansion after zero padding. For $\beta=-1+i$, the least
 digit of $a+ic$ is $(a+c)\bmod2$, after which division of the difference by $\beta$ stays
-integral. The division reduces modulus above $1/(\sqrt2-1)$. At or below this bound both
-coordinates have modulus at most two. For each of the 25 pairs $a,c=-2,\ldots,2$, twelve
-applications of $(a,c)\mapsto((-a+e+c)/2,(-a+e-c)/2)$ with $e=(a+c)\bmod2$ give $(0,0)$.
-Uniqueness follows from the distinct digit residues modulo $\beta L$ and recursive division.
-These are Penney's and Knuth's digit systems~\cite{knuth}.
+integral. This division reduces the modulus whenever $|a+ic|>1/(\sqrt2-1)$. At or below this
+bound, both coordinates have absolute value at most $2$. For each of the 25 pairs
+$a,c=-2,\ldots,2$, twelve applications of $(a,c)\mapsto((-a+e+c)/2,(-a+e-c)/2)$ with
+$e=(a+c)\bmod2$ give $(0,0)$. Uniqueness follows from the distinct digit residues modulo $\beta L$
+and recursive division. These are Penney's and Knuth's digit systems~\cite{knuth}.
 
-Put $D_s=\{\sum_{j=0}^{s-1}e_j\beta^j:e_j\text{ digits}\}$. A nonzero word $z$ prefixes $y$ iff
-$y=z\beta^s+v$ with $v\in D_s$, including a padded suffix of zeros. This follows by
-concatenating the digits and uniqueness. In particular $|v|\le C_\beta|\beta|^s$. Let $P\in
-L[X]$ have degree $d\ge2$, leading coefficient $A$, and write $\xi=-[X^{d-1}]P/(dA)$. A chain of
-length $k$ requires all $k$ consecutive edges starting at $z$ under iteration of $P$.
+Put $D_s=\{\sum_{j=0}^{s-1}e_j\beta^j:e_j\text{ digits}\}$. A nonzero word $z$ prefixes $y$ if
+and only if $y=z\beta^s+v$ with $v\in D_s$, including a padded suffix of zeros. This follows by
+concatenating the digits and uniqueness. In particular, $|v|\le C_\beta|\beta|^s$. Let $P\in
+L[X]$ have degree $d\ge2$ and leading coefficient $A$, and write $\xi=-[X^{d-1}]P/(dA)$. A chain
+of length $k$ requires all $k$ consecutive edges starting at $z$ under iteration of $P$.
 
 \begin{theorem}\label{th:rigidity}
 The three-edge conclusion of Theorem~\ref{th:head} holds for the systems in
 Table~\ref{tab:digits}. Infinitely many two-edge starts require $P=A(X-\xi)^d+C$ for a constant
-$C$. In all cases infinitude of two-edge or infinite chains is decidable by the branch test
+$C$. In all cases, infinitude of two-edge or infinite chains is decidable by the branch test
 below. There are examples with infinitely many starts of depth exactly two in every degree, even
 on the positive real axis of each digit system.
 \end{theorem}
 
 \subsection{The exact power detected by two edges}
 
-Let $q=\beta^s$, $q'=\beta^{s'}$ be the two suffix powers. At a late first edge,
+Let $q=\beta^s$ and $q'=\beta^{s'}$ be the two suffix powers. At a late first edge,
 \[
 P(z)=q(z+O(1)),\qquad q=A z^{d-1}(1+O(1/|z|)).
 \]
-At the next edge $q'=A P(z)^{d-1}(1+O(1/|P(z)|))$. In particular $q'/q^d\to1$. This ratio is
+At the next edge, $q'=A P(z)^{d-1}(1+O(1/|P(z)|))$. In particular, $q'/q^d\to1$. This ratio is
 itself an integral power of $\beta$ (negative exponents allowed), so $q'=q^d$ eventually. Define
 $U(X)$ to be the polynomial part at infinity of the $d$th root of $P(P(X))/P(X)$ with leading
 term $AX^{d-1}$. This branch is obtained by expanding the remaining factor, with leading term
 one, by the binomial series in $1/X$. Its coefficients lie in $K=\mathbb Q$ or $\mathbb Q(i)$,
-with a fixed common integer denominator for $U$. In particular it is single valued near
+with a fixed common integer denominator for $U$. In particular, this branch is single-valued near
 infinity.
 
-The root equals $q(1+O(1/|P(z)|))$ because its $d$th power has this relative accuracy with
-respect to $q^d$, and its ratio to $q$ tends to one. Since $|q|/|P(z)|=O(1/|z|)$, the polynomial
-part satisfies $U(z)=q+O(1/|z|)$. Values $U(z)-q$ belong to a fixed discrete lattice, so
+This $d$th root evaluated at $z$ equals $q(1+O(1/|P(z)|))$ because its $d$th power has this
+relative accuracy with respect to $q^d$, and its ratio to $q$ tends to one. Since
+$|q|/|P(z)|=O(1/|z|)$, the polynomial part satisfies $U(z)=q+O(1/|z|)$. The values $U(z)-q$
+belong to a fixed discrete lattice, so for all sufficiently large two-edge starts,
 \begin{equation}\label{eq:z1}
 U(z)=q,\qquad U(P(z))=q^d\ \text{if a third edge follows}.
 \end{equation}
 The second identity applies the first at $P(z)$. Infinitely many three-edge starts imply the
-polynomial identity $U(P)=U^d$. Its nonempty finite complex root set $S$ has $P^{-1}S=S$. Of the
-$d|S|$ roots counted with multiplicity only $|S|$ are distinct. The total excess is at most
-$\deg P'=d-1$, so $|S|=1$. The unique point maps to itself and is its own only preimage. Thus
-$P=\xi+A(X-\xi)^d$ with center determined by its next coefficient. This gives the necessary form
-in Theorem~\ref{th:head}, part~2, by elementary algebra.
+polynomial identity $U(P)=U^d$. The nonempty finite complex root set $S$ of $U$ satisfies
+$P^{-1}(S)=S$. Of the $d|S|$ roots of $\prod_{c\in S}(P(X)-c)$ counted with multiplicity, only
+$|S|$ are distinct, so the total multiplicity excess $(d-1)|S|$ is at most $\deg P'=d-1$; hence
+$|S|=1$. The unique point maps to itself and is its own only preimage. Thus $P=\xi+A(X-\xi)^d$
+with center determined by its next coefficient. This gives the necessary form in
+Theorem~\ref{th:head}, part~2, by elementary algebra.
 
-For such a translated monomial $U=A(X-\xi)^{d-1}$ (the same identity follows from the
-leading-root expansion below). At a late two-edge start $q=A(z-\xi)^{d-1}$ and its first suffix
-is $v=P(z)-qz=\xi(1-q)\in D_s$. At the next rank the required power is $q^d$ and the suffix is
-$v(1+q+\cdots+q^{d-1})$. This concatenates $d$ copies of the padded $s$-digit block without a
-carry. Induction gives the entire infinite chain. Together with the preceding finite obstruction
-this proves the three-edge statement.
+For such a translated monomial, $U=A(X-\xi)^{d-1}$ (the same identity follows from the
+leading-root expansion below). At a late two-edge start, $q=A(z-\xi)^{d-1}$ and its first suffix
+is $v=P(z)-qz=\xi(1-q)\in D_s$. At the next rank, the required power is $q^d$ and the suffix is
+$P(P(z))-q^d P(z)=v(1+q+\cdots+q^{d-1})$. This concatenates $d$ copies of the padded $s$-digit
+block without a carry. Induction gives the entire infinite chain. Together with the preceding
+finite obstruction, this proves the three-edge statement.
 
 \subsection{Two edges and the decision algorithm}
 
-To finish Theorem~\ref{th:rigidity}, the root used above differs by $O(1/|X|)$ from the branch
-of $(A P(X)^{d-1})^{1/d}$ with the same leading term, since their $d$th powers have relative
-error $O(1/P(X))$. Therefore
+To finish the proof of Theorem~\ref{th:rigidity}, note that the $d$th root used above differs by
+$O(1/|X|)$ from the branch of $(A P(X)^{d-1})^{1/d}$ with the same leading term, since their
+$d$th powers have relative difference $O(1/P(X))$. Therefore
 \[
 U(X)=A(X-\xi)^{d-1}+O(|X|^{d-3})
 \]
-at infinity, with exact equality for $d=2$. At a late two-edge hit \eqref{eq:z1} now implies,
-for $s=(d-1)h l+j$, $0\le j<(d-1)h$,
+at infinity, with exact equality for $d=2$. At a late two-edge hit, writing $s=(d-1)hl+j$ with
+$0\le j<(d-1)h$, \eqref{eq:z1} implies
 \begin{equation}\label{eq:z2}
 z=\xi+eB^l+O(B^{-l}),\qquad A e^{d-1}=\beta^j.
 \end{equation}
-Indeed taking a $(d-1)$st root gives relative error $O(|z|^{-2})$ on one of finitely many
-branches and $|z|\asymp B^l$. In the real case use the positive root. Real and imaginary
+Indeed, taking a $(d-1)$st root gives relative error $O(|z|^{-2})$ on one of finitely many
+branches and $|z|\asymp B^l$. In the real case, use the positive root. The real and imaginary
 coordinates of $e$ are algebraic. If either is irrational, \eqref{eq:z2} gives approximants with
 error $O(B^{-2l})$ after dividing $z-\xi$ by $B^l$. Their reduced denominators divide a fixed
 integer times $B^l$. Ridout's restricted-denominator theorem excludes all but finitely many such
-approximations. For rational coordinates the unscaled difference in \eqref{eq:z2} has bounded
+approximations. For rational coordinates, the unscaled difference in \eqref{eq:z2} has bounded
 denominator and is eventually zero~\cite{ridout}.
 
 Infinitely many hits therefore give $U(z)=A(z-\xi)^{d-1}$ on infinitely many points, hence as
-polynomials. Then $P(X)=A(X-\xi)^d+C$ for some constant. To verify this last implication,
-$\big(U(X)^d-A P(X)^{d-1}\big)=O(|X|^{d(d-2)})$ by the $O(1/|X|)$ root error. If
-$P(X)-A(X-\xi)^d$ has positive degree $e<d$, the difference of the two $(d-1)$st powers has
-degree $d(d-2)+e$, a contradiction. This also verifies the stated $U$ for any constant $C$, by
-expansion in the opposite direction. The finiteness consequence of Ridout gives no bound here
-for the last sporadic two-edge start.
+polynomials. Then $P(X)=A(X-\xi)^d+C$ for some constant. To verify this last implication, observe
+that $U(X)^d-A P(X)^{d-1}=O(|X|^{d(d-2)})$ by the $O(1/|X|)$ root error. If $P(X)-A(X-\xi)^d$
+had positive degree $r<d$, then the difference of the two $(d-1)$st powers would have degree
+$d(d-2)+r$, a contradiction. This also verifies the stated $U$ for any constant $C$, by expansion
+in the opposite direction. The finiteness consequence of Ridout's theorem gives no effective bound
+here for the last sporadic two-edge start.
 
 It remains to decide the branches for $P=A(X-\xi)^d+C$. Keep each solution $e\in K$ of
 \eqref{eq:z2}, and put $w=B^l$, $z=\xi+ew$, $q=\beta^j w^{d-1}$. These are exact candidate
@@ -714,9 +710,9 @@ identities. Test $z\in L$ (and positivity in the first system), and test both
 P(z)-qz\in D_s,\qquad P(P(z))-q^dP(z)\in D_{ds}.
 \end{equation}
 Together these are necessary and sufficient on the branch. Each test is ultimately periodic in
-$l$, with a computable period and threshold. In the real case the suffix tests are simply
-polynomial signs in $w$ with the upper endpoint excluded. Integral membership is an eventual
-residue test on $B^l$ after clearing denominators.
+$l$, with a computable period and threshold. In the real case, the suffix tests are simply
+polynomial sign conditions in $w$ with the upper endpoint excluded. Integral membership is an
+eventual residue test on $B^l$ after clearing denominators.
 
 The following finite procedure tests the complex suffixes, including their boundary points.
 After clearing a common positive integer denominator $M$, the quantity tested has numerator
@@ -725,26 +721,26 @@ $ds$ and forced to zero afterwards. Initialize a carry $c=0$. At position $a$, w
 coefficient $v=v_i$ if $a=hil$ and zero otherwise (combine coincident terms), allow each digit
 $\epsilon$ satisfying the length restriction and keep the transitions
 \[
-c\longmapsto (c+v-M\epsilon)/\beta\in L .
+c\longmapsto (c+v-M\epsilon)/\beta\in L.
 \]
 Stop after processing the last possible coefficient or digit, whichever comes later. Accept if
 zero is a possible final carry. Multiplication by successive powers of $\beta$ and telescoping
 recover numerator equality. Conversely, the higher positions of a solution give its integral
 carry at each step. All reachable carries have modulus at most $(\max
 |v_i|+M\max|\epsilon|)/(|\beta|-1)$, so the state space is finite. Between the finitely many
-special positions $hil$ and $L_0$ the same zero-input transition relation repeats. Their order
+special positions $hil$ and $L_0$, the same zero-input transition relation repeats. Their order
 eventually stabilizes and the gap lengths are affine in $l$. Powers of a relation on a finite
 set are eventually periodic by finiteness of the Boolean matrices of these powers. This property
-passes to affine subsequences and finite compositions. This proves the decision and allows
-enumeration of all late branches apart from the finitely many exceptions above. An infinite
-chain with a sufficiently large start requires three edges. On a translated monomial it suffices
-in \eqref{eq:z3} to test the first suffix. Hence this algorithm decides also infinitude of
-infinite-chain starts.
+passes to affine subsequences and finite compositions. This proves decidability and allows
+enumeration of all late branches, apart from the finitely many exceptions above. An infinite
+chain with a sufficiently large start requires three edges, hence a translated monomial, on which
+it suffices in \eqref{eq:z3} to test the first suffix. Hence this algorithm also decides the
+infinitude of infinite-chain starts.
 
-In an ordinary radix a translated monomial has normalized suffix $\xi(q^{-1}-1)$. It is legal
-eventually exactly when $-1\le\xi\le0$, on an integral aligned branch. This includes the upper
-limiting endpoint $\xi=-1$. Unit leading coefficients impose a further restriction in the two
-complex radices.
+In an ordinary radix, a translated monomial has normalized suffix $(P(z)-qz)/q=\xi(q^{-1}-1)$,
+which is eventually legal on an integral aligned branch precisely when $-1\le\xi\le0$. This
+includes the upper limiting endpoint $\xi=-1$. Unit leading coefficients impose a further
+restriction in the two complex radices.
 
 \section{Complex suffixes and sharpness}\label{sec:sharp}
 
@@ -753,16 +749,16 @@ The normalized Penney suffixes $\beta^{-s}D_s$ lie in
 [-13/15,7/15]+i[-14/15,11/15].
 \]
 To see this, sum the positive and negative real and imaginary parts separately for the eight
-negative powers $\beta^{-1},\ldots,\beta^{-8}$ with digits $0,1$, then sum the geometric factor
-$1/(1-1/16)$. For $2i$ the same calculation on four powers, with digits $0,1,2,3$, gives
-$[-4/5,1/5]+i[-8/5,2/5]$. In either rectangle zero is the only point of the corresponding
+negative powers $\beta^{-1},\ldots,\beta^{-8}$ with digits $0,1$, then apply the geometric factor
+$1/(1-1/16)$. For $2i$, the same calculation on four powers, with digits $0,1,2,3$, gives
+$[-4/5,1/5]+i[-8/5,2/5]$. In either rectangle, zero is the only point of the corresponding
 lattice. If the leading coefficient is a unit of the corresponding ring, infinitely many
-two-edge starts force $P=AX^d$. In fact \eqref{eq:z2} and \eqref{eq:z3} first force the form
-$A(X-\xi)^d+C$. On any surviving branch $e^{d-1}=\beta^j/A$ is a Gaussian integer, so
+two-edge starts force $P=AX^d$. In fact, \eqref{eq:z2} and \eqref{eq:z3} first force the form
+$A(X-\xi)^d+C$. On any surviving branch, $e^{d-1}=\beta^j/A$ is a Gaussian integer, so
 $e\in\mathbb Q(i)$ is a Gaussian integer by unique factorization. At large $l$, $eB^l\in L$,
-even for $2i$, hence $\xi\in L$. The first normalized suffix tends to $-\xi$, so isolation
-forces $\xi=0$. Now $C=P(0)\in L$ and the second normalized suffix tends to $(d-1)C$ by
-expanding $P(P(z))$ about $Az^d$. Thus $C=0$. For a monomial each alignment extends forever.
+even for $\beta=2i$, hence $\xi=z-eB^l\in L$. The first normalized suffix tends to $-\xi$, so
+isolation forces $\xi=0$. Now $C=P(0)\in L$ and the second normalized suffix tends to $(d-1)C$ by
+expanding $P(P(z))$ about $Az^d$. Thus $C=0$. For a monomial, each alignment extends forever.
 Existence of an alignment requires $Az^{d-1}=\beta^s$ for some $z\in L$. For the monic monomial,
 $z=B^l$ gives infinitely many examples.
 
@@ -770,37 +766,37 @@ At $q=16^m$, both complex bases have the same real suffixes. Group four Penney d
 block of radix $-4$. The imaginary coefficient of a block is $e_1-2e_2+2e_3\in[-2,3]$. A real
 suffix forces this coefficient to be zero in each block by reduction modulo four followed by
 division. Thus $e_1=0$, $e_2=e_3$, and the real coefficients are $e_0+2e_3=0,\ldots,3$. In base
-$2i$ each pair of digits gives the block $e_0+2i e_1$, and the same reduction on the imaginary
-component divided by two forces $e_1=0$. In pairs of $-4$ blocks the sixteen real digits run
-from $-12$ to $3$ without gaps. Consequently the real suffixes at $16^m$ are exactly
+$2i$, each pair of digits gives the block $e_0+2i e_1$, and the same reduction on the imaginary
+component divided by two forces $e_1=0$. In pairs of $-4$ blocks, the sixteen real digits run
+from $-12$ to $3$ without gaps. Consequently, the real suffixes at $q=16^m$ are exactly
 \[
-[-4(q-1)/5,(q-1)/5]\cap\mathbb Z .
+[-4(q-1)/5,(q-1)/5]\cap\mathbb Z.
 \]
-For line sections of the full Twin Dragon tile see~\cite{dragon}.
+For line sections of the full Twin Dragon tile, see~\cite{dragon}.
 
-For example, $P=17X^2-2X$, $q=16^m$ with $m$ odd, $z=(q+1)/17$. The first suffix is $-z$ at $q$
-and the second is $-3P(z)$ at $q^2$, since $17P(z)=q^2-1$. Both lie inside the real suffix
+For example, take $P=17X^2-2X$, $q=16^m$ with $m$ odd, and $z=(q+1)/17$. The first suffix is $-z$
+at $q$ and the second is $-3P(z)$ at $q^2$, since $17P(z)=q^2-1$. Both lie inside the real suffix
 intervals for large $m$, giving infinitely many two-edge chains. This polynomial's unique
-critical point is not fixed, so three edges eventually fail. In contrast
-$P=3X^2-4X+2=2/3+3(X-2/3)^2$, $z=(16^m+2)/3$, gives the suffix $-(2/3)(q-1)$ and hence an
-infinite chain in both complex systems. In the ordinary binary radix the unshifted example
-$P=6X^2+4X$, $q=2^s$, $s$ odd, $z=(q-2)/6$ has $P(z)=zq+2z$, then $P(P(z))=q^2P(z)$. All
+critical point is not fixed, so three edges eventually fail. In contrast,
+$P=3X^2-4X+2=2/3+3(X-2/3)^2$ with $z=(16^m+2)/3$ gives the suffix $-(2/3)(q-1)$ and hence an
+infinite chain in both complex systems. In the ordinary binary radix, the unshifted example
+$P=6X^2+4X$ with $q=2^s$ ($s$ odd) and $z=(q-2)/6$ has $P(z)=zq+2z$ and $P(P(z))=q^2P(z)$. All
 sufficiently large such starts have depth exactly two.
 
-Finally fix any $d\ge2$. Take $a$ a sufficiently large power of the ordinary radix, or of 16 for
-the complex systems, set $m=a^d+1$ and
+Finally, fix any $d\ge2$. Let $a$ be a sufficiently large power of the ordinary radix $b$, or of
+$16$ for the complex systems; set $m=a^d+1$ and
 \[
-P(X)=((mX+a)^d+1)/m .
+P(X)=((mX+a)^d+1)/m.
 \]
-The constant is one and all coefficients are integers. Choose arbitrarily large powers $Z$ of
-the same radix (16 in the complex case) with $Z\equiv a\bmod m$, possible by coprimality. Set
-$z=(Z-a)/m$, $q=Z^{d-1}$, $y=P(z)=(Z^d+1)/m$. The first normalized suffix $(y-qz)/q$ tends to
-$a/m$. For the second $m y+a=Z^d+1+a$ and $(P(y)-q^d y)/q^d\to ((d-1)+da)/m$ by expansion. Both
-limits are in $(0,1/5)$ for sufficiently large $a$. Hence the actual integral suffixes are legal
-in the corresponding real intervals. Since $P(-a/m)=1/m$, its critical point is not fixed. This
-proves sharpness for every $d$.
+The constant term is $1$ and all coefficients are integers. Choose arbitrarily large powers $Z$ of
+the same radix ($16$ in the complex case) with $Z\equiv a\pmod m$, which is possible by
+coprimality. Set $z=(Z-a)/m$, $q=Z^{d-1}$, and $y=P(z)=(Z^d+1)/m$. The first normalized suffix
+$(y-qz)/q$ tends to $a/m$. For the second, $m y+a=Z^d+1+a$, and $(P(y)-q^d y)/q^d\to
+((d-1)+da)/m$ by binomial expansion. Both limits lie in $(0,1/5)$ for sufficiently large $a$.
+Hence the actual integral suffixes are legal in the corresponding real intervals. Since
+$P(-a/m)=1/m$, the critical point of $P$ is not fixed. This proves sharpness for every $d$.
 
-For a nonreal center in either complex radix take
+For a nonreal center in either complex radix, take
 \[
 z_r=1+\beta+\cdots+\beta^{r-1},\qquad
  P(X)=\frac{\beta^{d-1}((\beta-1)X+1)^d-1}{\beta-1}.

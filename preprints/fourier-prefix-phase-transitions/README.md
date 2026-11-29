@@ -1,6 +1,6 @@
 # [Fourier phase transitions for empty index-prefix windows](fourier-prefix-phase-transitions.pdf)
 
-**Pages:** 24 · **Date:** 2026-11-28 · **Files:** [PDF](fourier-prefix-phase-transitions.pdf) · [TeX](fourier-prefix-phase-transitions.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/
+**Pages:** 25 · **Date:** 2026-11-28 · **Files:** [PDF](fourier-prefix-phase-transitions.pdf) · [TeX](fourier-prefix-phase-transitions.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/
 
 ## Abstract
 
@@ -15,8 +15,8 @@ For binary Franel numbers of order three, the set of multipliers admitting arbit
 ## SHA-256
 
 ```text
-4550d3f5535f62b9fbafec75dad8351054659d0f3c355a7ef4bed7c838df24eb  fourier-prefix-phase-transitions.tex
-741345b733b5d4b46180b5705ff5748bf3aad1fc3a3441ec0e1d1520bb9dc58f  fourier-prefix-phase-transitions.pdf
+4f32af1064c29117dafa67bdafdbe8ca2d8e682f28f8971af11aa4a92b1d45a4  fourier-prefix-phase-transitions.tex
+f49f611e92b4d2234f474330aec6c89465e05f222d82fd3f805e42cd43dd21fe  fourier-prefix-phase-transitions.pdf
 ```
 
 ## Citation

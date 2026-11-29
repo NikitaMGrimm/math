@@ -28,7 +28,7 @@ and factorial sequences}
 In bases two and four, every positive multiplier gives infinitely many Pascal rows whose full index
 prefixes a scaled central or neighboring entry. A full column index occurs on every sufficiently large
 bit scale. In the decimal Gaussian triangle at \(q=10\), the only successful four-digit row indices
-are 1111, 1122 and 1123, with two, two and 1,118 columns respectively. For \(q=b^u\) with positive integral
+are 1111, 1122, and 1123, with two, two, and 1118 columns, respectively. For \(q=b^u\) with a positive integer
 \(u\), we classify
 the successful columns and count \((\log_b X)^2/(2u)+O(\log X)\) successful rows through \(X\).
 For ordinary Pascal rows we determine the square-root threshold for coverage at the largest candidate
@@ -58,7 +58,7 @@ Let \(b=2\) or \(4\), and fix \(g>0\).
 Infinitely many \(n\) have their full base-\(b\) word at the front of
 \(\lfloor g\binom nk\rfloor\) at a middle column or a column neighboring the middle.
 In base two one may take \(n\) even.
-Moreover, for every sufficiently large integer \(j\) some
+Moreover, for every sufficiently large integer \(j\), some
 \(n=(2g\sqrt{2/\pi}\,2^j)^{2/3}+O(1)\) has the full word for the
 \emph{column index} \(k\) at the front, with \(|k-n/2|\le1\).
 \end{theorem}
@@ -78,12 +78,12 @@ Row \(n\)&Number of hits&Column indices \(k\)\\\midrule
 \end{tabular}
 \end{center}
 To see this directly, normalize by \(10^{k(n-k)}\) and use symmetry to take \(1\le k\le n/2\).
-Put \(C_j=\prod_{i=1}^j(1-10^{-i})^{-1}\). For \(j=1,2,3\) and \(n\ge1000\) the
+Put \(C_j=\prod_{i=1}^j(1-10^{-i})^{-1}\). For \(k=j\in\{1,2,3\}\) and \(n\ge1000\), the
 normalized entry lies between \(C_j(1-\sum_{i=998}^{1000}10^{-i})\) and \(C_j\).
-The first two entries lie in \((1.111,1.112)\) and \((1.122,1.123)\). The third exceeds \(1.123\). The
+The first two normalized entries lie in \((1.111,1.112)\) and \((1.122,1.123)\), and the third exceeds \(1.123\). The
 normalized entries increase to the middle and are
-bounded above by \(C_3/(1-\sum_{i\ge4}10^{-i})<1.124\). The powers of ten preserve the
-leading word. This proves the table and excludes every other four-digit row.
+bounded above by \(C_3/(1-\sum_{i\ge4}10^{-i})<1.124\). Multiplying by powers of ten preserves the
+leading word. This verifies the table and excludes every other four-digit row.
 Section~\ref{sec:gauss} gives the corresponding test for every sufficiently large row in commensurate radices.
 
 Earlier work treats the word \(m\) at a fixed binary coefficient \(\binom{2m+s}{m+t}\), and the
@@ -101,11 +101,11 @@ on odd rows. On each branch \(j\equiv i\pmod 3\), these row words occur infinite
 precisely when \(\{X_i/2\}\) never lands on \(2/3\) under the map \(x\mapsto\{4x\}\).
 We prove this refinement of Theorem~\ref{th:central} first.
 
-For even \(n=X_j+z\) put \(V_t=g\,2^{j-n}\binom n{n/2+t}-n\). The literal test is \(0\le V_t<1\). A hit for
-fixed \(t=0,1\) as \(j\to\infty\) must have \(n\to\infty\) (the suffix requires \(n\ge j\)), then
-\(n/X_j\to1\) from Stirling's formula. More precisely \(X_j^{3/2}=n^{3/2}(1+O(1/n))\) from the cell, whence
-\(|z|=O(1)\). Conversely every row at bounded distance has \(s\ge0\) eventually. Stirling's expansion at the
-center, with relative factor \(1-1/(4n)+1/(32n^2)+O(n^{-3})\) after division by \(2^n C_0/\sqrt{n}\), gives
+For even \(n=X_j+z\), put \(V_t=g\,2^{j-n}\binom n{n/2+t}-n\). The prefix condition \eqref{f1} with \(A=n\) and \(s=n-j\) is \(0\le V_t<1\). A hit for
+fixed \(t\in\{0,1\}\) as \(j\to\infty\) requires \(n\ge j\) (so \(s\ge0\)) and hence \(n\to\infty\), which by Stirling's formula forces
+\(n/X_j\to1\). More precisely, the condition \(0\le V_t<1\) gives \(X_j^{3/2}=n^{3/2}(1+O(1/n))\), whence
+\(|z|=O(1)\). Conversely, every row at bounded distance from \(X_j\) has \(s\ge0\) eventually. Stirling's expansion at the
+center, \(\binom n{n/2}=(2^n C_0/\sqrt{n})\bigl(1-1/(4n)+1/(32n^2)+O(n^{-3})\bigr)\), gives
 uniformly for bounded \(z\)
 \begin{equation}\label{p6}
 V_0=-3z/2-1/4+\frac{(3/8)(z^2+z)+1/32}{X_j}+O(X_j^{-2}),\qquad
@@ -116,96 +116,96 @@ The second equality uses the exact ratio \(n/(n+2)\). Let \(x=\{X_j/2\}\), so \(
 \((1/12,5/12)\) for \(t=0\) and \((3/4,1+1/12)\) for \(t=1\). On compact subarcs of these intervals the
 literal tests hold for all large \(j\), by \eqref{p6}. At \(x=5/12\) the first interval has leading excess
 1, but \(z=-5/6\) gives correction coefficient \(-1/48\). By continuity the coefficient is strictly negative
-throughout a fixed small left neighborhood of \(5/12\), including the endpoint. The exact excess there is
-\(<1\) and \(>0\) uniformly for large \(j\).
+throughout a fixed small left neighborhood of \(5/12\), including the endpoint. Hence \(0<V_0<1\)
+uniformly on this neighborhood for all large \(j\).
 
-Now \(X_{j+3}=4X_j\). The point \(1/12\) maps to \(1/3\) and \(3/4\) to \(0\), both strictly inside success
+Now \(X_{j+3}=4X_j\), so \(\{X_{j+3}/2\}=\{4\{X_j/2\}\}\). The point \(1/12\) maps to \(1/3\) and \(3/4\) to \(0\), both strictly inside success
 arcs on the circle. Neighborhoods of these two boundary points therefore force a hit at the next step.
-Combining this fact, compact interior subarcs and the preceding one-sided estimate, any orbit with no more
+Combining this fact, compact interior subarcs, and the preceding one-sided estimate, we see that any orbit with no further
 hits must eventually lie strictly in \((5/12,3/4)\) at every step. Its only forward-trapped point there is
 \(2/3\). In \((2/3,3/4)\) the excess above \(2/3\) quadruples until exit. In \((5/12,1/2)\) the image is
 strictly above \(2/3\). In \([1/2,2/3)\) the distance below \(2/3\) quadruples until exit or entry into the
-preceding interval. Conversely \(2/3\) is fixed, strictly in the hole for both \(t\), and the bounded-\(z\)
+preceding interval. Conversely, \(2/3\) is fixed and lies strictly inside the complement of both success arcs, so the bounded-\(z\)
 argument rules out all late hits on an eventually trapped orbit. An exceptional branch requires rational
-\(X_i/2\). Two distinct \(i=0,1,2\) have irrational ratio \(2^{2(i-i')/3}\). This proves the binary
+\(X_i/2\). For distinct \(i,i'\in\{0,1,2\}\), the ratio \(X_i/X_{i'}=2^{2(i-i')/3}\) is irrational, so at most one branch can be exceptional. This proves the binary
 assertion.
 
-More explicitly the exceptional multipliers on branch \(i\) are
+More explicitly, the exceptional multipliers on branch \(i\) are
 \[
 g=2^{-i}\sqrt{\pi/2}\left(\frac{2(m+2/3)}{4^l}\right)^{3/2},
  \qquad m,l\in\mathbb Z_{\ge0}.
 \]
-This is just the inverse image of \(2/3\) under all iterates of the circle map, in the parameter \(X_i/2\).
+This is the inverse image of \(2/3\) under all iterates of the circle map \(x\mapsto\{4x\}\), expressed in the parameter \(X_i/2\).
 Each of the three sets is countable and dense in \((0,\infty)\). They are pairwise disjoint by the
 irrational ratio above. Every positive algebraic \(g\), in particular \(g=1\), has infinitely many hits on
 \emph{each} branch, since \(\pi\) is transcendental and \(X_i^3=2^{2i+1}g^2/\pi\).
 
 \subsubsection*{The parity condition in base four}
 The same three-branch classification holds in radix four with suffix \((n-j)/2\), taking \(n\equiv
-j\bmod2\). Use \(t=0,1\) on even rows and \(t=1/2,3/2\) on odd rows, always with column \(n/2+t\). Indeed
-write \(a_t=1/4+2t^2\). The expansion of \(V_t\) has constant term \(-3z/2-a_t\) and coefficient of
-\(1/X_j\)
+j\pmod 2\). Use \(t=0,1\) on even rows and \(t=1/2,3/2\) on odd rows, always with column \(n/2+t\). Indeed,
+write \(a_t=1/4+2t^2\). The expansion of \(V_t\) has constant term \(-3z/2-a_t\), and its \(1/X_j\)
+coefficient is
 \[
 (3/8)z^2+(3/2)a_t z+2t^2+a_t^2/2 .
 \]
 For odd rows use \(2^{-n}\binom n{(n+1)/2}=2^{-(n+1)}\binom{n+1}{(n+1)/2}\), multiplying by \((n-1)/(n+3)\)
 at the next column. For even rows the ratio is \(n/(n+2)\). Expanding these exact identities gives the
 displayed coefficient and a uniform \(O(X_j^{-2})\) remainder for bounded \(z\). For odd \(n\),
-\(z=2l+1-2x\), so the two excesses modulo 3 are \(3x-1/4-2\) and \(3x-1/4-6\). They yield exactly the same
+\(z=2l+1-2x\), so the two leading excesses modulo \(3\) are \(3x-1/4-2\) and \(3x-1/4-6\). They yield exactly the same
 pair of success arcs, in exchanged order. At a nominal upper edge \(z=-2(a_t+1)/3\), the coefficient reduces
 to \(-(a_t-1/2)^2/3<0\). Hence the same left-neighborhood argument applies at \(5/12\) for either parity.
-The map and its survivor proof are unchanged. In particular every multiplier, including 1, gives infinitely
-many full base-four row words in these central or neighboring columns. Each such hit also copies the binary
+The circle map and the trapped-orbit argument are unchanged. In particular, every multiplier, including \(1\), gives infinitely
+many full base-four row words in these central or neighboring columns. Each such hit also yields the binary
 word of the same row index at the same column, since the radix-four suffix power is a power of two.
 
 \subsection{The column word on every large bit scale}
 In bases 2 and 4, for every \(g>0\) and every sufficiently large integer \(j\), there is a row \(n=(2g
-C_0\,2^j)^{2/3}+O(1)\) with \(k\) prefixing \(g\binom nk\), \(|k-n/2|\le1\). Use suffix \(n-j\) in base two
-and \((n-j)/2\) in base four with \(n\equiv j\bmod2\). Thus there are \(\gg\log Y\) distinct central hits
+C_0\,2^j)^{2/3}+O(1)\) with \(k\) prefixing \(g\binom nk\) and \(|k-n/2|\le1\). Use suffix \(n-j\) in base two
+and \((n-j)/2\) in base four with \(n\equiv j\pmod 2\). Thus there are \(\gg\log Y\) distinct central hits
 through row \(Y\) at bounded multiplicative gaps.
 
 \begin{proof}
-Here set \(X=(2g C_0\,2^j)^{2/3}\) and \(W=g2^{j-n}\binom n{n/2+t}\). Expanding as above gives
-\(W-k=-3(n-X)/4-1/8-t^2-t+O(1/X)\) at bounded \(n-X\). Set \(y=3X/4-1/8\) modulo \(3/2\). For even \(n=2m\),
-choices \(t=0,1\) shift the phase by 0 and \(2\equiv1/2\bmod 3/2\). For odd \(n=2m+1\), \(t=1/2,-1/2\) give
-total shifts \(3/2,1/2\), including the parity contribution \(3/4\). In each case varying \(m\) gives the
-two open arcs \((0,1)\), \((1/2,3/2)\). Outside a small neighborhood of the seam at 0 they cover with a
+Here set \(X=(2g C_0\,2^j)^{2/3}\) and \(W=g\,2^{j-n}\binom n{n/2+t}\). Expanding as above gives
+\(W-k=-3(n-X)/4-1/8-t^2-t+O(1/X)\) for bounded \(n-X\). Set \(y=3X/4-1/8\) modulo \(3/2\). For even \(n=2m\),
+choices \(t=0,1\) shift the phase by 0 and \(2\equiv1/2\pmod{3/2}\). For odd \(n=2m+1\), \(t=1/2,-1/2\) give
+total shifts \(3/2,1/2\), including the parity contribution \(3/4\). In each case, varying \(m\) yields the
+two open arcs \((0,1)\) and \((1/2,3/2)\) modulo \(3/2\). Outside a small neighborhood of the seam at \(0\), these arcs cover the circle with a
 uniform positive margin and bounded \(n-X\).
 
-Near the seam choose \(m\) so that \(|3X/4-1/8-3m/2|<1/10\). For even parity at \(n=2m,t=0\),
-\(W_0=m+O(1/X)+(3X/4-1/8-3m/2)\). If \(W_0\ge m\) it hits \(m\). Otherwise take \(n'=2m-4,t=1,\ k'=m-1\).
+Near the seam, choose \(m\) so that \(|3X/4-1/8-3m/2|<1/10\). For even parity at \(n=2m,t=0\),
+\(W_0=m+O(1/X)+(3X/4-1/8-3m/2)\). If \(W_0\ge m\), then \(m\le W_0<m+1\) for large \(m\), giving a hit at \(k=m\). Otherwise, take \(n'=2m-4\), \(t=1\), and \(k'=m-1\).
 Its normalized value is \(W_1=W_0(4m^2-8m)/(4m^2-8m+3)\). Hence \(m-1<W_1<m\) for all sufficiently large
-\(m\). For odd parity take row \(2m-1\) and its two central columns with indices \(m-1,m\). Their values
-agree and lie within \(1/5\) of \(m\) after normalization by the same first-order formula. One of the two
-half-open cells therefore succeeds, including at equality. Choosing the required parity completes the proof.
+\(m\). For odd parity, take row \(2m-1\) and its two central columns \(m-1\) and \(m\). Their normalized values
+agree and lie within \(1/5\) of \(m\) by the same first-order formula, so one of the two
+half-open cells \([m-1,m)\) and \([m,m+1)\) succeeds, including at equality. Choosing the required parity completes the proof.
 \end{proof}
 
 \section{The largest candidate suffix of a Pascal row}\label{sec:peak}
-Fix a radix \(b\ge2\), \(B_k=\binom nk\), \(m=\lfloor n/2\rfloor,\ \varepsilon=n-2m\), and \(M=B_m\). For an
-integer word \(A\ge1\) and multiplier \(g>0\), suffix \(s\) succeeds when \(Ab^s\le gB_k<(A+1)b^s,\ s\ge0\).
-The largest candidate suffix in the row is \(s=\lfloor\log_b(gM/A)\rfloor\). We study its actual columns,
-with both symmetric columns counted. When \(A=n,\ g=1\), columns \(1,n-1\) already give \(\binom n1=n\).
-Theorem~\ref{th:central} restricts the search to the middle.
+Fix a radix \(b\ge2\), and write \(B_k=\binom nk\), \(m=\lfloor n/2\rfloor\), \(\varepsilon=n-2m\), and \(M=B_m\). For an
+integer word \(A\ge1\) and multiplier \(g>0\), a suffix \(s\ge0\) succeeds when \(Ab^s\le gB_k<(A+1)b^s\).
+The largest candidate suffix in the row is \(s=\lfloor\log_b(gM/A)\rfloor\). We study the columns succeeding at this suffix,
+counting both symmetric columns. When \(A=n\) and \(g=1\), columns \(1\) and \(n-1\) already give \(\binom n1=n\);
+Theorem~\ref{th:central} instead restricts the search to the middle.
 
-Put \(c=2/\ln b,\ w=\log_b(1+1/A)\), and \(u=\{\log_b(gM/A)\}\). We assume \(gM\ge A\) so the largest
+Put \(c=2/\ln b\), \(w=\log_b(1+1/A)\), and \(u=\{\log_b(gM/A)\}\). We assume \(gM\ge A\) so the largest
 candidate is nonnegative. This holds throughout late rows for fixed \(g\) and polynomial-sized words. As
 \(g\) varies over a multiplicative period with measure \(dg/(g\ln b)\), \(u\) is uniform on \([0,1)\). One
 can take \(g\in[1,b)\) whenever \(M\ge A\).
 
-Define \(d_j=\log_b(M/B_{m-j})\) for \(0\le j\le m\), \(J=\max\{j:d_j<1\}\). Write \(v_j=2\) except that
+Define \(d_j=\log_b(M/B_{m-j})\) for \(0\le j\le m\), and set \(J=\max\{j:d_j<1\}\). Write \(v_j=2\) except that
 \(v_0=1\) for even \(n\). The number \(T_n(u)\) of columns at this suffix is exactly
 \begin{equation}\label{p1}
-T_n(u)=\sum_{j=0}^J v_j\,{\bf1}_{[d_j,d_j+w)}(u).
+T_n(u)=\sum_{j=0}^J v_j\,\mathbf{1}_{[d_j,d_j+w)}(u).
 \end{equation}
-Indeed \(0\le u-d_j<w\) is the original pair of inequalities after taking logarithms. Throughout this
+Indeed, \(0\le u-d_j<w\) is equivalent to the prefix inequalities \eqref{f1} at this suffix after taking logarithms. Throughout this
 section \(b\) is fixed and \(n\to\infty\).
 
 \begin{theorem}\label{th:peak}
-Uniformly in \(0\le u<1,\ 0<w\le1\),
+Uniformly in \(0\le u<1\) and \(0<w\le1\),
 \begin{equation}\label{p2}
 T_n(u)=2\sqrt{n/c}\,[\sqrt u-\sqrt{(u-w)_+}]+O_b(1).
 \end{equation}
-Put \(P_n=\operatorname{Leb}\{u:T_n(u)>0\}\). If \(\sqrt n\,w\to\lambda\in[0,\infty)\), then
+Put \(P_n=\operatorname{Leb}\{u\in[0,1):T_n(u)>0\}\). If \(\sqrt n\,w\to\lambda\in[0,\infty)\), then
 \begin{equation}\label{p3}
 P_n\longrightarrow
  \begin{cases}
@@ -214,22 +214,22 @@ P_n\longrightarrow
  \end{cases}
 \end{equation}
 If \(\sqrt n\,w\to0\), then \(P_n\sim w\sqrt{n/c}\), even for arbitrarily small \(w>0\). If \(\liminf\sqrt
-n\,w>2\sqrt c\), \emph{every} phase has a hit for every sufficiently large row. In particular all words
-\(A\le(1-\epsilon)\sqrt n/(2\sqrt{2\ln b})\), for \(0<\epsilon<1\), occur at this suffix, for every \(g\)
+n\,w>2\sqrt c\), \emph{every} phase has a hit for every sufficiently large row. In particular, for any \(0<\epsilon<1\), all words
+\(A\le(1-\epsilon)\sqrt n/(2\sqrt{2\ln b})\) occur at this suffix on every sufficiently large row, for every \(g\)
 with \(gM\ge A\). If \(A/\sqrt n\) tends to a constant larger than \(1/(2\sqrt{2\ln b})\), a positive
-fraction of phases miss this suffix. For the literal row word \(A=n\) its success probability is asymptotic
+fraction of phases miss this suffix. For the literal row word \(A=n\), its success probability is asymptotic
 to \(1/\sqrt{2n\ln b}\).
 \end{theorem}
 \begin{proof}
-Consecutive drops have log ratio
+Consecutive drops satisfy
 \[
 d_j-d_{j-1}=(2/\ln b)\operatorname{artanh}((2j+\varepsilon-1)/(n+1)),\qquad j\ge1.
 \]
-Using \(\operatorname{artanh} x\ge x\) first gives \(J=O_b(\sqrt n)\). Expanding with uniform remainder
-\(O(x^3)\) on this range plus its next index gives \(d_j=c j(j+\varepsilon)/(n+1)+O_b(n^{-1})\).
+Using \(\operatorname{artanh} x\ge x\) first gives \(J=O_b(\sqrt n)\). Expanding \(\operatorname{artanh} x=x+O(x^3)\)
+uniformly on \(0\le j\le J+1\) gives \(d_j=c j(j+\varepsilon)/(n+1)+O_b(n^{-1})\).
 Consequently the number of \(j\) with \(d_j\le t\) equals \(\sqrt{nt/c}+O_b(1)\) uniformly for \(0\le
-t\le1\). This follows by bounding the roots after adding or subtracting a constant from \(nt/c\). The square
-roots change by a bounded amount even at zero. Open or closed endpoints cost at most one on the half row.
+t\le1\). This follows by bounding the roots after adding or subtracting a constant from \(nt/c\); the square
+roots change by a bounded amount even near zero. Switching between open and closed endpoints changes the count by at most one on the half-row.
 Subtracting two such counts and handling \(j=0\) proves \eqref{p2}, with \(J=\sqrt{n/c}+O_b(1)\).
 
 The interval union in \eqref{p1} has length
@@ -239,14 +239,14 @@ The interval union in \eqref{p1} has length
 For \(j/\sqrt n=x\) in this range, \(\sqrt n(d_{j+1}-d_j)=2cx+O_b(n^{-1/2})\). The resulting Riemann
 integral is \(\int_0^{1/\sqrt c}\min(\lambda,2cx)\,dx\), giving \eqref{p3}. If \(\sqrt n\,w\to0\), at most
 \(O_b(1+nw)=o(\sqrt n)\) gaps are shorter than \(w\), by the exact lower bound. This gives the relative
-version even for subexponential or smaller widths. The longest gap, including the last clipped gap, is at
-most \((2\sqrt c+o(1))/\sqrt n\) by the next full gap. When all gaps are at most \(w\), successive half-open
+version even for subexponential or smaller widths. The longest gap, including the last clipped gap \(1-d_J\le d_{J+1}-d_J\), is at
+most \((2\sqrt c+o(1))/\sqrt n\). When all gaps are at most \(w\), successive half-open
 cells meet without a hole and cover \([0,1)\). Substitution of \(w=\ln(1+1/A)/\ln b\) proves the constants.
 \end{proof}
 
 \subsection{Moments in the multiplier}
 \begin{theorem}
-Suppose \(w\to0,\ \sqrt n\,w\to\infty\). In logarithmic multiplier measure, \(T_n/(w\sqrt{n/c})\) converges
+Suppose \(w\to0\) and \(\sqrt n\,w\to\infty\). In logarithmic multiplier measure, \(T_n/(w\sqrt{n/c})\) converges
 in distribution to \(U^{-1/2}\) for \(U\) uniform on \((0,1)\). For any fixed \(p>0\), divide the \(p\)-th
 moment of \(T_n\) by \((2\sqrt{n/c})^p\). The result is asymptotic to
 \begin{equation}\label{p5}
@@ -265,18 +265,18 @@ u^{-p/2}\), and dominated convergence proves the first constant. For \(p=2\), su
 tail integrand \((\sqrt{x}-\sqrt{x-1})^2=1/(4x)+O(x^{-2})\). For \(p>2\) the same substitution gives an
 integral on \([0,\infty)\) in the limit. Its contribution below 1 is \(2/(p+2)\), and above 1 the
 substitution \(z=\sqrt{x}-\sqrt{x-1}\) gives \(\tfrac12\int_0^1 (z^{p-3}-z^{p+1})\,dz=2/(p^2-4)\). Their sum
-gives \eqref{p5}. For \(p\ge1\), the \(L^p\) norms of \(T_n\) and \(2\sqrt{n/c}D\) differ by \(O_b(1)\) by
-\eqref{p2}, negligible in the stated ranges. For smaller \(p\), \(|x^p-y^p|\le|x-y|^p\) suffices.
+gives \eqref{p5}. For \(p\ge1\), the \(L^p\) norms of \(T_n\) and \(2\sqrt{n/c}\,D\) differ by \(O_b(1)\) by
+\eqref{p2}, negligible in the stated ranges. For \(0<p<1\), the inequality \(|x^p-y^p|\le|x-y|^p\) suffices.
 \end{proof}
 
 \subsection{Fixed multipliers}
 \begin{theorem}
-Let \(A_n=\lfloor n^\alpha\rfloor\), \(g>0\) fixed. If \(b=2^h\) for a positive integer \(h\) and \(0<\alpha<1\), arbitrarily late
+Let \(A_n=\lfloor n^\alpha\rfloor\) and fix \(g>0\). If \(b=2^h\) for a positive integer \(h\) and \(0<\alpha<1\), arbitrarily late
 intervals of \(\asymp N^{1-\alpha}\) consecutive rows \emph{within a fixed residue class modulo \(h\)} have
 \(\asymp N^{(1-\alpha)/2}\) central hits per row, all at the top suffix. If \(\log_b2\) is irrational and
-\(0<\alpha<1/2\), there are arbitrarily large single rows with this same peak order. In this irrational case
+\(0<\alpha<1/2\), there are arbitrarily large single rows with this same peak order. In this irrational case,
 the empirical distribution over rows \(n\le X\) of \(T_n/(w_n\sqrt{n/c})\) converges to that of \(U^{-1/2}\)
-for each such \(g,\alpha\). In particular these statements hold at \(g=1\).
+for each such \(g\) and \(\alpha\). In particular, these statements hold at \(g=1\).
 \end{theorem}
 \begin{proof}
 Stirling's formula at either parity gives
@@ -289,41 +289,41 @@ Here \(w_n=\log_b(1+1/A_n)\sim n^{-\alpha}/\ln b\). If \(b=2^h\), restrict to \(
 \(v(N)=j\) for successive sufficiently negative integers \(j\), with real \(N\). On a left subinterval of
 \(N-O(N^{1-\alpha})<x<N\) of length \(\asymp N^{1-\alpha}\), one has \(2w_N<v(x)-j<3w_N\) (take \(w_N\) at
 \(\lfloor N\rfloor\)). This follows from \(-v'(x)=(\alpha+1/2)/(x\ln b)\). Thus \(u_n\) lies between fixed
-positive multiples of \(w_n\), for example \(w_n\) and \(5w_n\), with no wrap for large \(N\). Formula
+positive multiples of \(w_n\), for example, between \(w_n\) and \(5w_n\), with no wraparound for large \(N\). Formula
 \eqref{p2} then gives the count, since \(\sqrt{Nw_N}\to\infty\).
 
-If \(\beta=\log_b2\) is irrational, take successive convergent denominators \(Q\) and select \(N=\lfloor
-Q^t\rfloor\), \(1/(1-\alpha)<t<1/\alpha\). Across \(N\le n<N+Q\) the drift in \(v\) is \(O(Q/N)=o(w_N)\).
-The points \(n\beta\) on this block are a \(3/Q\)-net by comparison with one full grid of the convergent,
-after translating the initial point, with \(1/Q=o(w_N)\). Some \(n\) has \(n\beta+v(N)\) at distance between
-\(2w_N\) and \(3w_N\) above an integer. The same argument gives the required count. Finally the phases
-\(u_n\) are uniformly distributed. Indeed, for each fixed nonzero integer \(j\), partial sums of \(e^{2\pi i
-jn\beta}\) are bounded, and the total variation of \(e^{2\pi i jv(n)}\) up to \(X\) is \(O_j(\log X)\). The
-\(o(1)\) perturbation does not change Weyl's criterion. On \(u_n\ge\epsilon\), \eqref{p2} gives the
+If \(\beta=\log_b2\) is irrational, take successive convergent denominators \(Q\) of \(\beta\) and select \(N=\lfloor
+Q^t\rfloor\) with \(1/(1-\alpha)<t<1/\alpha\). Across \(N\le n<N+Q\) the drift in \(v\) is \(O(Q/N)=o(w_N)\).
+The fractional parts \(\{n\beta\}\) on this block form a \(3/Q\)-net in \(\mathbb R/\mathbb Z\) by comparison with one full grid of the convergent,
+after translating the initial point, and \(1/Q=o(w_N)\). Some \(n\) has \(n\beta+v(N)\) at distance between
+\(2w_N\) and \(3w_N\) above an integer. The same argument gives the required count. Finally, the phases
+\(u_n\) are uniformly distributed modulo \(1\). Indeed, for each fixed nonzero integer \(j\), the partial sums of \(e^{2\pi i
+jn\beta}\) are bounded and the total variation of \(e^{2\pi i jv(n)}\) up to \(X\) is \(O_j(\log X)\), so summation by parts gives \(O_j(\log X)=o(X)\). The
+\(o(1)\) perturbation \(e_n+O_b(1/n)\) does not affect Weyl's criterion. On \(u_n\ge\epsilon\), \eqref{p2} gives the
 normalized value \(u_n^{-1/2}+o_\epsilon(1)\) uniformly. The omitted phases have asymptotic frequency
 \(\epsilon\), which proves weak convergence.
 \end{proof}
 
 \subsection{Counting all suffixes}
 \begin{proposition}\label{th:whole}
-For fixed \(D>0\), integral \(1\le A\le n^D\) and \(g\) in a compact subinterval of \((0,\infty)\), the
+For fixed \(D>0\), integer \(1\le A\le n^D\), and \(g\) in a compact subinterval of \((0,\infty)\), the
 count over \emph{all} suffixes in the row is
 \begin{equation}\label{p7}
 (n+1)\log_b(1+1/A)+O(n^{2/3}).
 \end{equation}
-Thus \(\lfloor n^\alpha\rfloor\) has a row asymptotic for \(\alpha<1/3,\ \alpha>0\). Statement \eqref{p2}
+Thus \(\lfloor n^\alpha\rfloor\) has a row asymptotic for \(0<\alpha<1/3\). Statement \eqref{p2}
 and the gap bound, which use only the top suffix, give existence further up to the square-root scale.
 \end{proposition}
 \begin{proof}
-Extend \(\log_b\binom nx\) by gamma functions. On each dyadic block \(K\le x\le\min(2K,n/2)\), the second
-derivative in absolute value is \((\psi'(x+1)+\psi'(n-x+1))/\ln b\asymp_b1/K\) by
+Extend \(\log_b\binom nx\) continuously via the gamma function. On each dyadic block \(K\le x\le\min(2K,n/2)\), the second
+derivative in absolute value is \((\psi'(x+1)+\psi'(n-x+1))/\ln b\asymp_b1/K\), where
 \(\psi'(y)=\sum_{j\ge0}(y+j)^{-2}\). The second-derivative test~\cite[\S3]{robert} on the \(t\)-th harmonic
 bounds its sum by \(O_b(\sqrt{Kt}+\sqrt{K/t})\). The Erd\H{o}s--Tur\'an inequality~\cite{et} with cutoff
 \(K^{1/3}\) gives interval count error \(O_b(K^{2/3})\). Sum these geometric errors and use symmetry. The
 rotation \(\log_b(g/A)\) gives the desired arc. Dropping any index whose value is too small for the word
-changes the result by \(O_D(1)\) uniformly on the compact multiplier range. To see this, omit at each end a
-fixed integer \(k_0>D\) positions and use growth of \(\binom n{k_0}\) and monotonicity. A floor of the
-output is already accounted for by integer cell endpoints. Diaconis~\cite{diaconis} gives qualitative
+changes the result by \(O_D(1)\) uniformly on the compact multiplier range. To see this, omit a fixed integer number
+\(k_0>D\) of positions at each end and use the growth of \(\binom n{k_0}\) together with monotonicity. Taking the floor of the
+output is already accounted for by the integer endpoints in \eqref{f1}. Diaconis~\cite{diaconis} gives qualitative
 fixed-word equidistribution for Pascal rows.
 \end{proof}
 
@@ -337,7 +337,7 @@ For integers \(b,q\ge2\), the Gaussian product~\cite[\S17.2]{dlmf} and symmetry 
 q^{-k(n-k)}G(n,k)=Z_{n,k}=C_k\prod_{i=n-k+1}^{n}(1-q^{-i}),\qquad
  C_k=\prod_{i=1}^k(1-q^{-i})^{-1},\quad C=\lim C_k .
 \]
-Here \(0<C_k-Z_{n,k}\ll_q q^{-(n-k)}\), by \(1-\prod(1-t_i)\le\sum t_i\). Also \(C_k-C_{k-1}=q^{-k} C_k\), hence
+Here \(0<C_k-Z_{n,k}\ll_q q^{-(n-k)}\), by the inequality \(1-\prod(1-t_i)\le\sum t_i\). Also \(C_k-C_{k-1}=q^{-k} C_k\), hence
 \begin{equation}\label{g1}
 C-C_k=\frac C{q-1}q^{-k}(1+O_q(q^{-k})).
 \end{equation}
@@ -345,27 +345,27 @@ The finite-row values increase to the middle on this half of the row, since
 \(Z_{n,k+1}/Z_{n,k}=(1-q^{-(n-k)})/(1-q^{-(k+1)})\). The underlying central coefficients for \(q=2\) form
 OEIS A006099~\cite{oeis}.
 
-For \(x>0\) define its first \(m\) digits \emph{from the left} at the point \(x\) by
+For \(x>0\), define its first \(m\) base-\(b\) digits \emph{from the left} by
 \[
 d_-(x)=\lceil\log_b x\rceil-1,\qquad
  T_m(x)=\lceil x b^{m-1-d_-(x)}\rceil-1.
 \]
 This gives the leading word approached through values strictly below \(x\). At a radix power it gives
 \(b^m-1\). In particular \(C_1=2\) for \(b=q=2\), where ordinary truncation would give the wrong answer.
-Edges \(k=0,n\) have value 1.
+The edge columns \(k=0\) and \(k=n\) have value \(1\).
 
 \subsection{Separation from digit boundaries}
-For \(v,w\) positive integers, \(v/w\) in a fixed compact subinterval of \((0,\infty)\) and \(v,w\le
+For positive integers \(v,w\) with \(v/w\) in a fixed compact subinterval of \((0,\infty)\) and \(v,w\le
 b^{m+O(1)}\), one has
 \begin{equation}\label{g2}
 |C-v/w|\ge q^{-O_{b,q}(m^2+1)}.
 \end{equation}
-The implicit constant may depend on the compact set and the height bound. In particular \(C\) is irrational.
+The implicit constant may depend on the compact set and the height bound. In particular, \(C\) is irrational.
 To see this, apply Euler's pentagonal identity~\cite[(27.14.4)--(27.14.5)]{dlmf} to \(D=1/C\) and retain
-terms up to \(E=t(3t+1)/2\). The next exponent exceeds \(E\) by \(2t+1\). Choose integer \(t\asymp m+1\) so
+terms up to \(E=t(3t+1)/2\). The next exponent exceeds \(E\) by \(2t+1\). Choose an integer \(t\asymp m+1\) so
 that \(q^{2t+1}>4v\) and \(q^E>v\). The truncation is a fraction with reduced denominator exactly \(q^E\),
 since its last coefficient is \(1\) or \(-1\) and the remaining numerator terms are multiples of \(q\). Thus
-it differs from \(w/v\) by at least \(1/(v q^E)\). The tail is at most \(2q^{-E-2t-1}\). Inverting on a
+it differs from \(w/v\) by at least \(1/(v q^E)\). The tail is at most \(2q^{-E-2t-1}<1/(2v q^E)\), so \(|D-w/v|\ge 1/(2v q^E)\). Inverting on the
 compact set proves \eqref{g2}.
 
 \begin{theorem}\label{th:aligned}
@@ -378,72 +378,72 @@ Exactly \(m/u+O_{b,q}(1)\) rows of this length succeed. Up through \(b^M-1\) the
 \(M^2/(2u)+O_{b,q}(M)\), and through real \(X\ge2\) it is \((\log_b X)^2/(2u)+O_{b,q}(\log X+1)\).
 \end{theorem}
 \begin{proof}
-All the amplitudes lie in a fixed compact subinterval of \((0,\infty)\). The \(m\)-digit cell boundaries in
+All the amplitudes \(Z_{n,k}, C_k, C\) lie in a fixed compact subinterval of \((0,\infty)\). The \(m\)-digit cell boundaries in
 this compact set have numerator and denominator \(O_b(b^m)\). For \(k\ge Lm^2\), with \(L\) a sufficiently
-large constant, \eqref{g1}, \eqref{g2} and the finite-row error put \(Z_{n,k}, C_k,C\) strictly in the same
+large constant, \eqref{g1}, \eqref{g2}, and the finite-row error put \(Z_{n,k}\), \(C_k\), and \(C\) strictly in the same
 cell on the half-row. For \(k<Lm^2\) the reduced denominator of \(C_k\) is at most \(\prod_{j=1}^k(q^j-1)\le
 q^{k(k+1)/2}\). A distinct boundary is therefore at distance at least \(b^{-m-O(1)}q^{-O(m^4)}\). The
-finite-row error is smaller because \(n\ge b^{m-1}\). At equality the sign selects the left cell. The
+finite-row error is smaller because \(n\ge b^{m-1}\). When \(C_k\) equals a cell boundary, the inequality \(Z_{n,k}<C_k\) selects the left cell. The
 integer exponent \(u k(n-k)\) gives enough output digits even at \(k=1\). This proves \eqref{g3}. It also
 shows that the set of successful row indices is exactly the set of distinct \(T_m(C_k)\), \(k\ge1\). The
 eventual value is attained by \(k=\lceil Lm^2\rceil\), and every smaller index is available in every row
 considered.
 
-From a fixed \(k_0\) onwards the \(C_k\) lie in the same radix decade as \(C\) by \eqref{g2}. Put
-\(\ell=\lfloor\log_b C\rfloor,\ H=b^{\ell+1-m}\). This is the common cell width. Consecutive values there
-are separated by \(C_k q^{-k}\), exceeding \(H\) up to \(m/u-O(1)\). By \eqref{g1} the entire tail beyond
+From a fixed \(k_0\) onwards, the \(C_k\) lie in the same radix decade as \(C\) by \eqref{g2}. Put
+\(\ell=\lfloor\log_b C\rfloor\) and \(H=b^{\ell+1-m}\), the common cell width. Consecutive values there
+are separated by \(C_k-C_{k-1}=C_k q^{-k}\), exceeding \(H\) up to \(k=m/u-O(1)\). By \eqref{g1} the entire tail beyond
 \(m/u+O(1)\) spans less than \(H\). Thus the number of distinct words is \(m/u+O(1)\). Summation over
 lengths and the \(O(M)\) bound for an incomplete last block give the assertions.
 \end{proof}
 
 \begin{theorem}\label{th:counts}
 Let \(q=b^u\) for a positive integer \(u\), and put \(H=b^{\lfloor\log_b C\rfloor+1-m}\).
-Set \(N_m=\lfloor C/H\rfloor\), \(\delta_m=C/H-N_m\in(0,1)\). For all sufficiently large \(m\) let \(K\) and
-\(K_-\) be the first \(k\ge1\) satisfying respectively \(C_k>N_m H\) and \(C_k>(N_m-1)H\). Row \(N_m\) has
+Set \(N_m=\lfloor C/H\rfloor\) and \(\delta_m=C/H-N_m\in(0,1)\). For all sufficiently large \(m\), let \(K\) and
+\(K_-\) be the smallest \(k\ge1\) satisfying \(C_k>N_m H\) and \(C_k>(N_m-1)H\), respectively. Row \(N_m\) has
 exactly \(N_m+1-2K\) successes. Row \(N_m-1\) has exactly \(2(K-K_-)\) successes, possibly zero. The
 thresholds satisfy
 \[
 K=m/u+\log_q(1/\delta_m)+O(1)=O(m^2),\qquad K_-=m/u+O(1).
 \]
-Every other row has \(O_{b,q}(1)\) successful columns, uniformly in \(m\).
+Every other \(m\)-digit row has \(O_{b,q}(1)\) successful columns, uniformly in \(m\).
 \end{theorem}
 \begin{proof}
 Equation \eqref{g1} gives both crossing indices by comparison with \(\delta_m H\) and \((1+\delta_m)H\),
 including equality through the strict tests. Bound \eqref{g2} gives the upper bound on \(K\). For \(q\ge3\),
 \(C\le(1-1/3)^{-1}(1-\sum_{i\ge2}3^{-i})^{-1}=9/5<2\). For \(q=b=2\), \(2<C_2\le C<4\), by bounding the
 product from \(i=3\) below by \(1-1/4\). Here the extra word from \(C_1=2\) is all ones and differs from
-both distinguished words for large \(m\). Thus no folded early word adds columns to either count. The words
+both distinguished words for large \(m\). Thus no early word from a lower radix decade adds columns to either count. The words
 for \(K\le k\le n-K\) in the bulk row, or \(K_-\le\min(k,n-k)<K\) in the preceding row, are exactly the
-required ones by \eqref{g3}. Outside these two words all possible \(k\) on the half-row are \(\le
-m/u+O(1)\), where their spacing is at least a fixed multiple of \(H\) within the same decade. The remaining
+required ones by \eqref{g3}. Outside these two words, all remaining \(k\) on the half-row satisfy \(k\le
+m/u+O(1)\), where consecutive \(C_k\) are spaced by at least a fixed multiple of \(H\) within the same decade. The remaining
 finitely many initial exceptions contribute \(O(1)\). The possible additional columns in the preceding row
 measure the initial zero digits of the fractional part \(\delta_m\).
 \end{proof}
 
 \subsection{Commensurate and independent radices}
-\begin{theorem}\label{th:common}If \(\log_b q\) is rational, write \(q=c^a,\ b=c^h\) with integers \(c\ge2,\ a,h\ge1\) and \(\gcd(a,h)=1\). For every sufficiently long row index \(n\) of length \(m\), the exact test at an interior column is
+\begin{theorem}\label{th:common}If \(\log_b q\) is rational, write \(q=c^a\) and \(b=c^h\) with integers \(c\ge2\) and \(a,h\ge1\) satisfying \(\gcd(a,h)=1\). For every sufficiently long row index \(n\) of length \(m\), the exact test at an interior column is
 \begin{equation}\label{g4}
 n=T_m(c^r C_j),\qquad j=\min(k,n-k),\quad r\equiv a k(n-k)\pmod h,\quad 0\le r<h .
 \end{equation}
 There are \(O_{b,q}(m)\) possible successful rows of length \(m\). All but \(O_{b,q}(m^2)\) columns in any
-such row use only the words \(T_m(c^r C)\). In fact for fixed \(n\bmod h\) their frequencies among the
-columns, up to absolute errors \(O(m^2)\) in counts, are given by the multiplicities of the residues \(a
-t(n-t)\bmod h\) for \(0\le t<h\), divided by \(h\) and multiplied by \(n+1\), adding the counts when words
-agree. \end{theorem}
+such row use only the words \(T_m(c^r C)\). In fact, for fixed \(n\bmod h\), their counts among the
+columns equal---up to absolute errors \(O(m^2)\)---the multiplicities of the residues \(a
+t(n-t)\bmod h\) for \(0\le t<h\), multiplied by \((n+1)/h\) and summed over \(r\) whenever words
+coincide. \end{theorem}
 \begin{proof}Unique prime factorization gives the common base by comparing prime valuations in \(q^h=b^a\). Multiplying the amplitude by one of the finitely many integers \(c^r\) preserves all separation arguments for \eqref{g3}, including \eqref{g2} after clearing this factor. For each \(r\) the distinct-word argument gives \(O(m)\) words. Counting congruence classes of \(k\) after omitting both ends gives the frequency formula.
 \end{proof}
 
 \begin{theorem}\label{th:independent}
 Suppose instead that \(\beta=\log_b q\) is irrational. Take any \(\tau\ge1\) such that \(\|j\beta\|\gg
-j^{-\tau}\), where \(\|\cdot\|\) is distance to the nearest integer. Such a finite \(\tau\) exists by the
+j^{-\tau}\), where \(\|\cdot\|\) denotes the distance to the nearest integer. Such a finite \(\tau\) exists by the
 Baker--W\"ustholz bound~\cite{bw} for a nonzero linear form in two logarithms applied to \(j\ln q-t\ln b\).
-Put \(\eta=1/(3\tau+2)\). For every fixed \(D>0\), uniformly in integral \(1\le A\le n^D\) and \(g\) in any
+Put \(\eta=1/(3\tau+2)\). For every fixed \(D>0\), uniformly in integers \(1\le A\le n^D\) and \(g\) in any
 compact subinterval of \((0,\infty)\), the number of columns with \(A\) prefixing \(gG(n,k)\) is
 \begin{equation}\label{g5}
 (n+1)\log_b(1+1/A)+O(n^{1-\eta}\log(2n)).
 \end{equation}
-In particular every sufficiently large row contains every word \(A\le n^{\eta-\epsilon}\) with the stated
-relative asymptotic for fixed \(0<\epsilon<\eta\).
+In particular, for any fixed \(0<\epsilon<\eta\), every sufficiently large row contains every word \(A\le n^{\eta-\epsilon}\) with the stated
+relative asymptotic.
 \end{theorem}
 \begin{proof}
 Write \(P(k)=\beta k(n-k)\). In a row of length \(N=n+1\), the elementary differencing inequality with lags
@@ -453,15 +453,15 @@ N^{-2}\left|\sum_k e^{2\pi i tP(k)}\right|^2
  \ll R^{-1}+(NR)^{-1}\sum_{r\le R}\min(N,\|2tr\beta\|^{-1})
  \ll R^{-1}+(tR)^\tau/N.
 \]
-The first inequality follows by averaging \(R\) shifts of the sum (zero-extend the sequence), applying
-Cauchy--Schwarz and summing each resulting geometric progression. For \(1\le t\le N^\eta\), choose
+The first inequality follows by averaging \(R\) shifts of the sum (extending the sequence by zero), applying
+Cauchy--Schwarz, and summing each resulting geometric progression. For \(1\le t\le N^\eta\), choose
 \(R=\lfloor N^{2\eta}\rfloor\). The bound on the normalized sum is \(O(N^{-\eta})\). The Erd\H{o}s--Tur\'an
 interval discrepancy inequality~\cite{et} with cutoff \(\lfloor N^\eta\rfloor\) gives absolute count error
 \(O(N^{1-\eta}\log(2N))\), uniformly over all circle intervals and translations. Omit the \(O(\log n)\)
-columns with \(\min(k,n-k)<L\log n\). The remaining log amplitudes differ from \(\log_b C\) by \(O(n^{-2})\)
-for large fixed \(L\), and have enough digits for \(A\). Inner and outer intervals around the translated
-half-open arc, of length \(\log_b(1+1/A)\), prove \eqref{g5}. An empty inner arc is allowed. For \(A=1,b=2\)
-the circle is the whole target.
+columns with \(\min(k,n-k)<L\log n\). The remaining log amplitudes \(\log_b Z_{n,k}\) differ from \(\log_b C\) by \(O(n^{-2})\)
+for a sufficiently large fixed \(L\), and the corresponding entries have enough digits for \(A\). Inner and outer intervals around the translated
+half-open arc, of length \(\log_b(1+1/A)\), prove \eqref{g5}. An empty inner arc is allowed. For \(A=1\) and \(b=2\),
+the target arc is the whole circle.
 \end{proof}
 
 \section{A factorial word in a later factorial}\label{sec:factorialshift}
@@ -469,44 +469,44 @@ The central ordinary binomial coefficient compares two factorial words whose len
 order \(n\log n\). Removing the largest radix power dividing their quotient gives a direct obstruction.
 
 \begin{theorem}
-For fixed integer \(b\ge2\) let \(L_b=\max_{p^a\parallel b}a(p-1)\) and \(c_b=(\ln b)/L_b\). For every fixed
+For a fixed integer \(b\ge2\), let \(L_b=\max_{p^a\parallel b}a(p-1)\) and \(c_b=(\ln b)/L_b\). For every fixed
 \(\epsilon>0\) and all sufficiently large \(n\), there is \emph{no} full \(n!\)-prefix in \((n+h)!\) for any
 integer
 \begin{equation}\label{p8}
 2\le h\le n+(c_b-\ln4-\epsilon)\frac n{\ln n}.
 \end{equation}
-For \(h=1\) the late hits are exactly \(n=b^s-1\). In particular only finitely many \(n\) have \(n!\) as a
+For \(h=1\), the late hits are exactly \(n=b^s-1\). In particular, only finitely many \(n\) have \(n!\) as a
 leading word of \((2n)!\) in any base \(b>4^{L_b}\) fixed in advance. The smallest radix meeting this
 sufficient test is 360.
 \end{theorem}
 \begin{proof}
-Write \(P=(n+h)!/n!\), \(v=\max\{j:b^j\mid P\}\). A hit requires \(b^s\le P<b^s+b^s/n!\). If \(s<v\) the
+Write \(P=(n+h)!/n!\) and \(v=\max\{j:b^j\mid P\}\). A hit requires \(b^s\le P<b^s+b^s/n!\). If \(s<v\) the
 upper inequality already fails, as \(P/b^s\ge b\). Otherwise the difference \(P-b^s\) is a multiple of
 \(b^v\). When \(P/b^v\le n!\), the strict upper inequality forces \(P=b^s\). For \(h\ge2\), \(P>b\)
-eventually and the Erdős--Selfridge theorem~\cite{es} excludes this perfect power. For \(h=1\), \(P=n+1\le
+eventually and the Erd\H{o}s--Selfridge theorem~\cite{es} excludes this perfect power. For \(h=1\), \(P=n+1\le
 n!\) eventually, giving the stated classification.
 
 For \(h\le2n\), Legendre's formula applied to the two factorials gives \(v_p(P)=h/(p-1)+O_p(\ln n)\), since
 each nonzero floor difference has error at most one, and the remaining geometric tail is bounded. Taking the
-minimum of \(\lfloor v_p(P)/a\rfloor\) gives \(v=h/L_b+O_b(\ln n)\) uniformly. For \(|h-n|=O(n/\ln n)\),
+minimum of \(\lfloor v_p(P)/a\rfloor\) over \(p^a\parallel b\) gives \(v=h/L_b+O_b(\ln n)\) uniformly. For \(|h-n|=O(n/\ln n)\),
 \[
 \ln\frac{P}{b^v n!}
  =\ln\binom{2n}{n}+(h-n)\ln(2n)-c_b h
        +O_b\!\left(\ln n+(h-n)^2/n\right).
 \]
-This follows by adding or subtracting \(|h-n|\) log factors near \(2n\), and \(\ln\binom{2n}{n}=n\ln4+O(\ln
-n)\). At \(h=\lfloor n+t n/\ln n\rfloor\), the quotient's logarithm divided by \(n\) therefore tends to
-\(\ln4+t-c_b\). For smaller \(h\), \(\ln(P/n!)-c_b h\) increases with \(h\) for large \(n\). The error in
-this replacement is uniformly \(O_b(\ln n)\). This proves \eqref{p8} throughout the indicated range.  At
+This follows by adding or subtracting \(|h-n|\) logarithmic factors near \(2n\) and using \(\ln\binom{2n}{n}=n\ln4+O(\ln
+n)\). At \(h=\lfloor n+t n/\ln n\rfloor\), the logarithm of \(P/(b^v n!)\) divided by \(n\) therefore tends to
+\(\ln4+t-c_b\). For smaller \(h\), \(\ln(P/n!)-c_b h\) increases with \(h\) for large \(n\), and the error in
+replacing \(v\ln b\) by \(c_b h\) is uniformly \(O_b(\ln n)\). This proves \eqref{p8} throughout the indicated range. At
 \(t=0\), equality \(b=4^{L_b}\) is impossible, since a power of two has \(L_b=v_2(b)\). For \(b\le360\),
-\(b>4^{L_b}\) requires \(L_b\le4\). The maximum bases allowed at \(L_b\le1,2,3\) are \(2,12,24\). At
-\(L_b\le4\), \(b\) divides \(2^4 3^2 5=720\), whose smallest divisor above \(4^4=256\) is 360.
+\(b>4^{L_b}\) requires \(L_b\le4\). The maximum bases allowed for \(L_b\le1,2,3\) are \(2,12,24\), respectively. At
+\(L_b\le4\), \(b\) divides \(2^4 3^2 5=720\), whose smallest divisor above \(4^4=256\) is \(360\).
 \end{proof}
 
 \section{Growing words at factorial scale}\label{sec:factorial}
 Let \(N_g(Y)\) count the indices \(1\le n\le Y\) for which
 \(a_n=\lfloor n^\alpha\rfloor\) prefixes \(gU_n\) in base \(b\).
-The suffix test \eqref{f1} applies with \(A=a_n\). Its cells are disjoint since \(a_n+1\le b a_n\).
+The suffix test \eqref{f1} applies with \(A=a_n\). The resulting cells \([a_n b^s,(a_n+1)b^s)\) for \(s\ge0\) are disjoint since \(a_n+1\le b a_n\).
 
 \begin{theorem}\label{th:single}
 For each of the six sequences \(n!\), derangements \(D_n\), odd double factorials
@@ -521,7 +521,7 @@ The estimate is uniform on compact positive multiplier intervals.
 \end{theorem}
 
 The same argument allows an affine change of index in the target $q(x)=(Ax+C)^\alpha$, $A>0$, on the
-eventually positive branch. Let $a_n=\lfloor q(n)\rfloor$, and assume
+region $Ax+C>0$. Let $a_n=\lfloor q(n)\rfloor$, and assume
 \begin{equation}\label{f3}
 \ln U_n=\mathcal L(n)+O(n^{-\beta}),\qquad \beta>\alpha.
 \end{equation}
@@ -532,12 +532,12 @@ The first range applies if $\mathcal L$ is eventually $C^5$ and
 The second range applies if $\mathcal L$ is eventually $C^6$ and the same estimates in \eqref{f4} hold with
 $\mathcal L'''$ in place of $\mathcal L''$. In both cases, the main term before summation is $q(n)^{-1}/\ln
 b$. Thus for $n\le Y$ the constant in \eqref{f2} is multiplied by $A^{-\alpha}$. Equivalently, on a
-progression of physical indices $An+C\le Y$ with $A$ a positive integer and $C$ integral, its contribution
+progression of physical indices $An+C\le Y$ with $A$ a positive integer and $C$ an integer, its contribution
 is $Y^{1-\alpha}/(A(1-\alpha)\ln b)$ with a power-saving error.
 
 \subsection{Smooth logarithms}
 Put $S(x)=(x+1/2)\ln x-x+(\ln(2\pi))/2$. The functions in Table~\ref{tab:proxy} satisfy \eqref{f4} and
-approximate the sampled logarithms in \eqref{f3} with error \(O(n^{-3/4})\) or better. The last column gives
+approximate the sampled logarithms \(\ln U_n\) in \eqref{f3} with error \(O(n^{-3/4})\) or better. The last column gives
 a slope $s(x)$ with $\mathcal L'(x)=s(x)+O(x^{-1})$. It will also be used for the correlations below.
 
 \begin{table}[htbp]
@@ -555,7 +555,7 @@ a slope $s(x)$ with $\mathcal L'(x)=s(x)+O(x^{-1})$. It will also be used for th
 \end{table}
 
 Stirling's expansion gives $\ln(n!)=S(n)+1/(12n)+O(n^{-3})$. The identities $D_n/n!=\sum_{j=0}^n(-1)^j/j!$
-and $(2n-1)!!=(2n)!/(2^n n!)$ give the next two inputs. The zigzag convention is $\sec z+\tan z=\sum E_n
+and $(2n-1)!!=(2n)!/(2^n n!)$ give the next two entries. The zigzag convention is $\sec z+\tan z=\sum E_n
 z^n/n!$. This function equals $(1+\sin z)/\cos z$. Its pole at $z=\pi/2$ has principal part $2/(\pi/2-z)$,
 the singularity at $-\pi/2$ is removable, and subtraction of that principal part leaves a function analytic
 on $|z|<3\pi/2$. Cauchy's bound on $|z|=\pi$ gives $E_n/n!=2(2/\pi)^{n+1}(1+O(2^{-n}))$~\cite{dlmf,stanley}.
@@ -567,27 +567,26 @@ B_n=\frac{n!\exp(e^R-1)}{R^n\sqrt{2\pi(n+1)(1+R)}}
                    \big(1+O((\ln n)/n)\big),\qquad R=W(n+1).
 \]
 With $r=W(n)$, $R-r=O(1/n)$. The derivative of $e^y-n\ln y$ vanishes at $y=r$, and its second derivative
-between $r$ and $R$ is $O(n/r)$. Replacing $R$ by $r$ and $n+1$ by $n$ in the square-root factor therefore
-changes the approximation by a relative $O(1/n)$. Stirling's formula and $\ln n=\ln r+r$ give the logarithm
+between $r$ and $R$ is $O(n/r)$. Replacing $R$ by $r$ throughout, and $n+1$ by $n$ in the square-root factor, therefore
+changes the approximation by a relative error of $O(1/n)$. Stirling's formula and $\ln n=\ln r+r$ give the logarithm
 in Table~\ref{tab:proxy}. Its derivative is $r-r'/(2(1+r))$, with $r'=x^{-1}r/(1+r)$. Differentiating
-$x^{-m}A(r)$ uses $x^{-m-1}(-m A(r)+rA'(r)/(1+r))$. Iterating on the rational function $r/(1+r)=1+O(1/r)$
+$x^{-m}A(r)$ gives $x^{-m-1}\bigl(-m A(r)+rA'(r)/(1+r)\bigr)$. Iterating on the rational function $r/(1+r)=1+O(1/r)$
 proves the derivative estimates in \eqref{f4}, with $O(1/\ln x)$ in place of the little-oh factor. It also
 gives $s'(x)\sim1/x$ and $s''(x)=O(x^{-2})$ for the Bell slope.
 
-For $H_n=\prod_{j\le n}j^j$, Euler--Maclaurin applied to $x\ln x$ gives
+For $H_n=\prod_{j\le n}j^j$, Euler--Maclaurin summation applied to $x\ln x$ gives
 \[
 \ln H_n=\mathcal H(n)+O(n^{-2}),\qquad
  \mathcal H(x)=\left(\frac{x^2+x}{2}+\frac1{12}\right)\ln x-\frac{x^2}{4}+c_H.
 \]
 Indeed the integral and the endpoint terms through the first derivative give the displayed nonconstant
 terms. The third derivative term at $n$ is $O(n^{-2})$, and the fourth derivative has a tail integral
-$O(n^{-2})$, so the remaining terms converge to the constant $c_H$. For the superfactorial use the exact
+$O(n^{-2})$, so the remaining terms converge to the constant $c_H$. For the superfactorial, use the exact
 identity $\prod_{j\le n}j!=(n!)^{n+1}/H_n$ and the proxy $(x+1)(S(x)+1/(12x))-\mathcal H(x)$, also with
-error $O(n^{-2})$. For both proxies the third derivative is $1/x+O(x^{-2})$, with $O(x^{-2-j})$ after $j$
-derivatives of the difference~\cite{dlmf}.
+error $O(n^{-2})$. For both proxies, the third derivative is $1/x+O(x^{-2})$, and the $j$-th derivative of $\mathcal L'''(x)-x^{-1}$ is $O(x^{-2-j})$~\cite{dlmf}.
 
 \subsection{The stationary transform}
-Use $\mathrm e(t)=\exp(2\pi i t)$. We first record a bound on any subinterval $I\subset[N,2N]$ for a real
+Write $\mathrm e(t)=\exp(2\pi i t)$. We first record a bound on any subinterval $I\subset[N,2N]$ for a real
 phase $f$ satisfying, uniformly through three derivatives,
 \begin{equation}\label{f5}
 f''(x)=\frac{V}{\ln b}\big(x^{-1}+o(N^{-1})\big),\qquad V\ge1.
@@ -597,8 +596,7 @@ $o(N^{-1-j})$ for $0\le j\le3$. For $V\le N^{1/4}$ the ordinary second derivativ
 $O(\sqrt{NV}+\sqrt{N/V})$. For larger $V$, the van der Corput transform gives a sum over integers $m\in
 f'(I)$, up to error $O(\sqrt{N/V}+\ln(2+V))$. Its phase, apart from a constant, is $f_*(m)=f(x_m)-m x_m$
 with $f'(x_m)=m$, and its amplitude is $f''(x_m)^{-1/2}$. The error follows by taking the length parameter
-$M=N$ and size parameter $T=NV$ in Huxley's transform as stated in~\cite[Theorem~1.1]{vandehey}. Half
-endpoint weights or a change in the endpoint convention cost at most $O(1+\sqrt{N/V})$. The derivative range
+$M=N$ and size parameter $T=NV$ in Huxley's transform as stated in~\cite[Theorem~1.1]{vandehey}. Half-weights at the endpoints or a change in the endpoint convention cost at most $O(1+\sqrt{N/V})$. The derivative range
 has length $O(V)$. The amplitude has supremum and total variation $O(\sqrt{N/V})$ by \eqref{f5}, so partial
 summation reduces the problem to unweighted dual sums on subintervals.
 
@@ -614,12 +612,12 @@ Indeed \eqref{f5} gives the leading coefficients \(15-20+6=1\) in the
 numerator after the common powers are removed. Thus the fifth derivative
 \(f_*^{(5)}=-d^4x_m/dm^4\) has fixed sign and size comparable to \(\Lambda=N/V^4\).
 
-Heath-Brown's fifth derivative estimate~\cite[Theorem~1]{hb} on a dual interval of length $m_0$ is
+Heath-Brown's fifth derivative estimate~\cite[Theorem~1]{hb} for an unweighted dual sum $S_*$ over an interval of length $m_0$ is
 \[
 |S_*|\ll_\epsilon m_0^{1+\epsilon}
           \big(\Lambda^{1/20}+m_0^{-1/20}+m_0^{-1/10}\Lambda^{-1/50}\big).
 \]
-Each power of $m_0$ is positive, so this is uniform over shorter intervals on replacing $m_0$ by $O(V)$.
+When expanded, each power of $m_0$ is positive, so this is uniform over shorter intervals on replacing $m_0$ by $O(V)$.
 Multiplying the three terms by $O(\sqrt{N/V})$, and using the second derivative test for $V\ll N^{1/4}$,
 gives, for $V\le N^{2/5}$,
 \begin{equation}\label{f6}
@@ -629,7 +627,7 @@ gives, for $V\le N^{2/5}$,
 \end{equation}
 For the hyperfactorial application we also use a bound up to $V=N^{1/2}$. The uniform form of Sargos's fifth
 derivative test in Rivat and Sargos~\cite[Lemma~10]{rs} (see also~\cite{sargos} and~\cite[\S12]{robert}) is
-$O_\epsilon(m_0^\epsilon(m_0\Lambda^{7/192}+\Lambda^{-77/192}))$. With $m_0\ll V$ the second term in
+$O_\epsilon(m_0^\epsilon(m_0\Lambda^{7/192}+\Lambda^{-77/192}))$. With $m_0\ll V$, the second term in
 parentheses is $\ll V\Lambda^{7/192}$ because $\Lambda^{-7/16}/V\asymp V^{3/4}N^{-7/16}\le N^{-1/16}$. The
 second derivative bound handles $V\ll N^{1/4}$. Hence uniformly for $1\le V\le N^{1/2}$,
 \begin{equation}\label{f7}
@@ -642,53 +640,53 @@ derivative bound on the dual side~\cite[Lemma~9]{rs} is $O(m_0\Lambda^{1/30}+m_0
 With $m_0\ll V$ and $\Lambda\asymp N/V^4$, the second term is at most a constant times $V\Lambda^{1/30}$ if
 $V\le N^{8/17}$. In particular this gives $(\lambda,\kappa)=(8/15,11/30)$ on $V\le N^{23/50}$.
 
-For the mixed sums write $F=\mathcal L/\ln b$ and $F_g(x)=F(x)+\log_b g-\log_b q(x)$. We use phases
-$f(x)=hF_g(x)+\ell q(x)$, $1\le h\le H$ and $|\ell|\le L$, where we require $L N^{\alpha-1}=o(1)$. If
-\eqref{f4} holds, \eqref{f5} follows with $V=h$, since the mixed term in each curvature derivative is
-smaller by $O(LN^{\alpha-1}/h)$, and the contribution of $h\log_b q$ is smaller by $O(N^{-1})$. This gives
+For the mixed sums, write $F=\mathcal L/\ln b$ and $F_g(x)=F(x)+\log_b g-\log_b q(x)$. We use phases
+$f(x)=hF_g(x)+\ell q(x)$ with $1\le h\le H$ and $|\ell|\le L$, where we require $L N^{\alpha-1}=o(1)$. If
+\eqref{f4} holds, \eqref{f5} follows with $V=h$, since the contribution of $\ell q(x)$ to each derivative from $f''$ through $f^{(5)}$ is
+smaller by a relative factor $O(LN^{\alpha-1}/h)$, and that of $h\log_b q(x)$ is smaller by $O(N^{-1})$. This gives
 \eqref{f6} for $H\le N^{2/5}$.
 
-If the derivative hypothesis uses $\mathcal L'''$, apply one van der Corput difference with a lag $t\le
-T_0$. The second derivative of $f(x+t)-f(x)$ is the integral from $x$ to $x+t$ of $f'''$. For $t=o(N)$ it
-satisfies \eqref{f5} with $V=ht$, since $x+u=x(1+O(t/N))$ for $0\le u\le t$. The mixed term now has relative
+If the derivative hypothesis uses $\mathcal L'''$, apply one van der Corput difference with lag $1\le t\le
+T_0$. The second derivative of $f(x+t)-f(x)$ is $\int_0^t f'''(x+u)\,du$. For $t=o(N)$, it
+satisfies \eqref{f5} with $V=ht$, since $x+u=x(1+O(t/N))$ for $0\le u\le t$. The contribution of $\ell q$ now has relative
 size $O(LN^{\alpha-2}/h)$. With
 \[
 T_0\asymp (N^{1-\lambda}h^{-\kappa})^{1/(1+\kappa)},
 \]
 one has $T_0\to\infty$, $T_0=o(N)$, and $hT_0\ll N^{1/2}$ for $h\le N^{4/25}$. In fact the exponent in the
 last bound is at most $89/260+(4/25)(192/260)<1/2$. The differencing inequality~\cite[(1.2.2)]{gk} and
-\eqref{f7} give
+\eqref{f7} give, for $S=\sum_{n\in I}\mathrm e(f(n))$,
 \begin{equation}\label{f8}
 |S|^2\ll N^2/T_0+N^{1+\lambda+\epsilon}(hT_0)^\kappa,
  \qquad |S|\ll_\epsilon N^{431/520+\epsilon}h^{17/130}.
 \end{equation}
 The inequality is valid on each subinterval by extending the summands by zero and applying Cauchy--Schwarz
 to the sum averaged over $T_0$ shifts. The diagonal gives $O(N^2/T_0)$, and averaging the nonzero lags gives
-the second term. For the classical exponents in \eqref{f7}, $hT_0\ll N^{23/50}$ for $h\le N^{4/25}$, and the
+the second term. For the classical exponents $(\lambda,\kappa)=(8/15,11/30)$ derived above, one has $hT_0\ll N^{23/50}$ for $h\le N^{4/25}$, and the
 same calculation instead gives $O(N^{34/41}h^{11/82})$.
 
 \subsection{Averaging the floor of the prescribed word}
-On a dyadic range $[N,2N]$ put $u_n=\{q(n)\}$, $v_n=F_g(n)\bmod1$, and $w(x)=1/(q(x)\ln b)$. From \eqref{f1}
+On a dyadic range $[N,2N]$, put $u_n=\{q(n)\}$, $v_n=F_g(n)\bmod1$, and $w(x)=1/(q(x)\ln b)$. From \eqref{f1}
 and \eqref{f3}, the allowed arc for $v_n$ has endpoints
 \begin{equation}\label{f9}
 -u_n w(n)+O(N^{-2\alpha}+N^{-\beta}),\qquad
             (1-u_n)w(n)+O(N^{-2\alpha}+N^{-\beta}).
 \end{equation}
-Use the real lifts near zero and then project to the circle. These follow by expanding $\log_b(1-u_n/q(n))$
+Here we take the real lifts near zero and then project to the circle; these endpoints follow by expanding $\log_b(1-u_n/q(n))$
 and $\log_b(1+(1-u_n)/q(n))$. Since $gU_n/(a_n+1)\to\infty$ uniformly for $g$ on a positive compact
-interval, eligible integers in the circle test are eventually nonnegative suffix lengths. The expansion
+interval, any index passing the circle test eventually yields a nonnegative suffix length. The expansion
 brackets the exact half-open cell even if the sampled error depends arbitrarily on $n$.
 
 Take $Q=\lceil N^\tau\rceil$ with a sufficiently small fixed $\tau>0$, in particular
 $\tau<\min(\alpha,\beta-\alpha)$. Divide any subinterval of $[N,2N]$ into $O(Q)$ pieces of length at most
-$N/Q$ and divide $[0,1)$ into $Q$ half-open bins of length $1/Q$ for $u_n$. On a piece freeze $w$ at a value
-$w_*\asymp N^{-\alpha}$, with change $O(w_*/Q)$ since $w'/w=O(1/N)$. On each bin freeze $u$ at its lower
+$N/Q$ and divide $[0,1)$ into $Q$ half-open bins of length $1/Q$ for $u_n$. On each piece, freeze $w$ at a value
+$w_*\asymp N^{-\alpha}$, with variation $O(w_*/Q)$ since $w'/w=O(1/N)$. On each bin, freeze $u$ at its lower
 endpoint. By \eqref{f9}, moving both ends out or in by $O(w_*/Q)$ gives upper and lower rectangles in
-$(u,v)$ whose $v$-arcs have length $w_*+O(w_*/Q)$. This also counts bins next to $0$ and $1$, where the
+$(u,v)$ whose $v$-arcs have length $w_*+O(w_*/Q)$. This also covers bins next to $0$ and $1$, where the
 floor changes the side of the allowed arc.
 
-For an arc $J$ and a scale $s>0$, convolve its indicator enlarged by $2s$ at both ends with a nonnegative
-smooth periodic kernel of integral one supported within distance $s$ of zero. This gives a nonnegative
+For an arc $J$ and a scale $s>0$, convolving the indicator of $J$ enlarged by $2s$ at both ends with a nonnegative
+smooth periodic kernel of integral one supported within distance $s$ of zero gives a nonnegative
 majorant. Contracting $J$ by $2s$ instead gives a nonnegative minorant, taken to be zero if the contraction
 has empty interior. These inequalities hold for all endpoint conventions. One can use the periodization of a
 fixed smooth bump scaled by $s$, with Fourier decay $O_j((1+|h|s)^{-j})$ by integration by parts. The
@@ -704,7 +702,7 @@ after truncation at $H$ and $L$ are $O(N^{-B})$ for any $B>0$, since the product
 smoothing scale grow as fixed powers of $N$. The bracketing is done before truncation, so the discarded
 tails only incur this error in the sums.
 
-The double zero Fourier mode gives $w_*+O(w_*/Q)$ after summing over the bins on each rank piece. Summing
+The double zero Fourier mode gives $w_*+O(w_*/Q)$ after summing over the bins on each piece. Summing
 over the pieces, its contribution is $\sum_n w(n)+O(N^{1-\alpha}/Q)$, where the sum is over the integers in
 the subinterval being counted. For $h=0,\ell\ne0$, the derivative of $\ell q(x)$ is monotone, has size
 $\asymp |\ell|N^{\alpha-1}$, and is in absolute value below $1/2$ for $4\tau<1-\alpha$ and large $N$. The
@@ -714,7 +712,7 @@ $O(w_*)$, so all these modes together cost $O(Q^2 N^{1-2\alpha}\ln N)$.
 The $h\ne0$ modes cost at most $O(Q^2(\ln N)^2)$ times the maximum mixed sum on a piece, controlled by
 \eqref{f6} or \eqref{f8}, with conjugation for $h<0$. In \eqref{f6} the four exponents at $H=N^\alpha$ are
 $5/8$, $11/20+3\alpha/10$, $1/2+9\alpha/20$, and $12/25+12\alpha/25$. They are all strictly below $1-\alpha$
-exactly for $0<\alpha<10/29$. In \eqref{f8} the condition is $431/520+(17/130)\alpha<1-\alpha$, equivalent
+precisely for $0<\alpha<10/29$. In \eqref{f8} the condition is $431/520+(17/130)\alpha<1-\alpha$, equivalent
 to $\alpha<89/588$.
 
 More explicitly, let $\Delta$ be the gap between $1-\alpha$ and the largest displayed exponent for the
@@ -730,28 +728,28 @@ original second derivative bound throughout gives $\alpha<1/3$ in the factorial-
 \subsection{Fixed leading words}
 For every positive integer $A$, every fixed $g>0$, and each of the eight outputs in Theorem~\ref{th:single},
 the proportion of outputs $\lfloor gU_n\rfloor$ beginning with the base-$b$ word for $A$ tends to
-$\log_b(1+1/A)$. More precisely the count through $Y$ is
+$\log_b(1+1/A)$. More precisely, the count through $Y$ is
 \[
 Y\log_b(1+1/A)+O_\epsilon(Y^{1-\vartheta+\epsilon}),
 \]
 for every $\epsilon>0$, where $\vartheta=10/29$ for the first six outputs and $\vartheta=89/588$ for the two
-faster products. The error is uniform for $g$ in positive compact intervals. In particular the leading
+faster products. The error is uniform for $g$ in positive compact intervals. In particular, the leading
 digits have the Benford proportions.
 
 For sufficiently late $n$, the test is membership of $\log_b(gU_n)\bmod1$ in the arc $[\log_b
-A,\log_b(A+1))$ projected onto the circle. The case $b=2,A=1$ has the full-circle arc and every sufficiently
+A,\log_b(A+1))$ projected onto the circle. The case $b=2$, $A=1$ has the full circle as its arc, so every sufficiently
 late output qualifies. On a dyadic interval the actual phase differs from $F(n)+\log_b g$ by $O(N^{-3/4})$.
 Expanding and contracting the arc by this amount absorbs that error with a change $O(N^{1/4})$ in the mean
-term. The Erdős--Turán inequality bounds the remaining discrepancy on intervals by $O(N/H+\sum_{1\le h\le
+term. The Erd\H{o}s--Tur\'an inequality bounds the remaining discrepancy on intervals by $O(N/H+\sum_{1\le h\le
 H}|S_h|/h)$, with either endpoint convention. Take $H=\lfloor N^\vartheta\rfloor$ and apply \eqref{f6} or
-\eqref{f8} to $hF$, which is the mixed phase with $\ell=0$ and constant $q=1$. The maximal frequency
+\eqref{f8} to $hF$, which corresponds to the mixed phase with $\ell=0$ and constant $q=1$. The maximal frequency
 exponents at this cutoff are at most $1-\vartheta$ by the preceding calculation. The resulting logarithm and
 arbitrarily small exponent losses are absorbed in $N^\epsilon$, and dyadic summation gives the
 count~\cite{et}.
 
 \subsection{Single-word counts}
 The following counts use \(n\ge1\) and inclusive upper cutoffs. In the first six output
-columns the word is \(\lfloor n^{1/3}\rfloor\) and \(n\le768\). For \(H_n,P_n\) the word
+columns the word is \(\lfloor n^{1/3}\rfloor\) and \(n\le768\). For \(H_n\) and \(P_n\), the word
 is \(\lfloor n^{3/20}\rfloor\) and \(n\le384\). Each exponent lies strictly within the
 corresponding range of Theorem~\ref{th:single}.
 \begin{center}
@@ -771,8 +769,8 @@ For a fixed word \(A\), the counts through \(n=384\) are as follows.
 10 & \(7/3\) & 12 & 11 & 14 & 15 & 12 & 17 & 13 & 13 & 17\\\bottomrule
 \end{tabular}
 \end{center}
-All comparisons can be made in integers. For \(\alpha=p/q\) use the unique \(a\) with
-\(a^q\le n^p<(a+1)^q\). For a rational multiplier clear its denominator in~\eqref{f1}.
+All comparisons can be made in integers. For \(\alpha=p/q\), use the unique integer \(a\) with
+\(a^q\le n^p<(a+1)^q\). For a rational multiplier, clear its denominator in~\eqref{f1}.
 
 \section{Several words at fixed shifts}\label{sec:joint}
 For one of the six outputs in the first group in Theorem~\ref{th:single}, fix integer shifts
@@ -786,29 +784,29 @@ Call the multipliers compatible if some $\theta_*\in\mathbb R$ satisfies
 t_i\theta_*+\log_b(g_i/g_0)\in\mathbb Z\qquad(1\le i\le m).
 \end{equation}
 If they are incompatible, there are only finitely many joint hits for any fixed $0<\alpha<1$. If they are
-compatible, let $R_k$ be the large solutions of $s(R_k)/\ln b=\theta_*+k/d$, where $s$ is the slope in
+compatible, let $R_k$ be the solutions of $s(R_k)/\ln b=\theta_*+k/d$ for sufficiently large integers $k$, where $s$ is the slope in
 Table~\ref{tab:proxy}. Set
 \[
 w_k=\frac{R_k^{-\alpha}}{\ln b},\qquad W_k=\frac{R_k^{-\alpha}}{D s'(R_k)},
  \qquad \Psi(z)=\int_{-\infty}^{z}(1-|v|)_+\,dv .
 \]
-For $0<\alpha<1/3$, some $\delta>0$ satisfies
+For $0<\alpha<1/3$, there exists $\delta>0$ such that
 \begin{equation}\label{f11}
 C(Y)=\sum_k w_k W_k\,\Psi\!\left(\frac{Y-R_k}{W_k}\right)
                 +O\big(Y^{1-2\alpha-\delta}\big).
 \end{equation}
-Any sufficiently large fixed lower starting point for the centers is allowed. The sum has finitely many
-nonzero terms for each $Y$ and the formula includes cutoffs inside a center window.
+Any sufficiently large fixed lower starting index for the centers $R_k$ is allowed. The sum has finitely many
+nonzero terms for each $Y$, and the formula includes cutoffs inside a center window.
 \end{theorem}
 
-For all outputs except Bell, $s(x)=\ln x+c$ for the appropriate constant $c$ in Table~\ref{tab:proxy}, so
-$R_k=e^{-c}b^{\theta_*+k/d}$ and $W_k=R_k^{1-\alpha}/D$. For Bell, put $r_k=(\theta_*+k/d)\ln b$. The
+For all outputs except the Bell numbers, $s(x)=\ln x+c$ for the appropriate constant $c$ in Table~\ref{tab:proxy}, so
+$R_k=e^{-c}b^{\theta_*+k/d}$ and $W_k=R_k^{1-\alpha}/D$. For the Bell numbers, put $r_k=(\theta_*+k/d)\ln b$. The
 centers are $R_k=r_k e^{r_k}$ and the widths are $W_k=(1+1/r_k)R_k^{1-\alpha}/D$. The factor $1+1/r_k$ is
 retained in \eqref{f11} to give a power-saving error.
 
 For \(0<\alpha<1/3\), every fixed compatible pattern, including a string of three or more consecutive shifts with the
 same multiplier, has count of order $Y^{1-2\alpha}$. The compatible solutions of \eqref{f10}, together with
-$D$, determine the leading term. Inserting shifts which preserve these data leaves \eqref{f11} unchanged.
+$D$, determine the leading term. Inserting shifts that preserve these data leaves \eqref{f11} unchanged.
 In this range, with $\gamma=1-2\alpha$ and $B=b^{1/d}$, the accumulation set of $C(Y)/Y^\gamma$ is
 \begin{equation}\label{f12}
 \left[\frac{B^{-\gamma}}{D\ln b(1-B^{-\gamma})},
@@ -821,17 +819,17 @@ The smooth logarithms give
 \log_b\frac{g_iU_{n+t_i}}{g_0 U_n}
      =t_i s(n)/\ln b+\log_b(g_i/g_0)+O(n^{-3/4}).
 \]
-Indeed $\mathcal L'(x)=s(x)+O(x^{-1})$, $s'(x)=O(x^{-1})$, and the shifts are fixed. At a joint hit each
-output divided by its own radix power in \eqref{f1} equals $n^\alpha+O(1)$. Consequently the left side is
+Indeed, $\mathcal L'(x)=s(x)+O(x^{-1})$, $s'(x)=O(x^{-1})$, and the shifts are fixed. At a joint hit, each
+output divided by its own radix power in \eqref{f1} equals $n^\alpha+O(1)$. Consequently, the left-hand side is
 within $O(n^{-\alpha})$ of an integer, so $t_i s(n)/\ln b+\log_b(g_i/g_0)$ is within
-$O(n^{-\alpha}+n^{-3/4})$. If \eqref{f10} has no solution, the maximum of the distances to the integers in
-its left sides has a positive minimum on the circle. This proves finiteness for incompatible multipliers.
+$O(n^{-\alpha}+n^{-3/4})$ of an integer. If \eqref{f10} has no solution, the maximum of the distances from
+its left-hand sides to the integers has a positive minimum on $\mathbb R/\mathbb Z$. This proves finiteness for incompatible multipliers.
 
-For compatible data the common solutions are $\theta_*+k/d$ by Bézout's identity. Applying the same integer
-linear combination of the $t_i$ to the distance bounds shows that at a late joint hit $s(n)/\ln b$ is within
+For compatible data, the common solutions are $\theta_*+k/d$ ($k\in\mathbb Z$) by B\'ezout's identity. Applying the same integer
+linear combination of the $t_i$ to the distance bounds shows that at a late joint hit, $s(n)/\ln b$ is within
 $O(n^{-\alpha})$ of one of these solutions for $\alpha<1/3$. Since $s'(x)\sim1/x$, integration gives
-$|n-R_k|\ll R_k^{1-\alpha}$. Integrating $s'$ between consecutive centers similarly gives successive ratios
-tending to $B>1$. Thus the corridors of radius a sufficiently large fixed multiple of $R_k^{1-\alpha}$
+$|n-R_k|\ll R_k^{1-\alpha}$. Integrating $s'$ between consecutive centers similarly shows that the successive ratios $R_{k+1}/R_k$
+tend to $B>1$. Thus corridors centered at $R_k$ of radius a sufficiently large fixed multiple of $R_k^{1-\alpha}$
 contain every late hit and are eventually disjoint.
 
 \subsection{Counting inside a contributing interval}
@@ -841,7 +839,7 @@ integer anchors where the shifted target floors may differ. Discard those anchor
 corridor. The rest splits into $O(1)$ intervals on each of which all target floors are the same fixed
 integer $a$.
 
-Write $F=\mathcal L/\ln b$. On any such interval the reference arc for $F(n)+\log_b g_0\bmod1$ has lower
+Write $F=\mathcal L/\ln b$. On any such interval, the reference arc for $F(n)+\log_b g_0\bmod1$ has lower
 endpoint $\log_b a$ and width $\log_b(1+1/a)=w+O(R^{-2\alpha})$, since $a=R^\alpha+O(1)$. The other log
 phases are translates of this variable by
 \[
@@ -850,7 +848,7 @@ t_i s'(R)(n-R)/\ln b + O(R^{-2\alpha}+R^{-3/4})\pmod 1 .
 This follows from \eqref{f10} at the center and Taylor's theorem with $s''(x)=O(x^{-2})$. The sampled error
 in the anchor phase also fits that bound. In real lifts around $\log_b a$, the linearized joint interval is
 the intersection of translates of an arc of width $w$. Its largest lower endpoint and smallest upper
-endpoint differ by $w-Ds'(R)|n-R|/\ln b$. For each sign of $n-R$ the two shifts $0,D$ give the extremes. The
+endpoint differ by $w-Ds'(R)|n-R|/\ln b$. For each sign of $n-R$, the two shifts $0$ and $D$ give the extremes. The
 projected intersection therefore has reference length
 \begin{equation}\label{f13}
 w(1-|n-R|/W)_+ .
@@ -861,13 +859,13 @@ intersections or endpoints of literal cells.
 Fix an interval of constant $a$ in the corridor, truncated at $Y$ if needed. Subdivide it into $O(R^\tau)$
 pieces of length at most $O(R^{1-\alpha-\tau})$ for small fixed $\tau>0$. The endpoints of the linearized
 intersection vary by $O(w R^{-\tau})$ on each piece. Freeze them and use the arc convolutions from
-\eqref{f9} with smoothing scale $wR^{-\tau}$. This gives upper and lower tests whose mean coefficients
+Section~\ref{sec:factorial} with smoothing scale $wR^{-\tau}$. This gives upper and lower tests whose mean coefficients
 differ from \eqref{f13} by $O(wR^{-\tau})$ pointwise in the piece. Take $\tau<\min(\alpha,3/4-\alpha)$, so
 this absorbs the sampled and Taylor errors. The arc coefficients are $O(w)$ and the tails above $H=\lfloor
 R^{\alpha+2\tau}\rfloor$ are negligible by the smooth-kernel bound.
 
 With $M=R^{1-\alpha}$, the second derivative of $hF(x)$ has size $\asymp |h|/R$. The second derivative test
-on each piece bounds all its nonzero Fourier contributions by
+on each piece shows that all its nonzero Fourier contributions total
 \[
 \ll w\sum_{h=1}^H\left(M\sqrt{h/R}+\sqrt{R/h}\right)
  \ll R^{1/2-\alpha/2+3\tau}.
@@ -879,10 +877,10 @@ to $Y$ by $O(w)$ because its supremum and total variation are $O(w)$. Its integr
 Each corridor error is $O(R^{1-2\alpha-\delta})$ for a fixed sufficiently small $\delta>0$, and summing over
 the geometrically spaced centers with $R\ll Y$ proves \eqref{f11}.
 
-To see \eqref{f12}, the individual weights are asymptotic to $R_k^\gamma/(D\ln b)$. When $Y/R_k\to B^u$ for
+To see \eqref{f12}, note that the individual weights $w_k W_k$ are asymptotic to $R_k^\gamma/(D\ln b)$. When $Y/R_k\to B^u$ for
 $0<u<1$, the latest contributing center is $R_k$, and geometric summation gives the limit $B^{-\gamma
 u}/(D\ln b(1-B^{-\gamma}))$. All such limits occur by choosing cutoffs between consecutive centers. When $Y$
-is asymptotic to a center the only further contribution there has a factor $\Psi$ between zero and one. This
+is asymptotic to a center, the only further contribution there has a factor $\Psi$ between zero and one. This
 gives the two bounds in \eqref{f12}, and the endpoints are limits of the interior accumulation values.
 
 \subsection{Finite counts and the exponent ranges}
@@ -908,7 +906,7 @@ The last row has zero hits at every anchor. For $n\ge1296=6^4$, put $a=\lfloor n
 two targets belong to $\{a,a+1\}$ by the mean value theorem. A joint hit with suffixes $k_0,k_1,k_2$ would
 have ratios $r_i=g_i(n+t_i)!/(n!\,10^{k_i-k_0})$ for $i=1,2$. Equation \eqref{f1} puts each $r_i$ strictly
 between $a/(a+1)$ and $(a+2)/a$. Hence $3/10<r_2/r_1^2<2$ by the bounds at $a=6$. Yet the exact ratio is
-$2(n+2)/(n+1)$ times an integer power of $10$, which is at most $3/10$ or at least $2$. The exact scan
+$2(n+2)/(n+1)$ times an integer power of $10$, which is at most $3/10$ or at least $2$. The finite scan in the table
 covers every smaller anchor.
 
 Diaconis proved Benford distribution for decimal factorials~\cite{diaconis}.
@@ -918,8 +916,8 @@ fixes a prescribed word and finds the first factorial beginning with it~\cite{oe
 Earlier prefix results give multiplier dimensions on selected factorial-scale windows~\cite{nine}.
 Here the moving-word estimates hold at each fixed positive multiplier.
 The range of \(\alpha\) beyond the exponents proved in Theorems~\ref{th:single} and~\ref{th:joint}
-remains open in general. For \(n^n\) there are individual exact hits at larger exponents. If
-\(\alpha=p/q>0\) is rational and \(n=b^{qj}\), the target \(b^{pj}\) and output
+remains open in general. For \(n^n\), there are individual exact hits at larger exponents: if
+\(\alpha=p/q>0\) is rational and \(n=b^{qj}\), then the target \(b^{pj}\) and output
 \(n^n\) are both radix powers with the required length for large \(j\).
 For the Pascal problem, existence of a full decimal row word at a central or neighboring
 column for every multiplier remains open.

@@ -27,7 +27,7 @@ In decimal, the number of integers through \(X\) beginning with their divisor co
 asymptotic to \(cX/\sqrt{\ln X}\), where \(0.2374956<c<0.2374967\). In binary,
 two explicit sequences of cutoffs have limiting coefficients separated by a number
 between \(0.4751124\) and \(0.4751422\). Exactly \(F_{L+1}-1\) positive integers
-below \(2^L\) begin in binary with \(2^{s_2(n)}\), where \(s_2\) counts the ones.
+\(n<2^L\) begin in binary with \(2^{s_2(n)}\), where \(s_2(n)\) counts the binary ones of \(n\).
 We obtain the arithmetic examples by separating the word from its rank. For powers
 of the \(k\)-fold divisor function this gives a constant law or a periodic law with
 dense jumps, according to the radix. For the distinct and total prime-factor counts
@@ -66,24 +66,25 @@ The following three assertions hold.
 where \(F_0=0,\ F_1=1,\ F_{j+2}=F_{j+1}+F_j\).
 \end{enumerate}
 \end{theorem}
-The third assertion has a short counting proof. A successful binary word with \(s\)
-ones starts with a one and \(s\) zeros. Remove that prefix and give each remaining
-zero cost one and each remaining one cost two. Its total cost is the original
-length minus two. Conversely a suffix of cost \(L-2\) recovers a unique successful
-word of length \(L\) by letting \(s\) be one plus its number of ones. The numbers
-of suffixes of costs \(0,1,\ldots\) are \(1,1,2,\ldots\), by separating the last
-digit. Summing by length proves the identity. The divisor-word law in Section~\ref{sec:div} and the
+The third assertion has a short counting proof. A successful binary word of length
+\(\ell\ge2\) with \(s\) ones starts with a one followed by \(s\) zeros. Removing this
+prefix and assigning cost one to each remaining zero and cost two to each remaining one
+produces a suffix of total cost \(\ell-2\). Conversely, a suffix of cost \(\ell-2\)
+recovers a unique successful word of length \(\ell\) by setting \(s\) to one plus its
+number of ones. Splitting off the last digit shows that the numbers of suffixes of costs
+\(0,1,2,\ldots\) are the Fibonacci numbers \(F_1,F_2,F_3,\ldots\), and summing over
+\(2\le\ell\le L\) proves the identity. The divisor-word law in Section~\ref{sec:div} and the
 enclosures in Section~\ref{sub:cert} prove the first two assertions.
 
 For the divisor word, the local width associated with \(A\) is of order \(1/A\).
 Weighting by that width changes the distribution of the number of prime factors
-among successful ranks. The residue of \(\log_b A\) then decides how much of the
+among successful ranks. The fractional part of \(\log_b A\) then decides how much of the
 last prefix interval falls before the cutoff. Theorem~\ref{th:transfer} permits
 this calculation both for the output \(gn^d\) and for the prime output \(gp_n\).
-For \(A=\omega(n)\) or \(\Omega(n)\), the fluctuations in \(A\) are small relative
+For \(A=\omega(n)\) or \(A=\Omega(n)\), the fluctuations in \(A\) are small relative
 to its mean, and the last interval remains visible in every base
-(Section~\ref{sec:add}). When the input word is built from the digits of \(n\)
-itself, prescribing its prefix also fixes some of those digits.
+(Section~\ref{sec:add}). When the tested word is built from the digits of \(n\)
+itself, prescribing it as a prefix of \(n\) also fixes some of those digits.
 Sections~\ref{sec:renew}--\ref{sec:decimal} count the free digits under this constraint.
 
 Ramanujan's reciprocal-divisor mean gives the scale \(X/\sqrt{\ln X}\);
@@ -97,22 +98,22 @@ Testing \(2\le n<126\) by trial division gives no earlier hit with a longer word
 
 \section{Separating an arithmetic word from its rank}\label{sec:transfer}
 
-Write \(l=\ln X,\ L=\ln l\), with \(X\) sufficiently large. All unqualified logarithms are natural.
-For \(x\in\mathbb R\), \(\{x\}=x-\lfloor x\rfloor\) and \(x_+=\max(x,0)\).
+Write \(l=\ln X\) and \(L=\ln l\), with \(X\) sufficiently large. All unqualified logarithms are natural.
+For \(x\in\mathbb R\), write \(\{x\}=x-\lfloor x\rfloor\) and \(x_+=\max(x,0)\).
 
 Every positive integer has a unique representation \(n=mu\), with \(m\) powerful (all its prime
 exponents at least two, including \(m=1\)), \(u\) squarefree, and \((m,u)=1\). Write
 \(j=\omega(u)\), where \(\omega\) counts distinct prime factors. Call \((m,j)\) the type. Suppose
-\(A(n)\ge1\) is any integer determined by its type. Permit an arbitrary weight \(v_{m,j}\) of
-absolute value at most one, possibly depending on \(X\).
+\(A(n)\ge1\) is any integer determined by the type \((m,j)\) of \(n\), and let \(v_{m,j}\) be an
+arbitrary weight of absolute value at most one, possibly depending on \(X\).
 
 \begin{theorem}[Rank separation]\label{th:transfer}
-For fixed \(g,d>0\), let \(Y(n)=gn^d\) and \(F=gX^d\). A second version takes \(Y(n)=gp_n,\ F=gX\ln
-X,\ d=1\), where \(p_n\) is the \(n\)-th prime. Define the continuous length fraction
+For fixed \(g,d>0\), let \(Y(n)=gn^d\) and \(F=gX^d\). A second version takes \(Y(n)=gp_n\),
+\(F=gX\ln X\), and \(d=1\), where \(p_n\) is the \(n\)-th prime. Define the continuous length fraction
 \[
  B_X(a)=\int_0^1 \mathbf{1}_{a\preceq_b F t^d}\,dt .
 \]
-Then in either version
+Then, in either version,
 \begin{equation}\label{t1}
 \sum_{2\le n\le X} v_{m,j}\mathbf{1}_{A(n)\preceq_b Y(n)}
    =\sum_{2\le n\le X}v_{m,j}B_X(A(n))
@@ -137,63 +138,68 @@ For \(|z|\le1\), \(y\ge3\), and each fixed \(\epsilon>0\),
 \end{lemma}
 
 \begin{proof}
-The paired local factors converge absolutely. The factor \(1/\Gamma(z)\) is entire. To verify the
-dependence on \(m\), factor the Dirichlet series as \(\zeta(s)^z G_m(s,z)\). At \(p\nmid m\) the
+The product of paired local factors in \(D_m(z)\) converges absolutely, and the factor \(1/\Gamma(z)\)
+is entire. To verify the dependence on \(m\), factor the Dirichlet series
+\(\sum_{(u,m)=1}\mu^2(u)z^{\omega(u)}u^{-s}\) as \(\zeta(s)^z G_m(s,z)\). At \(p\nmid m\) the
 factor of \(G_m\) is \((1-p^{-s})^z(1+zp^{-s})\) with vanishing linear term. At \(p\mid m\) it is
 \((1-p^{-s})^z\). At \(\Re s=3/4\) the absolute coefficient sums of these local series are at most
-\(1+O(p^{-3/2})\) and \(1+O(p^{-3/4})\) respectively, uniformly on the disk, by the binomial series.
-Thus for \(G_m=\sum c(h)h^{-s}\) one has \(\sum |c(h)|h^{-3/4}\ll_\epsilon m^\epsilon\), absorbing
-the finitely many small primes into the constant. In particular \(|D_m|\ll_\epsilon m^\epsilon\).
+\(1+O(p^{-3/2})\) and \(1+O(p^{-3/4})\) respectively, uniformly on \(|z|\le1\), by the binomial
+series. Thus for \(G_m=\sum c(h)h^{-s}\) one has \(\sum |c(h)|h^{-3/4}\ll_\epsilon m^\epsilon\),
+absorbing the finitely many small primes into the constant. In particular,
+\(|D_m(z)|\ll_\epsilon m^\epsilon\).
 
 Selberg's estimate~\cite[Theorem~1]{selberg} gives the sum of the coefficients of \(\zeta(s)^z\) up
 to \(t\ge2\) as \(t(\ln t)^{z-1}/\Gamma(z)+O(t(\ln t)^{\Re z-2})\), uniformly on compact
-\(z\)-disks. Convolve with \(c(h)\). For \(h\le\sqrt y\), replacing \((\ln(y/h))^{z-1}\) by \((\ln
-y)^{z-1}\) costs \(O((1+\ln h)(\ln y)^{\Re z-2})\). For \(h>\sqrt y\), the coefficients of
-\(\zeta^z\) are bounded in modulus by those of \(\zeta\) on \(|z|\le1\), and \(\sum_{h>\sqrt
-y}|c(h)|/h\ll m^\epsilon y^{-1/8}\). These bounds prove \eqref{t2}, including \(z=0\).
+\(z\)-disks. Convolving with \(c(h)\), we split the sum at \(\sqrt y\). For \(h\le\sqrt y\),
+replacing \((\ln(y/h))^{z-1}\) by \((\ln y)^{z-1}\) costs \(O((1+\ln h)(\ln y)^{\Re z-2})\). For
+\(h>\sqrt y\), the coefficients of \(\zeta^z\) are bounded in modulus by those of \(\zeta\) on
+\(|z|\le1\), and \(\sum_{h>\sqrt y}|c(h)|/h\ll_\epsilon m^\epsilon y^{-1/8}\). These bounds prove
+\eqref{t2}, including the case \(z=0\).
 \end{proof}
 
-Let \(P_{m,j}(t)=t^{-1}\#\{n\le t:n\text{ has type }(m,j)\}\), temporarily including 1. Restrict to
-\(m\le l^6\) and \(X/l^3\le t\le X\). The mean value bound for the complex power in \eqref{t2} gives
-a difference \(O(L/l)\) between its values at \(\ln(t/m)\) and \(\ln(X/m)\) on \(|z|=1\). Extracting
-the \(j\)-th Taylor coefficient by integration on this circle gives
+Let \(P_{m,j}(t)=t^{-1}\#\{n\le t:n\text{ has type }(m,j)\}\), temporarily including \(n=1\). Restrict
+to \(m\le l^6\) and \(X/l^3\le t\le X\). By the mean value theorem, the complex power \((\ln y)^{z-1}\)
+in \eqref{t2} differs by \(O(L/l)\) between \(y=t/m\) and \(y=X/m\) on \(|z|=1\). Extracting the
+\(j\)-th Taylor coefficient by integration on this circle gives
 \begin{equation}\label{t3}
 |P_{m,j}(t)-P_{m,j}(X)|\ll_\epsilon m^{-1+\epsilon}(1+L)/l.
 \end{equation}
-This is an absolute error. It holds simultaneously for all \(j\).
+This absolute error holds uniformly for all \(j\ge0\).
 
 \subsection{Intersecting the prefix cells with the rank interval}
 
 \begin{proof}[Proof of Theorem~\ref{th:transfer}]
-Every powerful number is \(h^2 k^3\) with \(k\) squarefree, so there are \(O(\sqrt y)\) through
-\(y\) by summing \(k^{-3/2}\). In particular \(\sum_{m>M}^{\rm powerful}1/m\ll M^{-1/2}\) and
-\(\sum_m^{\rm powerful}m^{-1+\epsilon}<\infty\) for \(\epsilon<1/2\). Deleting \(m>l^6\) costs
-\(O(X/l^3)\) on each side of \eqref{t1}. Delete \(j>L^2\) at cost \(O(X(1+\ln X)2^{-L^2})\), since
+Every powerful number can be written as \(h^2 k^3\) with \(k\) squarefree, so there are
+\(O(\sqrt y)\) powerful numbers through \(y\) by summing \(k^{-3/2}\). In particular,
+\(\sum_{m>M}^{\mathrm{powerful}}1/m\ll M^{-1/2}\) and
+\(\sum_m^{\mathrm{powerful}}m^{-1+\epsilon}<\infty\) for \(\epsilon<1/2\). Deleting \(m>l^6\) costs
+\(O(X/l^3)\) on each side of \eqref{t1}. Deleting \(j>L^2\) costs \(O(X(1+\ln X)2^{-L^2})\), since
 \(2^{\omega(n)}\le\tau(n)\) and \(\sum_{n\le X}\tau(n)\le X(1+\ln X)\) by counting multiples.
 Restricting ranks, including the independent real rank, to \([X/l^3,X]\) costs \(O(1+X/l^3)\).
 
-On this strip the \(s\ge0\) tests for a fixed word and the pure power model are disjoint intervals.
-At most \(O_{b,d}(1+L)\) meet the strip, by taking logarithms of the ratio of its endpoints and
-using \((a+1)/a\le2\). On each interval \eqref{t3} permits replacing the actual count by its real
-length times \(P_{m,j}(X)\) with error \(O_\epsilon(Xm^{-1+\epsilon}(1+L)/l+1)\). The \(+1\) covers
-either convention at integer endpoints. Summation over the retained types and suffixes proves
-\eqref{t1}. The endpoint errors \(O(l^6(1+L)^3)\) fit the displayed bound. Restoring or removing the
-index 1 affects both sides by \(O(1)\).
+On this strip, for a fixed word \(a\) in the pure power model, the \(s\ge0\) conditions
+\eqref{eq:cell} define disjoint rank intervals. At most \(O_{b,d}(1+L)\) such intervals meet the
+strip, as seen by taking logarithms of the ratio of its endpoints and using \((a+1)/a\le2\). On each
+such interval, \eqref{t3} permits replacing the actual count by the interval length times
+\(P_{m,j}(X)\) with error \(O_\epsilon(Xm^{-1+\epsilon}(1+L)/l+1)\), where the \(+1\) covers either
+convention at integer endpoints. Summation over the retained types and suffixes proves \eqref{t1}.
+The endpoint errors \(O(l^6(1+L)^3)\) fit the displayed bound. Restoring or removing the index
+\(n=1\) affects both sides by \(O(1)\).
 
 For primes, Dusart's estimate \(p_n=n(\ln n+O(\ln\ln n))\)~\cite{dusart} gives
 \(p_n/(n\ln X)=1+O(L/l)\) uniformly on the strip. Enlarge and contract each rank interval for
 \(gn\ln X\) by this relative endpoint uncertainty, intersecting with the strip afterwards. Empty
-contractions count zero. For each fixed word the relevant endpoints on both sides are geometric
+contractions contribute zero. For each fixed word the relevant endpoints on both sides are geometric
 progressions, and the sum of all movements is \(O_b(XL/l)\), including intervals entering at either
 end. Upper and lower interval counts use \eqref{t3} as above. The length error is multiplied by
-\(P_{m,j}(X)\), whose sum is at most one. For signed or complex weights first bound the absolute
+\(P_{m,j}(X)\), whose sum is at most one. For signed or complex weights, first bound the absolute
 error separately for each type. This proves \eqref{t1} also for primes.
 \end{proof}
 
 \subsection{The length of a partially filled cell}
 
-Put \(\lambda=b^{-1/d}\), \(u=\{\log_b(F/a)\}\), \(a_d=a((1+1/a)^{1/d}-1)\). Temporarily allow all
-integer suffixes. The new fraction \(B^*(a)\) satisfies
+Put \(\lambda=b^{-1/d}\), \(u=\{\log_b(F/a)\}\), and \(a_d=a((1+1/a)^{1/d}-1)\). Temporarily
+allowing all integer suffixes \(s\in\mathbb Z\), the resulting fraction \(B^*(a)\) satisfies
 \begin{equation}\label{t4}
 a B^*(a)=b^{-u/d}
  \left[\frac{\lambda}{1-\lambda}a_d
@@ -203,7 +209,7 @@ The highest interval starts at \(t=b^{-u/d}\). Every lower interval is complete 
 scaled by \(\lambda\) from one level to the next. Their overlap has zero length even in the abutting
 case \(b=2,a=1\). Negative suffixes can only contribute at \(t\le ((a+1)/F)^{1/d}\), which bounds
 \(B^*(a)-B_X(a)\). Also \(a_d=1/d+O_d(1/a)\). Thus \eqref{t4} is uniformly bounded for all words.
-Away from \(u=0\) on the circle it tends as \(a\to\infty\) to
+Away from \(u=0\) on the circle \(\mathbb R/\mathbb Z\), \(aB^*(a)\) tends as \(a\to\infty\) to
 \begin{equation}\label{t5}
 D(u)=\frac{b^{-\{u\}/d}}{d(1-\lambda)},\qquad
  D(0-)=\frac{\lambda}{d(1-\lambda)},\qquad D(0+)-D(0-)=1/d.
@@ -215,8 +221,8 @@ b\). These endpoint conventions apply only to the continuous length. The integer
 \section{Divisor words and the distribution among successful ranks}\label{sec:div}
 
 Let \(k\ge2\) be an integer and \(r>0\). The function \(\tau_k(n)\) counts ordered
-factorizations of \(n\) into \(k\) positive integers. Write \(f=\tau_k^r,\ A=\lfloor f\rfloor\),
-\(K=k^r,\ \rho=1/K,\ \beta=\log_b K\). For either output of Theorem~\ref{th:transfer},
+factorizations of \(n\) into \(k\) positive integers. Write \(f=\tau_k^r\), \(A=\lfloor f\rfloor\),
+\(K=k^r\), \(\rho=1/K\), and \(\beta=\log_b K\). For either output of Theorem~\ref{th:transfer},
 let \(N(X)\) count the hits through \(X\), \(M=Xl^{\rho-1}\), and
 \(\theta_X=\{\log_b F\}\). Throughout, \(\Phi\) denotes the standard normal distribution function.
 
@@ -229,18 +235,18 @@ Define the positive constant
 Each combined factor equals \(1+O(p^{-2})\). For each powerful \(m\), including \(1\), set \(c_m=D_m(\rho)/(mf(m))\). Their sum is \(C\).
 
 \begin{theorem}[Divisor words]\label{th:divisor}
-If \(\beta\) is irrational then
+If \(\beta\) is irrational, then
 \[
  N(X)\sim \frac{C}{\ln b}\,X(\ln X)^{\rho-1}.
 \]
 Among the successful ranks, both \((\omega(n)-\rho L)/\sqrt{\rho L}\) and \((\Omega(n)-\rho
 L)/\sqrt{\rho L}\) converge in distribution to the standard normal. Here \(\Omega\) counts prime
-factors with multiplicity. In particular the usual divisor word has Gaussian center \(\tfrac12\ln\ln
+factors with multiplicity. In particular, the usual divisor word has Gaussian center \(\tfrac12\ln\ln
 X\) among hits in base ten.
 
 If \(\beta=v/h\) in lowest terms, let the circle measure of total mass \(C\) be
 \[
- \mu=\sum_{m\ {\rm powerful}}\frac{c_m}{h}
+ \mu=\sum_{m\text{ powerful}}\frac{c_m}{h}
        \sum_{i=0}^{h-1}\delta_{\{\log_b f(m)+i/h\}} .
 \]
 Put \(\lambda=b^{-1/d}\) and \(D(t)=b^{-\{t\}/d}/[d(1-\lambda)]\). Whenever \(\theta_X\to\theta\) and \(\mu\{\theta\}=0\),
@@ -250,20 +256,20 @@ Put \(\lambda=b^{-1/d}\) and \(D(t)=b^{-\{t\}/d}/[d(1-\lambda)]\). Whenever \(\t
 The same limit with either normalized prime-factor mark restricted to \((-\infty,z]\) is
 \(P(\theta)\Phi(z)\). The phase average of \(P\) is \(C/\ln b\). Its one-sided limits \(P_-,P_+\) at
 each \(\theta\) differ by \(\mu\{\theta\}/d\). The set of atoms is countable and dense. In
-particular \(N(X)/M\) has distinct subsequential limits for every \(g>0\). For example \(k=2,r=1\)
+particular, \(N(X)/M\) has distinct subsequential limits for every \(g>0\). For example, \(k=2,r=1\)
 gives an atomic law in every power-of-two base and the constant law in every other integer base,
 including ten.
 \end{theorem}
 
 \begin{proof}
-On a type one has \(f(n)=f(m)K^j\), by the local binomial formula for \(\tau_k\). Give each rank the
-mass \(1/(M f(n))\). For fixed \(m\), \eqref{t2} at \(z=\rho\) gives mass tending to \(c_m\). These
-masses are tight in \(m\). Indeed \(m>l^6\) costs \(O(Xl^{-3}/M)\) even unweighted. Up to this
-cutoff \eqref{t2} bounds the mass of a given \(m\) by \(O_\epsilon(m^{-1+\epsilon})\) for any fixed
-\(0<\epsilon<1/2\), summable on powerful numbers. Multiplying local factors in the positive sum of
-the \(c_m\) gives the displayed product.
+For \(n\) of type \((m,j)\), one has \(f(n)=f(m)K^j\) by multiplicativity and the local binomial
+formula for \(\tau_k\). Give each rank the mass \(1/(M f(n))\). For fixed \(m\), \eqref{t2} at
+\(z=\rho\) gives mass tending to \(c_m\). These masses are tight in \(m\). Indeed, \(m>l^6\) costs
+\(O(Xl^{-3}/M)\) even unweighted. Up to this cutoff, \eqref{t2} bounds the mass of a given \(m\) by
+\(O_\epsilon(m^{-1+\epsilon})\) for any fixed \(0<\epsilon<1/2\), summable on powerful numbers.
+Multiplying local factors in the positive sum of the \(c_m\) gives the displayed product.
 
-For fixed \(m\) the joint transform of \(Z=(j-\rho L)/\sqrt{\rho L}\) and \(\{\beta j\}\), with real
+For fixed \(m\), the joint transform of \(Z=(j-\rho L)/\sqrt{\rho L}\) and \(\{\beta j\}\), with real
 frequency \(t\) and integer frequency \(H\), is obtained from \eqref{t2} with
 \[
  z=\rho\exp(it/\sqrt{\rho L}+2\pi i H\beta).
@@ -272,25 +278,26 @@ Multiply the type sum by \(\exp(-it\sqrt{\rho L})/(M f(m))\), using \(y=X/m\). I
 \(H\beta\notin\mathbb Z\), the real part of \(z\) stays strictly below \(\rho\) for large \(X\),
 giving limit zero. Otherwise \((z-\rho)L=it\sqrt{\rho L}-t^2/2+o(1)\), giving \(c_m e^{-t^2/2}\).
 Uniqueness and continuity of characteristic functions, or trigonometric approximation on the circle
-and the real continuity theorem, give a product limit. Its factors are the Gaussian and uniform
-measure on the circle in the irrational case or the \(h\)-point subgroup in the rational case. Thus
-the limiting tilted phase of \(\log_b f(n)\) is uniform of mass \(C\) or is \(\mu\), respectively.
-Adding the fixed shifts \(\omega(m)\) or \(\Omega(m)\) to \(j\) preserves the normalized mark by
-tightness in \(m\).
+and the real continuity theorem, give a product limit. Its factors are the standard normal
+distribution and either uniform measure on the circle (in the irrational case) or uniform measure on
+the \(h\)-point subgroup (in the rational case). Thus the limiting tilted phase of \(\log_b f(n)\) is
+uniform of mass \(C\) or is \(\mu\), respectively. Adding the fixed shifts \(\omega(m)\) or
+\(\Omega(m)\) to \(j\) preserves the normalized mark by tightness in \(m\).
 
-Apply \eqref{t1}, also with either mark indicator, at cost \(o(M)\) since \(l^{-\rho}(1+L)^4\to0\).
-One may use the all-integer-suffix kernel \(B^*\). Indeed the discarded types \(m>l^6\) or \(j>L^2\)
-have \(o(M)\) ranks. On the others \(\tau_k(m)\le k^{\Omega(m)}\) and
-\(A(n)\le\exp(O_{k,r}(1+L^2))=X^{o(1)}\). The discarded negative-suffix length from \eqref{t4} is
-then \(X^{-1+o(1)}\) for the power model and at most \(X^{-1+o(1)}\) in the prime model. Integrate
-\(f(n)B^*(A(n))\) against the tilted measure. This integrand is bounded because \(f/A<2\). Moreover
-\(j\to\infty\) in tilted probability, so \(f/A\to1\) and \(\log_b A-\log_b f\to0\). For any
-convergent sequence of phases \(\theta_X\), the kernel converges to \(D(\theta-\{\log_b f\})\)
-uniformly outside any fixed neighborhood of its jump as \(A\to\infty\). At a continuity phase of the
-limiting measure that neighborhood has arbitrarily small mass. Integrating gives both convergence
+Apply \eqref{t1} (and similarly with either mark indicator) at cost \(o(M)\), since
+\(l^{-\rho}(1+L)^4\to0\). One may use the all-integer-suffix kernel \(B^*\). Indeed, the discarded
+types \(m>l^6\) or \(j>L^2\) have \(o(M)\) ranks. On the retained types,
+\(\tau_k(m)\le k^{\Omega(m)}\) and \(A(n)\le\exp(O_{k,r}(1+L^2))=X^{o(1)}\). The discarded
+negative-suffix length from \eqref{t4} is then \(X^{-1+o(1)}\) in the power model and at most
+\(X^{-1+o(1)}\) in the prime model. Integrate \(f(n)B^*(A(n))\) against the tilted measure. This
+integrand is bounded because \(f/A<2\). Moreover \(j\to\infty\) in tilted probability, so
+\(f/A\to1\) and \(\log_b A-\log_b f\to0\). For any sequence along which \(\theta_X\to\theta\), the
+kernel \(f(n)B^*(A(n))\) converges to \(D(\theta-\{\log_b f(n)\})\) uniformly outside any fixed
+neighborhood of the jump of \(D\) as \(A\to\infty\). At a continuity phase \(\theta\) of the
+limiting measure, that neighborhood has arbitrarily small mass. Integrating gives both convergence
 statements, by compactness for the unrestricted irrational case. Integrating \(D\) over a period
-gives \(1/\ln b\). Dominated convergence gives the one-sided jumps, including at dense sets of
-atoms. To see density, take \(m=2^a\), \(a\ge2\). The numbers \(\log_b
+gives \(1/\ln b\). Dominated convergence yields the one-sided limits and jumps, even on a dense set
+of atoms. To see density, take \(m=2^a\), \(a\ge2\). The numbers \(\log_b
 f(m)=r\log_b\binom{a+k-1}{k-1}\) increase without bound with successive gaps tending to zero. Their
 fractional parts enter every open interval. The squarefree type supplies mass at zero at least
 \(c_1/h>0\). Arbitrary continuity phases are attained as limits since \(\log_b F\) increases without
@@ -301,10 +308,10 @@ an atom on either side and taking a diagonal sequence realizes both one-sided li
 \subsection{The Gaussian transition to the right of an atom}
 
 \begin{theorem}[Integral divisor words]\label{th:right}
-In the rational case suppose \(f(n)\) is always an integer, in particular for every positive integer
+In the rational case, suppose \(f(n)\) is always an integer, in particular for every positive integer
 \(r\). Fix an atom \(\theta\) and use signed phase difference in a neighborhood of \(\theta\). At
-equality or along an approach from the left the limit of \(N/M\) is \(P_-(\theta)\). On approach
-from the right write \(\delta_X=\theta_X-\theta>0\) in this local coordinate and
+equality or along an approach from the left, the limit of \(N(X)/M\) is \(P_-(\theta)\). Along an
+approach from the right, write \(\delta_X=\theta_X-\theta>0\) in this local coordinate and
 \[
  t_X=\frac{\ln(1/\delta_X)-\rho L\ln K}{\ln K\sqrt{\rho L}} .
 \]
@@ -321,29 +328,30 @@ Every value between the two one-sided limits occurs, even with integer cutoffs a
 
 \begin{proof}
 Work first with fixed \(m\) and a fixed residue of \(j\bmod h\). If its phase differs from
-\(\theta\) use the preceding kernel argument. At an exact match the top cell has zero length. From
-the left the preceding full cell yields the same limit. From the right, \eqref{t4} gives baseline
-\(\lambda/[d(1-\lambda)]+o(1)\) and extra term tending to \(1/d\) if \(A\delta_X\to\infty\), or to
-zero if \(A\delta_X\to0\). Exactly
+\(\theta\), the preceding kernel argument applies. At an exact match the top cell has zero length.
+From the left, the preceding full cell yields the same limit. From the right, \eqref{t4} gives a
+baseline of \(\lambda/[d(1-\lambda)]+o(1)\) plus an extra term tending to \(1/d\) if
+\(A\delta_X\to\infty\), or to zero if \(A\delta_X\to0\). Since \(A=f(m)K^j\) is exact,
 \[
  \ln(A\delta_X)=\ln f(m)+(\ln K)\sqrt{\rho L}\,(Z-t_X).
 \]
 For finite \(t\), remove \(|Z-t|\le\epsilon\), integrate the two alternatives, and send \(\epsilon\)
-to zero using Gaussian continuity. For infinite \(t\) first restrict \(|Z|\) to a fixed compact
+to zero using Gaussian continuity. For \(t=\pm\infty\), first restrict \(|Z|\) to a fixed compact
 interval and then use tightness. Multiplying by the mark indicator gives the second formula.
-Boundedness of the kernel allows the powerful tail to be restored. For attainability let \(x_j\)
-solve \(\log_b F(x_j)=j+\theta\). Prescribe the positive offset \(\exp[-(\ln K)(\rho L_j+t\sqrt{\rho
-L_j})]\) at the new cutoff, where \(L_j=\ln\ln x_j\). The relative change of cutoff is \(o(1)\) and
-\(L\) changes by \(o(1)\). Integer rounding changes phase by \(O(1/x_j)\), negligible compared with
-the offset. Finite \(t\) covers the open interval. A diagonal choice gives its endpoints. For a
-nonintegral word \(f\), its fractional part changes the top cell on precisely this scale.
-Theorem~\ref{th:divisor} retains the literal floor in that case.
+Boundedness of the kernel allows the powerful tail to be restored. For attainability, let \(x_j\)
+solve \(\log_b F(x_j)=j+\theta\). Prescribe the positive phase offset
+\(\exp[-(\ln K)(\rho L_j+t\sqrt{\rho L_j})]\) at the new cutoff, where \(L_j=\ln\ln x_j\). The
+relative change of cutoff is \(o(1)\) and \(L\) changes by \(o(1)\). Integer rounding changes phase
+by \(O(1/x_j)\), negligible compared with the offset. Finite \(t\) covers the open interval. A
+diagonal choice gives its endpoints. For a nonintegral word \(f\), its fractional part changes the
+top cell on precisely this scale. Theorem~\ref{th:divisor} retains the literal floor in that case.
 \end{proof}
 
 \subsection{A discrepancy bound at finite Diophantine type}
 
 \begin{proposition}\label{pr:finite}
-Suppose \(\|H\beta\|\ge c H^{-\nu}\) for all positive integers \(H\), with \(c,\nu>0\) and \(\|\cdot\|\) distance to an integer. Then
+Suppose \(\|H\beta\|\ge c H^{-\nu}\) for all positive integers \(H\), with \(c,\nu>0\) and
+\(\|\cdot\|\) denoting the distance to the nearest integer. Then
 \[
  \frac{N(X)}M=\frac C{\ln b}+
  O\!\left(\left(\frac{\ln(2+L)}{L}\right)^{1/(2\nu)}\right).
@@ -357,22 +365,25 @@ for a nonzero linear form in two logarithms~\cite{baker}.
 Denote the tilted phase measure by \(\mu_X\). For \(H\ge1\) its Fourier coefficients satisfy
 \[
  |\widehat{\mu_X}(H)|\ll \exp(-c' L H^{-2\nu})+(1+L)/l+l^{-2}.
-\] In \eqref{t2} take \(z=\rho e^{2\pi i H\beta}\), include the unit factor from \(f(m)\), and sum
-the errors \(O_\epsilon(m^{-1+\epsilon}(1+L)/l)\) over \(m\le l^6\). The discarded empirical tail is
-\(O(l^{-2})\). At zero frequency the limiting coefficient \(C\) has the same error up to
-\(O(l^{-a})\) for some \(a>0\), by the tail of \(\sum m^{-1+\epsilon}\). The Erd\H{o}s--Tur\'an
-inequality with cutoff a sufficiently small constant times \((L/\ln(2+L))^{1/(2\nu)}\) gives the
-displayed order for interval discrepancy. For \(j<\rho L/2\), Markov's inequality replaces
-\(\rho^j\) by \(2^{\rho L/2}(\rho/2)^j\), giving tilted mass \(O(e^{-c''L})\) by \eqref{t2} and the
-same tail bound. Otherwise \(A\gg\exp(c'''L)\). Outside an arc of radius \(e^{-c'''L/2}\) around the
-jump, floor replacement and the fully filled top cell have error \(O(1/A)\), uniformly. The small
-arc costs its length plus the discrepancy. Integration of \(D\), which has bounded variation, and
-the transfer error \(O((1+L)^4l^{-\rho})\) finish the estimate.
+\]
+In \eqref{t2}, take \(z=\rho e^{2\pi i H\beta}\), include the unit-modulus factor
+\(e^{2\pi i H\log_b f(m)}\) from \(f(m)\), and sum the errors \(O_\epsilon(m^{-1+\epsilon}(1+L)/l)\)
+over \(m\le l^6\). The discarded empirical tail is \(O(l^{-2})\). At zero frequency the limiting
+coefficient \(C\) has the same error up to \(O(l^{-a})\) for some \(a>0\), by the tail of
+\(\sum m^{-1+\epsilon}\). Applying the Erd\H{o}s--Tur\'an inequality with cutoff equal to a
+sufficiently small constant times \((L/\ln(2+L))^{1/(2\nu)}\) gives the displayed order for interval
+discrepancy. For \(j<\rho L/2\), Markov's inequality replaces \(\rho^j\) by
+\(2^{\rho L/2}(\rho/2)^j\), giving tilted mass \(O(e^{-c''L})\) by \eqref{t2} and the same tail
+bound. Otherwise \(A\gg\exp(c'''L)\). Outside an arc of radius \(e^{-c'''L/2}\) around the jump of
+\(D\), replacing \(f\) by \(A=\lfloor f\rfloor\) and replacing \(AB^*(A)\) by \(D\) (the top cell
+in \(B^*(A)\) is full outside this arc) both incur a uniform error of \(O(1/A)\). The small arc costs its length
+plus the discrepancy. Integration of \(D\), which has bounded variation, and the transfer error
+\(O((1+L)^4l^{-\rho})\) finish the estimate.
 \end{proof}
 
 \subsection{The two divisor constants}\label{sub:cert}
 
-Take \(k=2,r=d=g=1\). The decimal coefficient is \(C/\ln10\) by Theorem~\ref{th:divisor}.
+Take \(k=2\) and \(r=d=g=1\). The decimal coefficient is \(C/\ln10\) by Theorem~\ref{th:divisor}.
 For the binary cutoffs of Theorem~\ref{th:opening}, the first has phase zero, and the second has
 positive offset of order \(1/L\), giving \(t_X\to-\infty\) in Theorem~\ref{th:right}. The difference
 is the whole mass \(\mu\{0\}\). A divisor count is a power of two exactly when every nonzero prime
@@ -386,13 +397,13 @@ the exact jump
 For certification, at \(x=1/p\) the local factor of \(C\sqrt\pi\) is
 \(\sqrt{1-x}[-\ln(1-x)]/x=s/\sinh s\) with \(s=-\ln(1-x)/2\). The series comparison \((2j+1)!\ge6^j
 j!\) gives \(\ln(\sinh s/s)\le s^2/6\), and \(s\le 1/[2(p-1)]\). Beyond \(P=10^4\) the product is
-between \(1-1/[24(P-1)]\) and 1 by integral comparison. For \(c_1\sqrt\pi\) the factor is
+between \(1-1/[24(P-1)]\) and \(1\) by integral comparison. For \(c_1\sqrt\pi\) the factor is
 \(\sqrt{1-x}(1+x/2)\). Its logarithm is at least \(-x^2/[4(1-x)]-x^2/8\ge-5x^2/8\) by the log
 series. The local factor of \(J\sqrt\pi\) lies between those for \(c_1\sqrt\pi\) and \(C\sqrt\pi\).
 After four terms its inner sum has remainder at most \(p^{-31}/16\). The lower tail factor is at
 least \(1-5/(8P)\).
 
-For \(p\le10^4\) use
+For \(p\le10^4\), use
 \(z=1/(2p-1)\) and enclose \(-\ln(1-1/p)\) by the first 23 terms of
 \(2\sum_{h\ge0}z^{2h+1}/(2h+1)\), with remainder at most
 \(2z^{47}/(47(1-z^2))\). Bound \(\pi\) by
@@ -410,7 +421,7 @@ This proves the first two assertions of Theorem~\ref{th:opening}.
 
 The ordinary Erd\H{o}s--Kac fluctuations~\cite{erdoskac} now enter the last cell directly. Take
 \(V=\omega\) or \(V=\Omega\) and let \(N_V(X)\) count the hits through \(X\) of the word
-\(V(n)\) for either output of Theorem~\ref{th:transfer}. Keep \(L=\ln\ln X,\ \lambda=b^{-1/d}\).
+\(V(n)\) for either output of Theorem~\ref{th:transfer}. Keep \(L=\ln\ln X\) and \(\lambda=b^{-1/d}\).
 
 \begin{theorem}[Prime-factor words]\label{th:add}
 Define
@@ -435,34 +446,34 @@ both \(\omega(n)\) and \(\Omega(n)\) to prefix the same output multiplies the ma
 \end{theorem}
 
 \begin{proof}
-Split \(n=mu\) with \(m\) powerful, \(u\) squarefree coprime to \(m\), and write \(j=\omega(u)\). In
-each fixed \(m\) the mark \(V=j+V(m)\). Formula \eqref{t2}, evaluated at \(z=\exp(it/\sqrt L)\) and
+Split \(n=mu\) with \(m\) powerful, \(u\) squarefree coprime to \(m\), and write \(j=\omega(u)\). For
+each fixed \(m\), we have \(V(n)=j+V(m)\). Formula \eqref{t2}, evaluated at \(z=\exp(it/\sqrt L)\) and
 centered by \(\exp(-it\sqrt L)\), gives the limit \(e^{-t^2/2}D_m(1)/m\) for its normalized
 transform (mass per \(X\)). The powerful tail has mass \(O(M^{-1/2})\) for \(m>M\) by counting
-multiples. Thus \((V-L)/\sqrt L\) tends to a standard normal, both globally and conditional on any
-fixed \(m\). In particular the convergence of its distribution function is uniform on the real line
-by continuity of the Gaussian limit, and its maximum point mass tends to zero. The mass at \(m=1\)
-is \(D_1(1)=\prod_p(1-p^{-2})=6/\pi^2\).
+multiples. Thus \((V-L)/\sqrt L\) tends in distribution to a standard normal, both globally and
+conditional on any fixed \(m\). In particular, the convergence of its distribution function is uniform
+on the real line by continuity of the Gaussian limit, and its maximum point mass tends to zero. The
+mass at \(m=1\) is \(D_1(1)=\prod_p(1-p^{-2})=6/\pi^2\).
 
-For every fixed \(a>0\) the exceptional ranks with \(V<L/2\) have size \(o(X L^{-a})\). Indeed
-\(V\ge j\). Their indicator is bounded above by \(2^{L/2}(1/2)^j\) for every rank. Up to \(m\le(\ln
-X)^6\) formula \eqref{t2} bounds their proportion by \(O(\exp[-(1-\ln2)L/2])\), and the rest costs
-\(O((\ln X)^{-3})\) without weighting. The Gaussian convergence also gives \(V/L\to1\) in
+For every fixed \(a>0\), the exceptional ranks with \(V<L/2\) have size \(o(X L^{-a})\). Indeed,
+\(V\ge j\), so their indicator is bounded above by \(2^{L/2}(1/2)^j\) for every rank. Up to
+\(m\le(\ln X)^6\), formula \eqref{t2} bounds their proportion by \(O(\exp[-(1-\ln2)L/2])\), and the
+rest costs \(O((\ln X)^{-3})\) without weighting. The Gaussian convergence also gives \(V/L\to1\) in
 probability.
 
 Apply Theorem~\ref{th:transfer} with the indicator of the mark. The length \(B^*(V)\) in \eqref{t4}
 is \(O_{b,d}(1/V)\), hence after multiplication by \(L\) its contribution from \(V<L/2\) tends to
 zero, and on the remainder it is bounded. We may therefore restrict to \(|V/L-1|\le L^{-1/4}\),
 whose probability tends to one. Since \(V\ll L\) there, extending suffixes to all integers has
-negligible normalized cost, uniformly for the indicated multipliers. At level \(k\) the maximum
-allowable word start is \(a_*=F/b^k=Lb^\delta\). For ranks with \(|V/L-1|\) sufficiently small,
+negligible normalized cost, uniformly for the indicated multipliers. At level \(k\), the cutoff
+threshold for the word is \(a_*=F/b^k=Lb^\delta\). For ranks with \(|V/L-1|\) sufficiently small,
 every suffix below \(k\) is complete and every suffix above \(k\) is empty, since \(b^{-1/2}\le
 b^\delta\le b^{1/2}\). The full width at suffix \(k\), expressed as a fraction of the rank interval,
 is
 \[
  (V/a_*)^{1/d}\big((1+1/V)^{1/d}-1\big).
 \]
-After multiplication by \(L\) it is \(b^{-\delta/d}/d+o(1)\) in probability, uniformly in
+After multiplication by \(L\), this width is \(b^{-\delta/d}/d+o(1)\) in probability, uniformly in
 \(\delta\). The lower complete widths sum to \(\lambda/(1-\lambda)\) times this width. The top cell
 is full if \(V+1\le a_*\), empty if \(V\ge a_*\), and otherwise partial at a single integer \(V\).
 Its partial contribution is \(o(1)\) by the point mass bound. Uniform convergence of the
@@ -470,25 +481,27 @@ distribution functions now gives \eqref{a1} and the marked formula.
 
 For the simultaneous test, squarefree inputs have identical words and the conditional version of the
 proof gives the stated contribution. For fixed \(m>1\) powerful,
-\(\Omega-\omega=\Omega(m)-\omega(m)\) is a fixed positive integer. Two different prefixes of the
-same number must be nested. The longer is at least \(b\) times the shorter. This is impossible for
-these two words when \(j\) is large. For bounded \(j\) and fixed \(m\), the preceding lower tail
-estimate applies. For \(m>M\), bound the remaining joint hits by the single \(\omega\) hit count
-with the type weight \(\mathbf{1}_{m>M}\). Transfer and the bounded normalized kernel for
-\(\omega\ge L/2\) give \(O(M^{-1/2})+o(1)\) in \(LN/X\). Let \(M\to\infty\).
+\(\Omega-\omega=\Omega(m)-\omega(m)\) is a fixed positive integer. Two different base-\(b\) prefixes
+of the same number must be nested, so the longer is at least \(b\) times the shorter; for
+\(V=\omega\) and \(V=\Omega\) with fixed \(m>1\), this is impossible once \(j\) is large. For bounded
+\(j\) and fixed \(m\), the preceding lower tail estimate applies. For \(m>M\), bound the remaining
+joint hits by the single-\(\omega\) hit count with the type weight \(\mathbf{1}_{m>M}\). Transfer and
+the bounded normalized kernel for \(\omega\ge L/2\) give \(O(M^{-1/2})+o(1)\) in \(LN/X\). Letting
+\(M\to\infty\) completes the proof of the simultaneous-prefix claim.
 
-For accumulation, away from \(\delta=0\) the Gaussian term tends to the upper or lower plateau. The
-resulting coefficient lies in the stated interval. At \(\delta\to0\) it lies there as well. The
-phase \(\log_b(F/L)\) increases continuously with derivative asymptotic to \(d/(X\ln b)\). At each
-large integer crossing perturb the phase by \(z/(\sqrt L\ln b)\) using \(L\) at the crossing.
-Rounding the resulting cutoff to an integer changes the phase by \(O(1/X)\). Then \(z_*\to z\).
-Finite \(z\) realizes the open interval and diagonal sequences supply the endpoints.
+To determine the accumulation set, note that away from \(\delta=0\) the Gaussian term \(\Phi(z_*)\)
+tends to \(0\) or \(1\), and the resulting coefficient lies in the stated interval; the same holds as
+\(\delta\to0\). The phase \(\log_b(F/L)\) increases continuously with derivative asymptotic to
+\(d/(X\ln b)\). At each large integer crossing, perturb the phase by \(z/(\sqrt L\ln b)\), using the
+value of \(L\) at the crossing. Rounding the resulting cutoff to an integer changes the phase by
+\(O(1/X)\). Then \(z_*\to z\). Finite values of \(z\) realize the open interval, and diagonal
+sequences supply the endpoints.
 \end{proof}
 
 \subsection{Rounding at the fluctuation scale}
 
 \begin{theorem}[Rounded powers]\label{th:rounded}
-For \(c,r>0\) use \(A(n)=\lfloor c V(n)^r\rfloor\), omitting zero words. Let \(N_{c,r}\) be its
+For \(c,r>0\), use \(A(n)=\lfloor c V(n)^r\rfloor\), omitting zero words. Let \(N_{c,r}\) be its
 count. Put \(B=cL^r\), take \(k,\delta\) as above with \(B\) in place of \(L\), and set
 \[
  a_*=Bb^\delta,\quad m_0=\lfloor a_*\rfloor,\quad
@@ -500,49 +513,50 @@ Then
 \frac{B N_{c,r}(X)}X=\frac{b^{-\delta/d}}d
  \left[\frac{\lambda}{1-\lambda}+(1-\gamma)\Phi(z_0)+\gamma\Phi(z_1)\right]+o(1).
 \end{equation}
-For \(r>1/2\) the two Gaussian terms combine to
-\(\Phi(\sqrt L(b^{\delta/r}-1))+o(1)\). At \(r=1/2\) the thresholds are separated by order one in
-the transition region. For \(r<1/2\) they are separated by a quantity tending to infinity. In
-particular replacing the literal floor by a continuous word can alter the leading transition. For
-every \(r>0\) the normalized accumulation interval is the same as in \eqref{a1}.
+For \(r>1/2\), the two Gaussian terms combine to
+\(\Phi(\sqrt L(b^{\delta/r}-1))+o(1)\). At \(r=1/2\), the thresholds are separated by order one in
+the transition region. For \(r<1/2\), they are separated by a quantity tending to infinity. In
+particular, replacing the literal floor by a continuous word can alter the leading transition. For
+every \(r>0\), the normalized accumulation interval is the same as in \eqref{a1}.
 \end{theorem}
 
 \begin{proof}
 Use the same transfer, ignoring zero words by a weight. The lower tail bound absorbs any fixed power
 of \(L\). For \(V\ge L/2\), \(B/A\) is bounded once \(L\) is large. On the concentrated ranks
-\(A/B\to1\) in probability. The normalized widths and geometric series are as above. If \(A=m_0\),
-the occupied fraction of its top width is
+\(|V/L-1|\le L^{-1/4}\), \(A/B\to1\) in probability. The normalized widths and geometric series are
+as above. If \(A=m_0\), the occupied fraction of its top width is
 \[
  \frac{(1+\gamma/A)^{1/d}-1}{(1+1/A)^{1/d}-1}=\gamma+O_d(1/A)
 \]
 uniformly in \(\gamma\). This includes equality at the empty edge. The top occupancy is therefore, up to \(o(1)\) in expectation,
 \((1-\gamma)\mathbf{1}_{A<m_0}+\gamma\mathbf{1}_{A<m_0+1}\).
 The strict inequalities are equivalent to \(V<((m_0+i)/c)^{1/r}\) for \(i=0,1\). Uniform convergence
-of the distribution functions and the maximal atom bound give \eqref{a2}. By the mean value theorem
+of the distribution functions and the maximal atom bound give \eqref{a2}. By the mean value theorem,
 the spacing \(z_1-z_0\asymp_{b,c,r} L^{1/2-r}\), and the continuous threshold lies between them.
-This proves the simplification when \(r>1/2\). For \(r<1/2\), on cutoffs with \(B\) close to a half
-integer the fluctuating quantity \(cV^r\) is \(B+o_{\mathbb P}(1)\) and its floor is concentrated on
-one integer. Such cutoffs exist even in the transition at \(\delta=0\) because the values of \(B\)
-at successive integer crossings of \(\log_b(F/B)\) increase without bound with increments tending to
-zero. For example choose \(B\to\infty\) with fractional part tending to \(1/2\) along these
-crossings, then shift the phase by a fixed nonzero multiple of \(1/\sqrt L\). The literal occupancy
-tends to \(1/2\), while the continuous threshold yields \(\Phi(z)\) with \(z\ne0\). In all cases a
-phase bounded away from zero gives the two ordinary limiting branches. Taking positive and negative
-continuity phases successively tending to zero attains both endpoint limits. At any phase the
-formula stays asymptotically between these extremes. The increments of \(B N_{c,r}(X)/X\) between
-successive integer cutoffs tend to zero, since \(N_{c,r}\le X\), its increments are at most one, and
-\(B=O(L^r)\). Thus every intermediate limit occurs.
+This proves the simplification when \(r>1/2\). For \(r<1/2\), on cutoffs with \(B\) close to a
+half-integer the fluctuating quantity \(cV^r\) is \(B+o_{\mathbb P}(1)\) and its floor is
+concentrated on one integer. Such cutoffs exist even in the transition at \(\delta=0\) because the
+values of \(B\) at successive integer crossings of \(\log_b(F/B)\) increase without bound with
+increments tending to zero. For example, choose \(B\to\infty\) with fractional part tending to
+\(1/2\) along these crossings, then shift the phase by a fixed nonzero multiple of \(1/\sqrt L\). The
+literal occupancy tends to \(1/2\), while the continuous threshold yields \(\Phi(z)\) with
+\(z\ne0\). In all cases, a phase bounded away from zero gives the two ordinary limiting branches.
+Taking positive and negative continuity phases successively tending to zero attains both endpoint
+limits. At any phase, the formula stays asymptotically between these extremes. The increments of
+\(B N_{c,r}(X)/X\) between successive integer cutoffs tend to zero, since \(N_{c,r}\le X\), its
+increments are at most one, and \(B=O(L^r)\). Thus every intermediate limit occurs.
 \end{proof}
 
-For an explicit critical example, put \(c=1,\ r=1/2\). At integer phase crossings take a subsequence
-on which \(\{\sqrt L\}\to1/2\). Existence follows from the vanishing increments at crossings.
-Keeping the crossing suffix \(k\), move the cutoff until \(F/b^k=\lfloor\sqrt{L_{\rm
-cross}}\rfloor+1/4\). The relative cutoff change is \(O(1/\sqrt L)\), so \(L-L_{\rm cross}=o(1)\).
-Integer rounding changes \(F/b^k\) by \(O(\sqrt L/X)\). The two thresholds tend to \(-1,1\) and
-\(\gamma\to1/4\). The limiting top occupancy is \(3\Phi(-1)/4+\Phi(1)/4\), whereas the continuous
-threshold gives \(\Phi(-1/2)\). To compare them, the first value is
-\(1/2-\tfrac12\int_0^1\Phi'(x)\,dx\), while the second is \(1/2-\int_0^{1/2}\Phi'(x)\,dx\), and the
-normal density decreases on \((0,1)\).
+For an explicit critical example, put \(c=1\) and \(r=1/2\). At integer phase crossings take a
+subsequence on which \(\{\sqrt L\}\to1/2\). Existence follows from the vanishing increments at
+crossings. Keeping the crossing suffix \(k\), move the cutoff until
+\(F/b^k=\lfloor\sqrt{L_{\mathrm{cross}}}\rfloor+1/4\). The relative cutoff change is
+\(O(1/\sqrt L)\), so \(L-L_{\mathrm{cross}}=o(1)\). Integer rounding changes \(F/b^k\) by
+\(O(\sqrt L/X)\). The two thresholds \(z_0,z_1\) tend to \(-1\) and \(1\), and \(\gamma\to1/4\). The
+limiting top occupancy is \(3\Phi(-1)/4+\Phi(1)/4\), whereas the continuous threshold gives
+\(\Phi(-1/2)\). To compare them, the first value is \(1/2-\tfrac12\int_0^1\Phi'(x)\,dx\), while the
+second is \(1/2-\int_0^{1/2}\Phi'(x)\,dx\); since the normal density \(\Phi'\) is strictly
+decreasing on \((0,1)\), the first value is strictly larger than the second.
 
 \subsection{Finite counts for arithmetic words}
 
@@ -569,10 +583,10 @@ powers of the radix. For the prime outputs take the \(n\)-th prime in increasing
 \section{Renewal counts for exponential digit sums}\label{sec:renew}
 
 In the remaining sections \(L\) denotes the number of base-\(b\) digits of \(n\),
-and \(s_b(0)=0\). The integer \(\ell_b(n)\) is the length of \(n\ge1\).
-For \(a,b\ge2\) integral let \(H(X)\) count \(1\le n<X\) with
+and \(s_b(0)=0\). The integer \(\ell_b(n)\) is the base-\(b\) digit length of \(n\ge1\).
+For integers \(a,b\ge2\), let \(H(X)\) count integers \(1\le n<X\) with
 \(a^{s_b(n)}\preceq_b gn^d\), and let \(H_L\) count the successful ranks of length \(L\).
-Unless otherwise specified \(g>0\) and \(d\) is a positive integer.
+Unless otherwise specified, \(g>0\) and \(d\) is a positive integer.
 When \(a=b=2\) the target counts odd entries of row \(n\) in Pascal's triangle
 (Glaisher~\cite{glaisher}, OEIS A001316~\cite{gouldoeis}): modulo two the product
 \((1+z)^n=\prod_{j:n_j=1}(1+z^{2^j})\) has one monomial per subset of the
@@ -581,27 +595,28 @@ occupied binary places.
 For \(g=d=1\), put \(t_s=\ell_b(a^s)\) and \(D_s=s-s_b(a^s)\), and write
 \(P_b(u)=1+u+\cdots+u^{b-1}\). At length \(L\) the exact number of hits of weight \(s\) is
 \begin{equation}\label{g2}
-\mathbf1_{t_s\le L}[u^{D_s}]P_b(u)^{L-t_s}.
+\mathbf{1}_{t_s\le L}[u^{D_s}]P_b(u)^{L-t_s}.
 \end{equation}
 
-An infeasible coefficient is zero. The leading word fixes its contribution to the digit sum. Each
-remaining digit is free, subject to the residual sum. The same argument gives partial-block counts
-by restricting the numerical value of the free suffix. Each feasible weight \(s\) (\(D_s\ge0\))
-gives infinitely many hits by appending zeros after an initial admissible suffix. Its contribution
-at \(n<b^L\) has order \(L^{D_s+1}\). For example, when \(L-t_s\ge D_s\), one can choose \(D_s\)
-distinct free positions to be ones. For the matching upper bound there are at most \(D_s\) nonzero
-positions.
+Here an infeasible coefficient is interpreted as zero. The leading word fixes its contribution to the
+digit sum. Each remaining digit is free, subject to the residual sum. The same argument gives
+partial-block counts by restricting the numerical value of the free suffix. Each feasible weight
+\(s\) (\(D_s\ge0\)) gives infinitely many hits by appending zeros after an initial admissible suffix.
+Its contribution to \(H(b^L)\) has order \(L^{D_s+1}\): at each length \(\ell\) with
+\(\ell-t_s\ge D_s\), one can choose \(D_s\) distinct free positions to be ones, while conversely
+there are at most \(D_s\) nonzero free positions.
 
-Keep \(g=d=1\) and take \(a=b^c\) with \(c\ge1\) integral. A hit of weight \(s\) begins with one followed by \(cs\)
-zeros. With free suffix \(w=(j_1,\ldots,j_R)\), it has \(s=1+\sum j_h\) and
-\(L=1+c+\sum_h(1+cj_h)\). Thus the bivariate generating function for index length and weight is
+Keep \(g=d=1\) and take \(a=b^c\) with \(c\ge1\) an integer. A hit of weight \(s\) begins with the
+digit \(1\) followed by \(cs\) zeros. With free suffix \(w=(j_1,\ldots,j_R)\), it has
+\(s=1+\sum j_h\) and \(L=1+c+\sum_h(1+cj_h)\). Thus the bivariate generating function for index
+length and weight is
 \begin{equation}\label{g3}
 \sum_{\text{hits }n} z^{\ell_b(n)}u^{s_b(n)}
 =\frac{z^{1+c}u}{1-\sum_{j=0}^{b-1}u^jz^{1+cj}}.
 \end{equation}
 
 For \(a=b=2\), \eqref{g2} gives \(\binom{L-1-s}{s-1}\) for weight \(s\),
-with infeasible coefficients interpreted as zero. In particular \eqref{g3} at
+with infeasible coefficients interpreted as zero. In particular, \eqref{g3} at
 \(u=1\) gives the Fibonacci count of Theorem~\ref{th:opening}.
 The reciprocal-weight sum including \(n=0\) is
 \(\sum_{n<2^L}2^{-s_2(n)}=(3/2)^L\), whereas the growth base of the prefix count
@@ -615,8 +630,8 @@ For a real \(h>0\), let \(\rho_h\in(0,1)\) be the solution of
 \]
 
 \begin{lemma}[Words of prescribed cost]\label{lem:renew}
-For \(c\ge1\) integral, write \(\rho=\rho_c\), \(p_j=\rho^{1+cj}\), \(m=\sum_j jp_j\), \(\mu=1+cm\),
-and \(v=\sum_j(j-m)^2p_j\). For a word \(j_1\ldots j_R\), indexed from one, define its cost
+For an integer \(c\ge1\), write \(\rho=\rho_c\), \(p_j=\rho^{1+cj}\), \(m=\sum_j jp_j\), \(\mu=1+cm\),
+and \(v=\sum_j(j-m)^2p_j\). For a base-\(b\) word \(j_1\ldots j_R\), indexed from \(1\), define its cost
 \(N=\sum_{h=1}^R(1+cj_h)\), weight \(W=\sum_h j_h\) and value \(Y=\sum_h j_hb^{-h}\in[0,1)\). The
 empty word has cost zero. Let \(T_N\) count words of cost \(N\), with \(T_N=0\) for \(N<0\).
 Then, for some \(\eta\in(0,1)\),
@@ -637,7 +652,7 @@ The cost generating function marked by \(e^{tW}\) is \((1-\sum_j e^{tj}z^{1+cj})
 its only singularity in \(|z|\le\rho\) is the simple pole at \(\rho\). Equality in the triangle
 inequality would force all terms to be positive real, and the term of degree one then forces
 \(z=\rho\). The coefficient of \((1-z/\rho)^{-1}\) is \(1/\mu\), proving \eqref{g4} by subtracting
-the pole and applying Cauchy's bound on a larger circle. For complex \(t\) near zero the simple pole
+the pole and applying Cauchy's bound on a larger circle. For complex \(t\) near zero, the simple pole
 \(\rho(t)\) and its coefficient are analytic, and the remainder on a fixed larger circle is
 uniformly bounded. With \(f(t)=-\ln\rho(t)\) and \(w_j=1+cj\), the root satisfies \(\sum_j
 e^{tj-f(t)w_j}=1\). Its first two derivatives at zero give \(f'(0)=m/\mu\) and
@@ -645,8 +660,8 @@ e^{tj-f(t)w_j}=1\). Its first two derivatives at zero give \(f'(0)=m/\mu\) and
  f''(0)=\frac{\sum_j p_j(j-\beta w_j)^2}{\mu}=\frac{v}{\mu^3}.
 \]
 
-Taylor expansion at \(t=i\xi/(\sigma\sqrt N)\) gives the normal characteristic function after
-centering. A prescribed initial word of cost \(u\) occurs in \(T_{N-u}\) words, with proportion
+Taylor expansion of \(f(t)\) at \(t=i\xi/(\sigma\sqrt N)\) gives the normal characteristic function
+after centering. A prescribed initial word of cost \(u\) occurs in \(T_{N-u}\) words, with proportion
 tending to \(\rho^u\), the probability of that initial word under \(\nu\). Given this initial word,
 the remaining word is uniform at cost \(N-u\) and has the same limiting normal, since the centering
 and scaling change by bounded shifts and ratios tending to one. This proves joint convergence by
@@ -654,9 +669,10 @@ approximating values with initial digit cylinders. The law \(\nu\) has no atoms,
 cylinder of depth \(h\) has mass at most \(\rho^h\). For any fixed half-open value interval
 \(J\subset[0,1)\), the number of cost-\(N\) words with \(Y\in J\) is
 \(\rho^{-N}(\nu(J)+O(\eta_1^N))/\mu\) for some \(\eta_1<1\). Indeed, at depth \(h=\lfloor
-\varepsilon N\rfloor\) with \(\varepsilon(1+c(b-1))<1/2\), every word has at least \(h\) digits.
-Formula \eqref{g4} approximates the probabilities of all initial cylinders with exponentially small
-relative error, and the two cylinders meeting endpoints of \(J\) have exponentially small mass.
+\varepsilon N\rfloor\) with \(\varepsilon(1+c(b-1))<1/2\), every word of cost \(N\) has at least
+\(h\) digits. Formula \eqref{g4} approximates the proportions of all depth-\(h\) initial cylinders
+with exponentially small relative error, and the two cylinders meeting endpoints of \(J\) have
+exponentially small mass.
 \end{proof}
 
 In particular, \eqref{g3} gives \(H_L=\rho^{1+c}\rho^{-L}(1+O(\eta^L))/\mu\). For \(b=2,c=1\) the
@@ -669,13 +685,13 @@ Suppose each parameter \(s\ge1\) imposes a fixed initial length \(\lambda s+O(1)
 \(\lambda>0\), and requires a residual weight \(D_s\in\mathbb Z\) in the remaining digits. Put
 \(\delta=\limsup_{s\to\infty}(D_s/s)_+\) and suppose it is finite. The sum of the resulting
 free-word counts at length \(L\) has logarithmic upper growth rate \(-\ln\rho_{\lambda/\delta}\) per
-digit if \(\delta>0\). If \(\delta=0\) the rate is zero. Here the rate means the limsup of the log
+digit if \(\delta>0\). If \(\delta=0\), the rate is zero. Here the rate means the limsup of the log
 of one plus the count, divided by \(L\). The upper bound still holds for any subset of the allowed
 suffixes, and for a fixed number of choices of prefix per \(s\), taking the largest \(\delta\).
 \end{lemma}
 
 \begin{proof}
-For the upper bound take \(\delta'>\delta\) and use independent digits with probabilities
+For the upper bound, take \(\delta'>\delta\) and use independent digits with probabilities
 \(\rho_{\lambda/\delta'}^{1+(\lambda/\delta')j}\). Every allowed suffix of length \(R=L-\lambda
 s+O(1)\) and weight \(D_s\) has probability at least a constant times \(\rho_{\lambda/\delta'}^L\)
 for large \(s\), because \(R+(\lambda/\delta')D_s\le L+O(1)\). Sum the count bounds over \(O(L)\)
@@ -702,8 +718,8 @@ x\in[x_i,x_i(1+b^{-cs})^{1/d}),\qquad
 x_i=(b^i/g)^{1/d},\qquad dL+i\ge cs,
 \end{equation}
 for an integer \(i\). Only a finite set of \(i\) can occur since \(b^{-d}\le x^d<1\) and
-\(1+b^{-cs}\le2\). An \(x_i<1/b\) can occur for bounded \(s\) only, and \(x_i\ge1\) is excluded. Put
-\(\mathcal I=\{i:1/b\le x_i<1\}\), which has \(d\) elements for positive integral \(d\).
+\(1+b^{-cs}\le2\). An endpoint \(x_i<1/b\) can contribute for bounded \(s\) only, and \(x_i\ge1\) is
+excluded. Put \(\mathcal I=\{i:1/b\le x_i<1\}\), which has \(d\) elements for positive integral \(d\).
 
 \begin{theorem}[The exponent at a fixed multiplier]\label{th:exponent}
 For \(i\in\mathcal I\) and large \(s\), let \(Q_{i,s}=\lceil b^{cs}x_i\rceil\) and set
@@ -711,13 +727,12 @@ For \(i\in\mathcal I\) and large \(s\), let \(Q_{i,s}=\lceil b^{cs}x_i\rceil\) a
 \delta(g)=\max_{i\in\mathcal I}\limsup_{s\to\infty}
 \left(1-\frac{s_b(Q_{i,s})}{s}\right)_+ .
 \]
-
 Then
 \begin{equation}\label{g7}
 \limsup_{X\to\infty}\frac{\ln(1+H(X))}{\ln X}
 =\begin{cases}
-\log_b(1/\rho_{c/\delta(g)})&\delta(g)>0,\\
-0&\delta(g)=0.
+\log_b(1/\rho_{c/\delta(g)}),&\delta(g)>0,\\
+0,&\delta(g)=0.
 \end{cases}
 \end{equation}
 \end{theorem}
@@ -727,13 +742,13 @@ Each interval in \eqref{g6} has length at most \((x_i/d)b^{-cs}<b^{-cs}\). At de
 intersects only the cells indexed by \(Q_{i,s}-1\) and \(Q_{i,s}\), or only \(Q_{i,s}\) when \(x_i\)
 lies on the grid. Since adding one increases the digit sum by at most one, the residual weight in
 either cell is at most \(s-s_b(Q_{i,s})+1\). At lengths \(L<cs\) there is at most one grid point per
-interval, so those cases contribute \(O(L)\). This proves the upper bound from the residual-weight
-argument. For the lower bound fix \(i\) and take an integer \(K\ge1\) with \((x_i/d)b^{cK}>3\). For
-large \(s\) the interval \eqref{g6} at weight \(s-K\) contains the entire depth-\(cs\) cell starting
-at \(b^{-cs}Q_{i,s}\). It lies in \([1/b,1)\) because \(x_i<1\) is fixed. Use the lower-bound
-construction with initial length \(cs\) and residual weight \(s-K-s_b(Q_{i,s})\). For
-\(\delta(g)>0\) the constructed suffix lengths grow linearly in \(s\) and thus \(dL+i\ge c(s-K)\)
-holds eventually.
+interval, so those cases contribute \(O(L)\). This proves the upper bound by Lemma~\ref{lem:residual}.
+For the lower bound, fix \(i\in\mathcal I\) and take an integer \(K\ge1\) with \((x_i/d)b^{cK}>3\).
+For large \(s\) the interval \eqref{g6} at weight \(s-K\) contains the entire depth-\(cs\) cell
+starting at \(b^{-cs}Q_{i,s}\). It lies in \([1/b,1)\) because \(x_i<1\) is fixed. Apply the
+lower-bound construction of Lemma~\ref{lem:residual} with initial length \(cs\) and residual weight
+\(s-K-s_b(Q_{i,s})\). For \(\delta(g)>0\) the constructed suffix lengths grow linearly in \(s\) and
+thus \(dL+i\ge c(s-K)\) holds eventually.
 \end{proof}
 
 For almost every \(g\), the \(x_i\) satisfy the strong law for independent uniform base-\(b\)
@@ -743,12 +758,12 @@ and summable with \(h=\lceil 3\log_b(cs)\rceil\). Each map \(g\mapsto (b^i/g)^{1
 sets in both directions on compact intervals. Hence \(\delta(g)=(1-c(b-1)/2)_+\) for almost every
 \(g\). If \(c(b-1)>2\), the same proof rules out all sufficiently large weights for almost every
 \(g\). For \(L<cs\) use \(n/b^L\) padded to depth \(cs\) with zeros, with digit sum still \(s\).
-Thus \(H(X)\) is at most a fixed power of \(\ln X\) in that case. For \(d=1\) every
-\(\delta\in[0,1]\) is attained by a fixed \(g\). Choose \(x_0\in[1/b,1)\) with limiting digit mean
-\((1-\delta)/c\) using digits zero and one and set \(g=1/x_0\). For interior means use the digits
-\(\lfloor (h+1)t\rfloor-\lfloor ht\rfloor\) with \(t=(1-\delta)/c\), putting a one at the first
-position. Runs of ones are bounded when \(t<1\). For mean zero or one, place the minority digit at
-square positions, keeping the first digit one. The carry at the ceiling then changes \(o(s)\)
+Thus \(H(X)\) is at most a fixed power of \(\ln X\) in that case. For \(d=1\), every
+\(\delta\in[0,1]\) is attained by some \(g>0\). Choose \(x_0\in[1/b,1)\) with limiting digit mean
+\((1-\delta)/c\) using digits zero and one and set \(g=1/x_0\). For interior means \(0<t<1\), use the
+digits \(\lfloor (h+1)t\rfloor-\lfloor ht\rfloor\) with \(t=(1-\delta)/c\), putting a one at the
+first position. Runs of ones are bounded when \(t<1\). For mean zero or one, place the minority digit
+at square positions, keeping the first digit one. The carry at the ceiling then changes \(o(s)\)
 digits. For \(\delta=1\) a terminating endpoint also suffices.
 
 \subsection{Leading constants at terminating endpoints}
@@ -771,7 +786,7 @@ If \(x_i\) terminates, the fraction of length-\(L\) hits at its endpoint include
 \frac{X_L}{b^L}=x_i+b^{-c\beta L-c\sigma t\sqrt L}
 \]
 tends to \(1-\Phi(t)\), with \(\Phi\) the standard normal distribution function. At a terminating
-endpoint the length-\(L\) count has an exponentially small relative error.
+endpoint, the length-\(L\) count has an exponentially small relative error.
 \end{theorem}
 
 \begin{proof}
@@ -784,7 +799,7 @@ cell of depth \(cs\) starting at \(x_i\). Its forced prefix has digit sum \(s_i\
 Y<A_s=x_i b^{cs}\big((1+b^{-cs})^{1/d}-1\big)=x_i/d+O(b^{-cs}).
 \end{equation}
 
-Conversely every such word constructs the index, provided \(s\) is large enough for the fixed
+Conversely, every such word constructs the index, provided \(s\) is large enough for the fixed
 prefix. Its length is at least \(N/(1+c(b-1))\), so the suffix exponent condition of \eqref{g6}
 holds at all large \(L\). Bounded weights contribute only polynomially, whether counted by this
 representation or \eqref{g6}. By \eqref{g4}--\eqref{g5}, \(s=s_i+W\) is \(\beta L+O_{\mathbb
@@ -793,20 +808,20 @@ Since \(\nu\) has no atoms and \(s\to\infty\) in probability, imposing \eqref{g9
 \(C_i\) and retains the normal law conditional on the hit. For the quantitative count, the marked
 pole and Markov's inequality at a small negative real \(t\) bound the proportion with \(W<\beta
 N/2\) exponentially in \(N\). For the remaining words \(A_s\) differs from \(x_i/d\) by an
-exponentially small amount. Choose the cylinder depth in the proof of \eqref{g4} to grow slowly
-enough that this amount is less than one cylinder width. At most two cylinders then contribute the
-endpoint error in \eqref{g9}, and each has exponentially small mass.
+exponentially small amount. Choose the cylinder depth in the proof of Lemma~\ref{lem:renew} to grow
+slowly enough that this amount is less than one cylinder width. At most two cylinders then contribute
+the endpoint error in \eqref{g9}, and each has exponentially small mass.
 
-At a nonterminating endpoint, given any \(M\) fix enough initial digits of \(x_i\) to have sum at
+At a nonterminating endpoint, given any \(M\), fix enough initial digits of \(x_i\) to have sum at
 least \(M\). For all sufficiently large \(s\), the interval in \eqref{g6} lies inside that fixed
 cylinder, since \(x_i\) is strictly in its interior. When \(L\ge cs\), any allowable suffix after
-depth \(cs\) has cost at most \(L-cM\). For fixed \(L\) the suffix length determines \(s\), and
+depth \(cs\) has cost at most \(L-cM\). For fixed \(L\), the suffix length determines \(s\), and
 there are at most two candidate prefixes at each \(s\). Thus the count is at most \(2\sum_{u\le
 L-cM}T_u\) plus a polynomial in \(L\) for \(L<cs\) and bounded weights. After division by
 \(\rho^{-L}\) this is \(O(\rho^{cM})+o(1)\), giving the claim since \(M\) is arbitrary. Every finite
 phase cutoff in \eqref{g8} either includes or excludes the large-weight intervals at a fixed
 endpoint according to \(x_i<\xi\), and the geometric sum over completed blocks gives the first term.
-Finally for the terminating endpoint \(n/b^L-x_i=b^{-cs}Y\). Under the conditional limiting \(Y\)
+Finally, for a terminating endpoint, \(n/b^L-x_i=b^{-cs}Y\). Under the conditional limiting \(Y\)
 law, \(\nu([0,\varepsilon))\to0\) as \(\varepsilon\downarrow0\), so \(-\log_b Y/\sqrt L\to0\) in
 probability, ignoring the vanishing event \(Y=0\). The moving cutoff is therefore the upper tail of
 the same normal.
@@ -817,8 +832,8 @@ For rational \(d\ge1\), fix a residue class of \(L\) modulo the denominator of \
 right side of \eqref{g7} then gives the limsup of \(\ln(1+H_L)/(L\ln b)\) on that residue. The
 lower-bound construction can append a bounded number of zero digits to reach the prescribed residue.
 For the cumulative count \(H(\xi b^L)\), at every fixed \(1/b\le\xi\le1\) and in every cutoff
-residue the limsup exponent is the maximum of the length-block exponents over all residues. Each
-completed block is counted by a cutoff in the desired residue within a bounded number of further
+residue class, the limsup exponent is the maximum of the length-block exponents over all residues.
+Each completed block is counted by a cutoff in the desired residue within a bounded number of further
 lengths. The geometric-sum argument for \eqref{g8} gives the first term \(\sum_{h\ge1}\rho^h
 C_{L-h}\), where \(C_m\) is the total terminating-endpoint constant for residue \(m\). The
 current-block sum in \eqref{g8} uses the endpoints of the cutoff residue. A power \(d<1\) can make
@@ -832,9 +847,9 @@ For a digit mean \(t\in[0,b-1]\), let
 \]
 
 \begin{theorem}[Multiplier spectrum]\label{th:dimension}
-Take \(d=1\), use \(0\ln 0=0\) and let \(t_0=(b-1)/2\). For \(0<t<b-1\), the maximum is \(\ln P_b(z)-t\ln z\) for
-the unique \(z>0\) with \(zP_b'(z)/P_b(z)=t\). In every nonempty open interval of positive
-multipliers, the Hausdorff dimension of the level \(\delta(g)=\delta\) is
+Take \(d=1\), adopt the convention \(0\ln 0=0\), and let \(t_0=(b-1)/2\). For \(0<t<b-1\), the maximum
+is \(\ln P_b(z)-t\ln z\) for the unique \(z>0\) with \(zP_b'(z)/P_b(z)=t\). In every nonempty open
+interval of positive multipliers, the Hausdorff dimension of the level \(\delta(g)=\delta\) is
 \begin{equation}\label{g10}
 \begin{cases}
 \mathcal H_b((1-\delta)/c)/\ln b,&0<\delta\le1,\\
@@ -857,13 +872,13 @@ with respect to \(\ln z\) is the digit variance. For any other law of this mean,
 is continuous and increases up to its maximum \(\ln b\) at \(t_0\), then decreases. The endpoint
 laws have entropy zero.
 
-Inside a multiplier period \((b^k,b^{k+1})\) the only sector is \(x=b^k/g\), a locally bi-Lipschitz
+Inside a multiplier period \((b^k,b^{k+1})\), the only sector is \(x=b^k/g\), a locally bi-Lipschitz
 change of variable. Put \(m=cs\). A positive level \(\delta\) means that the liminf of \(s_b(\lceil
 b^m x\rceil)/m\) equals \(t=(1-\delta)/c\) along those depths. The zero level means this liminf is
 at least \(1/c\). At depth \(m\), standard type counting gives at most \((m+1)^b\exp(m\sup_{v\in
 I}\mathcal H_b(v))\) digit strings whose mean lies in \(I\). For frequency vector \(r\), the
 multinomial count is at most \(\exp(-m\sum_j r_j\ln r_j)\) by giving the digits probabilities
-\(r_j\). Leading zeros here are allowed.
+\(r_j\). Here leading zeros are allowed.
 
 If \(t<t_0\), a point at level \(t\) has infinitely many depths with ceiling-label mean at most
 \(t+\varepsilon\). Each qualifying label gives one interval of length \(b^{-m}\). The label \(b^m\)
@@ -878,53 +893,52 @@ bound starts and send \(\varepsilon\) to zero.
 For a lower bound at an interior mean \(t\), place the independent maximum-entropy digit law on the
 tail of any fixed cylinder inside the interval under consideration. The strong law gives that mean,
 and the longest terminal runs of \(b-1\) are \(O(\ln m)\) almost surely, by the geometric tail and
-Borel--Cantelli. The ceiling-label mean also tends to \(t\). The mass of the depth-\(m\) cell
+Borel--Cantelli. Hence the ceiling-label mean also tends to \(t\). The mass of the depth-\(m\) cell
 containing a typical point is \(\exp(-m(\mathcal H_b(t)+o(1)))\) by the same strong law applied to
 negative log probabilities. For any \(e<\mathcal H_b(t)/\ln b\), restrict the measure to a
 positive-mass subset where the cell mass is at most \(b^{-me}\) at every \(m\) beyond a common
 depth. An interval of length at most \(b^{-m}\) meets at most three depth-\(m\) cells, and each cell
 meeting the subset obeys this mass bound. Using \(m=\lfloor\log_b(1/|J|)\rfloor\) gives an
 \(O(|J|^e)\) bound on the restricted mass of an interval \(J\). This implies dimension at least
-\(e\) by summing over covers. If \(\delta=0\) and \(1/c\le t_0\) use the uniform law. For endpoint
-means the dimension-zero lower bound follows from explicit points, using a terminating word or a
+\(e\) by summing over covers. If \(\delta=0\) and \(1/c\le t_0\), use the uniform law. For endpoint
+means, the dimension-zero lower bound follows from explicit points, using a terminating word or a
 tail with zeros at squares and all other digits equal to \(b-1\). Any fixed initial cylinder can be
 prepended in these constructions. The period endpoints \(g=b^k\) form a countable set.
 \end{proof}
 
 \subsection{Two binary sector counts}
 
-For \(a=b=2\), \(d=2\), \(g=1\), the endpoints are \(1/2\) and \(1/\sqrt2\). The first terminates,
+For \(a=b=2\), \(d=2\), and \(g=1\), the endpoints are \(1/2\) and \(1/\sqrt2\). The first terminates,
 with \(x_i/d=1/4\). Consequently \(H_L\sim(\rho_1^3/\mu)\rho_1^{-L}\), since a Bernoulli value below
 \(1/4\) begins with two zeros up to a null endpoint. The \(1/2\) sector in fact has exactly
 \(F_{L-2}\) hits for \(L\ge3\). In \eqref{g9}, \(A_s=1/(2(1+\sqrt{1+2^{-s}}))\), so
 \(0<1/4-A_s\le2^{-s}/16\). A binary value below \(1/4\) with \(s-1\) ones is at most
 \(1/4-2^{-s-1}\) by putting the ones as early as possible after the first two zeros. Thus \(Y<A_s\)
-is equivalent to \(Y<1/4\) for these words. For \(L\ge3\) every admissible word has the two initial
+is equivalent to \(Y<1/4\) for these words. For \(L\ge3\), every admissible word has the two initial
 zeros, and deleting them leaves an arbitrary word of cost \(L-3\). This has count \(F_{L-2}\).
 
-For \(a=b=2\), \(d=1\), \(g=3/2\), there is one endpoint \(2/3\) and \(\delta(g)=1/2\). There is
+For \(a=b=2\), \(d=1\), and \(g=3/2\), there is one endpoint \(2/3\) and \(\delta(g)=1/2\). There is
 also an exact count at a different renewal root. Let \(T_N^{J}\) count binary words with digit costs
-1 and 3, total cost \(N\) and value in \(J\). At length \(L\) the count is
+\(1\) and \(3\), total cost \(N\), and value in \(J\). At length \(L\) the count is
 \begin{equation}\label{g11}
 T_{L-1}^{[1/3,1)}+T_L^{[2/3,1)}+T_{L-2}^{[0,1/3)}.
 \end{equation}
 
 In fact, at depth \(s\) the truncation of \(2/3\) is the alternating \(s\)-digit word beginning with
-one. If \(s=2h+1\) its weight is \(h+1\) and the suffix value ranges from \(1/3\) through \(1\) with
-upper endpoint excluded. The suffix has weight \(h\) and cost \(L-1\). If \(s=2h\), its weight is
-\(h\), the value ranges from \(2/3\) through \(1\) with upper endpoint excluded, and the suffix has
-weight \(h\) and cost \(L\). In the next cell the initial word has weight \(h+1\), and the suffix
-has value below \(1/3\), weight \(h-1\) and cost \(L-2\). The zero-weight word cannot occur in the
-middle interval. No other cells meet \eqref{g6}, including the adjacent endpoint below \(1/2\) even
-when \(s=1\).
+one. If \(s=2h+1\), its weight is \(h+1\) and the suffix value lies in \([1/3,1)\). The suffix has
+weight \(h\) and cost \(L-1\). If \(s=2h\), its weight is \(h\), the suffix value lies in
+\([2/3,1)\), and the suffix has weight \(h\) and cost \(L\). In the next cell the initial word has
+weight \(h+1\), and the suffix has value below \(1/3\), weight \(h-1\) and cost \(L-2\). The
+zero-weight word cannot occur in the middle interval. No other cells meet \eqref{g6}, including the
+adjacent endpoint below \(1/2\) even when \(s=1\).
 
 Write \(q=\rho_2\) for the root of \(q+q^3=1\) and \(\mu_2=q+3q^3\). For the Bernoulli law with
-probabilities \(q,q^3\), the probability of a value below \(1/3=.0101\ldots_2\) is \(U=q^2/(1-q^4)\)
+probabilities \(q,q^3\), the probability of a value below \(1/3=0.0101\ldots_2\) is \(U=q^2/(1-q^4)\)
 by comparing at the first differing digit. The probability of a value at least \(2/3\) is
-\(q^3(1-U)\). Thus \eqref{g11} and the interval form of \eqref{g4} give
-\(H_L=q^{-L}(1-(1-q^2)U+O(\eta^L))/\mu_2\) for some \(\eta<1\). The exponent is \(\log_2(1/q)\),
-approximately \(0.55146\). The exact value at \(g=1\) is \(\log_2\varphi\), approximately
-\(0.69424\).
+\(q^3(1-U)\). Thus \eqref{g11} and the interval form of \eqref{g4} (from the proof of
+Lemma~\ref{lem:renew} with \(c=2\)) give \(H_L=q^{-L}(1-(1-q^2)U+O(\eta^L))/\mu_2\) for some
+\(\eta<1\). The exponent is \(\log_2(1/q)\), approximately \(0.55146\). The exact value at \(g=1\)
+is \(\log_2\varphi\), approximately \(0.69424\).
 
 \begin{table}[htbp]
 \caption{Binary length-block counts, split by inverse image for the square}\label{tab:sector}
@@ -946,24 +960,26 @@ inequalities retains exact integer comparisons.
 
 \section{Two digit sums in decimal}\label{sec:decimal}
 
-For any identity problem in base \(b\) with \(a^{s_b(n)}\preceq_b n\), put \(\lambda=\log_b a\) and
-\(\delta_* =\limsup_{s\to\infty}(1-s_b(a^s)/s)_+\). Since \(\ell_b(a^s)=\lambda s+O(1)\), \eqref{g2}
-and the residual-word proof give the exponent in \eqref{g7} with \(c/\delta(g)\) replaced by
-\(\lambda/\delta_*\). In particular a positive power-law limsup is equivalent to \(\liminf
-s_b(a^s)/s<1\). Counts with \(\delta_*=0\) are subpower in \(X\).
+For any identity-output problem (\(g=d=1\)) in base \(b\) with \(a^{s_b(n)}\preceq_b n\), put
+\(\lambda=\log_b a\) and \(\delta_* =\limsup_{s\to\infty}(1-s_b(a^s)/s)_+\). Since
+\(\ell_b(a^s)=\lambda s+O(1)\), \eqref{g2} and Lemma~\ref{lem:residual} give the exponent in
+\eqref{g7} with \(c/\delta(g)\) replaced by \(\lambda/\delta_*\). In particular, a positive
+power-law limsup is equivalent to \(\liminf s_b(a^s)/s<1\). Counts with \(\delta_*=0\) are subpower
+in \(X\).
 
 If \(a^q=b^p\) with positive coprime integers \(p,q\), there is also a leading constant for the
 identity case. For \(s=qk+r\) with \(0\le r<q\), let \(t_r=\ell_b(a^r)\) and \(w_r=s_b(a^r)\). The
 fixed prefix has length \(pk+t_r\) and weight \(w_r\). Give each suffix digit \(j\) cost \(q+pj\).
-Its total cost must be \(qL-qt_r+p(r-w_r)\). This cost identity enforces \(W\equiv r-w_r\pmod q\),
-and reconstructs \(k=(W+w_r-r)/q\). Only a polynomial number of words have \(k<0\) or \(s=0\). The
-step costs are coprime, since \(\gcd(q,q+p)=1\). The same pole proof gives an asymptotic \(H_L\sim
+The suffix then has total cost \(qL-qt_r+p(r-w_r)\). This cost identity enforces
+\(W\equiv r-w_r\pmod q\), and reconstructs \(k=(W+w_r-r)/q\). Only a polynomial number of words have
+\(k<0\) or \(s=0\). The step costs are coprime, since \(\gcd(q,q+p)=1\). The same pole-extraction
+proof as in Lemma~\ref{lem:renew} gives the asymptotic \(H_L\sim
 \rho_{p/q}^{-L}\sum_{r=0}^{q-1}\zeta^{qt_r-p(r-w_r)}/\sum_j(q+pj)\zeta^{q+pj}\), where
 \(\zeta=\rho_{p/q}^{1/q}\). The error is exponentially small relative to the main term.
 
 \subsection{Using the decimal digit sum}
 
-Through \(10002\), the following five weights satisfy \(s_{10}(2^s)\le s\). Zucker~\cite{zucker}
+Through \(s=10002\), the following five weights satisfy \(s_{10}(2^s)\le s\). Zucker~\cite{zucker}
 records these five weights and conjectures that they exhaust the full sequence.
 
 \begin{center}
@@ -984,19 +1000,20 @@ than the lower one, gives
 H(10^L)=(L-1)_+ +(L-21)_+ +\binom{L-2}{2}+\binom{L-1}{4}+\binom{L-3}{4}.
 \end{equation}
 
-The right side is a lower bound for every \(L\ge1\) and gives \(H(X)\ge(\log_{10}X)^4/12-O((\log
-X)^3)\). Completeness of A117771 would make \eqref{g12} exact at every \(L\). Unconditionally the
-exponent in \eqref{g7} is at most \(\log_{10}(1/\rho_{\log_{10}2})\approx0.51201\), since
-\(\delta_*\le1\). The conjectural digit mean \(s_{10}(2^s)/s\to(9/2)\log_{10}2>1\) would make
-\(H(10^L)\) eventually polynomial in \(L\), with its degree determined by the largest deficit among
-all feasible weights. The available digit-growth results give sublinear lower bounds. Evaluating the
-prefix exponent requires the linear lower limit. For digit-growth estimates and data see
+The right side is a lower bound for every \(L\ge1\) and gives
+\(H(X)\ge(\log_{10}X)^4/12-O((\log_{10}X)^3)\). Completeness of A117771 would make \eqref{g12} exact
+at every \(L\). Unconditionally, the exponent in \eqref{g7} is at most
+\(\log_{10}(1/\rho_{\log_{10}2})\approx0.51201\), since \(\delta_*\le1\). The conjectural digit mean
+\(s_{10}(2^s)/s\to(9/2)\log_{10}2>1\) would make \(H(10^L)\) eventually polynomial in \(L\), with
+its degree determined by the largest deficit among all feasible weights. The available digit-growth
+results give sublinear lower bounds. Evaluating the prefix exponent requires determining the linear
+lower limit \(\liminf_{s\to\infty}s_{10}(2^s)/s\). For digit-growth estimates and data see
 Stewart~\cite{stewart}, Radcliffe~\cite{radcliffe} and A001370~\cite{sums}.
 
 \subsection{Using the binary digit sum}
 
 \begin{proposition}[The classical Gould word in decimal]\label{pr:mixed}
-For \(d=g=1\) write \(H_{2\to10}(X)\) for the number of positive integers below \(X\) beginning in
+For \(d=g=1\), write \(H_{2\to10}(X)\) for the number of positive integers below \(X\) beginning in
 decimal with \(2^{s_2(n)}\), and put \(u=\log_2 10\) and \(h_2(x)=-x\log_2 x-(1-x)\log_2(1-x)\). The
 unconditional bounds are
 \begin{equation}\label{g13}
@@ -1013,19 +1030,18 @@ weight \(w\) set
 \[
 n=2^s10^k+m=2^{s+k}5^k+m.
 \]
-
 Here \(R\le s+k\), so the two binary blocks are disjoint and \(s_2(n)=A+w=s\). Also \(0\le m<10^k\),
 so \eqref{eq:cell} holds in decimal. There are \(\binom{R}{w}\ge\binom{R}{k}\gg 2^{ku
 h_2(1/u)}/\sqrt k\) such integers, all below \(3\cdot10^{2k}\). Choose the largest \(k\) with
 \(3\cdot10^{2k}\le X\) for the lower bound.
 
-For the upper bound each hit lies in \([2^s10^k,(2^s+1)10^k)\) with \(s=s_2(n)\) and \(k\ge0\). Take
+For the upper bound, each hit lies in \([2^s10^k,(2^s+1)10^k)\) with \(s=s_2(n)\) and \(k\ge0\). Take
 \(R'=\lceil ku\rceil\). The interval is covered by at most two aligned binary cells with \(R'\) free
-digits. In each of them any admissible suffix has weight at most \(s\), and \(R'+s\le\log_2 X+1\)
+digits. In each of them, any admissible suffix has weight at most \(s\), and \(R'+s\le\log_2 X+1\)
 since the left endpoint is below \(X\). With costs 1 and 2 for binary digits, the suffix cost is at
 most \(\log_2 X+1\). Formula \eqref{g4} bounds the number of such words by \(O(X^{\log_2\varphi})\).
-There are \(O((1+\ln X)^2)\) pairs \((s,k)\), which proves \eqref{g13}. The construction only uses
-the digit-count bound \(s_2(5^k)\le 1+\lfloor k\log_2 5\rfloor\).
+There are \(O((1+\ln X)^2)\) pairs \((s,k)\), which proves \eqref{g13}. Note that the lower-bound
+construction uses only the digit-count bound \(s_2(5^k)\le 1+\lfloor k\log_2 5\rfloor\).
 \end{proof}
 
 \begin{thebibliography}{99}

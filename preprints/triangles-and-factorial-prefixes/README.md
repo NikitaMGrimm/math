@@ -15,8 +15,8 @@ In bases two and four, every positive multiplier gives infinitely many Pascal ro
 ## SHA-256
 
 ```text
-39818da5d844530c8918040e131900c44a4662e4506f22b56bd4c2a164e8808d  triangles-and-factorial-prefixes.tex
-55cc9f6cebbd7557b6ea9c4f1bd7c96ab7f0894cf1421a4c9132fa84be881c4c  triangles-and-factorial-prefixes.pdf
+c911d5dedd5bcdad94fdffc961dba4f9df8bc860b35c3aa3fcbe5d5c343069cb  triangles-and-factorial-prefixes.tex
+1384a6fc5b68cc05426754e5be9a1f4930fc7a04fc316abd2280982a51b41f1a  triangles-and-factorial-prefixes.pdf
 ```
 
 ## Citation

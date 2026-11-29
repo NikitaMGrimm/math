@@ -24,7 +24,7 @@ pdfauthor={Nikita Maximilian Grimm},pdfkeywords={digit expansions, return times,
 \begin{abstract}
 The decimal word for \(110\) begins its binary word \(1101110\).
 We characterize the lengths admitting such an integer in every pair of radices.
-In binary and decimal the missing decimal lengths have density \(\log_2(10/9)\)
+In binary and decimal, the missing decimal lengths have density \(\log_2(10/9)\)
 and gaps \(3,16,19\). The first gap of \(16\), from \(628\) to \(644\), answers
 the question in OEIS A342363. Successful binary lengths have density
 \(\log_{10}(9/5)\) and gaps \(3,4,7\).
@@ -33,10 +33,10 @@ transition for power outputs at \(d=\log_a B\). We prove a Hausdorff gauge
 law for powers and for radix-exponential counts with irrational logarithmic
 drift. Ordinary and primitive decimal necklaces admit long consecutive runs of
 partial matches at every multiplier. In independent radices, at an algebraic multiplier, a positive copied fraction
-forces the input run count to tend to infinity for rational power outputs.
+forces the number of digit runs in the input to tend to infinity for rational power outputs.
 The same holds for radix-exponential outputs with a rational negative power
 of the index, an algebraic leading constant and a power-saving relative error.
-For two dependent radix pairs we give the complete unscaled necklace lists.
+For two dependent radix pairs, we give the complete unscaled necklace lists.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -71,7 +71,7 @@ solution lies in block \(m=0\); its gap to the next success is \(3\).
 Throughout \(2\le a<B\) are integers, \(\gamma=\log_a B\) and
 \(c=(a-1)/(B-1)\). For \(a^m\le n<a^{m+1}\), put \(x_n=n/a^m\).
 A digit denotes its integer value, also in radices larger than ten.
-Use the terminating expansion whenever a choice exists. For
+We use the terminating expansion whenever a choice exists. For
 \(x=\sum_{i\ge0}e_i a^{-i}\) in \([1,a)\) write
 \[
  F(x)=\sum_{i\ge0} e_i B^{-i},\quad F_H(x)=\sum_{i=0}^H e_i B^{-i},
@@ -80,7 +80,7 @@ Use the terminating expansion whenever a choice exists. For
 The two digit maps are nondecreasing and \(0\le F-F_H\le c B^{-H}\).
 Thus \(T\) reads the first \(H+1\) input digits in radix \(B\),
 for \(0\le H\le m\), and \(A(n)\) reads the full word.
-For \(U_n>0\) this prefix occurs in \(\lfloor gU_n\rfloor\) at
+For \(U_n>0\) and \(g>0\), this prefix occurs in \(\lfloor gU_n\rfloor\) at
 suffix length \(k\) precisely when
 \begin{equation}\label{eq:cell}
          B^kT\le gU_n<B^k(T+1),\qquad k\in\mathbb Z_{\ge0}.
@@ -107,7 +107,7 @@ of successful residues in one period of \(a^m/B^{\lceil m/\gamma\rceil}\).
 
 \begin{proof}
 A copied word of \(h+1\) digits with \(h<H\) has value at most
-\(B^h x_n<n\). One with \(h>H\) exceeds \(n<a^{m+1}<B^{H+1}\).
+\(B^h x_n<n\). One with \(h>H\) exceeds \(n\), since \(n<a^{m+1}<B^{H+1}\).
 For \(h=H\) consider the ratio \(F_H(x_n)/x_n\) at
 \(x_*=2-a^{-m}\), the input with leading one and all remaining digits maximal.
 Its value there is
@@ -124,7 +124,7 @@ A match requires \(a^m/B^H\ge R_m\). Conversely, under this condition
 \(n-T\) is nonpositive at \(a^m\), nonnegative at \(2a^m-1\) and has
 upward steps at most one. It must attain zero. This gives the first test
 in \eqref{eq:block}. The integer \(2a^m(B-1)-(B+a-2)B^H\) is congruent
-to \(B-a\bmod (B-1)\), with \(0<B-a<B-1\). Thus the test that it is
+to \(B-a\pmod{B-1}\), with \(0<B-a<B-1\). Thus the test that it is
 at least \(B-a\) is exactly strict positivity. The density follows from
 equidistribution of the irrational rotation by \(1/\gamma\), or periodicity
 when this ratio is rational. For an irrational rotation equidistribution
@@ -154,7 +154,7 @@ put \(s_j=5^j/2^{\lfloor\log_2(5^j)\rfloor}\). Starting with \(D\), remove
 at step \(j\) its still unassigned intersections with
 \([9/(5s_j),2/s_j)\) and \([18/(5s_j),4/s_j)\).
 These are exactly the two possible lifts of the returning interval.
-For \(1\le j\le19\) the nonempty removals are listed below.
+For \(1\le j\le19\) the nonempty removals are listed in Table~\ref{tab:returns}.
 \begin{table}[ht]
 \caption{First returns of the two significands. Endpoints in the left column are never visited.}
 \label{tab:returns}
@@ -172,7 +172,7 @@ Successful block \(u\) & Gap & Missing length \(v\) & Gap\\
 The frequency of missing lengths is the logarithmic length
 \(\log_2(10/9)\) of \(D\), and each return interval has positive frequency.
 Eventual periodicity would make the reciprocal density a rational mean gap.
-For the first occurrence, exact integer arithmetic suffices: for \(H=1,\ldots,643\)
+For the first occurrence of \(16\), exact integer arithmetic suffices: for \(H=1,\ldots,643\)
 put \(P=10^H\), \(b=\operatorname{bitlength}(P)-1\), and append \(H+1\) if
 \(5P\ge9\cdot2^b\). The resulting \(98\) lengths start with \(4,7,10,13,32\);
 the first 75 end at \(498\) and agree with the published table. Their first
@@ -183,12 +183,12 @@ difference of \(16\) is the difference between entries \(97\) and \(98\).
 
 Fix a schedule of integers \(0\le H_m\le m\) with \(H_m\to\infty\)
 and bounded increments \(\sup_m|H_{m+1}-H_m|<\infty\).
-Let \(E_U(H)\) be the set of \(g>0\) for which some index in infinitely
-many blocks satisfies \eqref{eq:cell} with \(H=H_m\).
+Let \(E_U(H)\) be the set of \(g>0\) for which infinitely many blocks \(m\)
+contain an index \(n\) satisfying \eqref{eq:cell} with \(H=H_m\).
 For a continuous increasing gauge \(h\), assume \(h(0)=0<h(t)\)
-for \(t>0\) and \(h(t)/t\) nonincreasing near zero. Write \(\mathcal H^h\)
-for its Hausdorff measure. We use the following local conclusion on an
-open region: for every bounded interval \(I\) with closure in the region,
+for \(t>0\), and that \(h(t)/t\) is nonincreasing near zero. Write \(\mathcal H^h\)
+for its Hausdorff measure. We call the following local conclusion on an
+open region the \emph{gauge law}: for every bounded interval \(I\) with closure in the region,
 \begin{equation}\label{eq:gauge}
  \mathcal H^h(E_U(H)\cap I)=
  \begin{cases}
@@ -205,12 +205,12 @@ Let \(U_n=n^d\), \(d>0\).
 \item If \(d=\gamma\), the full-word bands are \([cB^j,B^j]\) for integers \(j\ge0\).
 Off their union and at every lower endpoint there are at most finitely many full hits.
 At \(g=B^j\) the full hits are eventually exactly \(n=a^m\), giving
-\(\log_a Y+O(1)\) through \(Y\). For \(\gamma\ge2\) the unscaled list consists
+\(\log_a Y+O(1)\) hits through \(Y\). For \(\gamma\ge2\) the unscaled (\(g=1\)) list consists
 exactly of the powers of \(a\).
 \item The gauge law \eqref{eq:gauge} holds throughout \((0,\infty)\) when
 \(d>\gamma\), and on the interiors of the bands when \(d=\gamma\).
 \end{itemize}
-In the regions of the gauge law the local dimension for \(H_m=m\) is
+In the regions where the gauge law holds, the local Hausdorff dimension for \(H_m=m\) is
 \(\log_B a\) with infinite critical measure. For \(H_m=\lfloor\tau m\rfloor\),
 \(1/\gamma<\tau\le1\), the dimension is \(1/(\gamma\tau)\), again with
 infinite critical measure. At \(\tau=1/\gamma\) the set has full Lebesgue
@@ -219,7 +219,7 @@ measure. Almost everywhere the schedule
 \end{theorem}
 
 \begin{proposition}\label{prop:count}
-In these same regions every multiplier copies at least \(m/\gamma-O(1)\)
+In these same regions, every multiplier \(g\) copies at least \(m/\gamma-O(1)\)
 digits in blocks with bounded gaps in \(m\). For \(0<\tau<1/\gamma\)
 the number of indices through \(Y\) copying \(1+\lfloor\tau m\rfloor\) digits
 is \(\gg_{g,\tau}Y^{1-\gamma\tau}\) for all large \(Y\); almost everywhere
@@ -229,14 +229,14 @@ fraction of input digits copied is exactly \(1/\gamma\).
 
 \subsection{Growth and the endpoints}
 Cao and Yu studied the normalized distribution of Cantor integers
-\cite{cy}. For the contiguous digit alphabet used here one has the
-strict lower endpoint
+\cite{cy}. For the contiguous digit alphabet used here, one has the
+two-sided bound, with strict lower inequality,
 \begin{equation}\label{eq:scale}
              c n^\gamma<A(n)\le n^\gamma .
 \end{equation}
 For the upper bound, split \(n\) into its individual place values,
-repeating each according to its digit, and use superadditivity of
-\(t^\gamma\). Equality requires one summand. For the lower bound,
+repeating each according to its digit, and use the superadditivity of
+\(t^\gamma\) (\(\gamma>1\)). Equality requires one summand. For the lower bound,
 extend digit copying to fractions in \([0,1)\). Prepending a digit \(j\)
 to \(y\) produces \((j+y)/a\) and the copied value \((j+F(y))/B\).
 If \(F(y)\ge cy^\gamma\) and \(j>0\), then
@@ -244,16 +244,18 @@ If \(F(y)\ge cy^\gamma\) and \(j>0\), then
  (j+y)^\gamma-y^\gamma<(j+1)^\gamma-1
        \le j\,\frac{a^\gamma-1}{a-1}=j/c
 \]
-by convexity and \(y<1\). A zero digit propagates the previous bound.
+by convexity and \(y<1\). Prepending a zero digit propagates the bound.
 Induction from the terminating expansion, followed by rescaling, proves
 \eqref{eq:scale}. Substitution in \eqref{eq:cell} gives the subcritical
-cutoff. At equality, \(B^kc<g<B^k(1+n^{-\gamma})\) for a full hit.
+cutoff. When \(d=\gamma\), a full hit satisfies \(B^kc<g<B^k(1+n^{-\gamma})\).
 Only finitely many \(k\) occur at fixed \(g\), and \(Bc>1\) separates the
-bands. At their upper endpoints the only late test is \(n^\gamma-A(n)<1\).
-With two or more summands, the largest place value \(u\) gives a difference
+bands. At their upper endpoints \(g=B^j\), only \(k=j\) can occur for large \(n\),
+leaving the test \(n^\gamma-A(n)<1\).
+When \(n\) has two or more summands, its largest place value \(u\) gives a difference
 at least \((u+1)^\gamma-u^\gamma-1\), which tends to infinity with \(u\).
 For \(\gamma\ge2\) this bound is at least two even at \(u=1\).
-At \(g=1\) positive suffix lengths are impossible. This proves all endpoint claims.
+At \(g=1\), positive suffix lengths \(k\ge1\) are impossible because \(Bc>1\).
+This proves all endpoint claims.
 
 \subsection{Downward crossings}
 Set \(\eta=d/\gamma-1\), \(H=H_m\) and \(j=k+H-m\).
@@ -266,36 +268,38 @@ When \(j-\eta m\) stays bounded, \(u_n\asymp B^{-H}\).
 Monotonicity of \(F_H\) and the bounded derivative of \(x^{-d}\) show that
 \(z_n\), and also \(z_n+u_n/2\), can decrease by at most \(Ca^{-m}\)
 in one step. Before multiplication by \(B^{j-\eta m}\), the initial and
-terminal left endpoints tend to \(1\) and \(l=cB^{-\eta}\):
-the last word has all digits \(a-1\).
+terminal left endpoints tend to \(1\) and \(l=cB^{-\eta}\)
+(the last word has all digits \(a-1\)).
 
 Each multiplier in the asserted regions has a neighborhood \(J\) whose
-closure is crossed with fixed slack, on a set of blocks of bounded gaps,
-with \(j-\eta m\) bounded. At equality use the fixed \(j\) of the band.
+closure is crossed with fixed slack on a set of blocks with bounded gaps
+and bounded \(j-\eta m\). When \(d=\gamma\), use the fixed \(j\) of the band.
 For rational \(\eta=u/v>0\) in lowest terms, each scale \(B^{t/v}\)
 recurs periodically as \(B^{j-\eta m}\), and the intervals
-\((lB^{t/v},B^{t/v})\) cover the axis because
+\((lB^{t/v},B^{t/v})\) cover \((0,\infty)\) because
 \(-\log_B l=\eta-\log_B c>1/v\). For irrational \(\eta>0\)
 choose an open interval of phases of \(\eta m\bmod1\) for which the
 sweep strictly covers \(\overline J\) after an integer shift.
 Finitely many translates of the phase interval cover the circle, so the
 gaps are bounded. In every case \(k=j+m-H\ge0\) on all late selected blocks.
 
-The first downward crossing of \(g\in J\) lands in \([g-Ca^{-m},g]\).
+The first downward crossing of \(g\in J\) satisfies \(z_n\in[g-Ca^{-m},g]\).
 Taking \(H=\lfloor m/\gamma\rfloor-C_0\) makes the minimum width
 exceed \(2Ca^{-m}\) for sufficiently large fixed \(C_0\).
-For \(H=\lfloor\tau m\rfloor\), \(\tau<1/\gamma\), cross equally spaced
-heights in \([g-\min u_n/2,g]\) with spacing \(2Ca^{-m}\).
-They yield distinct indices and \(\gg a^m B^{-H}\) hits.
+For \(H=\lfloor\tau m\rfloor\) with \(\tau<1/\gamma\), applying this to
+equally spaced heights in \([g-\min u_n/2,g]\) with spacing \(2Ca^{-m}\)
+yields distinct indices and \(\gg a^m B^{-H}\) hits.
 The last complete selected block before \(Y\) has \(a^m\asymp Y\).
 For the almost-everywhere upper count, integrate over a compact
-multiplier interval. Only boundedly many \(j\)'s per index give a cell
+multiplier interval. Only boundedly many values of \(j\) per index give a cell
 there, hence the expected block count is \(O(a^m B^{-H})\).
 Markov's inequality and Borel--Cantelli bound it eventually by
 \(a^{m(1-\gamma\tau+\varepsilon)}\) almost everywhere.
-Sum blocks and let \(\varepsilon\downarrow0\). For rational \(\tau>1/\gamma\)
-the first moments are summable. Together with the deterministic lower
-bound this proves Proposition~\ref{prop:count}.
+Summing over blocks and letting \(\varepsilon\downarrow0\) gives the
+upper bound. For each rational \(\tau>1/\gamma\) the first moments are
+summable, so almost everywhere only finitely many hits occur; intersecting
+over such \(\tau\) and combining with the deterministic lower bound proves
+Proposition~\ref{prop:count}.
 
 \subsection{A local covering estimate}
 Write \(N_m=a^m\). The following estimate will also be used for
@@ -303,12 +307,12 @@ exponential outputs. Suppose a row of centers on a bounded interval
 or the circle has \(O(1+N_m |D|)\) points in each interval \(D\).
 Let \(S_m\) sum the indicators of balls about these centers of radius
 \(R_m\le1/(10N_m)\), and put \(w_m=N_m R_m\).
-For \(m<l\), once \(N_m|I|\ge1\),
+For any interval \(I\) and \(m<l\) with \(N_m|I|\ge1\),
 \begin{equation}\label{eq:second}
  \int_I S_m^2\ll |I|w_m,\qquad
  \int_I S_m S_l\ll |I|\big(w_m w_l+w_l N_m/N_l\big).
 \end{equation}
-Indeed multiplicity in one row is bounded. Each of the \(O(|I|N_m)\)
+Indeed, the multiplicity in a single row is bounded. Each of the \(O(|I|N_m)\)
 earlier balls meeting \(I\) meets \(O(1+N_l R_m)\) later balls of
 length \(2R_l\), by the center bound and \(N_lR_l\le1/10\).
 The ratios \(N_m/N_l\) sum geometrically over \(m<l\).
@@ -321,30 +325,32 @@ for all sufficiently large selected \(m\), and the upper bound for
 \eqref{eq:second} holds. A ball of radius \(t_m=c_0B^{-H_m}\) about each selected midpoint lies
 strictly inside its cell for fixed small \(c_0>0\).
 Take \(R_m=\min(1/(10N_m),h(t_m))\). The gauge assumptions give
-\(h(ct)\asymp_c h(t)\) for fixed \(c>0\). When the series in
+\(h(rt)\asymp_r h(t)\) for fixed \(r>0\). When the series in
 \eqref{eq:gauge} diverges, clipping the weights at a constant preserves
 divergence. Adjacent weights before selection are comparable in both
 directions by bounded increments, so the bounded-gap selection still
 has \(\sum w_m=\infty\). Each selected row contributes
 \(\int_I S_m\gg |I|w_m\). Cauchy--Schwarz on finite tails and
-\eqref{eq:second} imply that the limsup covers \(\gg |I|\) of every
-\(I\Subset J\), with uniform constant. The density theorem gives full
-Lebesgue measure.
+\eqref{eq:second} imply that the limsup set meets every \(I\Subset J\)
+in measure \(\gg |I|\) with a uniform constant.
+The Lebesgue density theorem then gives full measure on \(J\).
 
 By one-dimensional mass transference \cite[Theorem~2]{bv}, full Lebesgue
 measure locally for the balls of radii \(h(t_m)\) gives full
 \(\mathcal H^h\)-measure locally for the original balls of radii \(t_m\).
-For convergence use the \(O(N_m)\) literal cells of widths \(O(B^{-H_m})\)
-meeting a compact interval in each block. Countably many neighborhoods
-suffice. With \(h(t)=t^s\) the series gives the stated dimensions and
+For the convergent case of \eqref{eq:gauge}, cover by the \(O(N_m)\) literal
+cells of width \(O(B^{-H_m})\) meeting a given compact interval in each block;
+countably many neighborhoods \(J\) suffice to cover the open region.
+With \(h(t)=t^s\) the series gives the stated dimensions and
 infinite critical measure; with \(h(t)=t\) the logarithmic schedule gives
-the series \(\sum m^{-v}\). One may clip the first few lengths.
+the series \(\sum m^{-v}\). One may clip the first few values of the schedule
+to lie in \([0,m]\).
 The simultaneous assertion in \(v\) follows by testing \(v=1\) and a
 sequence decreasing to \(1\) from above.
 
 \subsection{Shorter outputs}
 For any \(d>0\) with \(d/\gamma\) irrational, every \(g>0\) copies
-\(\min(d,1)m/\gamma-O(1)\) digits on blocks of bounded gaps.
+\(\min(d,1)m/\gamma-O(1)\) digits on blocks with bounded gaps.
 Choose an integer \(s\) so large that \(1+B^{-s}<(1+a^{-s})^d\).
 On \(1\le x\le1+a^{-s}\), the normalized endpoints in \eqref{eq:down}
 are \(1\) and \((1+B^{-s})(1+a^{-s})^{-d}<1\) for \(H,m\ge s\).
@@ -353,9 +359,9 @@ The irrational rotation again gives bounded-gap crossings. Taking
 decrease and gives \(k=(d/\gamma)m-H+O_g(1)\ge0\).
 
 If \(0<d<1\), or \(d=1\) and \(g\le1\), these hypotheses in fact give
-a reverse match of every output digit at least \(\gg\log Y\) times through
-\(Y\), with bounded multiplicative gaps. Put \(t=\log_B g+dm/\gamma\),
-\(H=\lceil t\rceil\). In bounded-gap blocks the phase \(B^{t-H}\)
+a reverse match of every output digit \(\gg\log Y\) times through
+\(Y\), with bounded multiplicative gaps. Put \(t=\log_B g+dm/\gamma\)
+and \(H=\lceil t\rceil\). On a set of blocks with bounded gaps, the phase \(B^{t-H}\)
 lies strictly between the preceding two normalized endpoints with fixed
 slack. Then \(\lfloor gn^d\rfloor-T\) is negative at \(a^m\) and
 positive at \(a^m+a^{m-s}\) for large \(m\). Its upward steps are at
@@ -372,9 +378,9 @@ Suppose \(C,p>0\), \(L(n)\in\mathbb Z\), and, with
  L(n)-(1+\theta)\lfloor\log_a n\rfloor\longrightarrow+\infty .
 \end{equation}
 For every bounded-increment schedule specified in Section~\ref{sec:powers},
-\eqref{eq:gauge} holds on the whole positive axis. In particular the
-full-word set has local dimension \(\log_B a\) and infinite critical
-measure. The partial dimension \(1/(\gamma\tau)\) for
+\eqref{eq:gauge} holds on the whole positive axis. In particular, the
+full-word set has local Hausdorff dimension \(\log_B a\) and infinite critical
+measure. The partial-word dimension \(1/(\gamma\tau)\) for
 \(1/\gamma<\tau\le1\) and the almost-everywhere logarithmic threshold
 \(v=1\), including equality, are as in Theorem~\ref{th:power}.
 \end{theorem}
@@ -386,8 +392,8 @@ the arithmetic cell midpoint. Up to an integer, the center is
  z_{mn}=\theta m+\log_B\big((F_{H_m}(x_n)+B^{-H_m}/2)x_n^p/C\big)
           +O(N_m^{-1}),\qquad N_m=a^m .
 \end{equation}
-The arc and both distances from its center to its edges are comparable
-to \(B^{-H_m}\). In a compact range of \(\log_B g\) the required lift
+Each cell projects to an arc whose length, as well as the distances from
+\(z_{mn}\) to both endpoints, is comparable to \(B^{-H_m}\). In a compact range of \(\log_B g\) the required lift
 has \(k=L(n)-H_m-\theta m+O(1)\ge0\) eventually. Thus a ball of
 radius \(t_m=c_0 B^{-H_m}\) about each center lies in its cell.
 The convergent case of \eqref{eq:gauge} follows by summing the row covers.
@@ -395,7 +401,7 @@ The convergent case of \eqref{eq:gauge} follows by summing the row covers.
 The real logarithm in \eqref{eq:rot} increases by at least
 \(p(y-x)/(a\ln B)\) between \(x<y\), since \(F_{H_m}\) is nondecreasing.
 Its image has bounded diameter. Therefore each arc \(J\) contains
-\(O(1+N_m |J|)\) perturbed centers. Indeed, extend both ends by
+\(O(1+N_m |J|)\) perturbed centers. Indeed, extend both ends of \(J\) by
 \(O(N_m^{-1})\), take the boundedly many lifts meeting the range, and
 count grid points in an inverse interval of size \(O(|J|+N_m^{-1})\).
 
@@ -404,37 +410,38 @@ on \([1,a)\) under \(G(x)=\log_B(F(x)x^p/C)\).
 The same lower increment bound implies \(\nu(J)\ll|J|\).
 In integrals against any fixed continuous test function, the normalized
 row of \((a-1)N_m\) centers differs by \(o(1)\) from the translate of
-\(\nu\) by \(\theta m\). Indeed \(G\) is bounded monotone, so the
+\(\nu\) by \(\theta m\). Indeed, \(G\) is bounded and monotone, so the
 unshifted Riemann sums converge. Uniform continuity and a finite net of
 translated test functions give uniformity in the translate. Truncation
 and the error in \eqref{eq:rot} displace the arguments by \(o(1)\).
 
 As before put \(R_m=\min(1/(10N_m),h(t_m))\), \(w_m=N_mR_m\) and
 \(W_M=\sum_{m\le M}w_m\). Under divergence \(W_M\to\infty\) and
-\(w_{m+1}\asymp w_m\), using bounded increments and \(h(dt)\asymp_d h(t)\).
-Take a weakly convergent subsequence of the probabilities
+\(w_{m+1}\asymp w_m\), using bounded increments and \(h(rt)\asymp_r h(t)\).
+Take a weakly convergent subsequence of the probability measures
 \(W_M^{-1}\sum_{m\le M}w_m\delta_{\theta m}\), with limit \(\lambda\).
 Translating by \(\theta\) and shifting the index changes each weight by
 a bounded factor in either direction. The two end terms have mass
-\(O(W_M^{-1})\). Testing nonnegative continuous functions shows that
+\(O(W_M^{-1})\). Testing against nonnegative continuous functions shows that
 \(\lambda\) and its translate dominate one another up to a constant.
 The same holds for \(\lambda*\nu=f\,dz\), which has bounded density.
 Hence \(\{f>0\}\) is invariant modulo null sets under this irrational
 rotation and has positive measure. Every nonconstant Fourier mode of an
 invariant indicator vanishes. Consequently \(f>0\) almost everywhere.
 
-Let \(S_m\) sum the indicators of the enlarged balls. Uniform continuity,
+Let \(S_m\) sum the indicators of the enlarged balls of radius \(R_m\). Uniform continuity,
 row convergence and \(R_m\to0\) imply along the same subsequence
 \[
  \frac{\sum_{m\le M} S_m\,dz}{2(a-1) W_M}\ \longrightarrow\ f\,dz
  \quad\text{weakly}.
 \]
 This also gives convergence on every fixed arc \(I\), whose endpoints
-have zero limit mass. Removing any fixed initial segment has no effect.
+have zero limit mass. Removing any fixed initial segment of indices \(m\)
+has no effect on the limit.
 Estimate \eqref{eq:second} applies by the center count. Cauchy--Schwarz
 bounds the measure of each finite tail union below by its squared first
 moment divided by its second moment. Passing to the subsequence and
-then decreasing the infinite tails gives
+then letting the tail index tend to infinity gives
 \[
  \big|I\cap\limsup_m\{S_m>0\}\big|\gg\frac{(\int_I f\,dz)^2}{|I|}.
 \]
@@ -443,8 +450,8 @@ a density point of the complement. The enlarged balls thus have full
 Lebesgue measure. Apply mass transference \cite[Theorem~2]{bv} on each
 coordinate interval. On compact intervals the change from \(\log_B g\)
 to \(g\) is bi-Lipschitz; the doubling property of \(h\) preserves infinite
-measure. When \(h(t)/t\) has finite limit it is comparable to a positive
-constant, and the Lebesgue argument with \(h(t)=t\) gives the result.
+measure. When \(h(t)/t\) has a finite limit as \(t\downarrow0\), it is comparable to a positive
+constant near zero, and the Lebesgue argument with \(h(t)=t\) gives the result.
 \end{proof}
 
 \subsection{Necklaces and balanced words}
@@ -455,11 +462,11 @@ word has least period \(n\). Either count has the form
  V_n=B^n(1+e_n)/n,\qquad |e_n|\le nB^{-n/2}.
 \end{equation}
 For \(n>1\) the correction is strictly positive for \(O_B\) and strictly
-negative for \(P_B\). Indeed the identity in the rotation average contributes
-\(B^n\); each remaining rotation fixes at most \(B^{n/2}\) words and at
-least the constants. Removing words of proper period loses at most
-\(nB^{n/2}\) words and at least the constants. Each primitive orbit has
-size \(n\).
+negative for \(P_B\). Indeed, in the rotation average for \(O_B(n)\), the identity
+contributes \(B^n\), while each remaining rotation fixes at most \(B^{n/2}\) words
+and at least the constant words. For \(P_B(n)\), each primitive orbit has size \(n\),
+and removing words of proper period loses at most \(nB^{n/2}\) words and at least
+the constant words.
 
 Theorem~\ref{th:exp} applies to both decimal necklace counts with binary
 input. It also applies to \(25^n\binom{2n}{n}\), the number of balanced
@@ -480,9 +487,9 @@ indices, where \(n\) starts the run. The common copied prefix has at least
 \begin{proof}
 Let \(q\) be a large convergent denominator of \(\theta\).
 The points \(\theta m\) for \(q\le m<2q\) form a \(2/q\)-net on the
-circle: translate by \(q\theta\) and compare the first \(q\) multiples
-with those of its convergent, each within \(1/q\) of a point of the
-uniform \(q\)-grid. With a large fixed \(K\), take
+circle: translate by \(q\theta\) and compare the first \(q\) multiples of
+\(\theta\) with those of its convergent, each lying within \(1/q\) of a
+distinct point of the uniform \(q\)-grid. With a large fixed \(K\), take
 \(H=\lfloor\log_a(q/K)\rfloor\). In \(1\le x<1+a^{-H}\) we have
 \(F_H=1\). The smooth part of the midpoint phase is
 \[
@@ -491,14 +498,15 @@ uniform \(q\)-grid. With a large fixed \(K\), take
 The phases \(\theta m\) placing \(\log_B g\) in the sweep for
 \(1+a^{-H}/4<x<1+a^{-H}/2\) occupy an interval of length
 \(\gg a^{-H}>4/q\) for sufficiently large \(K\). Choose \(m\) from
-the net and \(x_0\) at the crossing. The smooth derivative is bounded
-above and below by positive constants. For small fixed \(d_0>0\), all
-grid points within \(d_0B^{-H}\) of \(x_0\) remain in the cylinder,
-since \(B^{-H}=o(a^{-H})\). Their midpoint errors from the target
-are \(O(d_0B^{-H})+O(a^{-m})\), inside the two cell edges for
-sufficiently small \(d_0\) and large \(q\). Their consecutive indices
-number \(\gg a^m B^{-H}\asymp a^m q^{-\gamma}\), and
-\(H+1=\log_a m+O(1)\). Convergent denominators are unbounded.
+the net and \(x_0\) at the crossing. The derivative of the smooth part with
+respect to \(x\) is bounded above and below by positive constants. For small
+fixed \(d_0>0\), all grid points within \(d_0B^{-H}\) of \(x_0\) remain in
+\([1,1+a^{-H})\), since \(B^{-H}=o(a^{-H})\). Their midpoint errors from the
+target are \(O(d_0B^{-H})+O(a^{-m})\), within the distance from the midpoint
+to either cell edge for sufficiently small \(d_0\) and large \(q\). Writing
+\(n\) for the first index of the run, we have \(q\asymp m\asymp\log_a n\), so
+these consecutive indices number \(\gg a^m B^{-H}\asymp a^m q^{-\gamma}\asymp n/(\log n)^\gamma\),
+and \(H+1=\log_a m+O(1)=\log_a\log_a n+O(1)\). Convergent denominators are unbounded.
 \end{proof}
 
 For both unscaled decimal necklace counts one can also certify individual
@@ -509,12 +517,12 @@ Take all integers from
  \quad\text{to}\quad
  \min\big(2^m+2^{m-H}-1,\lfloor(10^j-1)/T\rfloor\big)
 \]
-inclusively. The first constraints put the indices in the binary
-cylinder, the others give \(nT<10^j<n(T+1)\).
-Here \(n\ge10,\ T\le n\), so \(10^j|e_n|<n^2(T+1)10^{-n/2}<1\)
-by \eqref{eq:neck}. Both signs preserve the inequalities at suffix
-length \(n-j>0\). Subtracting the displayed endpoints and adding one
-gives the run size \(M\).
+inclusively. The first constraints place \(n\) in the binary
+cylinder \([2^m,2^m+2^{m-H})\); the others give \(nT<10^j<n(T+1)\).
+Here \(n\ge10\) and \(T\le n\), so \(10^j|e_n|<n^2(T+1)10^{-n/2}<1\)
+by \eqref{eq:neck}. Hence both signs of \(e_n\) preserve
+\(nT\le 10^j(1+e_n)<n(T+1)\) at suffix length \(k=n-j>0\). Subtracting
+the displayed endpoints and adding one gives the run size \(M\).
 \begin{table}[ht]
 \caption{Consecutive indices copying \(1\) and \(H\) zeros in both unscaled necklace counts.}
 \label{tab:runs}
@@ -533,8 +541,8 @@ gives the run size \(M\).
 
 \section{Fourier dimension in two multiplier coordinates}\label{sec:fourier}
 
-For a set of real numbers its Fourier dimension is the supremum of
-\(s\in[0,1]\) for which it supports a probability measure with
+For a set of real numbers, its Fourier dimension is the supremum of
+\(s\in[0,1]\) for which it supports a probability measure \(\mu\) with
 \(|\widehat\mu(\xi)|\ll(1+|\xi|)^{-s/2}\) (with dimension zero if
 no positive exponent works). A Rajchman measure is a finite measure
 whose Fourier transform tends to zero at infinity.
@@ -545,39 +553,40 @@ For \(U_n=B^{L(n)}\), with integral \(L(n)\) and
 Infinitely many full hits occur exactly when all digits of the canonical
 significand \(u\) lie in \(\{0,\ldots,a-1\}\). Such a multiplier gives
 one hit in every late block and \(\log_a Y+O(1)\) hits through \(Y\).
-On each scale the full-hit set has dimension \(\log_B a\) with positive
+On each scale the full-hit set has Hausdorff dimension \(\log_B a\) with positive
 finite critical measure. It supports no nonzero positive Rajchman measure
 in \(g\). In \(\log_B g\) it has positive Fourier dimension locally in
 every open interval meeting the transformed set.
 \end{proposition}
 
 \begin{proof}
-For large \(m\) the output always has at least \(m+1\) digits. Multiplication
-by \(B^{L(n)+j}\) preserves these initial digits. Reading them in base \(a\)
-determines the unique matching \(n\) if all are allowed. One forbidden digit
-precludes every longer prefix. The canonical convention pads a terminating
-expansion with zeros.
+For large \(m\), \(L(n)+j\ge m\), so \(\lfloor gU_n\rfloor=\lfloor B^{L(n)+j}u\rfloor\)
+has at least \(m+1\) digits and shares the initial \(m+1\) base-\(B\) digits of \(u\).
+Reading them in base \(a\) determines the unique matching \(n\) in block \(m\)
+if all lie in \(\{0,\ldots,a-1\}\), while a single forbidden digit precludes every
+longer prefix. The canonical convention pads a terminating expansion with zeros.
 
 The set of allowed significands is the union, over integer digits
 \(1,\ldots,a-1\), of translates of the base-\(B\) Cantor set with digits
 \(0,\ldots,a-1\). Its level-\(m\) cylinders have diameter \(O(B^{-m})\)
 and a ball of that size meets boundedly many of them. The equal-weights
-digit measure assigns each cylinder mass \(a^{-m}\). This bound and
-the cylinder cover give the lower and upper critical measures.
+digit measure assigns each cylinder mass \(a^{-m}\). By the mass distribution
+principle and the cylinder cover, the critical Hausdorff measure is positive and finite.
 On a fixed scale all fractional parts of \(B^k g\) belong to \([0,c]\)
-for sufficiently large \(k\). For a Rajchman probability their image
-distributions modulo one would converge to uniform measure by testing
-all integer Fourier modes. The open gap \((c,1)\) precludes this.
-The scale copies are separated locally; one may localize any nonzero
-positive measure to a scale of positive mass with a smooth cutoff, which
-preserves decay by convolution.
+for sufficiently large \(k\). For a Rajchman probability measure, the distributions
+of \(B^k g\bmod1\) would converge weakly to Lebesgue measure on \(\mathbb R/\mathbb Z\),
+as seen by testing against all integer Fourier modes. The open gap \((c,1)\)
+precludes this. Since the copies on different scales are locally separated, one may
+localize any nonzero positive measure to a scale of positive mass using a
+smooth cutoff, which preserves Fourier decay by convolution.
 
 Every open logarithmic interval meeting the set contains the image of an
-entire sufficiently small cylinder. On it the coordinate change is the
-logarithm of a positive affine function of a homogeneous non-atomic digit
-measure. Its negative has strictly positive second derivative on the
-compact interval of definition. Extend this derivative positively and
-continuously to the line and integrate twice to extend the function.
+entire sufficiently small cylinder. On this cylinder, the transformed measure
+is the image of a homogeneous non-atomic digit measure under the logarithm
+of a positive affine function. The negative of this function has strictly
+positive second derivative on its compact interval of definition. Extend this
+second derivative positively and continuously to the line and integrate twice
+to extend the function.
 Theorem~3.1 of Mosquera and Shmerkin \cite{ms} gives power Fourier decay
 for the image. Reflection, scaling and translation preserve its exponent.
 \end{proof}
@@ -597,17 +606,18 @@ Since \(v_n\ge1\) and \(2^m\asymp n\), this gives the stated asymptotic.
 The new midpoint on scale \(j_n\) is \(v_n+O(1/U_n^*)\).
 On a compact multiplier interval all relevant midpoints are bounded
 integer powers of ten times this number, and their widths are
-\(O(10^{-m})\). Clearing the negative powers by \(10^J\) therefore gives,
-at every late full hit, with distance to the nearest integer denoted by \(\|\cdot\|\),
+\(O(10^{-m})\). Clearing any negative powers of ten by multiplying by \(10^J\)
+therefore gives, at every late full hit (with \(\|\cdot\|\) denoting the distance
+to the nearest integer),
 \[
                          \|10^J 2^m g\|\ll(2/10)^m .
 \]
-For a measure with decay \(O(|\xi|^{-\eta})\), \(\eta>0\), majorize
-\(\|x\|\le r\) by a nonnegative periodized smooth bump with mean \(O(r)\)
-and coefficients \(O(r(1+r|u|)^{-2})\). The sum of their absolute values
-is bounded, so the integral of the majorant at \(10^J2^m g\) is
+For a probability measure with Fourier decay \(O(|\xi|^{-\eta})\), \(\eta>0\),
+majorize the indicator of \(\|x\|\le r\) by a nonnegative periodized smooth bump
+with mean \(O(r)\) and Fourier coefficients \(O(r(1+r|u|)^{-2})\). The sum of
+their absolute values is bounded, so the integral of the majorant at \(10^J2^m g\) is
 \(O(r+2^{-m\eta})\). At the indicated exponentially decreasing radii
-the sum over \(m\) converges. Borel--Cantelli and exhaustion by compact
+\(r\asymp(2/10)^m\), the sum over \(m\) converges. Borel--Cantelli and exhaustion by compact
 intervals give zero mass to the full-hit set. Its Hausdorff assertions
 follow from Theorem~\ref{th:exp}.
 \end{proof}
@@ -616,7 +626,7 @@ follow from Theorem~\ref{th:exp}.
 
 A digit run is a maximal string of equal digits, including zero runs.
 The long consecutive index intervals of Theorem~\ref{th:runs} copy a
-logarithmic number of digits in the block exponent. A positive fraction of
+number of digits logarithmic in the block exponent. A positive fraction of
 the input digits imposes a different constraint on the index itself.
 
 \begin{theorem}\label{th:rigid}
@@ -635,25 +645,27 @@ counts with binary input. The finiteness conclusion is ineffective.
 \end{theorem}
 
 \begin{proof}
-Let \(S\) be the primes dividing \(aB\). We first give the small-sum
+Let \(S\) be the set of primes dividing \(aB\). We first give the small-sum
 consequence needed from the Subspace Theorem \cite{sch} and the
-nondegenerate unit equation theorem \cite{ess}. Suppose along \(X\to\infty\)
-a fixed linear combination with algebraic coefficients of positive integral
-\(S\)-units of size \(O(X)\) is \(O(X^{1-\delta})\) for fixed \(\delta>0\).
+nondegenerate unit equation theorem \cite{ess}. Suppose that along a sequence
+with \(X\to\infty\), a fixed algebraic linear combination of positive integral
+\(S\)-units of size \(O(X)\) is \(O(X^{1-\delta})\) for a fixed \(\delta>0\).
 Extract a subsequence on which each pairwise ratio is constant or takes
-any fixed value only finitely often: for each of the finitely many pairs
-restrict to a constant subsequence if one exists. Combine terms with
-constant ratios and discard zero classes. No surviving representative
+any fixed value only finitely often: for each of the finitely many pairs,
+pass to a constant-ratio subsequence if one exists.
+Combine terms with constant ratios into classes and discard classes whose
+combined coefficient vanishes. No surviving representative
 can be \(\gg X\) throughout a further infinite subsequence.
 
 Indeed, put such a representative \(u_1\) first. A single surviving term is
-impossible by size. For the vector of remaining representatives take at
-infinity the small sum and all coordinate forms except the first. These
+impossible by size. For the vector \((u_1,\ldots,u_t)\) of surviving
+representatives, take at the archimedean place the linear form giving the small
+sum together with all coordinate forms except the first. These
 are independent since the first surviving coefficient is nonzero. Use
-all coordinate forms at the finite places of \(S\), normalized by
-\(|p|_p=p^{-1}\). By the product formula the raw product of their absolute
+all coordinate forms at the finite places \(q\in S\), normalized by
+\(|q|_q=q^{-1}\). By the product formula, the raw product of their absolute
 values is the size of the small sum divided by \(u_1\), hence \(O(X^{-\delta})\).
-Dividing all coordinates by their common divisor, an \(S\)-unit, leaves the
+Dividing all coordinates by their greatest common divisor (an \(S\)-unit) leaves the
 raw product unchanged. The resulting primitive integer vector has height
 \(D=\max_i |u_i|/\gcd(u_1,\ldots,u_t)=O(X)\).
 For all sufficiently large \(X\) the product is \(<D^{-\delta/2}\).
@@ -667,17 +679,17 @@ surviving classes, a contradiction.
 
 Now if \(n\) has at most \(R\) runs, multiplying by \(a-1\) writes it
 as a sum of at most \(2R\) signed terms \(e a^i\): sum each geometric
-progression of equal digits. Truncating cannot add a run, so \((B-1)T\)
-has a corresponding expansion in \(B\). Fixed powers and products give
-boundedly many terms with coefficients in a fixed finite set. On an
-infinite hypothetical sequence fix all these coefficients by extraction.
+progression of equal digits. Truncating cannot increase the number of runs,
+so \((B-1)T\) has a corresponding expansion in \(B\). Fixed powers and products give
+boundedly many terms with coefficients in a fixed finite set. Along a
+hypothetical infinite sequence, pass to a subsequence fixing all these coefficients.
 
 For \(d=u/v\) in lowest terms, raising \eqref{eq:cell} to the power \(v\)
 gives
 \[
                 g^v n^u-B^{vk}T^v=O(n^u B^{-H}).
 \]
-Take \(X=n^u\). After clearing fixed radix denominators all units have
+Take \(X=n^u\). After clearing fixed radix denominators, all units have
 size \(O(X)\), and \(B^{-H}\ll X^{-\delta}\) for some \(\delta>0\).
 Since the source side is a nonzero constant times \(X\), some combined
 source class has size \(\gg X\) on a subsequence. No output term can have
@@ -685,7 +697,8 @@ constant ratio to it: multiplicative independence makes \(a^i/B^j\)
 injective in the exponent pair, while the selected term tends to infinity.
 This large class survives, contradicting the small-sum consequence.
 
-For \(p=u/v\), put \(j=L(n)-k\). Here \(B^j\asymp n^p T\), so \(j>0\)
+In the exponential case, write \(p=u/v\) in lowest terms and put \(j=L(n)-k\).
+Here \(B^j\asymp n^p T\), so \(j>0\)
 eventually, and
 \[
  n^u T^v-(gC)^v B^{vj}
@@ -696,7 +709,8 @@ constant factors, so the relative error saves a power of \(X\).
 The expanded product terms are \(a^i B^l\) with \(a^i\ll n^u\),
 \(B^l\ll T^v\). Some combined product class has size \(\gg X\) along
 a subsequence; its representative must have \(a^i\gg n^u\).
-A constant ratio to \(B^{vj}\) would fix both \(i\) and \(l-vj\).
+A constant ratio to \(B^{vj}\) would fix both \(i\) and \(l-vj\),
+contradicting \(a^i\gg n^u\to\infty\).
 Thus the same contradiction applies.
 \end{proof}
 
@@ -717,7 +731,7 @@ Both complete primitive lists are \(\{1\}\).
 \end{theorem}
 
 \begin{proof}
-Put \(A=A(n)\), \(j=n-k\) in \eqref{eq:cell}. By \eqref{eq:neck} the
+Put \(A=A(n)\) and \(j=n-k\) in \eqref{eq:cell}. By \eqref{eq:neck} the
 literal test is \(nA\le B^j(1+e_n)<n(A+1)\).
 At \(n\ge10\) a possible \(j\) is nonnegative and satisfies
 \(B^j\le2n(A+1)\); the same bound holds for candidates at either
@@ -725,31 +739,33 @@ unperturbed endpoint. Since \(A\le n^q\) by \eqref{eq:scale},
 \begin{equation}\label{eq:integer}
  B^j |e_n|\le4n^2(n/a^{n/2})^q\le4n^4/3^n<1 .
 \end{equation}
-The last expression is less than one at \(10\) and decreases thereafter.
+The last expression is less than one at \(n=10\) and decreases thereafter.
 Consequently the exact integer tests are
 \[
   nA\le B^j<n(A+1)\quad\text{(ordinary)},\qquad
   nA<B^j\le n(A+1)\quad\text{(primitive)} .
 \]
-Conversely these candidates have \(j<n\), since
-\(n(A+1)\le2n^{q+1}<a^{qn}\) for \(n\ge10\), \(a\ge3,\ q\ge2\),
+Conversely, any integer \(j\) satisfying either test has \(j<n\)
+(hence \(k=n-j>0\)), since
+\(n(A+1)\le2n^{q+1}<a^{qn}\) for \(n\ge10\), \(a\ge3\) and \(q\ge2\),
 as follows from \(2n^2<3^n\).
 
-Divide by \((aB)^m\), set \(x=x_n\), \(F=F(x_n)\), and
+Divide by \((aB)^m\), set \(x=x_n\), \(F=F(x_n)\) and
 \(s=qj-(q+1)m\). Then \(a^s\) must lie between \(xF\) and
 \(x(F+B^{-m})\). The former is at least one, the latter strictly less than
 \(a^2\), since \(x<a\) and \(F+B^{-m}\le a-1+c+(1-c)B^{-m}\le a\).
-Only \(s=0,1\) occur. The value \(1\) can occur only at the lower
-endpoint of \(n=a^m\). If \(x<t\) the leading digit is at most \(t-1\);
+Only \(s\in\{0,1\}\) can occur. The value \(a^s=1\) (that is, \(s=0\))
+can occur only at the lower endpoint of \(n=a^m\). For \(s=1\) (that is,
+\(a^s=a\)), if \(x<t\), the leading digit is at most \(t-1\);
 as \(m\ge1\), \(F+B^{-m}\le t-1+c+(1-c)B^{-m}\le t-1+a/B\).
 Since \(ta/B\le t/a<1\), even the upper endpoint lies below
 \(t(t-1)+1\le a\). If \(x\ge t\), the lower endpoint is at least
-\(t^2\ge a\), with equality only at \(a=t^2,\ n=t a^m\).
+\(t^2\ge a\), with equality only at \(a=t^2\) and \(n=t a^m\).
 Both equalities belong to the ordinary test. The formula for \(s\)
 gives the two congruences (and hence \((1+\mathbf 1_{a=t^2})
 \log_a Y/q+O(1)\) ordinary hits through \(Y\)).
 
-The finite tests below ten can be made using the rotation average
+For \(a=3,4\), the finite tests for \(n<10\) can be made using the rotation average
 \(n O_B(n)=\sum_{d\mid n}\varphi(d)B^{n/d}\) and the primitive recursion
 \(nP_B(n)=B^n-\sum_{d\mid n,\,d<n}d P_B(d)\).
 For \(B=9\) the early ordinary indices are \(1,9\), and for \(B=16\)
@@ -757,12 +773,12 @@ they are \(1,8\). Only \(1\) passes the primitive test in either case.
 \end{proof}
 
 The same normalization permits a finer digit test in other radices.
-At \(x=u/a^h\in(1,a)\) a terminating grid point, the left and right
+At a terminating grid point \(x=u/a^h\in(1,a)\), the left and right
 limits of \(xF(x)\) are \(x(A(u-1)+c)/B^h\) and \(xA(u)/B^h\).
 If \(a\) is strictly between them, monotonicity and the cell width
 \(<aB^{-m}\) eventually exclude \(s=1\), with an explicit cutoff given
-by the rational margins. For \(a=6,B=36,x=17/6\), the consecutive
-integers \(16=(24)_6,\ 17=(25)_6\) reinterpret as \(76,77\). Indeed
+by the rational margins. For \(a=6\), \(B=36\) and \(x=17/6\), the consecutive
+integers \(16=(24)_6\) and \(17=(25)_6\) reinterpret in base \(36\) as \(76\) and \(77\). Indeed,
 \[
                \frac{17(76+1/7)}{6\cdot36}<6<
                \frac{17\cdot77}{6\cdot36}.

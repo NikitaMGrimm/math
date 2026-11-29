@@ -15,8 +15,8 @@ For every fixed pair of integers $s, t$, the binary expansion of $\binom{2n+s}{n
 ## SHA-256
 
 ```text
-3b4f0c1d1b5af881c29e821b2fb19a40634cf846ad519c00dee46e35d7380b15  self-prefix-seven-bases.tex
-3f119c9d15471b84996fc7126e8e906cacde4fb13eb3f0ad563813efa54c8120  self-prefix-seven-bases.pdf
+57ca62e17ba5bf9291ba12d842b9bab0100e783af9ece15db003602b8ad5d4fe  self-prefix-seven-bases.tex
+197073c82c34e996434c8cad468ab47accf63a24fc9d1892c7684787f346574f  self-prefix-seven-bases.pdf
 ```
 
 ## Citation

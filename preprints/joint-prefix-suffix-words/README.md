@@ -1,6 +1,6 @@
 # [Indices at both ends of polynomial and exponential values](joint-prefix-suffix-words.pdf)
 
-**Pages:** 10 · **Date:** 2026-11-29 · **Files:** [PDF](joint-prefix-suffix-words.pdf) · [TeX](joint-prefix-suffix-words.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/joint-prefix-suffix-words/
+**Pages:** 11 · **Date:** 2026-11-29 · **Files:** [PDF](joint-prefix-suffix-words.pdf) · [TeX](joint-prefix-suffix-words.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/joint-prefix-suffix-words/
 
 ## Abstract
 
@@ -8,15 +8,15 @@ We ask when the base-$b$ word of $n$ begins and ends $\lfloor gP(n)\rfloor$. For
 
 ## Verification & Open Questions
 
-- **Audit:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 10 pages, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.
+- **Audit:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 11 pages, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.
 - **Attribution notes:** Builds on [Paper 1](../self-prefix-seven-bases/README.md) and [Paper 10](../cubic-pisot-cycles-and-joint-suffixes/README.md); credits Schlickewei, Beresnevich–Velani, Alekseyev, and Deily. Companion note: [digit-product-power-prefixes.md](../../notes/digit-product-power-prefixes.md).
 - **Open:** Exact physical Fourier dimension of real-power joint sets (further analyzed in [joint-prefix-suffix-fourier-spectra.md](../../notes/joint-prefix-suffix-fourier-spectra.md)); effective sporadic polynomial cutoffs; joint gauge law for exponential bases multiplicatively independent of $b$.
 
 ## SHA-256
 
 ```text
-96501ee75027fe2c35ab017f2e5c0eba63c7636676a3c1a45a7242dc12b6abf7  joint-prefix-suffix-words.tex
-0fff744c60b8ea54d16b916d30d24ba849ff5f96da406667410a1acf768bb0bd  joint-prefix-suffix-words.pdf
+9e0d16d724324f6d634302942c1bb38dd6615cd41fc3e59b3ae0a42043242d73  joint-prefix-suffix-words.tex
+d1518cbd7736883d1dd21768249d4f5bd5416687da7741fa08718152bdfe710b  joint-prefix-suffix-words.pdf
 ```
 
 ## Citation

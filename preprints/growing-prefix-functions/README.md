@@ -1,6 +1,6 @@
 # [Growing prefix functions: algebraic rigidity, multiplier spectra and partition counts](growing-prefix-functions.pdf)
 
-**Pages:** 12 · **Date:** 2026-11-29 · **Files:** [PDF](growing-prefix-functions.pdf) · [TeX](growing-prefix-functions.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/growing-prefix-functions/
+**Pages:** 13 · **Date:** 2026-11-29 · **Files:** [PDF](growing-prefix-functions.pdf) · [TeX](growing-prefix-functions.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/growing-prefix-functions/
 
 ## Abstract
 
@@ -8,15 +8,15 @@ For $0<\alpha<5/8$, the entire decimal word for $\lfloor n^\alpha\rfloor$ starts
 
 ## Verification & Open Questions
 
-- **Audit:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 12 pages, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.
+- **Audit:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 13 pages, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.
 - **Attribution notes:** Builds on [Paper 1](../self-prefix-seven-bases/README.md), [Paper 6](../fourier-prefix-phase-transitions/README.md), and [Paper 9](../partitions-quasipolynomial-factorial-prefixes/README.md); credits Ridout, Schlickewei, Beresnevich–Velani, and Hardy–Ramanujan/Wright partition asymptotics. Companion note: [logarithmic-words-several-radices.md](../../notes/logarithmic-words-several-radices.md).
 - **Open:** Optimal target exponents for unscaled partition full-word asymptotics; exact physical Fourier dimensions in the multiplier coordinate; effective bounds on sporadic irrational polynomial hits.
 
 ## SHA-256
 
 ```text
-eb5f3dd38c601083190d5b06fcbe55f7ec36ae7fe1ba0b5ecfb1ee3bcf9ef389  growing-prefix-functions.tex
-94ddb199a0eca923b475865e4ddf5d5e1fd4dcc9ade5c478430bedc071c81d80  growing-prefix-functions.pdf
+2be025ba0d02a160ac88f98faf5b2b06fad3162c16a375d2da2b703d1e492d02  growing-prefix-functions.tex
+bd0ab2466023bc343c7e527d2c67e0461fce3f8f01dfd83c3dbef054853f14fb  growing-prefix-functions.pdf
 ```
 
 ## Citation

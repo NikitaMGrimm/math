@@ -22,18 +22,21 @@
 \date{}
 \begin{document}
 \begin{abstract}
-In every integer radix $b\ge2$, the number of comparable prime pairs up to $X$ is
-$X\log\log X/((\log b)\log X)+O_b(X/\log X)$. The number of prime ancestors
-of a prime has normal order $\log\log X/\log b$. Yet a locally full-dimensional
-set of digit sequences has prime-prefix count through length $L$ growing faster
-than $\log L$. For $d$th powers of integral degree $d\ge2$ with roots at most $N$, an extension is primitive
-if its appended block has positive value. On every nonempty periodic set of
-roots the primitive height is asymptotic to $\log\log N/\log d$ and the
-primitive width deficit is $N^{1/d+o(1)}$. The pair count has a continuous
-nonconstant periodic leading coefficient. With all roots allowed, we determine the eventual
-ordinary width, including the Pell correction for squares in nonsquare radices.
-Finally, counting reduced fractions whose numerator starts the denominator
-gives a periodic second term with explicit one-sided logarithmic cusps.
+In every integer radix $b\ge2$, under the prefix order on base-$b$
+representations, the number of comparable prime pairs up to $X$ is
+$X\log\log X/((\log b)\log X)+O_b(X/\log X)$. The number of proper prime
+ancestors of a prime up to $X$ has normal order $\log\log X/\log b$. Yet a
+locally full-dimensional set of digit sequences has prime-prefix count through
+length $L$ growing faster than $\log L$. For $d$th powers of integral degree
+$d\ge2$ with roots at most $N$, an extension is primitive if its appended block
+has positive value. On every nonempty periodic set of roots, the primitive
+height is asymptotic to $\log\log N/\log d$ and the primitive width deficit is
+$N^{1/d+o(1)}$. The pair count has a continuous, nonconstant periodic leading
+coefficient. With all roots allowed, we determine the eventual ordinary width,
+including the Pell correction for squares in nonsquare radices. Finally,
+counting reduced fractions whose numerator is a proper prefix of the
+denominator gives a periodic second term with explicit one-sided logarithmic
+cusps.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -48,7 +51,7 @@ digit follows. Equivalently,
 \end{equation}
 Here $k=\ell_b(v)-\ell_b(u)$ is unique. An ancestor may be several digits
 shorter than its descendant. For example, $3,31,3119$ form a decimal
-prime chain. For a prime $q$ let $A(q)$ count its prime proper ancestors.
+prime chain. For a prime $q$, let $A(q)$ count its proper prime ancestors.
 Let $H_b(X)$ and $W_b(X)$ denote the largest sizes of a chain and an
 antichain of primes at most $X$, respectively. All unsubscripted logarithms
 are natural.
@@ -56,7 +59,7 @@ are natural.
 \begin{theorem}[Prime ancestry and extremal chains]\label{th:primes}
 For all real cutoffs $X\to\infty$,
 \begin{equation}\label{eq:primecount}
- \sum_{\substack{q\le X\\q\ {\rm prime}}}A(q)
+ \sum_{\substack{q\le X\\q\text{ prime}}}A(q)
  =\frac{X\log\log X}{(\log b)\log X}+O_b\!\left(\frac X{\log X}\right).
 \end{equation}
 For each $\epsilon>0$, the proportion of these primes with
@@ -65,146 +68,151 @@ $O_{b,\epsilon}(1/\log\log X)$. For some fixed $k=k(b)$,
 \[
  \frac{X}{(\log X)^k}\ll_b \pi(X)-W_b(X)
  \ll_b \frac{X\log\log X}{(\log X)^2},
- \qquad \frac{H_b(X)}{\log\log X}\longrightarrow\infty .
+ \qquad \frac{H_b(X)}{\log\log X}\longrightarrow\infty.
 \]
-In every open subinterval of $(1/b,1)$ the mantissas for which the number
+In every open subinterval of $(1/b,1)$, the mantissas for which the number
 of prime prefixes through length $L$, divided by $\log L$, tends to infinity
 form a set of Hausdorff dimension one.
 \end{theorem}
 
-The conditioning in the normal order is on the last word being prime.
-For Lebesgue-almost every unrestricted mantissa the corresponding asymptotic
+In the normal-order statement, we condition on the final word being prime.
+For Lebesgue-almost every unrestricted mantissa, the corresponding asymptotic
 is $\log L/\log b$, a case of Harman's theorem on prime integer parts
 \cite{harman}. Successive one-digit truncations describe a different
 restriction, illustrated by the decimal right-truncatable primes
-\cite{primeoeis}. For powers, \eqref{eq:append} gives intervals between
-adjacent radicals. Sections~\ref{sec:pairs}--\ref{sec:width} use their
-endpoints to distinguish positive append values from blocks of zeros.
+\cite{primeoeis}. For $d$th powers, taking $d$th roots in \eqref{eq:append}
+yields intervals between adjacent radicals; Sections~\ref{sec:pairs}--\ref{sec:width}
+use their endpoints to distinguish positive appended values from blocks of zeros.
 Section~\ref{sec:farey} counts coprime pairs by fixing each end in turn.
 
 \subsection{Short intervals and the two-form sieve}
-For $x\in I=[1/b,1)$ use the terminating expansion at ambiguous endpoints.
-Let $E_i=\{x:\lfloor b^ix\rfloor\text{ is prime}\}$. A cylinder of length
+For $x\in I=[1/b,1)$, use the terminating base-$b$ expansion at ambiguous endpoints.
+Let $E_i=\{x\in I:\lfloor b^ix\rfloor\text{ is prime}\}$. A cylinder of length
 $i$ is the half-open interval on which the first $i$ digits are prescribed.
 The prime number theorem with classical logarithmic error, applied at the
 two ends of any interval $J\subset I$, gives
 \begin{equation}\label{eq:mantissa}
  |J\cap E_i|=\frac{|J|}{i\log b}+O_b(i^{-2}).
 \end{equation}
-Indeed $1/\log t=1/(i\log b)+O_b(i^{-2})$ for $b^{i-1}\le t\le b^i$
-at large $i$, and at most two partial cylinders need rounding.
+Indeed, $1/\log t=1/(i\log b)+O_b(i^{-2})$ for $b^{i-1}\le t\le b^i$
+at large $i$, and at most two partial $i$-cylinders need rounding.
 If $i\le j/4$, each full $i$-cylinder has proportion
 $1/(j\log b)+O_b(j^{-2})$ in $E_j$, uniformly in the prescribed word.
 Its integer interval has length $b^{j-i}$ at height $\asymp_b b^j$.
 Divide it into pieces of comparable lengths $\asymp_b b^{2j/3}$.
-These lie between $t^{17/30+1/30}$ and $t^{0.99}$ for large $j$.
+At the scale $t\asymp_b b^j$ of each piece, these lengths lie between
+$t^{17/30+1/30}$ and $t^{0.99}$ for large $j$.
 The uniform short-interval prime number theorem of Guth and Maynard
 \cite[Cor.~1.3]{gm} applies to every piece, and summing gives the estimate.
 
 For $U\ge3$ and $B=b^k$, $k\ge1$, the complementary estimate is
 \begin{equation}\label{eq:sieve}
  \sum_{0\le r<B}\#\{u\le U:u,\ Bu+r\text{ both prime}\}
- \ll_b BU/(\log U)^2 .
+ \ll_b BU/(\log U)^2.
 \end{equation}
-The summands with $(B,r)>1$, including $r=0$, vanish. Otherwise apply the
+The summands with $\gcd(B,r)>1$, including $r=0$, vanish. Otherwise, apply the
 two-linear-form sieve \cite[Thm.~2.5]{ford} to $u$ and $Bu+r$.
-For primes $p\nmid Br$ there are two roots of the product modulo $p$,
-and for $p\mid Br$ there is one. An obstruction at $2$ leaves at most
-$u=2$. In the admissible case the sieve is uniform in the coefficients
+For primes $p\nmid Br$, the product $u(Bu+r)$ has two roots modulo $p$,
+and for $p\mid Br$ it has one. An obstruction at $p=2$ leaves at most
+$u=2$. In the admissible case, the sieve is uniform in the coefficients
 and gives $\ll_b U(\log U)^{-2}\prod_{p\mid r,\ p>2}(1+1/(p-2))$.
 The generic local factors have bounded product, and those from $b$ are
-fixed. Expanding the displayed product over squarefree divisors shows
+fixed. Expanding this product over squarefree divisors shows
 that its mean for $1\le r<B$ is at most
 $\prod_{p>2}(1+1/(p(p-2)))<\infty$. This proves \eqref{eq:sieve}.
 
 \subsection{Conditioning on the final prime}
-Put $N=b^L$, $M=\lfloor L/4\rfloor$ and $Z_M=\sum_{i\le M,\ i\ge1}
-\mathbf 1_{E_i}$. In $[N/b,N)$ identify $q$ with $q/N$.
-On complete $M$-cylinders the prime count is the cylinder length times
-$N(1/(L\log b)+O_b(L^{-2}))$; $Z_M$ is constant there. At a top cutoff
-$N/b\le Y\le N$ the one partial cylinder contributes an uncertainty
-$O(M(Nb^{-M}+1))=o(N/L)$. Integrating $Z_M$ by \eqref{eq:mantissa}
+Put $N=b^L$, $M=\lfloor L/4\rfloor$ and $Z_M=\sum_{1\le i\le M}
+\mathbf 1_{E_i}$. For integers $q\in[N/b,N)$, identify $q$ with $q/N\in I$.
+On each complete $M$-cylinder, $Z_M$ is constant and the prime count is the
+cylinder length times $N(1/(L\log b)+O_b(L^{-2}))$. At a top cutoff
+$N/b\le Y\le N$, the single partial $M$-cylinder contributes an uncertainty
+$O(M(Nb^{-M}+1))=o(N/L)$. Integrating $Z_M$ via \eqref{eq:mantissa}
 gives
 \[
- \sum_{\substack{N/b\le q<Y\\q\ {\rm prime}}} Z_M(q/N)
+ \sum_{\substack{N/b\le q<Y\\q\text{ prime}}} Z_M(q/N)
  =\frac{Y-N/b}{L\log b}\frac{\log L}{\log b}+O_b(N/L).
 \]
-For each $M<i<L$ apply \eqref{eq:sieve} with $U=b^i$, $B=b^{L-i}$.
-Even on the whole block this length costs $O_b(N/L^2)$. Sum over $i$.
-If $L_0=\ell_b(\lfloor X\rfloor)$, the blocks $L<L_0/2$ cost
-$O_b(b^{L_0/2}L_0^2)$. At the other lengths replacing $(\log L)/L$ by
-$(\log L_0)/L_0$ costs $O_b(b^{L_0}\log L_0/L_0^2)$ in total by summing
+For each $M<i<L$, apply \eqref{eq:sieve} with $U=b^i$ and $B=b^{L-i}$.
+Even over the whole block $[N/b,N)$, this length contributes $O_b(N/L^2)$;
+summing over $i$ gives $O_b(N/L)$.
+Let $L_0=\ell_b(\lfloor X\rfloor)$. The blocks with $L<L_0/2$ contribute
+$O_b(b^{L_0/2}L_0^2)$. For $L_0/2\le L\le L_0$, replacing $(\log L)/L$ by
+$(\log L_0)/L_0$ costs $O_b(b^{L_0}(\log L_0)/L_0^2)$ in total by summing
 the geometrically decreasing block sizes times their distance from $L_0$.
-Using $\log X=L_0\log b+O_b(1)$ proves \eqref{eq:primecount}; inclusion
-of the final integer costs at most $L_0$.
+Using $\log X=L_0\log b+O_b(1)$ proves \eqref{eq:primecount}; including
+the endpoint $\lfloor X\rfloor$ changes the sum by at most $L_0$.
 
 Under normalized length on $I$, $\mathbb E Z_M=(\log M)/\log b+O_b(1)$
-and $\operatorname{Var}Z_M\ll_b\log(2M)$. The diagonal costs $O_b(\log(2M))$.
-For $i\le j/4$ the cylinder estimate bounds the absolute covariance by
-$O_b(\Pr(E_i)/j^2)$. For $j/4<i<j$ the joint probability is $O_b(j^{-2})$
-by \eqref{eq:sieve}, as is the product of the probabilities.
-Summing proves the variance bound. On unrestricted rays Chebyshev's
-inequality and Borel--Cantelli at $M=\lfloor\exp(s^2)\rfloor$, followed by
+and $\operatorname{Var}Z_M\ll_b\log(2M)$. Indeed, the diagonal terms contribute
+$O_b(\log(2M))$. For $i\le j/4$, the cylinder estimate bounds the absolute
+covariance of $\mathbf 1_{E_i}$ and $\mathbf 1_{E_j}$ by $O_b(\Pr(E_i)/j^2)$.
+For $j/4<i<j$, the joint probability is $O_b(j^{-2})$
+by \eqref{eq:sieve}, as is the product of the marginal probabilities.
+Summing over $i$ and $j$ proves the variance bound. On unrestricted rays, Chebyshev's
+inequality and the Borel--Cantelli lemma along $M=\lfloor\exp(s^2)\rfloor$, followed by
 monotonicity between successive levels, recover the almost-everywhere law.
 
-On a prime-terminal block the exceptional cylinders for $Z_M$ still have
-prime proportion $O_{b,\epsilon}(1/\log L)$ by the uniform estimate on
-complete $M$-cylinders and Chebyshev. The larger ancestor lengths contribute
-$O_b(N/L)$ in total, so Markov's inequality gives the same exceptional
-proportion for their contribution above $\epsilon\log L$. For a partially
-filled last block use the exceptional \emph{count} on the whole block.
-Summation over $L\ge L_0/2$ changes the center by $O_b(1)$; the smaller
-blocks contain $o(\pi(X)/\log\log X)$ integers.
+On a prime-terminal block $[N/b,N)$, the exceptional $M$-cylinders for $Z_M$ still have
+prime proportion $O_{b,\epsilon}(1/\log L)$, by the uniform estimate on
+complete $M$-cylinders and Chebyshev's inequality. The remaining ancestor lengths
+$M<i<L$ contribute $O_b(N/L)$ in total, so Markov's inequality gives the same exceptional
+proportion for primes whose contribution from these lengths exceeds $\epsilon\log L$.
+For a partially filled last block, use the exceptional \emph{count} on the whole block.
+Summing over $L\ge L_0/2$ changes the center $(\log L)/\log b$ by $O_b(1)$ relative to
+$(\log\log X)/\log b$; the smaller blocks $L<L_0/2$ contain $o(\pi(X)/\log\log X)$ integers.
 
 \subsection{Height, width and exceptional rays}
 In the ordinary prefix order, maximal words form a largest antichain.
 Indeed, choose one maximal extension of each antichain member; two words
 with a common extension are comparable. The primes $u\le X/\log X$ account
-for $O(X/\log^2 X)$ nonmaximal vertices. Every larger nonmaximal prime
+for $O(X/(\log X)^2)$ nonmaximal vertices. Every larger nonmaximal prime
 has an extension $Bu+r\le X$ with $B=b^k<\log X$. Summing
 \eqref{eq:sieve} with $U=X/B$ over these $O_b(\log\log X)$ scales gives
-the upper bound on the deficit.
+the upper bound on the width deficit $\pi(X)-W_b(X)$.
 
 For a fixed positive integer $m$, use Maynard's short-interval cluster
-theorem \cite[Thm.~3.4]{maynard}, with $\eta=1/24$. There is a fixed $k$
+theorem \cite[Thm.~3.4]{maynard} with $\eta=1/24$. There is a fixed $k$
 such that the admissible forms
 \[
  T_j(z)=b^j(z+1)-1,\qquad 1\le j\le k,
 \]
-take at least $m$ prime values at $\gg_{b,m} y/(\log x)^k$ arguments in
-$[x,x+y]$, for $x^{7/12+\eta}\le y\le x$ and sufficiently large $x$.
-The forms are distinct, primitive and all equal $-1$ at $z=-1$. Their
-fixed slopes and intercepts meet the coefficient bounds in that theorem
-once $x$ is large.
+take at least $m$ prime values for $\gg_{b,m} y/(\log x)^k$ integers $z\in[x,x+y]$,
+provided $x^{7/12+\eta}\le y\le x$ and $x$ is sufficiently large.
+The forms are distinct and primitive, and all equal $-1$ at $z=-1$, whence the
+family is admissible. Their fixed slopes and intercepts meet the coefficient
+bounds in that theorem once $x$ is large.
 
-Given any word $p$ of length $l$, take $x=pb^{2l}$, $y=b^{2l}-1$.
-Since $x<b^{3l}$ the required range holds for large $l$. Each $z$ in the
-interval extends $p$ to length $3l$; the forms then successively append
-the maximal digit. There are at least $c_{b,m}b^{2l}/l^k$ children
+Given any word $p$ of length $l$, take $x=pb^{2l}$ and $y=b^{2l}-1$.
+Since $x<b^{3l}$, the required range $x^{7/12+\eta}\le y\le x$ holds for large $l$.
+Each integer $z\in[x,x+y]$ extends $p$ to length $3l$; the forms $T_j(z)$ then
+successively append the maximal digit $b-1$. There are at least $c_{b,m}b^{2l}/l^k$ children
 $T_k(z)$ of length $3l+k$ acquiring $m$ or more new prime prefixes.
 Choose strictly increasing thresholds $D_m\to\infty$ so that for $l\ge D_m$
 this count is at least $b^{2l+k-l/m}$ and $k\le l/m$. This is possible
 for each fixed $m$ since $k\log_b l+k-\log_b c_{b,m}=o(l)$.
 
-Start with a sufficiently long cylinder inside a given open interval.
-At each stage extend all surviving words using the largest $m$ with
-$D_m\le l$. The stage lengths satisfy $3l_i\le l_{i+1}\le4l_i$ and
-$m_i\to\infty$. For $l_i\le L\le l_{i+1}$ each ray has at least
-$\sum_{j<i}m_j$ prime prefixes and $\log L=O(i+1)$.
-Give the children of each word equal mass. Through any intermediate
-$t$-cylinder, $l_i\le t\le l_{i+1}$, pass at most $b^{l_{i+1}-t}$ children
-of its parent. Its mass is at most $b^{-t+l_0+\sum_{j\le i}l_j/m_j}$.
-The exponent loss is $o(l_i)$ by geometric growth. An interval of length
-$b^{-t}$ meets at most two cylinder interiors; individual endpoints have
-zero mass. The mass distribution principle now gives local dimension one.
+Start with a sufficiently long cylinder of length $l_0\ge D_1$ inside a given
+open subinterval of $(1/b,1)$.
+At stage $i$, extend all surviving words of length $l_i$ using the largest $m_i$ with
+$D_{m_i}\le l_i$. The stage lengths satisfy $3l_i\le l_{i+1}\le4l_i$ and
+$m_i\to\infty$. For $l_i\le L\le l_{i+1}$, each resulting ray has at least
+$\sum_{j<i}m_j$ prime prefixes through length $L$, while $\log L=O(i+1)$.
+Distribute mass equally among the children of each word. Any intermediate
+$t$-cylinder with $l_i\le t\le l_{i+1}$ contains at most $b^{l_{i+1}-t}$ children
+of its $l_i$-cylinder parent, so its mass is at most $b^{-t+l_0+\sum_{j\le i}l_j/m_j}$.
+The exponent loss $l_0+\sum_{j\le i}l_j/m_j$ is $o(l_i)$ by geometric growth of $l_j$
+and $m_j\to\infty$. An interval of length $b^{-t}$ meets at most two $t$-cylinder
+interiors, and individual endpoints have zero mass. The mass distribution principle
+now gives local dimension one.
 Taking $L=\lfloor\log_b X\rfloor$ along any such ray proves the height claim.
 
 Finally, take $m=2$, fix the corresponding $k$, and run the same forms
-on $[x,2x]$, $x=\lfloor X/(3b^k)\rfloor$. All values are at most $X$ at
-large cutoffs. Each successful argument contributes a nonmaximal prime
-among its forms; that prime and its form index recover the argument.
-The multiplicity is at most $k$. This proves the lower width-deficit
-bound and completes the proof of Theorem~\ref{th:primes}.
+on $[x,2x]$ with $x=\lfloor X/(3b^k)\rfloor$. All form values are at most $X$ for
+large $X$. Each successful argument $z$ contributes at least one nonmaximal prime
+among $T_1(z),\ldots,T_k(z)$; that prime and its index $j$ recover $z$,
+so each nonmaximal prime is counted with multiplicity at most $k$. This proves
+the lower width-deficit bound and completes the proof of Theorem~\ref{th:primes}.
 
 As a finite comparison, at $X=100000$ the triples (comparable pairs, height,
 width) are $(33197,11,7439)$ in base two, $(19525,8,7950)$ in base three
@@ -216,50 +224,48 @@ the widths.
 Fix an integer exponent $d\ge2$ and the same radix $b$. The vertices are the ordinary base-$b$
 words of $n^d$ for positive integer roots $n\le N$. Throughout, the \emph{root cutoff} $N$ is a
 positive integer. For a real bound $X\ge1$ on the powers, take $N=\lfloor X^{1/d}\rfloor$.
-Write $n\prec m$ when the word of $n^d$ is a proper prefix of the word of $m^d$. Write
-$n\prec_*m$ if the appended block also has positive numerical value. Call this comparison
-\emph{primitive}. Both are strict partial orders. Heights count vertices, and widths count the
-largest antichains. A periodic root set below is a union of residue classes modulo a fixed
-positive integer.
+Write $n\prec m$ when the word of $n^d$ is a proper prefix of the word of $m^d$,
+and write $n\prec_*m$ if, in addition, the appended block has positive numerical value;
+we call this comparison \emph{primitive}. Both are strict partial orders. Heights count
+vertices, and widths count the largest antichains. Throughout, a \emph{periodic root set}
+is a union of residue classes modulo a fixed positive integer.
 
 We allow a fixed periodic restriction $R\subseteq\mathbb N$ on the roots, with density
-$\delta_R$ and vertex count $V_R(N)$. Two useful restrictions are
+$\delta_R$ and vertex count $V_R(N)=\#(R\cap[1,N])$. Two useful restrictions are
 \[
 R_{\mathrm{root}}=\{n:b\nmid n\},\qquad
 R_{\mathrm{word}}=\{n:b\nmid n^d\}=\{n:B_d\nmid n\},\qquad
 B_d=\prod_{p\mid b}p^{\lceil v_p(b)/d\rceil}.
 \]
-
-The restrictions test the last digit of the root and of its power, respectively. In base four
-the edge $1\to 10_4$ between squares has an all-zero append, and both roots $1,2$ belong to
-$R_{\mathrm{root}}$. In base ten the edge $1\to1600$ is primitive and its child root $40$ is
-divisible by $10$.
+These restrictions test the last base-$b$ digit of the root and of its $d$th power,
+respectively. In base four, the edge $1\to 10_4$ between squares has an all-zero append,
+and both roots $1,2$ belong to $R_{\mathrm{root}}$. In base ten, the edge $1\to1600$ is
+primitive and its child root $40$ is divisible by $10$.
 
 Set
 \[
 a=b^{1/d},\qquad g_0=\gcd\bigl(d,\{v_p(b)\colon p\mid b\}\bigr),\qquad
  h=d/g_0,\qquad q=a^h=b^{1/g_0}.
 \]
-
 Here $q$ is an integer and $h$ is the least positive $k$ for which $a^k$ is rational. Taking
 valuations shows that $a^k$ is rational exactly when $h\mid k$, in which case it is integral.
-We call $h=1$ the aligned case. For a block of length $k\ge1$, put $A=a^k$ and
+We call $h=1$ the \emph{aligned} case. For a block of length $k\ge1$, put $A=a^k$ and
 $\Delta_n=(n^d+1)^{1/d}-n$. The exact root criterion and a bound used below are
 \begin{equation}\label{eq:rootcell}
 An\le m<A(n+\Delta_n),\qquad
  \frac1{d(n+1)^{d-1}}\le\Delta_n\le\frac1{dn^{d-1}}.
 \end{equation}
-
 These bounds follow by taking $d$th roots in \eqref{eq:append} and applying the mean value
-theorem. Use a strict lower inequality for $\prec_*$. The upper endpoint is always excluded. In
-fact $D=m^d-b^k n^d$ is the appended value, with $0\le D<b^k$. Transitivity for $\prec_*$
+theorem. Use a strict lower inequality for $\prec_*$; the upper endpoint is always excluded.
+Indeed, $D=m^d-b^k n^d$ is the appended value, with $0\le D<b^k$. Transitivity for $\prec_*$
 follows because a nonzero suffix remains nonzero after further appends. The zero appends are
-exactly $m=q^j n$ for $j\ge1$.
+precisely the pairs with $m=q^j n$ for $j\ge1$.
 
 \subsection{The cutoff profile}
 
-Let $P_{*,R}(N)$ and $P_R(N)$ count ordered comparable pairs in the primitive and ordinary orders.
-Write $H_R,W_R$ for height and width; a star subscript indicates the primitive order.
+Let $P_{*,R}(N)$ and $P_R(N)$ count ordered comparable pairs in $R\cap[1,N]$ in the
+primitive and ordinary orders, respectively. Write $H_R(N)$ and $W_R(N)$ for the height
+and width; a star subscript indicates the primitive order.
 
 \begin{theorem}[Pair counts]\label{th:pairs}
 For every fixed $\epsilon>0$,
@@ -267,17 +273,15 @@ For every fixed $\epsilon>0$,
 \begin{aligned}
  P_{*,R}(N)&=\delta_R N F_R(\log_a N)+O_{b,d,R,\epsilon}(N^{1/d+\epsilon}),\\
  F_R(\theta)&=\sum_{n\in R}\sum_{j\in\mathbb Z}
- \bigl[\min(1,a^{j-\theta}(n+\Delta_n))-a^{j-\theta}n\bigr]_+ .
+ \bigl[\min(1,a^{j-\theta}(n+\Delta_n))-a^{j-\theta}n\bigr]_+.
 \end{aligned}
 \end{equation}
-
-Here $[t]_+=\max(0,t)$. The function $F_R$ is continuous and $1$-periodic. For nonempty $R$ it
+Here $[t]_+=\max(0,t)$. The function $F_R$ is continuous and $1$-periodic. For nonempty $R$, it
 is nonconstant, with mean
 \begin{equation}\label{eq:pairmean}
 \int_0^1 F_R(\theta)\,d\theta=\sum_{n\in R}\log_b(1+n^{-d}).
 \end{equation}
-
-Consequently the limit points of $P_{*,R}(N)/N$ fill the interval $\delta_R F_R([0,1])$. For
+Consequently, the limit points of $P_{*,R}(N)/N$ fill the interval $\delta_R F_R([0,1])$. For
 ordinary pairs, add
 \begin{equation}\label{eq:zeropairs}
 P_R(N)-P_{*,R}(N)=N\sum_{j\ge1}\rho_j q^{-j}+O_R(\log(2N)),
@@ -286,109 +290,107 @@ where $\rho_j$ is the density of roots $n$ with $n,q^j n\in R$. The coefficient 
 \eqref{eq:zeropairs} is $1/(q-1)$ for all roots, and zero for $R_{\mathrm{word}}$. For
 $R_{\mathrm{root}}$ one has $\rho_j=1-\gcd(b,q^j)/b$.
 
-In the aligned case with all roots the error has a fixed sign and sharp size. With $F=F_{\mathbb N}$,
+In the aligned case with all roots, the error has a fixed sign and sharp size. With $F=F_{\mathbb N}$,
 \begin{equation}\label{eq:pairerror}
 N F(\log_q N)-P_{*,\mathbb N}(N)\asymp_{b,d}N^{1/d}.
 \end{equation}
-
 \end{theorem}
 
 \subsection{Lattice counts}
 
-Let $\|t\|$ denote the distance to the nearest integer. We use the following consequence of
+Let $\|t\|$ denote the distance from $t$ to the nearest integer. We use the following consequence of
 Ridout's theorem \cite{ridout}. For integers $0<r<h$, $j\ge0$, $u\ge1$ and every real $\eta>0$,
 \begin{equation}\label{eq:ridout}
 \|q^j a^r u\|\gg_{b,d,\eta}q^{-j\eta}u^{-1-\eta}.
 \end{equation}
-
-Indeed, if $\alpha$ is algebraic irrational and $S$ consists of the primes dividing $q$, the
-theorem gives $|\alpha-M/Q|\gg Q_S Q^{-2-\eta}$ for reduced fractions, where $Q_S=\prod_{p\in
+Indeed, if $\alpha$ is an algebraic irrational and $S$ consists of the primes dividing $q$, Ridout's
+theorem gives $|\alpha-M/Q|\gg Q_S Q^{-2-\eta}$ for reduced fractions $M/Q$, where $Q_S=\prod_{p\in
 S}p^{v_p(Q)}$. This follows from the $p$-adic Roth product inequality by retaining only the
-denominator factors. For an unreduced denominator $Q=q^j u$, cancellation of a common divisor
-$c$ leaves $S$-part at least $q^j/c$ and denominator $Q/c$. Multiplication by $Q$ gives
+denominator factors. For an unreduced denominator $Q=q^j u$, cancelling a common divisor
+$c$ leaves $S$-part at least $q^j/c$ and reduced denominator $Q/c$; multiplying by $Q$ then gives
 \eqref{eq:ridout} for the nearest-integer numerator.
 
-For fixed $k$ and $n\in R$, the primitive lattice count in \eqref{eq:rootcell} clipped at $N$
-is $\delta_R$ times its length plus $O_R(1)$, with any endpoint conventions. Write
-$T=N^{(d-1)/d}$. For $A\ge T$, summing the rounding errors costs $O_R(\sum_{A\ge
-T}N/A)=O_R(N^{1/d})$, since the scales $A=a^k$ are geometric. This also bounds the number of
-distinct first roots arising in this range.
+For fixed $k\ge1$ and $n\in R$, the number of primitive lattice points $m\in R\cap[1,N]$ in
+\eqref{eq:rootcell} is $\delta_R$ times the length of the clipped interval plus $O_R(1)$,
+regardless of endpoint conventions. Write $T=N^{(d-1)/d}$. For $A\ge T$, summing the rounding
+errors costs $O_R(\sum_{A\ge T}N/A)=O_R(N^{1/d})$, since the scales $A=a^k$ are geometric.
+This also bounds the number of distinct first roots arising in this range.
 
 For $A<T$, the same rounding estimate costs $O_R(A^{1/(d-1)})$ for $n\le 2 A^{1/(d-1)}$. The
-remaining intervals have length less than one. If $A$ is integral their left endpoint is
-excluded and there are no primitive hits. Otherwise write $A=q^j a^r$ and group the remaining
-roots into dyadic intervals $[U,2U)$. If two roots in one such interval hit, their difference
-$u$ satisfies
+remaining intervals have length less than one. If $A$ is integral, their left endpoint $An$ is
+an integer and is excluded, so there are no primitive hits. Otherwise, write $A=q^j a^r$ with
+$0<r<h$ and group the remaining roots into dyadic intervals $[U,2U)$. If two roots in one such
+interval each have a primitive hit, their positive difference $u$ satisfies
 \[
 \|Au\|\ll A U^{1-d},\qquad u\gg U^{(d-1)/(1+\eta)}/A
 \]
-by subtracting their root displacements and applying \eqref{eq:ridout}. The number of hits in a
-dyadic interval is therefore at most $O(1+A U^{1-(d-1)/(1+\eta)})$. Because $U\gg A^{1/(d-1)}$
-and $U\le N$, this is $O(A^{1/(d-1)}N^{(d-1)\eta})$. The total continuous length on the same
-dyadic interval is $O(AU^{2-d})=O(A^{1/(d-1)})$. Summing over $O(\log(2N))$ intervals and the
-geometric scales, with $(d-1)\eta<\epsilon$, proves the error bound in \eqref{eq:powerpairs}.
-The same argument proves that the number of \emph{distinct} roots with a primitive successor is
+by subtracting the fractional displacements $m-An\in(0,A\Delta_n)$ and applying \eqref{eq:ridout}.
+The number of hits in a dyadic interval is therefore $O(1+A U^{1-(d-1)/(1+\eta)})$. Because
+$U\gg A^{1/(d-1)}$ and $U\le N$, this is $O(A^{1/(d-1)}N^{(d-1)\eta})$. The total continuous
+length on the same dyadic interval is $O(AU^{2-d})=O(A^{1/(d-1)})$. Summing over $O(\log(2N))$
+dyadic intervals and over the geometric scales $A<T$, with $(d-1)\eta<\epsilon$, proves the
+error bound in \eqref{eq:powerpairs}. The same argument proves that the number of
+\emph{distinct} roots $n\in R\cap[1,N]$ with a primitive successor in $R\cap[1,N]$ is
 $O_{b,d,R,\epsilon}(N^{1/d+\epsilon})$.
 
-The lengths at $k>0$, divided by $N$, give the series in \eqref{eq:powerpairs} at
-$\theta=\log_a N$ with $j=k$. Allowing the scales $a^k\le1$ costs at most $O(\log(2N))$ before
-division. At such a scale the length sum is bounded by $O(a^k\sum_{n\le N/a^k}n^{1-d})$, which
-is $O(a^k)$ if $d>2$ and $O(a^k\log(2+N/a^k))$ if $d=2$. Both estimates sum geometrically. For
-\eqref{eq:zeropairs}, at each $q^j\le N$ count the allowed zero appends by periodicity up to
-$N/q^j$ and extend the geometric main term to all $j$. The error per scale is bounded in terms
-of the period of $R$.
+The clipped interval lengths for $k>0$, divided by $N$, give the $j\ge1$ terms of the series
+in \eqref{eq:powerpairs} at $\theta=\log_a N$ (with $j=k$). Including the scales $a^k\le1$
+costs $O(\log(2N))$ before division by $N$. At such a scale, the length sum is
+$O(a^k\sum_{n\le N/a^k}n^{1-d})$, which is $O(a^k)$ if $d>2$ and $O(a^k\log(2+N/a^k))$ if
+$d=2$; both estimates sum geometrically. For \eqref{eq:zeropairs}, at each $q^j\le N$, count
+the allowed zero appends with $n\le N/q^j$ by periodicity and extend the geometric main term
+to all $j\ge1$. The error per scale is bounded in terms of the period of $R$.
 
-For \eqref{eq:pairerror}, each primitive lattice count is at most the interval length since its
-lower endpoint is integral and excluded. The error per interval is at most $\min(1,A\Delta_n)$.
-For $A\ge T$ use the preceding bound. For $A<T$, splitting the sum at $n=A^{1/(d-1)}$ gives
-$O(A^{1/(d-1)})$ when $d>2$. For $d=2$ it gives $O(A(1+\log(N/A^2)))$, which also sums to
-$O(N^{1/d})$ because $A$ falls geometrically below $T=\sqrt N$. For the lower bound choose one
-power $A$ of $q$ comparable to $cT$ with a sufficiently small fixed $c>0$, and the roots
-$N^{1/d}\le n\le 2N^{1/d}$. Their intervals are unclipped and have length bounded above by
-$1/2$ and below by a positive constant. They have no primitive lattice point, so their total
-length alone is $\gg N^{1/d}$.
+For \eqref{eq:pairerror}, each primitive lattice count is at most the interval length, since
+its lower endpoint $An$ is integral and excluded. The error per interval is at most
+$\min(1,A\Delta_n)$. For $A\ge T$, use the preceding bound. For $A<T$, splitting the sum at
+$n=A^{1/(d-1)}$ gives $O(A^{1/(d-1)})$ when $d>2$. For $d=2$ it gives $O(A(1+\log(N/A^2)))$,
+which also sums to $O(N^{1/d})$ because $A$ falls geometrically below $T=\sqrt N$. For the
+lower bound, choose one power $A$ of $q$ comparable to $cT$ with a sufficiently small fixed
+$c>0$, and consider the roots $N^{1/d}\le n\le 2N^{1/d}$. Their intervals are unclipped and
+have lengths bounded above by $1/2$ and below by a positive constant; hence they contain no
+primitive lattice point, and their total length alone is $\gg N^{1/d}$.
 
 \subsection{Continuity and oscillation}
 
-For each $n$ the inner series in \eqref{eq:powerpairs} is bounded uniformly by $O(\Delta_n/n)$,
-by summing over $a^{j-\theta}n<1$. The terms with sufficiently negative $j$ converge uniformly
-on compact $\theta$ intervals, and $\sum_n\Delta_n/n<\infty$. This proves continuity and
-periodicity. On the circle put
+For each $n$, the inner series in \eqref{eq:powerpairs} is $O(\Delta_n/n)$ uniformly in $\theta$,
+by summing over $j$ with $a^{j-\theta}n<1$. The terms with sufficiently negative $j$ converge uniformly
+on compact $\theta$-intervals, and $\sum_n\Delta_n/n<\infty$. This proves continuity and
+periodicity. On the circle $\mathbb R/\mathbb Z$, put
 \[
 f_R(t)=\sum_{n\in R}\mathbf 1_{[\log_a n,\,\log_a(n+\Delta_n))\bmod1}(t).
 \]
-
 Integrate each clipped interval in \eqref{eq:powerpairs} by substituting $x=a^{-u}$, $0<x\le1$.
 The resulting identity is
 \begin{equation}\label{eq:profile}
 F_R(\theta)=\int_0^\infty (\log a)a^{-u} f_R(\theta-u)\,du.
 \end{equation}
-
 The circle length of the interval belonging to $n$ is
 $\log_a((n+\Delta_n)/n)=\log_b(1+n^{-d})\le1$. The kernel in \eqref{eq:profile} has integral
-one, giving \eqref{eq:pairmean}. Also $F_R$ is locally absolutely continuous and $F_R'=(\log
-a)(f_R-F_R)$ almost everywhere, by writing the integral over $(-\infty,\theta]$. From any $n\in
-R$ a sufficiently large integer phase $A=q^j$ makes the open interval in \eqref{eq:rootcell}
-longer than the period of $R$, giving a primitive successor in $R$.
+one, giving \eqref{eq:pairmean}. Also, $F_R$ is locally absolutely continuous and satisfies
+$F_R'=(\log a)(f_R-F_R)$ almost everywhere, as seen by changing variables to $v=\theta-u$ over
+$(-\infty,\theta]$. From any $n\in R$, a sufficiently large integer phase $A=q^j$ makes the open
+interval in \eqref{eq:rootcell} longer than the period of $R$, yielding a primitive successor in $R$.
 For a chain of length $m$, the normalized radix cylinders of the successive
-powers are nested. On taking logarithms base $b$ modulo one these are precisely
+powers are nested. Upon taking base-$b$ logarithms modulo one, these become precisely
 the arcs defining $f_R$, since $\log_b(n^d)=\log_a n$ and
 $\log_b(n^d+1)=\log_a(n+\Delta_n)$. Thus $f_R\ge m$ on a set of positive
-length for arbitrarily large $m$. The derivative identity excludes a constant $F_R$. Finally the increments of $\log_a N$ for integer $N$ tend to zero as this
-logarithm tends to infinity, giving the stated set of limit points.
+length for arbitrarily large $m$. The derivative identity excludes a constant $F_R$, since
+$F_R'=0$ almost everywhere would force $f_R$ to be constant almost everywhere. Finally, the
+increments $\log_a(N+1)-\log_a N$ tend to zero as $N\to\infty$, giving the stated set of limit
+points.
 
 \section{Power chains and bounded appends}\label{sec:height}
 \begin{theorem}[Primitive height and bounded appends]\label{th:powerheight}
-
 For every nonempty periodic $R$ and every $b,d$ as above,
 \begin{equation}\label{eq:height}
 H_{*,R}(N)=(1+o(1))\frac{\log\log N}{\log d}.
 \end{equation}
-
-The lower bound holds with an additive $O(1)$ error. In the aligned case the exact primitive
-height for all roots or either natural restriction equals the number of terms at most $N$
-in the orbit below. The same formula applies in any radix when only primitive comparisons
-with increments divisible by $h$ are allowed. Start from $1$ and iterate
+The lower bound holds with an additive $O(1)$ error. In the aligned case, the exact primitive
+height for all roots or for either natural restriction ($R_{\mathrm{root}}$ or $R_{\mathrm{word}}$)
+equals the number of terms at most $N$ in the orbit below. The same formula applies in any radix
+when only primitive comparisons with length increments divisible by $h$ are allowed. Start from $1$
+and iterate
 \begin{equation}\label{eq:greedy}
 G(n)=q^{j(n)}n+1,\qquad j(n)=\min\{j\ge1:q^j\Delta_n>1\}.
 \end{equation}
@@ -396,28 +398,27 @@ G(n)=q^{j(n)}n+1,\qquad j(n)=\min\{j\ge1:q^j\Delta_n>1\}.
 An ordinary chain in which the appended numerical values are bounded has only finitely many
 positive appends. This includes all walks with a bounded number of digits appended at each
 step.
-
 \end{theorem}
 
 For the lower bound in \eqref{eq:height}, fix a period $M$ for $R$, and at each step take the
-first power $A=q^j$ with $A\Delta_n>M$. The interval contains a root of $R$ in $[An+1,An+M]$.
-This child is $O_{b,d,R}(n^d)$ by \eqref{eq:rootcell}. Starting from any root of $R$, iteration
-gives the lower bound after taking logarithms. For \eqref{eq:greedy}, on integer scales the
-least possible primitive successor is exactly $G(n)$. It is increasing because $\Delta_n$
-decreases with $n$. Since $q$ has every prime divisor of $b$, the values of $G$ are coprime to
-$b$ and $1$ belongs to each natural restriction, so induction compares any chain termwise with
-the orbit from $1$.
+first power $A=q^j$ with $A\Delta_n>M$. The interval \eqref{eq:rootcell} contains a root of $R$
+in $[An+1,An+M]$. This child is $O_{b,d,R}(n^d)$ by \eqref{eq:rootcell}. Starting from any root
+of $R$, iteration gives the lower bound after taking logarithms. For \eqref{eq:greedy}, on integer
+scales $A=q^j$ the least possible primitive successor of $n$ is exactly $G(n)$, which is increasing
+because $\Delta_n$ decreases with $n$. Since $q$ shares every prime divisor of $b$, the values of
+$G$ are coprime to $b$, and $1$ belongs to each natural restriction, so induction compares any
+chain termwise with the orbit from $1$.
 
 \subsection{When can an appended value stay bounded?}
 
-When $d\ge3$, the positive appended value tends to infinity uniformly with the first root. At
-an integer phase $m-An\ge1$. At an irrational phase also use \eqref{eq:ridout} to get $m-An\gg
-A^{-\eta} n^{-1-\eta}$. The mean value theorem then gives
+When $d\ge3$, any positive appended value tends to infinity uniformly with the first root $n$.
+Indeed, at an integer phase $m-An\ge1$, while at an irrational phase \eqref{eq:ridout} gives
+$m-An\gg A^{-\eta} n^{-1-\eta}$. The mean value theorem then gives
 \[
 m^d-b^k n^d\gg A^{d-1-\eta}n^{d-2-\eta}
 \]
-at an irrational phase, and $\gg (An)^{d-1}$ at an integer phase. Take $0<\eta<d-2$. The
-integer-phase argument also applies to squares.
+at an irrational phase, and $\gg (An)^{d-1}$ at an integer phase. Taking $0<\eta<d-2$ yields
+the claim. The integer-phase argument also applies to squares ($d=2$).
 
 The other case is $d=2$ with $b$ nonsquare, so $h=2$ and $q=b$. Fix a bound $K\ge1$ for the
 positive appended value. For every sufficiently large first root and every primitive edge of
@@ -426,14 +427,14 @@ value $D\le K$, $k$ is odd and
 m^2-bv^2=D,\qquad v=b^{(k-1)/2}n.
 \end{equation}
 
-Fix a Pell unit $\varepsilon=u+w\sqrt b>1$ with $u,w$ positive integers and norm one. For a
-fixed positive norm $D$, multiplication by a power of $\varepsilon$ brings each $m+v\sqrt b$ to
-a unique representative $\beta\in[1,\varepsilon)$ in $\mathbb Z[\sqrt b]$. The conjugate
-$D/\beta$ is bounded too, so there are finitely many representatives. Conversely each
-representative generates positive solutions for all sufficiently large exponents. Thus the
-child roots in \eqref{eq:pelleq} have the form
+Fix a Pell unit $\varepsilon=u+w\sqrt b>1$ with positive integers $u,w$ and norm one. For each
+fixed positive norm $D\le K$, multiplication by a power of $\varepsilon$ brings each $m+v\sqrt b$
+to a unique representative $\beta\in[1,\varepsilon)$ in $\mathbb Z[\sqrt b]$ of norm $D$. Its
+conjugate $\bar\beta=D/\beta$ is bounded as well, so there are only finitely many representatives.
+Conversely, each representative generates positive solutions for all sufficiently large exponents $t$.
+Thus the child roots in \eqref{eq:pelleq} have the form
 \begin{equation}\label{eq:pellorbit}
-m=\frac{\beta\varepsilon^t+\bar\beta\varepsilon^{-t}}2,qquad
+m=\frac{\beta\varepsilon^t+\bar\beta\varepsilon^{-t}}2,\qquad
  \log m=t\log\varepsilon+\log(\beta/2)+O_{b,K}(m^{-2})
 \end{equation}
 using one of finitely many $\beta$. Existence of a nontrivial norm-one solution is the
@@ -444,89 +445,85 @@ If two such child roots $m<m'$ are comparable by $\prec_*$ with length differenc
 \[
 0<\log(m'/m)-\tfrac12 k'\log b\le \tfrac12\log(1+m^{-2}).
 \]
-
-By \eqref{eq:pellorbit} the fixed-logarithm linear form
+By \eqref{eq:pellorbit}, the linear form in fixed logarithms
 \[
 \Lambda=(t'-t)\log\varepsilon-k'\log\sqrt b+\log(\beta'/\beta)
 \]
-is $O_{b,K}(m^{-2})$. It is nonzero. Otherwise
+is $O_{b,K}(m^{-2})$. Moreover, $\Lambda\ne0$: otherwise
 $\beta'\varepsilon^{t'}/(\beta\varepsilon^t)=b^{k'/2}$. The norm of the left side is positive,
 so $k'$ would be even. Conjugating then gives the same ratio for the conjugate terms and hence
-$m'=b^{k'/2}m$, which has zero appended value. The coefficients in $\Lambda$ are
-$O_{b,K}(\log(2m'))$. The fixed-number consequence of Matveev's bound \cite[Thm.~2.1]{matveev}
-gives $|\Lambda|\gg_{b,K}(\log(2m'))^{-C_{b,K}}$ for a fixed positive $C_{b,K}$. One can apply
-the independent-logarithm version by choosing a rational basis from the fixed logarithms and
-clearing denominators once. Therefore
+$m'=b^{k'/2}m$, which has zero appended value, contradicting $m\prec_*m'$. The coefficients in
+$\Lambda$ are $O_{b,K}(\log(2m'))$. The fixed-number consequence of Matveev's bound
+\cite[Thm.~2.1]{matveev} gives $|\Lambda|\gg_{b,K}(\log(2m'))^{-C_{b,K}}$ for a fixed positive
+$C_{b,K}$. One can apply the independent-logarithm version by choosing a rational basis from
+the fixed logarithms and clearing denominators once. Therefore
 \begin{equation}\label{eq:pellgap}
 \log(2m')\gg_{b,K} m^{2/C_{b,K}}.
 \end{equation}
-
-In particular $\log m'\ge (\log m)^2$ for all sufficiently large $m$. The child roots of
-bounded-positive-value edges in a primitive chain are comparable by $\prec_*$, so there are
-$O_{b,K}(1+\log\log\log N)$ such edges as $N\to\infty$.
+In particular, $\log m'\ge (\log m)^2$ for all sufficiently large $m$. The child roots of
+edges with positive appended value at most $K$ in a primitive chain are mutually comparable
+under $\prec_*$, so there are $O_{b,K}(1+\log\log\log N)$ such edges as $N\to\infty$.
 
 To prove the assertion about ordinary chains, suppose all appended values are at most $K$ and
 infinitely many are positive. Compare the child of one positive append directly to the child of
 the next. The combined appended value is still the value of the next positive block. In the
-square case at large roots the combined increment must be odd, so if $A=b^{k'/2}$ then
-$0<m'-Am\ll K/(Am)$. On the other hand \eqref{eq:ridout} gives $m'-Am\gg_b A^{-1/2}m^{-3/2}$.
-Hence $A\ll_{b,K}m$ and $\log m'\le2\log m+O_{b,K}(1)$, contradicting \eqref{eq:pellgap} for
-large $m$. For the other radices and degrees the positive value already tends to infinity with
-the parent root. In decimal this answers the mixed case in the author draft of Miller et al.\
-\cite[\S4.1]{walkdraft}. An infinite square walk with a bounded number of appended digits per
-step must eventually append zeros alone, even if odd-length steps and even-length blocks of
-zeros may be interspersed. See also the published article \cite{walks}.
+square case at large roots, the combined increment $k'$ must be odd, so setting $A=b^{k'/2}$ gives
+$0<m'-Am\ll K/(Am)$. On the other hand, \eqref{eq:ridout} with $\eta=1/2$ gives
+$m'-Am\gg_b A^{-1/2}m^{-3/2}$. Hence $A\ll_{b,K}m$ and $\log m'\le2\log m+O_{b,K}(1)$,
+contradicting \eqref{eq:pellgap} for large $m$. For all other radices and degrees, the positive
+appended value already tends to infinity with the parent root. In decimal, this answers the mixed
+case in the author draft of Miller et al.\ \cite[\S4.1]{walkdraft}. An infinite square walk with
+a bounded number of appended digits per step must eventually append zeros alone, even if
+odd-length steps and even-length blocks of zeros may be interspersed. See also the published
+article \cite{walks}.
 
 \subsection{Several consecutive scales}
 
-Write the lengths of the powers in a primitive chain as $\ell_i=hJ_i+r_i$ with $0\le r_i<h$. Write
+Write the base-$b$ lengths of the powers $n_i^d$ in a primitive chain as $\ell_i=hJ_i+r_i$ with
+$0\le r_i<h$, and put
 \[
 y_i=a^{-r_i}q^{-J_i}n_i\in[a^{-1},1),\qquad z_i=y_i^d=n_i^d/b^{\ell_i}.
 \]
-
 For $i<j$, the prefix inequalities give $0<z_j-z_i<b^{-\ell_i}$ and $0<y_j-y_i\ll q^{-dJ_i}$.
-If $D_i$ is the positive appended value from $i$ to $i+1$, then $z_{i+1}-z_i=D_i
-b^{-\ell_{i+1}}$. For $j>i+1$ one has $z_j-z_{i+1}<b^{-\ell_{i+1}}$. Because the derivative of
+If $D_i$ is the positive appended value from $n_i$ to $n_{i+1}$, then $z_{i+1}-z_i=D_i
+b^{-\ell_{i+1}}$. For $j>i+1$, one has $z_j-z_{i+1}<b^{-\ell_{i+1}}$. Because the derivative of
 $z^{1/d}$ is decreasing, these yield
 \begin{equation}\label{eq:increment}
 y_j-y_{i+1}\le (y_{i+1}-y_i)/D_i.
 \end{equation}
 
 Fix an integer $s\ge1$ and $0<\eta<d-1$. For $s$ consecutive edges with vertices numbered from
-$0$ to $s$, set $X_i=q^{J_s-J_i}n_i$. At the real place use the independent forms
+$0$ to $s$, set $X_i=q^{J_s-J_i}n_i$. At the real place, use the independent forms
 \[
 a^{-r_0}X_0,\qquad a^{-r_{i-1}}X_{i-1}-a^{-r_i}X_i\quad(1\le i\le s).
 \]
-
-At each prime dividing $q$ use the coordinate forms. The product of all their absolute values,
-with $|p|_p=p^{-1}$, is
+At each prime $p\mid q$, use the coordinate forms $X_0,\ldots,X_s$. The product of all their
+absolute values, with $|p|_p=p^{-1}$, is
 \begin{equation}\label{eq:subprod}
 \ll q^{(s+1)J_s-d\sum_{i<s}J_i}\,q^{-(s+1)J_s+\sum_{i\le s}J_i}
  =q^{J_s-(d-1)\sum_{i<s}J_i}.
 \end{equation}
-
 Here $X=(X_0,\ldots,X_s)$ and $\|X\|_\infty\asymp q^{J_s}$. We use the $S$-adic Subspace
-Theorem in the following form. For independent algebraic linear forms at each place in a finite
-set containing infinity, primitive integer vectors for which the product of the local absolute
+Theorem in the following form: for independent algebraic linear forms at each place in a finite
+set containing infinity, primitive integer vectors $X$ for which the product of the local absolute
 values of the forms is $\ll\|X\|_\infty^{-\delta}$, with fixed $\delta>0$, lie in finitely many
-proper rational subspaces. The theorem \cite{schlickewei}, in the form of \cite[Thm.~1.1]{evertse}, places all windows with
-$J_s<(d-1-\eta)\sum_{i<s}J_i$ in finitely many proper rational subspaces for each of the
-finitely many residue patterns. Indeed \eqref{eq:subprod} is then bounded by a negative power
-of $\|X\|_\infty$ up to a constant. Bounded vectors can be included in finitely many lines. To
-apply the primitive-vector form, divide $X$ by its positive integer content. The product
-decreases by a factor $\bigl(c\prod_{p\mid q}|c|_p\bigr)^{s+1}\ge1$, while the norm decreases,
-and membership in a linear subspace is unchanged.
+proper rational subspaces. The theorem \cite{schlickewei}, in the form of \cite[Thm.~1.1]{evertse},
+places all windows with $J_s<(d-1-\eta)\sum_{i<s}J_i$ in finitely many proper rational subspaces
+for each of the finitely many residue patterns $(r_0,\ldots,r_s)$. Indeed, \eqref{eq:subprod} is
+then bounded by a negative power of $\|X\|_\infty$ up to a constant. Bounded vectors can be
+included in finitely many lines. To apply the primitive-vector form, divide $X$ by its positive
+integer content $c$. The product decreases by a factor $\bigl(c\prod_{p\mid q}|c|_p\bigr)^{s+1}\ge1$,
+while the norm decreases and membership in a linear subspace is unchanged.
 
-For each exceptional subspace choose a fixed nonzero rational relation $\sum_{i=0}^s c_i
-X_i=0$, which becomes $\sum_i C_i y_i=0$ with $C_i=c_i a^{r_i}$. If $\sum_i C_i\ne0$, the term
-$(\sum_i C_i)y_0$ dominates the rest for large $J_0$ since all the differences from $y_0$ are
-$O(q^{-dJ_0})$. If $\sum_i C_i=0$, let $i$ be the first index with $C_i\ne0$. Then $i<s$, and
-the relation equals
+For each exceptional subspace, choose a fixed nonzero rational relation $\sum_{i=0}^s c_i
+X_i=0$, which becomes $\sum_{i=0}^s C_i y_i=0$ with $C_i=c_i a^{r_i}$ after dividing by $q^{J_s}$.
+If $\sum_i C_i\ne0$, the term $(\sum_i C_i)y_0$ dominates the rest for large $J_0$ since all the
+differences from $y_0$ are $O(q^{-dJ_0})$. If $\sum_i C_i=0$, let $i$ be the first index with
+$C_i\ne0$. Then $i<s$, and the relation equals
 \[
 -C_i(y_{i+1}-y_i)+\sum_{j>i+1}C_j(y_j-y_{i+1})=0.
 \]
-
-By \eqref{eq:increment} it is impossible when $D_i>\sum_{j>i+1}|C_j|/|C_i|$. Taking maxima over
+By \eqref{eq:increment}, this is impossible when $D_i>\sum_{j>i+1}|C_j|/|C_i|$. Taking maxima over
 the finitely many relations gives a cutoff $J_*$ and a bound $K$ depending only on
 $b,d,s,\eta$. Every window with $J_0\ge J_*$ and all $D_i>K$ thus satisfies
 \begin{equation}\label{eq:window}
@@ -535,31 +532,34 @@ J_s\ge (d-1-\eta)\sum_{i<s}J_i.
 
 Discard the bounded number of initial vertices with $J_i<\max(1,J_*)$, and break the chain at
 the edges with $D_i\le K$. There are $O(1)$ breaks for $d\ge3$ or $h=1$, and $O(1+\log\log\log
-N)$ for the remaining squares. Choose $s$ large enough that $(d-1-\eta)s>1$. Let $\gamma>1$
-solve $1=(d-1-\eta)\sum_{j=1}^s\gamma^{-j}$. In a run of $L$ consecutive edges between breaks,
-induction in \eqref{eq:window} gives $J_{\rm end}\ge J_{\rm start}\gamma^{\max(0,L-s+1)}$,
-starting with monotonicity at the first $s$ vertices. Across breaks the $J_i$ do not decrease.
-Thus the number of edges is at most $(\log J_{\rm final})/\log\gamma$ plus $O(s(1+\log\log\log
-N))$ for fixed $s,\eta$. Since $J_{\rm final}\ll\log N$, the upper coefficient is
+N)$ for the remaining square case ($d=2$ with $b$ nonsquare). Choose $s$ large enough that
+$(d-1-\eta)s>1$, and let $\gamma>1$ solve $1=(d-1-\eta)\sum_{j=1}^s\gamma^{-j}$. In a run of
+$L$ consecutive edges between breaks, induction using \eqref{eq:window} gives
+$J_{\mathrm{end}}\ge J_{\mathrm{start}}\gamma^{\max(0,L-s+1)}$, initialized by monotonicity on
+the first $s$ vertices. Across breaks, the $J_i$ do not decrease. Thus the number of edges is at
+most $(\log J_{\mathrm{final}})/\log\gamma$ plus $O(s(1+\log\log\log N))$ for fixed $s,\eta$.
+Since $J_{\mathrm{final}}\ll\log N$, the resulting upper coefficient of $\log\log N$ is
 $1/\log\gamma$. First increasing $s$ and then decreasing $\eta$ to zero sends $\gamma$ to $d$,
 giving \eqref{eq:height}.
 
 \subsection{Restoring the all-zero blocks}
-For all roots, the ordinary height satisfies $H_{\mathbb N}(N)=\log_q N+O(1)$. The zero ray from $1$ gives the lower
-bound. For $d\ge3$ only finitely many primitive comparisons with $k<h$ exist, by the divergence
-of the positive appended value, and all other edges consume at least $h$ digits. For aligned
-radices every edge consumes at least one digit. For nonsquare radices and $d=2$, eventually all
-$k=2$ steps are zero appends. Two $k=1$ steps separated only by zero appends are impossible
-once the first child root is large, by the proof using \eqref{eq:pellgap} and \eqref{eq:ridout}
-with $K=b-1$. Between consecutive $k=1$ steps at large roots there must be a distinct step of
-length at least three, which offsets one step of length one. The total digit increment along a
-chain of $M$ edges is therefore at least $2M-O(1)$ in this case. The length of the terminal
-power is at most $h\log_q N+1$, which gives the upper bound. With the root restriction
-$R_{\mathrm{root}}$, the ordinary height is $(g_0+o(1))\log\log N/\log d$. Indeed a group of
-equal normalized mantissas contains at most $g_0$ vertices, by $b=q^{g_0}$, and taking one per
-group gives a primitive chain. For the lower bound, between a root $n$ coprime to $b$ and the
-next use $n,qn,\ldots,q^{g_0-1}n$ and then apply $G$ to the last root. This gives the stated
-factor while increasing the root by at most $O(n^d)$ per group. On $R_{\mathrm{word}}$ the two
+For all roots, the ordinary height satisfies $H_{\mathbb N}(N)=\log_q N+O(1)$. The zero ray
+$1,q,q^2,\ldots$ gives the lower bound. For $d\ge3$, only finitely many primitive comparisons with
+$k<h$ exist, by the divergence of the positive appended value, and all other edges consume at least
+$h$ digits. For aligned radices ($h=1$), every edge consumes at least one digit. For nonsquare
+radices and $d=2$, eventually all $k=2$ steps are zero appends. Two $k=1$ steps separated only by
+zero appends are impossible once the first child root is large, by the proof using \eqref{eq:pellgap}
+and \eqref{eq:ridout} with $K=b-1$. Between consecutive $k=1$ steps at large roots there must be a
+distinct step of length at least three, which offsets one step of length one. The total digit
+increment along a chain of $M$ edges is therefore at least $2M-O(1)$ in this case. The length of
+the terminal power is at most $h\log_q N+1$, which gives the upper bound.
+
+With the root restriction $R_{\mathrm{root}}$, the ordinary height is $(g_0+o(1))\log\log N/\log d$.
+Indeed, a group of vertices with equal normalized mantissas (along a single zero ray) contains at
+most $g_0$ vertices in $R_{\mathrm{root}}$, since $b=q^{g_0}$, and taking one vertex per group
+gives a primitive chain. For the lower bound, starting from a root $n$ coprime to $b$, take the
+zero-ray group $n,qn,\ldots,q^{g_0-1}n$ and then apply $G$ to the last root. This gives the stated
+factor $g_0$ while increasing the root to $O(n^d)$ per group. On $R_{\mathrm{word}}$, the two
 orders coincide.
 
 \section{Antichains of powers}\label{sec:width}
@@ -570,44 +570,46 @@ $c_{b,d,R}>0$ such that, for all sufficiently large $N$,
 \begin{equation}\label{eq:primwidth}
 c_{b,d,R} N^{1/d}\le V_R(N)-W_{*,R}(N)\ll_{b,d,R,\epsilon}N^{1/d+\epsilon}.
 \end{equation}
-
 \end{theorem}
 
 \begin{proof}
-For the upper bound on the deficit, the roots with no primitive successor form an antichain.
-Use the estimate on distinct first roots from the proof of \eqref{eq:powerpairs}. For the lower
-bound choose a single integer phase $A=q^j\asymp N^{1-1/d}$, taking $A\le N^{1-1/d}$. Use roots
-from $R$ in $[cN^{1/d},2cN^{1/d}]$ for a small fixed $c>0$. By \eqref{eq:rootcell}, $A\Delta_n$
-exceeds the period $M$ of $R$ when $c$ is small. For each $n$ take a child in $R$ of the form
-$An+u_n$ with $1\le u_n\le M$. The children are at most $N$, distinct because $A>M$, and above
-the entire range of the first roots. There are $\gg N^{1/d}$ disjoint comparable pairs, and an
-antichain omits at least one vertex from each pair.
-
+For the upper bound on the deficit, the roots in $R\cap[1,N]$ with no primitive successor
+form an antichain, so the estimate on distinct first roots from the proof of
+\eqref{eq:powerpairs} applies directly. For the lower bound, choose a single integer phase
+$A=q^j\asymp N^{1-1/d}$ with $A\le N^{1-1/d}$, and consider roots from $R$ in
+$[cN^{1/d},2cN^{1/d}]$ for a small fixed $c>0$. By \eqref{eq:rootcell}, $A\Delta_n$ exceeds
+the period $M$ of $R$ when $c$ is small. For each such $n$, take a child in $R$ of the form
+$An+u_n$ with $1\le u_n\le M$. For large $N$ and small $c$, these children are at most $N$,
+distinct because $A>M$, and larger than the entire range of the first roots. There are
+$\gg N^{1/d}$ disjoint comparable pairs, and an antichain omits at least one vertex from
+each pair.
 \end{proof}
 
-For the ordinary order the width equals the number of maximal words by the argument for primes.
-For general $R$ define $\tau_j$ to be the density of $n\in R$ whose first eligible zero
-successor along the infinite ray $q^i n$ is at $i=j$. At most $M$ of these $\tau_j$ are
-nonzero, because iteration of multiplication by $q$ modulo $M$ eventually repeats a residue.
-The count of roots having at least one eligible zero successor up to $N$ is $N\sum_j\tau_j
-q^{-j}+O_R(1)$. Other nonmaximal roots have a primitive successor, so
+For the ordinary order, the width equals the number of maximal words by the same argument as
+for primes. For general $R$ of period $M$, define $\tau_j$ ($j\ge1$) to be the density of
+$n\in R$ whose first eligible zero successor along the infinite ray $(q^i n)_{i\ge1}$ is at
+$i=j$. At most $M$ of these $\tau_j$ are nonzero, because iteration of multiplication by $q$
+modulo $M$ eventually repeats a residue. The count of roots having at least one eligible zero
+successor up to $N$ is $N\sum_j\tau_j q^{-j}+O_R(1)$. All other nonmaximal roots have a
+primitive successor, so
 \begin{equation}\label{eq:periodicwidth}
 W_R(N)=N\left(\delta_R-\sum_{j\ge1}\tau_j q^{-j}\right)+O_{b,d,R,\epsilon}(N^{1/d+\epsilon}).
 \end{equation}
 
-For $R_{\mathrm{root}}$, the count of roots with a zero successor is exactly $\lfloor
-N/q\rfloor-\lfloor N/b\rfloor$. Indeed $q$ divides $b$, and if $qn$ is divisible by $b$ all
-later roots on its zero ray are excluded too. Therefore
+For $R_{\mathrm{root}}$, the count of roots up to $N$ having an eligible zero
+successor is exactly $\lfloor N/q\rfloor-\lfloor N/b\rfloor$.
+Indeed, $q$ divides $b$, and if $qn$ is divisible by $b$, all later roots on its zero ray are
+excluded as well. Therefore
 \begin{equation}\label{eq:rootwidth}
 W_{R_{\mathrm{root}}}(N)=N-\lfloor N/q\rfloor-E(N),\qquad
  cN^{1/d}\le E(N)\ll_\epsilon N^{1/d+\epsilon}.
 \end{equation}
-
-The equality holds for every $N$, with $E(N)$ counting roots having a primitive successor
-but no zero successor. The bounds on $E(N)$ hold for all sufficiently large $N$. For the lower bound, take the first roots in the disjoint-pair construction above to be
-divisible by $b/q$ and indivisible by $b$, a positive-density class. None has a zero successor
-in $R_{\mathrm{root}}$, and the child $An+1$ is coprime to $b$. On $R_{\mathrm{word}}$ no zero
-appends are possible and $W_R=W_{*,R}$.
+The equality holds for every $N$, with $E(N)$ counting roots in $R_{\mathrm{root}}\cap[1,N]$
+having a primitive successor but no zero successor. The bounds on $E(N)$ hold for all
+sufficiently large $N$. For the lower bound, take the first roots in the disjoint-pair
+construction above to be divisible by $b/q$ and indivisible by $b$, a positive-density class.
+None has a zero successor in $R_{\mathrm{root}}$, and the child $An+1$ is coprime to $b$.
+On $R_{\mathrm{word}}$, no zero appends are possible and $W_R=W_{*,R}$.
 
 \subsection{Exact primitive width in aligned radices}
 
@@ -618,14 +620,15 @@ W_{*,R}(N)=V_R(N)-V_R(D_N).
 \end{equation}
 
 Every root above $D_N$ is maximal. To match the remaining roots to distinct vertices above
-$D_N$, consider the rays $v,qv,q^2v,\ldots$ with $q\nmid v$. On each ray meeting $[1,D_N]$ let
-$n'$ be the largest root there, and take the largest power $A$ of $q$ with $An'+1\le N$.
-Because $G(n')\le N$, this $A$ satisfies $A\Delta_{n'}>1$. Assign to each root $n$ on this ray
-up to $D_N$ the child $An+1$. Since $\Delta_n\ge\Delta_{n'}$, each such child is primitive and
-belongs to $R$. The chosen $A$ is at least the largest power $A_D$ admissible for $D_N$. By
-\eqref{eq:rootcell}, $A_D> d D_N^{d-1}$, so all the children exceed $D_N$. If two images
-coincide, the roots belong to the same ray and were assigned the same multiplier. The roots are
-then equal. These disjoint pairs prove \eqref{eq:alignwidth}.
+$D_N$, consider the rays $v,qv,q^2v,\ldots$ with $q\nmid v$. On each ray meeting $[1,D_N]$, let
+$n'$ be the largest root in $[1,D_N]$ on that ray, and take the largest power $A$ of $q$ with
+$An'+1\le N$. Because $G(n')\le N$, this $A$ satisfies $A\Delta_{n'}>1$. Assign to each root
+$n\in R$ on this ray up to $D_N$ the child $An+1$. Since $\Delta_n\ge\Delta_{n'}$, each such
+child is primitive and belongs to $R$. The chosen $A$ is at least the largest power $A_D$ of
+$q$ with $A_D D_N+1\le N$. By \eqref{eq:rootcell}, $A_D> d D_N^{d-1}$, so all the children
+exceed $D_N$. If two images coincide, the corresponding roots belong to the same ray and were
+assigned the same multiplier, so the roots are equal. These disjoint pairs prove
+\eqref{eq:alignwidth}.
 
 To express the cutoff in \eqref{eq:alignwidth}, write
 $\theta=\{\log_q(d^{1/d}N^{1-1/d})\}$. Then
@@ -634,10 +637,11 @@ D_N=(N/d)^{1/d}\max\bigl(q^{-\theta/(d-1)},q^{\theta-1}\bigr)+O_{b,d}(1).
 \end{equation}
 
 For each $A=q^j$, the two requirements are $n\le(N-1)/A$ and $A\Delta_n>1$. The bounds in
-\eqref{eq:rootcell} place their largest feasible integer within $O(1)$ of
-$\min(N/A,(A/d)^{1/(d-1)})$, uniformly in $j$ with the maximum taken as zero if no root is
-feasible. The two terms cross at $A=d^{1/d}N^{1-1/d}$. The maximum over integer $j\ge1$, for
-large $N$, occurs at one of the two adjacent powers. Their values give \eqref{eq:widthphase}.
+\eqref{eq:rootcell} place the largest feasible integer $n$ within $O(1)$ of
+$\min\bigl(N/A,(A/d)^{1/(d-1)}\bigr)$, uniformly in $j$ (taking the maximum to be zero if no
+root is feasible). The two terms cross at $A=d^{1/d}N^{1-1/d}$. For large $N$, the maximum
+over integers $j\ge1$ occurs at one of the two powers of $q$ adjacent to this crossing point,
+and their values give \eqref{eq:widthphase}.
 
 \subsection{Ordinary width and the Pell correction}
 
@@ -647,51 +651,52 @@ sufficiently large $N$ if $d\ge3$, and for every $N$ if $h=1$.
 When $d=2$ and $b$ is nonsquare, the eventual width has the bounded,
 nonconstant correction in \eqref{eq:pellwidth}.
 \end{proposition}
-All $n\le N/q$ have a zero successor. For $n>N/q$ a successor can only have $k<h$, by
-\eqref{eq:rootcell}. For $d\ge3$, such primitive pairs are finite in number since their
-appended values $D<b^h$ are bounded. Thus the ordinary width is exactly $N-\lfloor N/q\rfloor$
-for all sufficiently large $N$. For $h=1$ this equality holds at every cutoff.
+All roots $n\le N/q$ have a zero successor $qn\le N$. For $n>N/q$, any successor must have
+$k<h$ by \eqref{eq:rootcell}. For $d\ge3$, there are only finitely many such primitive pairs,
+since their appended values $D<b^h$ are bounded. Thus the ordinary width is exactly
+$N-\lfloor N/q\rfloor$ for all sufficiently large $N$. For $h=1$, this equality holds at every
+cutoff $N$.
 
-For $d=2$ and $b$ nonsquare we have $q=b$ and only $k=1$ can affect this width. For
-sufficiently large $N$ each root $n>N/b$ has at most one such child by the interval length in
-\eqref{eq:rootcell}. Consequently
+For $d=2$ and $b$ nonsquare, we have $q=b$ and only $k=1$ can affect the width. For
+sufficiently large $N$, each root $n>N/b$ has at most one such child, by the interval length in
+\eqref{eq:rootcell}. Consequently,
 \begin{equation}\label{eq:pellwidth}
 W_{\mathbb N}(N)=N-\lfloor N/b\rfloor-C_b(N),\qquad
  C_b(N)=\#\{(n,m):m\le N<bn,\ 1\le m^2-bn^2<b\},
 \end{equation}
-with positive integer $n,m$. This is a bounded, nonconstant Pell correction. Use the finitely
-many representatives $\beta$ above with $1\le D<b$. On each orbit indexed by $t$,
+with positive integers $n,m$. To see that this Pell correction is bounded and nonconstant, use
+the finitely many representatives $\beta$ from Section~\ref{sec:height} with $1\le D<b$. On each
+orbit indexed by $t$,
 \[
 m_t\sim \tfrac12\beta\varepsilon^t,\qquad bn_t\sim\tfrac12\sqrt b\,\beta\varepsilon^t.
 \]
-
 Away from any fixed neighborhood of the limiting endpoints, the orbit contributes exactly one
 when $\log_\varepsilon N\bmod1$ lies in the arc starting at $\log_\varepsilon(\beta/2)\bmod1$
 of length $\log_\varepsilon\sqrt b$, and zero otherwise, for all sufficiently large $N$. The
-length is below one since $\varepsilon>\sqrt b$. It is irrational because an equality between a
-nonzero power of $\varepsilon$ and a positive power of $\sqrt b$ contradicts their absolute
-norms. There is at least one orbit from norm $1$. The sum of arc lengths is therefore
-irrational, so this integer-valued step function is nonconstant. Its open arcs are sampled at
-arbitrarily large integer cutoffs. At all cutoffs in the scope of \eqref{eq:pellwidth}, the
-Pell inequalities in \eqref{eq:pellwidth} give the exact half-open test, including its
-endpoints.
+arc length $\log_\varepsilon\sqrt b$ is less than one since $\varepsilon>\sqrt b$. It is
+irrational because an equality between a nonzero power of $\varepsilon$ and a positive power of
+$\sqrt b$ contradicts their absolute norms. There is at least one orbit, coming from $D=1$. The
+sum of arc lengths is therefore irrational, so this integer-valued step function is nonconstant.
+Its open arcs are sampled at arbitrarily large integer cutoffs. At all cutoffs in the scope of
+\eqref{eq:pellwidth}, the Pell inequalities in \eqref{eq:pellwidth} give the exact half-open
+test, including its endpoints.
 
 The same orbit argument gives a fixed-increment law. With $d=2$ and $b^k$ nonsquare, use
-$m^2-b^k n^2=D$ for $1\le D<b^k$ and a norm-one unit $\varepsilon_k$ for $\mathbb
-Z[\sqrt{b^k}]$. Each orbit contributes $(\log N)/\log\varepsilon_k+O(1)$ primitive pairs up to
-$N$. For periodic $R$ of period $M$, the recurrence on $(m,n)\bmod M$ is invertible because its
-determinant is one. Retaining the exponents with $m,n\in R$ therefore multiplies each
-coefficient by its exact periodic fraction. If $b^k$ is square the fixed-increment primitive
-pair count is eventually constant, by the integer-phase bound. For $d\ge3$ it is eventually
-constant at every fixed increment.
+$m^2-b^k n^2=D$ for $1\le D<b^k$ and a norm-one unit $\varepsilon_k$ for $\mathbb Z[\sqrt{b^k}]$.
+Each orbit contributes $(\log N)/\log\varepsilon_k+O(1)$ primitive pairs up to $N$. For periodic
+$R$ of period $M$, the recurrence on $(m,n)\bmod M$ is invertible because its determinant is one.
+Retaining the exponents with $m,n\in R$ therefore multiplies each coefficient by its exact
+periodic fraction. If $b^k$ is a square, the fixed-increment primitive pair count is eventually
+constant by the integer-phase bound. For $d\ge3$, it is eventually constant at every fixed
+increment $k$.
 
-For a decimal example take $N=2400$. The two positive pairs in
+For a decimal example, take $N=2400$. The two positive pairs in
 \eqref{eq:pellwidth} are $(456,1442)$ and $(684,2163)$, so the width is
 $2400-240-2=2158$. Table~\ref{tab:powers} shows the effect of the order
 and the vertex restriction at a common root cutoff. Each proper ancestor
 can be enumerated by deleting digits of the child power and testing for
 an integral $d$th root. Heights then follow by induction on the child.
-For primitive width one may match comparable roots between two copies of
+For the primitive width, one may match comparable roots between two copies of
 the vertex set. A matching of size $s$ gives $V-s$ disjoint chains,
 and each chain partition gives a matching by taking adjacent vertices.
 Dilworth's theorem \cite{dilworth} identifies the minimum partition size with the width.
@@ -707,8 +712,8 @@ $b$ & $d$ & Roots & $V$ & $P$ & $P_*$ & $H$ & $H_*$ & $W$ & $W_*$\\
 2 & 2 & all & 2000 & 5496 & 3502 & 12 & 4 & 1000 & 1951\\
 3 & 2 & all & 2000 & 3235 & 2239 & 8 & 4 & 1333 & 1955\\
 4 & 2 & all & 2000 & 3498 & 1504 & 11 & 3 & 1000 & 1969\\
-4 & 2 & $R_{\rm root}$ & 1500 & 1591 & 1091 & 5 & 3 & 992 & 1476\\
-4 & 2 & $R_{\rm word}$ & 1000 & 578 & 578 & 3 & 3 & 984 & 984\\
+4 & 2 & $R_{\mathrm{root}}$ & 1500 & 1591 & 1091 & 5 & 3 & 992 & 1476\\
+4 & 2 & $R_{\mathrm{word}}$ & 1000 & 578 & 578 & 3 & 3 & 984 & 984\\
 10 & 2 & all & 2000 & 1238 & 1016 & 5 & 4 & 1798 & 1957\\
 4 & 3 & all & 2000 & 1998 & 1334 & 6 & 3 & 1500 & 1987\\
 8 & 3 & all & 2000 & 2652 & 658 & 11 & 3 & 1000 & 1993\\
@@ -725,41 +730,42 @@ Kumar recorded this sequence in \cite{squareoeis}.
 
 \section{Reduced fractions and a periodic second term}\label{sec:farey}
 Write $\mathcal F_b(X)$ for the number of reduced fractions $a/q$ with
-$1\le a<q\le X$ and $a\prec_b q$. Now the same word decomposition
-\eqref{eq:append} makes the common divisors of $a$ and $q$ exactly those
-of $a$ and the suffix value $r$. Put $c=1/\zeta(2)=6/\pi^2$ and
-$f(n)=\varphi(n)/n$, with $\varphi(1)=1$ as in \cite{totientoeis}. Define
+$1\le a<q\le X$ and $a\prec_b q$. Under the word decomposition
+\eqref{eq:append} (with $u=a$ and $v=q$), the common divisors of $a$ and $q$
+are precisely those of $a$ and the suffix value $r$. Put $c=1/\zeta(2)=6/\pi^2$
+and $f(n)=\varphi(n)/n$, with $\varphi(1)=1$ as in \cite{totientoeis}. Define
 \[
  A(t)=\sum_{1\le n<t} f(n)\min(1,t-n),\qquad V(t)=A(t)/t-c
  \qquad(t\ge1).
 \]
-At integers $A(m)=\sum_{n<m}f(n)$, and its slope on $[m,m+1]$ is $f(m)$.
+At positive integers $m$, we have $A(m)=\sum_{1\le n<m}f(n)$, and the slope of
+$A$ on $[m,m+1]$ is $f(m)$.
 
 \begin{theorem}[Farey prefix pairs]\label{th:farey}
 For all real $X\ge1$,
 \[
  \mathcal F_b(X)=cX\log_b X+XP_b(\log_b X)+O_b(\sqrt X\log(2X)).
 \]
-The function $P_b$ is continuous and one-periodic. On $0\le\theta\le1$
+The function $P_b$ is continuous and $1$-periodic. On $0\le\theta\le1$
 it is given by the uniformly absolutely convergent series
 \begin{equation}\label{eq:fareyprofile}
- P_b(\theta)=\sum_{k\ge1}V(b^k)+\sum_{j\ge0}V(b^{j+\theta})-c\theta .
+ P_b(\theta)=\sum_{k\ge1}V(b^k)+\sum_{j\ge0}V(b^{j+\theta})-c\theta.
 \end{equation}
 At each finite radix mantissa $b^\theta=v/b^m$, with $v\ge1$ an integer
 and $m\in\mathbb Z$, the right increment satisfies
 \begin{equation}\label{eq:cusp}
  \lim_{h\downarrow0}\frac{P_b(\theta+h)-P_b(\theta)}{h\log(1/h)}
- =\frac{\varphi(bv)}{bv}-\frac6{\pi^2}\ne0 .
+ =\frac{\varphi(bv)}{bv}-\frac6{\pi^2}\ne0.
 \end{equation}
-In particular the order-$X$ coefficient is nonconstant in every radix.
+In particular, the order-$X$ coefficient is nonconstant in every radix.
 \end{theorem}
 
 \begin{proof}
-For $1\le k\le K=\lfloor\log_b X\rfloor$ put $B=b^k$, $T=X/B$,
-and let $C(B,X)$ count the pairs at this length. Fixing $r$ with
-$1\le r<B$ requires counting integers coprime to $r$ up to
-$(X-r)/B=T+O(1)$. M\"obius inversion gives $Tf(r)+O(\tau(r)+1)$,
-where $\tau$ counts divisors. The zero suffix counts only at $a=1$.
+For $1\le k\le K=\lfloor\log_b X\rfloor$, put $B=b^k$ and $T=X/B$,
+and let $C(B,X)$ count the reduced pairs with suffix length $k$. Fixing $r$ with
+$1\le r<B$ requires counting positive integers $a\le(X-r)/B=T+O(1)$ coprime to
+$r$. M\"obius inversion gives $Tf(r)+O(\tau(r)+1)$,
+where $\tau$ counts divisors. The zero suffix contributes only $a=1$.
 Since $\sum_{n\le B}\tau(n)\ll B\log(2B)$, we obtain the first of the
 two estimates
 \begin{equation}\label{eq:twoends}
@@ -768,32 +774,34 @@ two estimates
  C(B,X)&=BA(T)+O(T\log(2T)).
  \end{aligned}
 \end{equation}
-For the second fix $1\le a\le T$. The permitted suffix interval has length
-$B\min(1,T-a)$ with at most unit rounding at an endpoint. The same inversion
-for the positive residues and separate inclusion of zero give the result.
+For the second estimate, fix $1\le a\le T$. The permitted suffix interval has
+length $B\min(1,T-a)$, with at most unit rounding at an endpoint. The same
+inversion for the positive residues and separate inclusion of zero give the
+result.
 
 Summing $f(n)=\sum_{e\mid n}\mu(e)/e$ up to $t$ gives
 $ct+O(\log(2t))$ by rounding the floors and extending $\sum\mu(e)/e^2$.
 Thus $V(t)=O(\log(2t)/t)$, also at nonintegers by interpolation.
 This yields the uniform convergence in \eqref{eq:fareyprofile}.
-The endpoint values agree because $V(1)=-c$. For $B\le\sqrt X$ use
-the first of \eqref{eq:twoends} and add $XV(T)=O(B\log(2X))$ within
-the error. For larger $B$ use the second and add $XV(B)=O(T\log(2X))$.
-Summing over the geometric scales gives
+The endpoint values $P_b(0)$ and $P_b(1)$ agree because $V(1)=-c$. For
+$B\le\sqrt X$, use the first estimate in \eqref{eq:twoends} and add
+$XV(T)=O(B\log(2X))$ within the error. For larger $B$, use the second and add
+$XV(B)=O(T\log(2X))$. Summing over the geometric scales gives
 \[
- \mathcal F_b(X)=X\sum_{k=1}^K\big(c+V(b^k)+V(X/b^k)\big)
+ \mathcal F_b(X)=X\sum_{k=1}^K\bigl(c+V(b^k)+V(X/b^k)\bigr)
                  +O_b(\sqrt X\log(2X)).
 \]
 Writing $\theta=\{\log_b X\}$ makes the second set of arguments
-$b^{j+\theta}$, $0\le j<K$. Extending the two tails costs
-$O_b(\log(2X))$ after multiplication by $X$. This gives the asserted
-coefficient, including the term $-c\theta$.
+$b^{j+\theta}$ for $0\le j<K$. Extending the two tails costs
+$O_b(\log(2X))$ after multiplication by $X$. Since $cK=c(\log_b X-\theta)$,
+this gives the asserted main term and periodic coefficient, including the term
+$-c\theta$.
 
-For the increment take $0\le\theta<1$ and put $t_j=b^{j+\theta}$.
-Eventually $t_j=v b^{j-m}$ is integral and $f(t_j)=f(bv)$.
-While $t_j(b^h-1)<1$, interpolation gives at these integers
+For the increment \eqref{eq:cusp}, take $0\le\theta<1$ and put $t_j=b^{j+\theta}$.
+Eventually, $t_j=v b^{j-m}$ is integral and $f(t_j)=f(bv)$.
+While $t_j(b^h-1)<1$, linear interpolation of $A$ at these integers gives
 \[
- V(t_j b^h)-V(t_j)=(1-b^{-h})\big(f(t_j)-A(t_j)/t_j\big).
+ V(t_j b^h)-V(t_j)=(1-b^{-h})\bigl(f(t_j)-A(t_j)/t_j\bigr).
 \]
 This applies up to $j=J-O_b(1)$, where $J=\lfloor\log_b(1/h)\rfloor$.
 Every term $V(b^{j+\theta})$ is uniformly Lipschitz in $\theta$,
@@ -803,9 +811,10 @@ terms in this range contribute $(1-b^{-h})J(f(bv)-c)+O_{b,\theta}(h)$
 by absolute summability of $V(t_j)$. Use the Lipschitz bound through
 $J+\lceil2\log_b(2J)\rceil$ at additional cost $O_b(h\log(2J))$.
 The subsequent tails cost $O_b(h/J)$ by the decay of $V$.
-Dividing by $h\log(1/h)$ proves \eqref{eq:cusp}. The value $f(bv)$
-is unchanged on multiplying $v$ by a power of $b$ and is rational,
-whereas $6/\pi^2$ is transcendental. Finite radix mantissas are dense.
+Dividing by $h\log(1/h)$ and noting that $(1-b^{-h})J\sim h\log(1/h)$ proves
+\eqref{eq:cusp}. The value $f(bv)$ is unchanged on multiplying $v$ by a power
+of $b$ and is rational, whereas $6/\pi^2$ is transcendental. Since finite radix
+mantissas are dense in $[0,1]$, $P_b$ cannot be constant.
 \end{proof}
 
 At $X=20000$, the counts $\mathcal F_b(X)$ for $b=2,3,10$ are

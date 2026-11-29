@@ -23,7 +23,7 @@
 \raggedbottom
 \begin{document}
 \begin{abstract}
-We prove Roth's exponent for quotients of positive integer-root power sums under the hypothesis of Corvaja and Zannier. Every fixed denominator range \(q\le Q^n\) with \(1<Q<2\) is admissible, and \(2\) is the sharp universal boundary. For vectors of \(m\) quotients we characterize the sharp range at exponent \(1+1/m\) by rational-function subspaces. The proof computes the weight of a box of monomial multiples after restriction to a subspace of arbitrary rank. As an application we determine the local Hausdorff dimension of simultaneous recurrence on the diagonal for any number of pairwise coprime bases, separate shrinking radii and level-dependent translations. We also give a scalar cutoff for algebraic linear recurrences at a prescribed embedding, and a cutoff for approximation by polynomials of bounded degree. For the trace ratio of the cubic unit of minimal polynomial \(X^3-X-1\), its real root is the sharp height cutoff for quadratic approximation.
+We prove Roth's exponent for quotients of positive integer-root power sums under the hypothesis of Corvaja and Zannier. Every fixed denominator range \(q\le Q^n\) with \(1<Q<2\) is admissible, and \(2\) is the sharp universal boundary. For vectors of \(m\) quotients we characterize the sharp range at exponent \(1+1/m\) in terms of rational-function subspaces. The proof computes the weight of a box of monomial multiples after restriction to a subspace of arbitrary rank. As an application we determine the local Hausdorff dimension of simultaneous recurrence on the diagonal for any number of pairwise coprime bases, separate shrinking radii and level-dependent translations. We also give a scalar cutoff for algebraic linear recurrences at a prescribed embedding, and a cutoff for approximation by polynomials of bounded degree. For the trace ratio of the cubic unit with minimal polynomial \(X^3-X-1\), the real root is the sharp height cutoff for quadratic approximation.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -37,16 +37,16 @@ Let \(u,v\in\mathcal E\) be nonzero. Suppose that
 \end{equation}
 For every fixed \(1<Q<2\) and every \(\epsilon>0\), all sufficiently large \(n\) satisfy
 \[
- \left|\frac{u(n)}{v(n)}-\frac pq\right|\ \ge\ \frac{e^{-\epsilon n}}{q^2}
+ \left|\frac{u(n)}{v(n)}-\frac pq\right|\ge\frac{e^{-\epsilon n}}{q^2}
  \qquad(p,q\in\mathbb Z,\ 1\le q\le Q^n).
 \]
 The exponent \(2\) is optimal for every such \(Q\), and \(Q=2\) can fail.
 \end{theorem}
-The cutoff for an individual pair can be much larger. Theorem~\ref{thm:scalarcut} computes it by finitely many linear systems over \(\mathbb Q\) and characterizes equality using reduced denominators. In all our cutoff statements the upper bound on height or denominator includes its endpoint unless specified otherwise. Exact approximants count as violations. A conclusion holding eventually is uniform in the approximants for the fixed input sequences and tolerance.
+The cutoff for an individual pair can be much larger. Theorem~\ref{thm:scalarcut} computes it via finitely many linear systems over \(\mathbb Q\) and characterizes equality using reduced denominators. In all our cutoff statements the upper bound on height or denominator includes its endpoint unless specified otherwise. Exact approximants count as violations. Any conclusion stated to hold eventually is uniform in the approximants for fixed input sequences and tolerance.
 
-The arithmetic input is Theorem~\ref{thm:descent}. Take the primes in the integer roots as generators, write the orbit as \(X_n=(a_1^n,\ldots,a_d^n)\), and regard the moving targets as rational functions of \(X_n\). Multiplying numerator and denominator coordinates of an approximation by a box of monomials gives a system to which the ordinary \(S\)-adic Subspace Theorem applies. For several targets, a first relation can leave a subspace of dimension greater than one. We compute the weight of the remaining forms on that subspace in terms of its Pl\"ucker coordinates. This gives a descent at each rank and identifies the subspaces whose rescaled lattice covolumes permit exceptional approximations. The resulting criterion at exponent \(1+1/m\) appears in Theorem~\ref{thm:simcut}.
+The arithmetic input is Theorem~\ref{thm:descent}. Take the primes dividing the integer roots as generators, write the orbit as \(X_n=(a_1^n,\ldots,a_d^n)\), and regard the moving targets as rational functions of \(X_n\). Multiplying numerator and denominator coordinates of an approximation by a box of monomials gives a system to which the ordinary \(S\)-adic Subspace Theorem applies. For several targets, a first relation can leave a subspace of dimension greater than one. We compute the weight of the remaining forms on that subspace in terms of its Pl\"ucker coordinates. This gives a descent at each rank and identifies the subspaces whose rescaled lattice covolumes permit exceptional approximations. The resulting criterion at exponent \(1+1/m\) appears in Theorem~\ref{thm:simcut}.
 
-For instance, set \(R_n=((3^n-1)/(2^n-1),(5^n-1)/(2^n-1))\). The estimate \(q^{1/2}\max_i\|qR_{i,n}\|\ge e^{-\epsilon n}\) holds below the exact common denominator. Its sharp exponential cutoff is \(2\). For the dual quantity \(\|h_1R_{1,n}+h_2R_{2,n}\|\) the corresponding coefficient-height cutoff is \(\sqrt2\) (Theorems~\ref{thm:primal} and~\ref{thm:dual}). Here \(\|x\|\) is distance to the nearest integer. These estimates govern returns of one parameter under several multiplying maps: \(b_i^nx\) returns close to \(x+y_{i,n}\) on the circle precisely when \((b_i^n-1)x\) comes close to \(y_{i,n}\). For ordered pairwise coprime bases and a common radius \(e^{-gn}\), the local dimension is
+For instance, set \(R_n=((3^n-1)/(2^n-1),(5^n-1)/(2^n-1))\). The estimate \(q^{1/2}\max_i\|qR_{i,n}\|\ge e^{-\epsilon n}\) holds below the exact common denominator. Its sharp exponential cutoff is \(2\). For the dual quantity \(\|h_1R_{1,n}+h_2R_{2,n}\|\) the corresponding coefficient-height cutoff is \(\sqrt2\) (Theorems~\ref{thm:primal} and~\ref{thm:dual}). Here \(\|x\|\) denotes the distance from \(x\) to the nearest integer. These estimates govern returns of one parameter under several multiplying maps: \(b_i^nx\) returns close to \(x+y_{i,n}\) on the circle precisely when \((b_i^n-1)x\) comes close to \(y_{i,n}\). For pairwise coprime bases \(2\le b_1<\cdots<b_k\) and a common radius \(e^{-gn}\), the local dimension is
 \[
               \left[\min_{1\le j\le k}
               \frac{\log b_j-(j-1)g}{\log b_j+g}\right]_+ ,
@@ -89,7 +89,7 @@ its primitive polynomial Pl\"ucker vector is a generator of
 It exists by clearing denominators and dividing out the gcd, and is
 unique up to \(\mathbb Q^\times\). In dimension zero we use the entry
 \(P_{\varnothing}=1\). For a fixed \(F\)-subspace \(W\), we specialize
-a polynomial basis of the equations defining \(W\) and write \(W(X_n)\)
+a polynomial basis of the equations defining \(W\) at \(X_n\) and write \(W(X_n)\)
 for the common kernel. The resulting subspace is independent of the
 basis and has dimension \(\dim_F W\) for all sufficiently large \(n\),
 by \eqref{eq:orbit-weight} applied to the relevant denominators and minors.
@@ -141,11 +141,11 @@ of the relations among these forms.
 For a real vector \(\lambda=(\lambda_1,\ldots,\lambda_d)\) and coordinate
 costs \(\nu=(\nu_1,\ldots,\nu_k)\), give the monomial \(X^\alpha e_i\)
 weight \(\lambda\cdot\alpha+\nu_i\), where \(e_i\) is the \(i\)-th
-coordinate vector. A polynomial vector has the largest weight of its
-nonzero terms, with weight \(-\infty\) for zero. On a subspace \(L\) of
-a finite-dimensional polynomial space, its pivot weights are the
-jumps, counted with multiplicity, of the dimension of the filtration
-by weight at most \(t\). Write \(\Omega_{\lambda,\nu}(L)\) for their sum.
+coordinate vector. The weight of a nonzero polynomial vector is the largest weight of its
+nonzero terms, and the zero vector has weight \(-\infty\). For a subspace \(L\) of
+a finite-dimensional polynomial space, the pivot weights of \(L\) are the
+jump points \(t\), counted with multiplicity, of the dimension of the
+subspace of elements of weight at most \(t\). Write \(\Omega_{\lambda,\nu}(L)\) for their sum.
 
 For a quotient, give each nonzero class the smallest weight of a
 representative. For a filtered space and any subspace, the multiset
@@ -195,8 +195,9 @@ multiplication by \(1\) and \(X_j\), respectively.
 
 Order terms first by their weights and then lexicographically by
 the exponent vector in the \(T\)'s and the coordinate tag vector
-\(e_i\in\mathbb Z^k\). On wedge terms use the sum of the tags of the
-participating coordinates and the sum of their costs. This comparison
+\(e_i\in\mathbb Z^k\). On wedge terms, define the weight using the
+sum of the participating coordinate costs and use the sum of the
+participating coordinate tags. This comparison
 is additive, and strict inequalities persist when the same data
 are added to both sides. In particular, if vectors have distinct
 leading coordinates then their wedge has as leading term the
@@ -217,15 +218,15 @@ dehomogenizing. Conversely, take \(c\) independent polynomial
 vectors of \(A\). Their monomial multiples with exponents in
 \([0,h-M]^d\) lie in \(A_h\) for a fixed \(M\), and are
 \(\mathbb Q\)-linearly independent. Each component contributes at
-most \(M_h\) pivots, so there must be \(c\) nonzero \(J_i\).
+most \(M_h\) pivots, so there must be exactly \(c\) nonzero ideals \(J_i\).
 
 For each nonzero \(J_i\), let
 \[
  M_i=\prod_{j,\sigma}T_{j,\sigma}^{e_{i,j,\sigma}}
 \]
-be the monomial gcd of its monomials. After dividing the ideal by
-\(M_i\), for every variable there is a monomial generator with
-exponent zero in that variable. Fix a finite set of generators,
+be the monomial gcd of its monomials. After dividing \(J_i\) by
+\(M_i\), the resulting monomial ideal has, for every variable, a
+monomial generator with exponent zero in that variable. Fix a finite set of generators,
 and fix a bound on all their exponents. A monomial whose exponents
 are at least this bound except possibly in one variable is divisible
 by a generator. Thus the monomials of the principal ideal \((M_i)\)
@@ -256,7 +257,7 @@ dimension over \(K_j\) of the vectors of \(A\) in \(K_j[X_j]^k\) with
 \(X_j\)-degree at most \(H\). To see the lower bound, clear the fixed
 denominators in a \(K_j\)-basis of these vectors and multiply them
 by monomials in the other variables of degrees at most \(h-O_H(1)\).
-For the upper bound, project injectively on this \(K_j\)-space onto
+For the upper bound, project this \(K_j\)-space injectively onto
 as many coordinate coefficient slots in \(X_j\) as its dimension.
 For polynomial vectors in the given box, each such slot is a
 polynomial in the other variables supported in \([0,h]^{d-1}\).
@@ -279,9 +280,9 @@ combination with polynomial coefficients \(f_i\) is then
 \(\max_i(\delta_i+\deg f_i)\). For large \(H\) the dimension is
 \(c(H+1)-\sum_i\delta_i\). The degree of the basis wedge is
 \(\sum_i\delta_i\) because the leading coefficient wedge is nonzero.
-The original \(P\) remains primitive over \(K_j[X_j]\), as localization
-of the polynomial unique factorization domain can only remove
-irreducible common factors. The two primitive generators therefore
+The original vector \(P\) remains primitive over \(K_j[X_j]\), since
+passing to the localization \(K_j[X_j]\) of the unique factorization
+domain \(\mathcal P\) preserves coprimality. The two primitive generators therefore
 differ by a unit in \(K_j[X_j]\), giving \(\sum_i\delta_i=d_j\).
 This proves \eqref{eq:box-face-sum}.
 
@@ -299,8 +300,8 @@ dehomogenization gives proportionality, multihomogeneity gives
 proportionality over the fraction field of the \(T\)-ring, and
 primitivity clears any denominator. The leading term of the wedge
 is the product of the chosen leading terms. It is also the product
-of the leading term of \(P\) and that of the scalar multiple, by
-additivity of the comparison. Hence the \(T_{j,\sigma}\)-exponent
+of the leading term of the multihomogenized \(P\) and that of the
+scalar multiple, by additivity of the comparison. Hence the \(T_{j,\sigma}\)-exponent
 in the leading term of \(P\) is at most \(\sum_i e_{i,j,\sigma}\).
 Since the exponent sum for each pair is \(d_j\), the two bounds are
 equalities by \eqref{eq:box-face-sum}. The same comparison identifies
@@ -361,8 +362,8 @@ pivot at \(X^\alpha x_i\), and the only terms in other blocks
 belong to kept coordinates. Give each replaced or kept slot
 weight \(w(X^\alpha)+\mu_i\), and each untouched slot in a modified
 block weight \(w(X^\alpha)+C'\) for a fixed \(C'>C\).
-All these weights bound the evaluations up to \(o(n)\) in the
-logarithm. The ambient sum of weights at infinity differs from the
+For each slot form \(L\) with assigned weight \(w_L\), we have
+\(\log|L(X_n,x_n)|\le n w_L+o(n)\). The ambient sum of weights at infinity differs from the
 original monomial sum by \(M_h\mathcal B+O(h^{d-1})\).
 
 Denote the weight function from this new basis by \(\mathfrak f_h\)
@@ -370,7 +371,7 @@ and the original monomial weight function at infinity by
 \(\mathfrak a(A')=\max_i w(A'_i)\).
 They differ by \(O(1)\) on nonzero vectors, uniformly in \(h\).
 In the forward expansion each term incurs only one of finitely
-many shifts. In the inverse expansion solve for a modified
+many shifts. In the inverse expansion, solve for a modified
 monomial from its replacement and recurse only on lower-weight
 monomials in the same block. Along a chain the weights in that
 block decrease, and any terms entering kept blocks incur at most
@@ -445,7 +446,7 @@ of the relation weights at infinity is its original sum for
 At each place, order the chosen ambient basis by weight, refine
 ties by any total order, and row-reduce the relations using the
 largest nonzero slots as pivots. The images of the nonpivot
-slots are a basis of the quotient. In fact pivot slots can be
+slots are a basis of the quotient. In fact, pivot slots can be
 eliminated using the relation rows, and no relation is supported
 solely on nonpivot slots. The sum of the weights of the chosen
 forms is the ambient sum minus the relation sum.
@@ -466,7 +467,7 @@ It is nonzero: otherwise all original forms would evaluate to
 zero, including the coordinate forms \(x_i\).
 The chosen local forms are fixed rational linear forms in these
 integer coordinates and are independent at each place.
-Their product of absolute values is at most \(e^{-\delta n}\)
+The product of their absolute values is at most \(e^{-\delta n}\)
 for some \(\delta>0\) and sufficiently large \(n\).
 The rational integer-point form of the \(S\)-adic Subspace
 Theorem \cite[Subspace Theorem]{CZ05} now puts the evaluation
@@ -486,7 +487,7 @@ specialization vanishes at \(x_n\), giving a fixed proper
 \subsection{Evaluated greatest common divisors}
 
 \begin{lemma}[Evaluated gcd]\label{lem:evaluated-gcd}
-Let \(F_1,\ldots,F_t\in\mathbb Z[X_1,\ldots,X_d]\) generate a tuple
+Let \(F_1,\ldots,F_t\in\mathbb Z[X_1,\ldots,X_d]\) form a tuple
 of polynomial gcd \(1\) over \(\mathbb Q\).
 Then its positive evaluated gcd \(g_n\) satisfies
 \(\log g_n=o(n)\). In particular, for a polynomial presentation
@@ -505,14 +506,16 @@ For \(d=1\), a polynomial B\'ezout identity over \(\mathbb Q\),
 with denominators cleared, likewise bounds \(g_n\) by a fixed
 nonzero integer. Suppose \(d\ge2\) and all nonzero entries are
 nonconstant. Fix one nonzero entry \(F_0\). For each irreducible
-factor of \(F_0\), the combinations of the tuple divisible by
-that factor form a proper linear subspace of the coefficient
-space over \(\mathbb Q\). Choose a combination \(G_0\) outside
-the finite union of these subspaces, with integral coefficients.
-Then \(F_0,G_0\) are coprime over \(\mathbb Q\), and \(g_n\) divides
-\(\gcd(F_0(X_n),G_0(X_n))\).
+factor of \(F_0\), the \(\mathbb Q\)-linear combinations of
+\(F_1,\ldots,F_t\) divisible by that factor form a proper linear
+subspace of the coefficient space over \(\mathbb Q\). Choose an
+integral linear combination \(G_0\) outside the finite union of
+these subspaces. Then \(F_0,G_0\) are coprime over \(\mathbb Q\),
+and \(g_n\) divides \(\gcd(F_0(X_n),G_0(X_n))\).
 
-For primes outside \(\mathcal S_f\), the torus gcd theorem of
+Let \(\mathcal S_f\) be the set of primes dividing \(\prod_j a_j\)
+and \(\mathcal S=\mathcal S_f\cup\{\infty\}\). For primes outside
+\(\mathcal S_f\), the torus gcd theorem of
 Corvaja--Zannier and Levin \cite[Theorem~1.13(a)]{LW} bounds
 the logarithmic contribution by \(o(n)\).
 Indeed, the input coordinates are \(\mathcal S\)-units of heights
@@ -524,7 +527,7 @@ The base is positive and different from \(1\) by pairwise
 coprimality, so each translate contains at most one orbit point.
 
 For a prime \(p\in\mathcal S_f\), let \(p\mid a_j\).
-Some tuple entry \(H\) is not divisible by \(X_j\), so
+Some entry \(H\) of the tuple is not divisible by \(X_j\), so
 \(H_0=H|_{X_j=0}\ne0\). Its evaluated monomials are \(b_1^n,\ldots,b_l^n\)
 with distinct positive integers \(b_i\) prime to \(p\).
 We show \(\operatorname{ord}_p H_0(X_n)=o(n)\).
@@ -534,7 +537,7 @@ Subspace Theorem on \((b_1^n,\ldots,b_l^n)\), with places
 forms at every place except \(p\), where one coordinate is replaced
 by the linear combination for \(H_0\) with nonzero coefficient on
 that coordinate. The forms are independent at each place.
-By the product formula and \(|b_i|_p=1\), their product of
+By the product formula and \(|b_i|_p=1\), the product of their
 absolute values is exactly \(|H_0(X_n)|_p\).
 If this were exponentially small infinitely often, the Subspace
 Theorem would give a fixed nonzero rational linear relation
@@ -544,8 +547,8 @@ Now
 \[
  H(X_n)\equiv H_0(X_n)\pmod{p^{n\operatorname{ord}_p(a_j)}} ,
 \]
-so their valuations agree eventually, and the \(p\)-contribution
-to \(g_n\) is \(o(n)\). This holds for all the finitely many
+so their \(p\)-adic valuations agree eventually, and the \(p\)-adic
+contribution to \(\log g_n\) is \(o(n)\). This holds for all the finitely many
 generator primes, proving the gcd estimate at all places.
 For \eqref{eq:evaluated-denominator}, clear fixed coefficient
 denominators in the tuple. For this integral presentation the common denominator is exactly
@@ -583,7 +586,7 @@ Define
 The set is nonempty since \(Z=R\) qualifies, and the corresponding
 value is at most \(v\) after reducing the presentation of \(R\).
 
-To define the subspace criterion number the coordinates of
+To define the subspace criterion, number the coordinates of
 \((q,p)\) from \(0\) to \(m\) and use the change of coordinates
 \[
  S(q,p)=(q,p-qR).
@@ -707,9 +710,9 @@ By \eqref{eq:orbit-weight} and \eqref{eq:subspace-slope} the
 covolume is at most \(\exp(n(\mathcal K_0(s)+m\eta)+O(1))\).
 Minkowski's convex body theorem in the lattice span gives a
 nonzero point in the unit cube for all sufficiently large \(n\):
-the section of the cube contains the Euclidean unit ball in
-that span, of volume bounded below in the given dimension.
-The point cannot come from \(q=0\), since then each integer
+the section of the unit cube contains the Euclidean unit ball in
+that span, whose volume is a positive constant depending only on
+\(\dim_F W\). The point cannot have \(q=0\), since then each integer
 \(p_i\) would have absolute value at most \(e^{-(s/m+\eta)n}<1\).
 Changing sign if necessary gives \(1\le q\le e^{sn}\) and
 \[
@@ -731,7 +734,7 @@ it has smaller weight, and each cross-multiplied error of the
 difference tuple has weight at most the maximum of the old error
 weights. Removing the tuple's polynomial gcd weakly decreases
 both the denominator and error weights. The resulting vector
-would satisfy \eqref{eq:line-cutoff} at a smaller weight.
+would satisfy \eqref{eq:line-cutoff} with a smaller denominator weight.
 If the difference denominator vanishes, a nonzero difference
 numerator gives an error divisible by \(V\) of weight at least
 \(v\). Both old error weights are strictly less than \(v\),
@@ -766,7 +769,7 @@ Since \(h\) and \(g_n\) are integers, the stated alternatives follow.
 The upper bound \(s_{\mathrm{line}}\le v\) restricts the supports
 needed for both criteria. In \eqref{eq:line-cutoff} it bounds
 \(w(B)\), and the equations \(VA_i=U_iB-E_i\) bound each \(w(A_i)\).
-For a subspace candidate at most \(v\), the pure minors have weight
+For a subspace candidate with threshold at most \(v\), the pure minors have weight
 at most \(cv/m\) and the \(C_I\) have weight at most \(v\).
 Each mixed minor \(P_I\) has bounded weight because \(VP_I\)
 is \(C_I\) minus a linear combination of the pure minors with
@@ -847,9 +850,10 @@ Suppose that \eqref{eq:weighted-primal} fails infinitely often for a
 fixed \(\epsilon>0\). Choose nearest integers \(p_i\) and pass to a
 subsequence on which \(n^{-1}\log q\to s\) and the weight parameters
 converge to \(t_1,\ldots,t_m\), using the same notation for their
-limits. These satisfy \(0\le t_i\), \(\sum_i t_i=s\le v=\log a\).
-Here \(V=X-1\), \(U_i=Y_i-1\).
-As in the cutoff proof take a fixed minimal-dimensional \(W\)
+limits. These satisfy \(t_i\ge 0\) and \(\sum_i t_i=s\le v=\log a\).
+Here \(V=X-1\) and \(U_i=Y_i-1\).
+As in the proof of Theorem~\ref{thm:simcut}, take a fixed
+\(F\)-subspace \(W\) of minimal dimension
 containing infinitely many of the points \((q,p)\) upon specialization
 and restrict to those points. The coordinates are exponentially
 bounded since \(q<d_n\) and the \(p_i\) are nearest to \(qR_{i,n}\).
@@ -893,8 +897,8 @@ coefficients. For each nonzero \(E_i=U_iB-VA_i\),
 Its slope is negative by the assumed bound with \(t_i\ge0\).
 Since \(s\ge w(B)\), this forces \(w(E_i)<v\). Hence each
 \(E_i\) is constant or zero. The identity
-\(E_i|_{X=1}=B(1)(Y_i-1)\) gives \(B(1)=0\), then every
-\(E_i=0\). Thus \(Z=R\), which implies \(d_n\mid q\) and
+\(E_i|_{X=1}=B(1)(Y_i-1)\) forces \(B(1)=0\), and hence \(E_i=0\)
+for every \(i\). Thus \(Z=R\), which implies \(d_n\mid q\) and
 contradicts \(q<d_n\).
 
 Taking all \(t_i=(\log q)/(mn)\) gives the estimate for
@@ -927,8 +931,8 @@ Fix \(\eta>0\). Uniformly in \(T\) and all sufficiently large
 in the unit cube is at least \(e^{-\eta n}\).
 Indeed, a vector with \(|q|>T\) has first coordinate of
 absolute value greater than \(1\).
-If \(1\le |q|\le T\), use \eqref{eq:weighted-primal} with
-equal weights for \(|q|\) and use \(T^{1/m}\ge|q|^{1/m}\).
+If \(1\le |q|\le T\), apply \eqref{eq:weighted-primal} to \(|q|\)
+with equal weights and use \(T^{1/m}\ge|q|^{1/m}\).
 At \(q=0\), a nonzero vector has an integer residual of
 sup norm at least \(1\) before scaling.
 The scaled lattice still has covolume one. Minkowski's second
@@ -959,7 +963,8 @@ Choosing \(\ell\) to minimize its first coordinate now gives
 This both proves \eqref{eq:dual-estimate} in this range and
 excludes exact values. For \(H>e^{(v/m-\delta)n}\), a nonexact
 value is at least \(1/d_n\) from the nearest integer. Since
-\(d_n\le e^{vn}\), this yields \(H^m\|k\cdot R_n\|>e^{-m\delta n}\).
+\(d_n\le e^{vn}\) and \(m\delta<\epsilon\), this yields
+\(H^m\|k\cdot R_n\|>e^{-m\delta n}>e^{-\epsilon n}\).
 
 The lattice of \(k\in\mathbb Z^m\) with \(k\cdot R_n\in\mathbb Z\)
 has index \(d_n\), since the image of \(k\mapsto k\cdot R_n\bmod
@@ -970,7 +975,7 @@ Minkowski's convex body theorem gives a nonzero vector of this
 lattice in the cube. Together with the exclusion of exact
 values for every fixed \(\delta>0\) in the smaller range, this
 proves the asymptotic for the least \(H\) and failure at
-\(Q=a^{1/m}\). For a fixed \(Q<a^{1/m}\) one can take \(\delta\)
+\(Q=a^{1/m}\). For any fixed \(1\le Q<a^{1/m}\), one can choose \(\delta\)
 small enough that \(\log Q<v/m-\delta\).
 \end{proof}
 
@@ -1009,7 +1014,7 @@ When \(s=0\) and \(|q|=1\), the weights are already zero.
 Vectors with \(|q|>e^{sn}\) or with \(q=0\) and \(p\ne0\)
 have sup norm at least one after scaling.
 Thus the first minimum in the cube is at least \(e^{-\eta n}\).
-As in Theorem~\ref{thm:dual}, the last minimum is
+As in the proof of Theorem~\ref{thm:dual}, the last successive minimum is
 \(O_m(e^{m\eta n})\). A parallelepiped spanned by \(m+1\)
 independent lattice vectors of this size covers the space
 under translations by the sublattice they generate, so the
@@ -1019,7 +1024,7 @@ in the sup norm. Apply this bound to the image of
 \end{proof}
 
 \section{The scalar exponent and its sharp range}\label{sec:scalar}
-Use all primes occurring in the roots as orbit generators \(a_j\), so every term corresponds to a monomial in \(X_j=a_j^n\). For constants take one auxiliary prime if necessary. Write \(R=U/V\) in reduced form over \(\mathbb Q[X_1,\ldots,X_d]\). For a polynomial \(P\ne0\) let \(L(P)=\exp w(P)\), its largest integer monomial base, and set \(L(0)=0\).
+Use all primes occurring in the roots as orbit generators \(a_j\), so every term corresponds to a monomial in \(X_j=a_j^n\). For constant sequences, take one auxiliary prime if necessary. Write \(R=U/V\) in reduced form over \(\mathbb Q[X_1,\ldots,X_d]\). For a polynomial \(P\ne0\) let \(L(P)=\exp w(P)\), its largest integer monomial base, and set \(L(0)=0\).
 \begin{theorem}\label{thm:scalarcut}
 The sharp scalar cutoff, with exponent two, is the positive integer
 \begin{equation}\label{eq:scalarmin}
@@ -1031,25 +1036,25 @@ It is at most \(L(V)\) and the minimizing function \(Z_*\) is unique. The endpoi
 \begin{proof}
 In dimension one the exact function is a candidate and the only proper subspaces of the two-dimensional coefficient space that can contain an approximant are lines. Thus Theorem~\ref{thm:simcut} gives \eqref{eq:scalarmin} and the stated endpoint test. More explicitly, if \(UB-VA\ne0\), the exponential growth rate of
 \(\operatorname{den}(Z(X_n))^2|R(X_n)-Z(X_n)|\)
-is the logarithm of \(L(B)L(UB-VA)/L(V)\). Distinct bad fractions of the same denominator growth rate cannot both approximate \(R\) this well: their distance at every large level is at least the reciprocal of the product of their reduced denominators.
+is the logarithm of \(L(B)L(UB-VA)/L(V)\). Distinct qualifying fractions of the same denominator growth rate cannot both approximate \(R\) this well: their distance at every large level is at least the reciprocal of the product of their reduced denominators.
 
 Enumerate the finitely many monomial bases \(b\le L(V)\) in increasing order. In \(B\) allow monomials of base at most \(b\) and set its coefficient of base \(b\) to one. In \(A\) allow bases at most \(b\max(1,L(U)/L(V))\). This suffices since a qualifying function eventually has \(|A(X_n)/B(X_n)|\le |R(X_n)|+1\). Set to zero the coefficients in \(UB-VA\) of all monomials of base \(m\) with \(bm\ge L(V)\). These are affine linear equations over \(\mathbb Q\). A common nonconstant factor of a feasible pair can be cancelled, decreasing \(b\) and preserving feasibility at the reduced denominator base. The first consistent system therefore supplies the reduced minimizer.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cz}]
-A denominator of base one is constant. A candidate of base one would give a polynomial \(\zeta\) in the prime powers with \(R(X_n)-\zeta(X_n)\) tending to zero. This contradicts \eqref{eq:czhyp}, which is unchanged by multiplying or dividing both representatives by their common polynomial factor. Thus \(Q_*\ge2\). The function \((3/2)^n\) satisfies \eqref{eq:czhyp}, and its exact denominator \(2^n\) gives failure at \(Q=2\).
+A denominator of base one is constant. A candidate of base one would give a polynomial \(\zeta\) in the prime powers with \(R(X_n)-\zeta(X_n)\) tending to zero. This contradicts \eqref{eq:czhyp}, which is unchanged by multiplying or dividing both numerator and denominator by their common polynomial factor. Thus \(Q_*\ge2\). The function \((3/2)^n\) satisfies \eqref{eq:czhyp}, and its exact denominator \(2^n\) gives failure at \(Q=2\).
 For optimality of the exponent, Dirichlet's theorem with \(K=\lfloor Q^n\rfloor\) gives \(1\le q\le K\) with \(q|R_n-p/q|\le1/K\). For each \(k<2\) this implies
 \(q^k|R_n-p/q|\le K^{-\min(1,2-k)}\),
 which violates the corresponding lower bound for a sufficiently small fixed \(\epsilon>0\).
 \end{proof}
 
-For \(7^n/(2^n+1)\) and \(7^n/(2^n-1)\) the cutoff equals two: the leading base \(7/2\) excludes polynomial approximation and the exact denominator polynomial has base two. In the first case \(7\nmid 2^n+1\), since \(2\) has odd order modulo \(7\), so the endpoint holds. In the second case the reduced denominator is at most \(2^n-1\), giving failure. An earlier \emph{nonexact} approximant can also decide the cutoff. For \(R_n=(15^n+2^n)/10^n\) the reduced denominator is \(10^n\), whereas \(Z_n=3^n/2^n\) gives \(2^{2n}|R_n-Z_n|=(4/5)^n\). Here again the leading base \(3/2\) excludes denominator base one.
+For \(7^n/(2^n+1)\) and \(7^n/(2^n-1)\) the cutoff equals two: the leading base \(7/2\) excludes polynomial approximation and the exact denominator polynomial has base two. In the first case \(7\nmid 2^n+1\), since \(2\) has odd order modulo \(7\), so the endpoint \(Q=2\) is admissible. In the second case the reduced denominator is at most \(2^n-1\), giving failure. An earlier \emph{nonexact} approximant can also decide the cutoff. For \(R_n=(15^n+2^n)/10^n\) the reduced denominator is \(10^n\), whereas \(Z_n=3^n/2^n\) gives \(2^{2n}|R_n-Z_n|=(4/5)^n\). Here again the leading base \(3/2\) excludes denominator base one.
 
 \begin{proposition}\label{prop:exceptions}
 With the roots, the number of terms, \(1<Q<2\), and \(\epsilon>0\) fixed, the number of exceptional indices in Theorem~\ref{thm:cz} is unbounded as the coefficients vary. The exceptional rational approximants can be distinct and nonexact.
 \end{proposition}
 \begin{proof}
-For any \(L\ge1\), take an integer \(C>((3/2)e^\epsilon)^L\) and put \(u(n)=C4^n+3^n,\ v(n)=C2^n\). In \(u(n)/v(n)=2^n+C^{-1}(3/2)^n\), no integer-root power sum cancels the term of base \(3/2\), so \eqref{eq:czhyp} holds. For every \(1\le n\le L\), the integer \(p=2^n\) has positive error less than \(e^{-\epsilon n}\). In the lifted coordinates these violations already satisfy one fixed relation, \(p=2^nq\). A bound on the number of exceptional subspaces, as in the quantitative Subspace Theorem \cite{EF}, therefore does not by itself bound the number of indices.
+For any \(L\ge1\), take an integer \(C>((3/2)e^\epsilon)^L\) and put \(u(n)=C4^n+3^n,\ v(n)=C2^n\). In \(u(n)/v(n)=2^n+C^{-1}(3/2)^n\), no integer-root power sum cancels the term of base \(3/2\), so \eqref{eq:czhyp} holds. For every \(1\le n\le L\), the integer approximant \(p/q=2^n/1\) has positive error \(C^{-1}(3/2)^n<e^{-\epsilon n}\). In the lifted coordinates these violations already satisfy one fixed relation, \(p=2^nq\). A bound on the number of exceptional subspaces, as in the quantitative Subspace Theorem \cite{EF}, therefore does not by itself bound the number of indices.
 \end{proof}
 
 \section{Scalar approximation at a fixed embedding}
@@ -1076,7 +1081,7 @@ reduced denominator, with \(\operatorname{den}(0)=1\).
 \end{definition}
 
 It suffices to test reduced fractions, since reducing preserves the
-target \(p/q\) and decreases the left side. For real \(R_n\) with
+approximant \(p/q\) and does not increase the left side. For real \(R_n\) with
 infinitely many defined levels, the exponent \(2\) is optimal whenever
 \(Q>1\) is admissible. Indeed, with \(J=\lfloor Q^n\rfloor\),
 Dirichlet's theorem gives \(1\le q\le J\) and
@@ -1088,8 +1093,8 @@ Dirichlet's theorem gives \(1\le q\le J\) and
 Identify the prescribed embedding with the inclusion of the data in
 \(\mathbb C\). Let \(K\subset\mathbb C\) be a finite Galois extension of
 \(\mathbb Q\) containing the data and write
-\(G=\operatorname{Gal}(K/\mathbb Q)\). Choose \(m\ge1\) killing the
-torsion of the multiplicative group generated by the roots and all
+\(G=\operatorname{Gal}(K/\mathbb Q)\). Choose \(m\ge1\) annihilating the
+torsion subgroup of the multiplicative group generated by the roots and all
 their conjugates. Their \(m\)-th powers generate a \(G\)-stable
 torsion-free group \(\Lambda\). For a residue \(0\le r<m\) put
 \(n=r+mk\). There are \(U,V\) in the ring
@@ -1132,8 +1137,7 @@ For the current residue define
  e(Z)&=\rho(UB-VA)-\rho(V)-\rho(B). \label{eq:alg-e}
 \end{align}
 Since \(\mathcal A\) is a Laurent polynomial ring over \(K[T]\), its
-units are \(c[\gamma]\) with \(c\in K^\times\). Multiplying both
-members of the pair by such a unit leaves \(D\) unchanged by the
+units are \(c[\gamma]\) with \(c\in K^\times\). Multiplying both \(A\) and \(B\) by such a unit leaves \(D\) unchanged by the
 product formula, and leaves \(e\) unchanged by cancellation of the
 common weight. Enlarging \(S\) leaves \(D\) unchanged. Evaluation of
 \(Z\) gives rational numbers wherever defined.
@@ -1201,9 +1205,9 @@ satisfying
 are contained in finitely many proper \(K\)-linear subspaces.
 For vectors integral outside \(S\),
 \(\prod_{v\in S}\|\mathbf x\|_v\ge H(\mathbf x)\). In particular,
-if \(H(\mathbf x)\le \exp(Ck)\) for \(C>0\), the unnormalized form
-product being at most \(\exp(-ck)\), with fixed \(c>0\), suffices
-by taking \(0<\delta<c/C\).
+if \(H(\mathbf x)\le \exp(Ck)\) for some \(C>0\), then an unnormalized form
+product of at most \(\exp(-ck)\) for a fixed \(c>0\) implies the hypothesis
+above, upon taking \(0<\delta<c/C\).
 
 \begin{lemma}[Local weights]\label{lem:localweight}
 For \(P\in\mathcal A\setminus\{0\}\) and any fixed place \(v\),
@@ -1239,7 +1243,7 @@ linear relation among the coordinates at infinitely many \(k\),
 contrary to Lemma~\ref{lem:alg-orbit}. With one coordinate the
 conclusion follows directly. The upper estimate follows by bounding
 the finitely many terms by \(\exp(k w_v(P))k^{O(1)}\), and division by
-the local normalization exponent gives the assertion for ordinary
+the local normalization exponent gives the assertion for the ordinary
 modulus.
 \end{proof}
 
@@ -1266,14 +1270,15 @@ pair,
 \end{equation}
 In rank zero this follows from a polynomial B\'ezout identity
 over \(K\), after including the coefficient places of the identity.
-It is immediate when one component is a nonzero constant that is
-an \(S\)-unit. Otherwise, in positive rank apply Xiao's
+It is immediate when one component is a nonzero constant, after
+enlarging \(S\) so that it is an \(S\)-unit. Otherwise, in positive rank apply Xiao's
 almost-unit gcd estimate \cite[preprint, Corollary~3.4 and the proof of
 Theorem~4.2]{Xiao} to
 \(\mathbf y_k=(k,\gamma_1^k,\ldots,\gamma_d^k)\). In Xiao's almost-unit condition the sum of the logarithmic
 local heights of \(\mathbf y_k\) and its coordinatewise inverse
 outside \(S\) is \(O(\log k)\), since only the coordinate \(k\)
-can contribute. The affine height \(h([1:\mathbf y_k])\) and the
+can contribute. The affine height \(h([1:\mathbf y_k])\) (where \(h\)
+denotes the absolute logarithmic height) and the
 largest coordinate height are both comparable to \(k\), since
 \(h(\gamma_i^k)=k h(\gamma_i)\) and \(h(\gamma_i)>0\) by
 Northcott's theorem and torsion-freeness. Thus the almost-unit
@@ -1283,7 +1288,6 @@ negative powers of \(T\) and applying Lemma~\ref{lem:alg-orbit}
 shows that the orbit eventually avoids it. For every \(\eta>0\)
 Xiao's estimate bounds the nonnegative left side of
 \eqref{eq:alg-offS} by \(\eta\max_i h(y_{k,i})\) eventually.
-Here \(h\) denotes absolute logarithmic height.
 
 Combining \eqref{eq:alg-offS} with Lemma~\ref{lem:localweight}
 gives
@@ -1349,7 +1353,7 @@ all coordinate forms.
 
 The quotient \(|V_v[k]/a_v[k]|_v\) is \(O(k^C)\) for a fixed \(C\)
 because \(a_v\) has maximal local character weight. Thus each
-replacement changes the local form product by a factor at most
+replacement changes the local form product by a factor of at most
 \(O(k^C)(|p-qR_{r+mk}|/|p|)^{t_v}\).
 In the unmodified product over \(S\) the characters cancel by
 the product formula, powers of \(k\) cost \(k^{O_h(1)}\), and
@@ -1362,7 +1366,7 @@ product is at most
 \end{equation}
 For exceptional fractions, \(\log(|p|q)=O(k)\) with a constant
 independent of \(h\), because \(q\le Q^{r+mk}\),
-\(|p|\le q|R_{r+mk}|+1\), and the local weight lemma gives
+\(|p|\le q|R_{r+mk}|+1\), and Lemma~\ref{lem:localweight} gives
 \(|R_{r+mk}|\le\exp(O(k))\). Also
 \(q|p-qR_{r+mk}|<\exp(-\epsilon(r+mk))\). Choose \(h\) large
 enough that the negative exponential contribution in
@@ -1383,8 +1387,8 @@ invariant by Lemma~\ref{lem:alg-orbit}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:algcut}]
-Call an invariant function an obstruction on the residue when
-\(2D(Z)+e(Z)<0\). For a nonexact function,
+Call a function \(Z\in\operatorname{Frac}(\mathcal A)^G\) an \emph{obstruction}
+on the residue if \(2D(Z)+e(Z)<0\). For a nonexact function,
 Lemma~\ref{lem:alg-slopes} gives
 \[
  \log\bigl(\operatorname{den}(Z[k])^2|R_{r+mk}-Z[k]|\bigr)
@@ -1404,8 +1408,9 @@ interest. Choose \(C\ge0\) such that
 Lemma~\ref{lem:localweight}, or \(C=0\) if \(U=0\).
 Every obstruction satisfies \(|Z[k]|\le |R_{r+mk}|+1\) eventually.
 Its projective height slope is therefore at most \(D_0+C\).
-Translate the joint support of its reduced pair by the inverse of
-one of its characters to make it contain \(1\). The height slope
+Multiply both entries of its reduced pair by the inverse of
+one of the characters in their joint support so that the translated
+support contains \(1\). The height slope
 \(\sum_{v\in S}\max\{w_v(A),w_v(B)\}\) is unchanged. At each place
 its local summand is now nonnegative and bounds
 \(\log^+|\gamma|_v\) for every character \(\gamma\) in the
@@ -1433,8 +1438,9 @@ infinitely many violations at any fixed error tolerance. Above
 the cutoff the minimizing function on one residue gives violations.
 At a finite cutoff every higher-slope obstruction is eventually
 excluded. The minimizing function on each minimizing residue gives
-violations for a fixed tolerance if its reduced denominator fits
-infinitely often, and otherwise is eventually excluded. These
+violations for a fixed tolerance if its reduced denominator satisfies
+\(\operatorname{den}(Z_r[k])\le Q_*^{\,r+mk}\) infinitely often, and
+otherwise is eventually excluded. These
 observations prove \eqref{eq:alg-endpoint}, including the factor
 \(Q_*^r\).
 \end{proof}
@@ -1476,7 +1482,7 @@ and, after division by it, every numerator character is an
 algebraic integer. Indeed the first sum is nonnegative by the
 product formula and bounds below the height of the ratio of any
 two denominator characters. Distinct characters have a ratio of
-positive height, by torsion-freeness and Northcott. After division
+positive height, by torsion-freeness and Northcott's theorem. After division
 by the denominator character the remaining finite-place conditions
 are exactly integrality of the numerator characters. The polynomial
 factor in the denominator may be retained. A rational polynomial
@@ -1550,7 +1556,7 @@ Moreover
 
 \begin{proof}
 The cubic is irreducible by the rational root test. Its discriminant
-is \(-23\), so its splitting field \(K\) has group \(S_3\) and
+is \(-23\), so its splitting field \(K\) has Galois group \(S_3\) and
 it has one real root and a conjugate pair. The real root is greater
 than \(1\), the root product is \(1\), and all roots are algebraic
 units. Hence \(|\beta|=|\gamma|=\theta^{-1/2}\). Traces are
@@ -1590,8 +1596,7 @@ coordinates sum to zero. Thus \(b\in L\).
 Translate the common pair by the character with vector \(-b\).
 The supports are now permutation invariant, and the Galois action
 on the pair is multiplication by \(c_\sigma\) alone. These constants
-satisfy \(c_{\sigma\tau}=c_\sigma\sigma(c_\tau)\). By multiplicative
-Hilbert 90 \cite[Chapter~II, Proposition~1.22]{Hilbert90Milne}, one can rescale the pair by a
+satisfy \(c_{\sigma\tau}=c_\sigma\sigma(c_\tau)\). By Hilbert's Theorem~90 \cite[Chapter~II, Proposition~1.22]{Hilbert90Milne}, one can rescale the pair by a
 constant so that both polynomials are invariant. The same
 normalization applies with \(K[T]\)-coefficients, since the common
 units are constants times characters.
@@ -1622,7 +1627,7 @@ maximum coordinate \(\le1/3\) is either zero or a permutation of
 integer with the three differences summing to \(1\).
 The three nonzero triples correspond to the inverse-root
 characters, and all three occur in \(B\) by permutation
-invariance. Boundedness and the local weight lemma give the same
+invariance. Boundedness and Lemma~\ref{lem:localweight} give the same
 coordinate bound for \(A\), first at coordinate \(1\) and then at
 the others by permutation invariance.
 
@@ -1645,7 +1650,8 @@ obstruction. Theorem~\ref{thm:algcut} and
 Corollary~\ref{cor:alg-rational} give the cutoff and the
 strict-denominator bound. Finally write
 \(\beta=\theta^{-1/2}e^{i\omega}\). If \(\omega/(2\pi)\) were
-rational then \(\beta/\gamma=e^{2i\omega}\) would be torsion.
+rational then \(\beta/\gamma=e^{2i\omega}\) would be a root of unity,
+a contradiction.
 By density of the irrational rotation, \(\cos(n\omega)<0\)
 infinitely often. At those sufficiently large levels
 \(0<T_n=\theta^n+2\operatorname{Re}(\beta^n)<\theta^n\), so the exact
@@ -1691,11 +1697,11 @@ then for each fixed \(C>0\) and all sufficiently large \(n\) there is no \(0\ne 
 \begin{proof}
 Use \(X_{i,n}=b_i^n\) and monomial weights \(w(X_i)=\log b_i\). From an infinite sequence of counterexamples choose a subspace \(W\) over \(\mathbb Q(X_1,\ldots,X_k)\) of minimal rank \(r\) whose specializations contain infinitely many of the vectors. On this subsequence let \(P\) be a primitive polynomial Pl\"ucker vector of \(W\), so \(P_I\) is indexed by \(r\)-element coordinate sets. The identity chart in Theorem~\ref{thm:descent} gives \(w(P_I)\le\sum_{i\in I}g_i\). For \(|J|=r-1\), contract \(P\) with the row \(L=(F_i(X_i))_i\), giving
 \[
-                     L_J=\sum_{i\notin J}\pm F_i(X_i)P_{J\cup i}.
+                     L_J=\sum_{i\notin J}\pm F_i(X_i)P_{J\cup\{i\}}.
 \]
 Take any \(l\notin J\). Replace coordinate \(h_l\) by \(Lh/F_l\), leaving the other coordinates fixed. The \(J\cup\{l\}\) minor is now \(\pm L_J/F_l\) and the new coordinate has cap exponent \(u-\kappa_l\). The same descent theorem gives \(w(L_J)\le u+\sum_{j\in J}g_j\), since a strict violation in either chart would decrease the rank.
 
-For \(I,J\subseteq[k-1]\) both bounds are strictly less than \(\kappa_k\), by \eqref{eq:recdens}. Hence those polynomials have \(X_k\)-degree below \(\deg F_k\). In \(L_J\) every term with index below \(k\) retains this degree bound. The remaining term \(F_k(X_k)P_{J\cup k}\) must vanish. This eliminates every minor containing \(k\). Descending through the remaining indices eliminates all minors by the same argument, contrary to \(r\ge1\).
+For \(I,J\subseteq\{1,\ldots,k-1\}\) both bounds are strictly less than \(\kappa_k\), by \eqref{eq:recdens}. Hence those polynomials have \(X_k\)-degree below \(\deg F_k\). In \(L_J\) every term with index below \(k\) retains this degree bound. The remaining term \(F_k(X_k)P_{J\cup\{k\}}\) must vanish. This eliminates every minor containing \(k\). Descending through the remaining indices eliminates all minors by the same argument, contrary to \(r\ge1\).
 \end{proof}
 
 \subsection{Counting and dimension}
@@ -1703,7 +1709,7 @@ First take fixed power radii \(e^{-g_i n}\). Fixed positive factors in the width
 \[
            D_j=\kappa_j-\sum_{i<j} g_i,\qquad D=D_k,\qquad m_0=\min_jD_j .
 \]
-At a terminal \(t_j\), the largest numerator in \eqref{eq:recformula} includes every coordinate ending by that terminal. Among indices with the same \(t_j\), the last index minimizes \(D_j/t_j\). Thus \mbox{\(d(g)=[\min_j D_j/t_j]_+\)}. Assume first that \(m_0>0\). On each nonempty subsystem \(S\) keep the induced order, and denote its corresponding minimum, last count exponent and last terminal by \(m_S,D_S,t_S\). In particular \(m_S>0\).
+Call the exponents \(t_j\) the \emph{terminals}. At a terminal \(t_j\), the largest numerator in \eqref{eq:recformula} includes every coordinate ending by that terminal. Among indices with the same \(t_j\), the last index minimizes \(D_j/t_j\). Thus \mbox{\(d(g)=[\min_j D_j/t_j]_+\)}. Assume first that \(m_0>0\). On each nonempty subsystem \(S\) keep the induced order, and denote its corresponding minimum, last count exponent and last terminal by \(m_S,D_S,t_S\). In particular \(m_S>0\).
 
 For \(0\le u<m_S\) consider in \(\mathbb R^S\) the symmetric body
 \[
@@ -1718,20 +1724,20 @@ Fix positive transverse constants and an interval of parameter length \(v\ge e^{
 
 Apply this count to the first \(j\) coordinates on a bounded parameter interval, using \(u=0\) and, if necessary, enlarging that interval to a unit interval. There are \(O(e^{D_jn})\) integer tuples witnessing a hit and each contributes an interval of length \(O(e^{-t_jn})\). Summing the best prefix cover over the levels proves the upper dimension bound for fixed positive \(m_0\).
 
-For the lower bound, use any prescribed infinite sequence of levels. In a parent interval of length \(R\), count the witnesses in a tube over its middle half, with transverse widths reduced by a sufficiently small fixed factor. Center one-sided targets at their midpoints. Each witness yields a common interior interval of length \(c e^{-t_kn}\) about its root on an axis ending at \(t_k\): the displacement from a witnessing parameter is at most a small multiple of \(e^{-t_kn}\), which fits inside the other physical windows. The selected centers at distance \(O(e^{-t_k n})\) from any one point have bounded multiplicity, since every numerator varies there by \(O(1)\). For large \(n\) one may therefore keep \(\asymp R e^{Dn}\) children in the parent with gaps at least their lengths.
+For the lower bound, use any prescribed infinite sequence of levels. In a parent interval of length \(R\), count the witnesses in a tube over its middle half, with transverse widths reduced by a sufficiently small fixed factor. Center one-sided targets at their midpoints. Each witness yields a common interior interval of length \(c e^{-t_kn}\) about its root on an axis ending at \(t_k\): the displacement from a witnessing parameter is at most a small multiple of \(e^{-t_kn}\), which fits inside the original windows on all axes. The selected centers at distance \(O(e^{-t_k n})\) from any one point have bounded multiplicity, since every numerator varies there by \(O(1)\). For large \(n\) one may therefore keep \(\asymp R e^{Dn}\) children in the parent with gaps at least their lengths.
 
-We bound the number of these children meeting an interval of length \(e^{-zn}\) with \(0\le z<t_k\). Enlarge the test interval by \(O(e^{-t_kn})\). The axes ending by \(z\) each have \(O(1)\) possible numerators. Put \(S=\{i:t_i>z\}\), \(G=\sum_{i\notin S}g_i\); thus \(D_S=D+G\). In the remaining coordinates apply the tube upper bound after enlarging the length to \(e^{-un}\), with \(u\le\min(z,m_S)\) and strictly below \(m_S\). For every \(\delta>0\) this gives the bound
+We bound the number of these children meeting an interval of length \(e^{-zn}\) with \(0\le z<t_k\). Enlarge the test interval by \(O(e^{-t_kn})\). The axes with \(t_i\le z\) each have \(O(1)\) possible numerators. Put \(S=\{i:t_i>z\}\), \(G=\sum_{i\notin S}g_i\); thus \(D_S=D+G\). In the remaining coordinates apply the tube upper bound after enlarging the length to \(e^{-un}\), with \(u\le\min(z,m_S)\) and strictly below \(m_S\). For every \(\delta>0\) this gives the bound
 \begin{equation}\label{eq:reclocal}
  O_\delta\big(e^{(D-E(z)+\delta)n}\big),\qquad
  E(z)=\min\big\{z-G,\ \min_{t_j>z}D_j\big\}.
 \end{equation}
 Indeed \(m_S=G+\min_{t_j>z}D_j\). A fixed mesh of choices for \(u\) from below, including zero and leaving a small margin at \(m_S\), makes the estimate uniform in \(z\). The first entry \(z-G\) in \eqref{eq:reclocal} is at least \(d(g)z\). At the last terminal by \(z\) its value is the corresponding \(D_j\); until the next terminal it grows with slope one. Below the first terminal \(G=0\). The other entries satisfy \(D_j\ge d(g)t_j\). For coarse lengths \(v\ge e^{-z_0n}\), with \(0<z_0<m_0\) fixed, the full tube count gives the stronger bound \(O(v e^{Dn})\).
 
-Fix \(0<s<d(g)\). Choose sparse generations from the prescribed levels, dividing each parent mass \(P\) equally among its children. Use an initial fixed normalization and the induction hypothesis \(P\le C_0R^s\). In lengths \(e^{-z_0n}\le v\le R\) the mass meeting a test interval from this parent is \(O((P/R)v)=O(v^s)\). For \(e^{-t_kn}\le v< e^{-z_0n}\), \eqref{eq:reclocal} bounds it by \(O_\delta((P/R)e^{\delta n}v^{d(g)})\). Take \(\delta<z_0(d(g)-s)/2\) and then \(n\) sufficiently large for the finite parent generation. At lengths from \(c e^{-t_kn}\) to \(e^{-t_kn}\), bounded multiplicity applies. Each child mass is \(O((P/R)e^{-Dn})\le C_0(c e^{-t_kn})^s\) at sufficiently late levels, since \(D\ge d(g)t_k>s t_k\). This preserves the induction. An interval no longer than the previous parent length meets a bounded number of parents. The resulting measure gives the claimed lower bound in every open interval by the mass distribution principle.
+Fix \(0<s<d(g)\). Choose sparse generations from the prescribed levels, dividing each parent mass \(P\) equally among its children. Use an initial fixed normalization and the induction hypothesis \(P\le C_0R^s\). For lengths \(e^{-z_0n}\le v\le R\) the mass meeting a test interval from this parent is \(O((P/R)v)=O(v^s)\). For \(e^{-t_kn}\le v< e^{-z_0n}\), \eqref{eq:reclocal} bounds it by \(O_\delta((P/R)e^{\delta n}v^{d(g)})\). Take \(\delta<z_0(d(g)-s)/2\) and then \(n\) sufficiently large for the finite parent generation. For lengths between \(c e^{-t_kn}\) and \(e^{-t_kn}\), bounded multiplicity applies. Each child mass is \(O((P/R)e^{-Dn})\le C_0(c e^{-t_kn})^s\) at sufficiently late levels, since \(D\ge d(g)t_k>s t_k\). This preserves the induction. An interval no longer than the previous parent length meets a bounded number of parents. The resulting measure gives the claimed lower bound in every open interval by the mass distribution principle.
 
 To conclude the proof of Theorem~\ref{thm:rec}, note that \eqref{eq:recformula} is continuous for finite rates. So is
 \(m_0=\min_{S\ne\varnothing}(\max_{i\in S}t_i-\sum_{i\in S}g_i)\).
-When \(m_0\le0\), move along the segment from \(0\) to \(g\) to the first vanishing of \(m_0\) and use the upper covers just inside the positive range. They cover the prescribed tests and have dimensions tending to zero. For arbitrary radii any finite joint limit gives a lower bound along a subsequence by increasing all limiting exponents slightly. For the upper bound fix \(s>\sup_{\mathcal C}d\). Near every finite cluster vector, enlarge the windows to slightly weaker powers so that one of the upper covers has exponentially decreasing \(s\)-cost. Coordinates of rate zero can use a full-width test. If the vector is on or beyond the zero-dimensional boundary, use the preceding scaling argument and then weaken positive rates slightly to cover a neighborhood. Near an infinite coordinate the single-grid cover has exponentially decreasing cost for any \(s>0\). A finite subcover of the compact cluster set contains all sufficiently late levels; summing in \(n\) finishes the proof.
+When \(m_0\le0\), move along the segment from \(0\) to \(g\) to the first vanishing of \(m_0\) and use the upper covers just inside the positive range. They cover the prescribed tests and yield dimension bounds tending to zero. For arbitrary radii any finite joint limit gives a lower bound along a subsequence by increasing all limiting exponents slightly. For the upper bound fix \(s>\sup_{\mathcal C}d\). Near every finite cluster vector, enlarge the windows to slightly weaker powers so that one of the upper covers has exponentially decreasing \(s\)-cost. Coordinates of rate zero can use a full-width test. If the vector is on or beyond the zero-dimensional boundary, use the preceding scaling argument and then weaken positive rates slightly to cover a neighborhood. Near an infinite coordinate the single-grid cover has exponentially decreasing cost for any \(s>0\). A finite subcover of the compact cluster set contains all sufficiently late levels; summing in \(n\) finishes the proof.
 
 \subsection{Three bases and the effect of shared primes}
 For \(2,3,5\) and common \(g\), Theorem~\ref{thm:rec} gives
@@ -1752,7 +1758,7 @@ for all phases, including one-sided windows.
 \begin{proof}
 Write \(N=a^n-1,\ M=b^n-1,\ D'=c^n-1,\ \delta=e^{-gn}\). The identity \(M=c^nN+D'\) forces every hit to lie within \(O(\delta)\) of the roots of \(D'x=y_{2,n}-c^n y_{1,n}\bmod1\). There are \(O(e^{\kappa n})\) such clusters on a fixed compact interval. Each contains \(O(N\delta+1)\) first-grid centers, each supporting \(O(1)\) fine intervals of length \(O(\delta/M)\), since \(M\delta/N\to0\). These two covers give the upper bounds.
 
-Inside a small concentric subcluster of radius \(c_0\delta\) take first-grid centers \(x_i\) for the midpoint of the first window, using midpoint phases in the cluster equation. Their displacement to a nearest fine center for the second midpoint is \(O(c_0D'\delta/M)=O(c_0\delta/N)\). Hence each supports a common interior interval of length comparable to \(\delta/M\). Inside the middle half of a fixed parent of length \(R\), at all sufficiently late levels there are \(\asymp R e^{\kappa n}\) full subclusters, each with \(\asymp e^{(\alpha-g)n}\) separated children at mesh comparable to \(e^{-\alpha n}\). Give equal mass to the children and write \(P\) for the parent mass. Between the child and parent scales, an interval of length \(v\) has mass from this parent at most a constant times \(P/R\) multiplied respectively by
+Inside a small concentric subcluster of radius \(c_0\delta\), take first-grid centers \(x_i\) for the midpoint of the first window, using midpoint phases in the cluster equation. Their displacement to a nearest fine center for the second midpoint is \(O(c_0D'\delta/M)=O(c_0\delta/N)\). Hence each supports a common interior interval of length comparable to \(\delta/M\). Inside the middle half of a fixed parent of length \(R\), at all sufficiently late levels there are \(\asymp R e^{\kappa n}\) full subclusters, each with \(\asymp e^{(\alpha-g)n}\) separated children at mesh comparable to \(e^{-\alpha n}\). Give equal mass to the children and write \(P\) for the parent mass. Between the child and parent scales, an interval of length \(v\) has mass from this parent at most a constant times \(P/R\) multiplied by
 \[
  \begin{cases}
  v,&v\ge e^{-\kappa n},\\
@@ -1821,7 +1827,7 @@ Let \(k\ge1\), let \(s_1,\ldots,s_k>1\) be pairwise coprime integers,
 and put \(X_n=(s_1^n,\ldots,s_k^n)\) and
 \(F=\mathbb Q(X_1,\ldots,X_k)\). Quotients of power sums with
 positive integer roots and rational coefficients have this form
-by choosing the primes in the roots as generators. For a
+by choosing the primes dividing the roots as generators. For a
 nonzero polynomial \(G\) in the \(X_i\), put
 \[
  w(G)=\max_{\boldsymbol a\in\operatorname{supp}G}
@@ -1834,7 +1840,7 @@ and all sufficiently large \(n\).
 
 Fix \(R=U/V\in F^\times\), with \(U,V\) coprime polynomials,
 and let \(R_n=R(X_n)\). For \(\eta\in\mathbb R\), call \(Q\ge1\)
-\emph{admissible} if for every \(\epsilon>0\), eventually
+\emph{admissible} if, for every \(\epsilon>0\) and all sufficiently large \(n\),
 \begin{equation}\label{eq:higher-scaled}
  |P(R_n)|H(P)^d\ge \exp((\eta-\epsilon)n)
  \qquad(0\ne P,\ \deg P\le d,\ H(P)\le Q^n).
@@ -1877,18 +1883,18 @@ rational denominators in \(\Pi\). The basis wedge of
 divided by the gcd of its coordinates. Indeed the lattice is
 saturated, so an integral basis extends to a basis of
 \(\mathbb Z^{d+1}\), and its wedge is primitive.
-
 The gcd is \(\exp(o(n))\) by Lemma~\ref{lem:evaluated-gcd}.
 
 For real \(g\) and \(\delta>0\), send the lattice into
 \(\mathbb R^{d+2}\) by
 \begin{equation}\label{eq:higher-map}
- {\bf a}\longmapsto
+ \mathbf a\longmapsto
  \big((e^{-gn}a_i)_{i=0}^d,\ 
-             e^{(dg+\delta-\eta)n}L(X_n){\bf a}\big).
+             e^{(dg+\delta-\eta)n}L(X_n)\mathbf a\big).
 \end{equation}
 Its covolume in its \(l\)-dimensional real span is the
-Euclidean norm of the image of the basis wedge. The minors
+Euclidean norm of the image of the basis wedge. Write \(D=D(W)\)
+and \(E=E(W)\). The minors
 using only the coefficient rows have maximum weight
 \(D-lg\) after scaling. The minors using the evaluation row
 have maximum weight \(E+(d-l+1)g+\delta-\eta\).
@@ -1900,7 +1906,7 @@ converges to
 
 Suppose \eqref{eq:higher-scaled} fails for some \(\epsilon>0\).
 Pass to an infinite sequence of violating coefficient vectors
-\({\bf a}_n\) such that \(\log H(P)/n\to g\le\log Q\).
+\(\mathbf a_n\) such that \(\log H(P)/n\to g\le\log Q\).
 Fix \(0<\delta<\epsilon\). On this sequence the coefficient
 coordinates have exponents at most \(g+o(1)\), and the
 evaluation has exponent at most \(\eta-dg-\delta+o(1)\).
@@ -1911,7 +1917,7 @@ current \(W\) on a further infinite sequence whenever
 use its identity chart and the coefficient bounds. For a
 positive term from a mixed minor with index set \(J\) on the
 coefficient rows, choose \(j\notin J\). In the square chart
-replace coordinate \(a_j\) by \(L{\bf a}/R^j\), retaining the
+replace coordinate \(a_j\) by \(L\mathbf a/R^j\), retaining the
 other coordinates. This is a permitted replacement with
 pivot coefficient \(1\). The \((J\cup\{j\})\)-minor of
 the transformed wedge is, up to sign,
@@ -1924,7 +1930,7 @@ positive amount in either chart, preserving the positive
 difference and absorbing the \(o(1)\) errors.
 
 At each step the dimension strictly decreases, and
-\({\bf a}_n\ne0\) excludes the zero space. At termination
+\(\mathbf a_n\ne0\) excludes the zero space. At termination
 \[
  D\le lg,\qquad E+(d-l+1)g\le\eta-\delta .
 \]
@@ -1977,8 +1983,8 @@ height \(H(P)\le e^{g_*n}\) in \(W_n\) therefore has
 The exponent is strictly less than \(\eta\), with the
 estimate interpreted as zero when \(E=-\infty\).
 Such points at infinitely many levels violate admissibility
-at the endpoint. Eventuality in the lattice criterion is
-for each fixed minimizing subspace.
+at the endpoint. In the lattice criterion, the threshold on \(n\) is for each fixed
+minimizing subspace.
 \end{proof}
 
 \begin{corollary}[Linear systems in degree two]\label{cor:higher-linear}
@@ -2001,7 +2007,7 @@ vanishing of all their coefficients at weights at least
 \[
   2w(V)-(3-l)D/l.
 \]
-A solution has \(w(\Pi)=D\) precisely when one of its
+A solution satisfies \(\max_I w(\Pi_I)=D\) precisely when one of its
 weight-\(D\) coefficients is nonzero. Testing this is a
 linear-algebra calculation on the solution space. All
 weight comparisons reduce to comparisons of integer
@@ -2097,7 +2103,7 @@ product exponentially small. The \(S\)-adic Subspace
 Theorem \cite{Schlickewei} gives a nontrivial
 relation on a further infinite subsequence,
 \[
-                 \sum_i z_i C_i(t)=0
+                 \sum_i z_i C_i(t)=0,
 \]
 with fixed polynomials \(C_i\in\mathbb Z[Z]\), not all zero.
 Here and below the unnormalized form-product conclusion
@@ -2108,7 +2114,7 @@ projective height for vectors integral outside them.
 If the formal combination \(\sum_i z_i C_i(Z)\) is
 nonzero at one of these levels, remove its maximal
 power of \(Z\). The rational root theorem then forces
-its first nonzero coefficient to be a nonzero multiple
+its constant term to be a nonzero multiple
 of \(A\). Its coefficients are \(O(H(P))=o(A)\), a
 contradiction at all large levels. Thus the combination
 vanishes formally on the subsequence. Coefficient
@@ -2264,15 +2270,15 @@ splitting field, \(x_1=x,x_2=y,x_3=z\) for the characters
 with values \(\theta^n,\beta^n,\gamma^n\), and
 \(\lambda=\log\theta\). In particular \(xyz=1\), the
 permutation group \(S_3\) acts on these characters, and
-their lattice identifies with the centered integer
-triples \((a_i-\bar a)_{i=1}^3\). For a Laurent polynomial,
+their lattice identifies with the centered triples
+\((a_i-\bar a)_{i=1}^3\) for \(a\in\mathbb Z^3\). For a Laurent polynomial,
 \(w\) denotes the maximum of its monomial weights at the
 embedding with dominant root \(\theta\), using the
 ordinary complex modulus. Thus
 \[
  w(x)=\lambda,\qquad w(y)=w(z)=-\lambda/2 .
 \]
-Use \(w(0)=-\infty\) and extend by subtraction to rational
+Set \(w(0)=-\infty\) and extend \(w\) by subtraction to rational
 functions. All character values are units. Let
 \begin{gather*}
  \mathcal A=K[x^{\pm1},y^{\pm1},z^{\pm1}]/(xyz-1),\\
@@ -2324,7 +2330,7 @@ value is
 \(O(\theta^n|P(R_n)|+H(P)\theta^{-n/2})\).
 All three values are bounded under the height ceiling.
 Interpolation in the fixed roots bounds the integral
-coefficients. On any infinite sequence of violations
+coefficients of \(B_n\). On any infinite sequence of violations
 we can thus fix \(B=B_n\ne0\) on a subsequence.
 
 For \(u\in\{\theta,\beta,\gamma\}\) let \(\ell_u\)
@@ -2354,8 +2360,8 @@ coefficients nonzero. Indeed \(\ell_\beta'(\theta)\)
 and \(\ell_\gamma'(\theta)\) are nonzero because their
 zeros at \(\theta\) are simple, and \(B\) cannot vanish
 at a root of the irreducible cubic \(h\). The ratio
-\(\beta/\gamma\) is not a root of unity by the character
-lattice, and has modulus \(1\). Lemma~\ref{lem:localweight}
+\(\beta/\gamma\) is not a root of unity by Proposition~\ref{prop:cubic-scalar},
+and has modulus \(1\). Lemma~\ref{lem:localweight}
 gives logarithmic size \(o(n)\) for this nonzero Laurent
 polynomial, contrary to the exponentially small
 \(\theta^nP(R_n)\) and error term. This proves the lemma.
@@ -2368,9 +2374,9 @@ positive tolerance. Divide each \(P\) by its content,
 which only decreases the normalized absolute value
 and the height. On a subsequence, with \(s\in[0,\lambda)\)
 and \(\delta>0\), the primitive coefficient vectors
-\({\bf a}_n=(a_0,a_1,a_2)\) satisfy
+\(\mathbf a_n=(a_0,a_1,a_2)\) satisfy
 \begin{equation}\label{eq:higher-cubic-size}
- \log H(P)/n\ \longrightarrow\ s,\qquad
+ \log H(P)/n\to s,\qquad
  |P(R_n)|\le \exp((-2s-\delta)n).
 \end{equation}
 We first show how to obtain formal relations among
@@ -2378,7 +2384,7 @@ these vectors and how to descend inside a plane.
 
 Write \(F_K=\operatorname{Frac}(\mathcal A)\).
 Use either the whole space \(F_K^3\) or a fixed plane
-of relation \(A\cdot{\bf a}=0\), assumed to contain the
+\(A\cdot\mathbf a=0\), assumed to contain the
 vectors after evaluation on the subsequence. In the
 plane case assume the relation normal
 \(A=(A_0,A_1,A_2)\) is a primitive, componentwise invariant
@@ -2454,7 +2460,7 @@ replacing the block-\(0\) terms fit as well. These
 forms span a subspace of codimension \(O(H)\) in
 the relation space. Under the old weights their
 leading pivots are distinct translates, with
-weights \(w_v(X^\nu)+w_v(A)\). Under the new basis
+weights \(w_v(X^\nu)+w_v(A)\), where \(w_v(A)=\max_i w_v(A_i)\). Under the new basis
 the block-\(0\) factors are the coefficients of
 \(X^\nu A_0\) on the replacement slots; the other
 blocks have factors
@@ -2462,7 +2468,7 @@ blocks have factors
               X^{\nu-\mu_0}(W_0 A_i-W_i A_0).
 \]
 Their leading pivots translate with \(\nu\).
-Since each \(A_i-R^i A_0\) is invariant and
+Since \(A_0\) and each \(A_i-R^i A_0\) are invariant and
 \(w_v(X^{-\mu_0}W_0)=0\), the new weights are
 \(w_v(X^\nu)+k_A/3\).
 Distinct pivots in both calculations follow by
@@ -2511,7 +2517,7 @@ Use a fixed basis of the quotient selected
 from the \emph{original} monomial-coordinate
 classes to form the evaluation vector.
 It has algebraic integer entries, is nonzero
-since \({\bf a}_n\ne0\), and has height at most
+since \(\mathbf a_n\ne0\), and has height at most
 exponential in \(n\). The chosen local bases
 give a product exponentially small in \(n\).
 The number-field Subspace Theorem
@@ -2550,10 +2556,10 @@ Suppose the vectors lie on an invariant line
 with such a representative \(A\), and let
 \(D=\max_i w(A_i)\). Its primitive integral
 specialization has logarithmic height
-\(Dn+o(n)\). Here is the gcd justification.
-Clear denominators of the coefficients by a fixed
-integer, so the evaluated coordinates are rational
-algebraic integers. A nonzero coordinate and a
+\(Dn+o(n)\). To justify the gcd bound,
+clear denominators of the coefficients by a fixed
+integer so that the evaluated coordinates are rational
+integers (being Galois-invariant algebraic integers). A nonzero coordinate and a
 fixed linear combination avoiding its irreducible
 factors form a coprime Laurent pair. After a common
 monomial shift the pair consists of coprime
@@ -2568,7 +2574,7 @@ primes every character is a unit, so
 Lemma~\ref{lem:localweight} gives logarithmic gcd
 \(o(n)\) there too. At the chosen embedding the
 maximum coordinate has logarithmic size \(Dn+o(n)\)
-by the same local-weight lemma. This proves the
+by Lemma~\ref{lem:localweight}. This proves the
 height assertion. Since the vectors are primitive,
 \eqref{eq:higher-cubic-size} now gives \(D=s<\lambda\)
 and hence \(D\le\lambda/2\). The fixed Laurent
@@ -2580,7 +2586,7 @@ Lemma~\ref{lem:higher-cubic-local}.
 
 It remains to show that every invariant plane
 produced above satisfies \(k_A>-\delta\).
-Suppose instead \(k_A\le-\delta\). Then \(A_0\ne0\):
+Suppose instead that \(k_A\le-\delta\). Then \(A_0\ne0\):
 otherwise each nonzero \(A_i\) would have
 \(w(A_i)\le-s-\delta<0\), which is impossible
 for an invariant Laurent polynomial. Since
@@ -2591,9 +2597,9 @@ in \eqref{eq:higher-cubic-k} give
  w(A_m-R^m A_0)\le-s-\delta\quad(m=1,2).
 \end{equation}
 Thus \(D\le3\lambda/2\). A centered exponent triple
-\({\bf c}\) has ordinary weight \(3\lambda c_1/2\).
+\(\mathbf c\) has ordinary weight \(3\lambda c_1/2\).
 Since every permutation is in the joint support
-whenever \({\bf c}\) is, all its coordinates are
+whenever \(\mathbf c\) is, all its coordinates are
 at most \(1\). The only allowed orbits are
 \[
   1,\quad x_i,\quad x_i^{-1},\quad x_i^{-2},\quad
@@ -2630,7 +2636,7 @@ agree with those of \(\theta^m A_0\), because the
 first-order correction times \(A_0\) has weight
 at most zero. In particular this applies to \(y^{-j}\)
 for \(1\le j\le3\). Each coefficient there is fixed
-by the stabilizer of \(\beta\), so lies in
+by the stabilizer of \(\beta\), so it lies in
 \(\mathbb Q(\beta)\), which does not contain \(\theta\).
 Indeed equality of the two cubic fields would
 make \(\mathbb Q(\beta)=\mathbb Q(\theta)\) real.

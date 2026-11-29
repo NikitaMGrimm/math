@@ -15,7 +15,7 @@ Checksums: https://nikitamgrimm.github.io/math/SHA256SUMS
 - Main results: Binary C(2n+s, n+t) begins with the full binary expansion of n in every [X, X^{3/2+eps}] and >> (log log X)(log log log X) times up to X. Complete seven-base classification {2, 3, 4, 8, 9, 16, 32} of zero-entropy circle-map survivors for C b^{hn} n^{1-p}(1 - gamma/n + O(n^{-2})). Exact Hausdorff dimensions for synchronized zero-digit windows on algebraic lines. Finite decision algorithm for joint prefix-suffix infinitude of integer-valued polynomials (universal finiteness for n^d + c). Effective Zeckendorf classification for n^2 + c: large hits are exactly Lucas numbers L_k with c + 2(-1)^k >= 0.
 - Open problems: Joint prefix-suffix infinitude for binary central binomial coefficients; general full-length reversal base-exponent classification.
 
-### 2. Simultaneous shrinking targets on the diagonal in several integer bases (21 pp, 2026-11-25)
+### 2. Simultaneous shrinking targets on the diagonal in several integer bases (22 pp, 2026-11-25)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/multibase-shrinking-targets/
 - PDF: https://nikitamgrimm.github.io/math/preprints/multibase-shrinking-targets/multibase-shrinking-targets.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/multibase-shrinking-targets/multibase-shrinking-targets.tex
@@ -43,7 +43,7 @@ Checksums: https://nikitamgrimm.github.io/math/SHA256SUMS
 - Main results: For every hyperbolic A in GL_2(Z) and tau > 1, target centers D subset P subset V with dense, nonempty, or varying-witness hitting fibers on a prescribed arc share local Hausdorff dimension 1 + 1/tau and Fourier dimension 0, yet optimal full-time Fourier decay splits three ways by arc geometry: o(1/log log |xi|) on unstable eigenlines, o(1/log |xi|) on mixed lines, and o((log |xi|)^{-3/2}) on regular C^2 arcs with nonzero curvature somewhere in every interval (even at isolated eigentangencies). A glued mixed-flat and curved arc separates D (power 1) from P and V (power 3/2). Also proves sparse-time criteria, totally real cubic Pisot d = 3 dichotomy, and a simultaneous all-transverse-line exclusion at tau = 1.
 - Open problems: Full sparse curved-arc series criterion, full-time iterated-log refinements at exponent 3/2, complex-pair d >= 3 mixed case, and optimal gauge for Haar-typical critical centers.
 
-### 6. Fourier phase transitions for empty index-prefix windows (24 pp, 2026-11-28)
+### 6. Fourier phase transitions for empty index-prefix windows (25 pp, 2026-11-28)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/
 - PDF: https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/fourier-prefix-phase-transitions.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/fourier-prefix-phase-transitions.tex
@@ -57,7 +57,7 @@ Checksums: https://nikitamgrimm.github.io/math/SHA256SUMS
 - Main results: Sharp 5-trial full Zeckendorf index-prefix guarantee (>> log Y hits, sharp on a dense G_delta) for a two-vertex return walk; exact 1-last-digit deletion and coupled Hausdorff-dimension-zero exceptional sets for all five Paper 1 positive-entropy frontier rows (binary Catalan, ternary (3n)!/(n!)^3, binary F_4, F_9, quaternary C(2n,n)); >= (3/4) log_b n - O(1) leading digits for nonaligned combinatorial sequences in decimal, Zeckendorf, and Tribonacci; effective all-degree Pisot quadratic classification (irrational half-circle Tribonacci squares); exact eventual Zeckendorf prefix indices L_{3j}-1, L_{3j} for L_n^d (d >= 2).
 - Open problems: Full unscaled infinitude in the five classical frontier rows; optimal leading-digit fraction for nonaligned central binomial and Catalan counts; remaining suffix residues for higher-degree Pisot polynomials.
 
-### 8. Metallic bases and full index prefixes of classical combinatorial sequences (32 pp, 2026-11-28)
+### 8. Metallic bases and full index prefixes of classical combinatorial sequences (33 pp, 2026-11-28)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/
 - PDF: https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/metallic-pisot-and-apery-prefixes.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/metallic-pisot-and-apery-prefixes/metallic-pisot-and-apery-prefixes.tex
@@ -71,21 +71,21 @@ Checksums: https://nikitamgrimm.github.io/math/SHA256SUMS
 - Main results: Unscaled leading-digit prefixes in every integer radix b >= 2 (including decimal) in every [T, LT]: >> T^{3/8} hits of 5/8 digits for ordinary/distinct partitions, 17/24 for square partitions, 49/64 for cube partitions, (s + 2^{-(s+1)})/(s+1) for s-th power partitions, and 10/21 for plane partitions. Almost every g > 0 gives N_g(Y) ~ log_b Y full hits for floor(exp(c (ln n)^r)) (and infinitely many a.e. for binary partitions). Exact local multiplier Hausdorff dimension 1/(2 sigma) (sigma in [1/2, 1]) and critical measure in integer-slope windows for factorials, derangements, and Bell numbers.
 - Open problems: Full decimal hits infinitely often at g=1 for ordinary partitions, binary partitions, floor(n^{ln n}), factorials, derangements, and Bell numbers; optimal partition digit fractions.
 
-### 10. Index prefixes of primitive cycles and joint prefix-suffix matches in Pisot numeration (13 pp, 2026-11-29)
+### 10. Index prefixes of primitive cycles and joint prefix-suffix matches in Pisot numeration (14 pp, 2026-11-29)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/
 - PDF: https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/cubic-pisot-cycles-and-joint-suffixes.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/cubic-pisot-cycles-and-joint-suffixes/cubic-pisot-cycles-and-joint-suffixes.tex
 - Main results: Sharp 6-, 9-, and 17-trial full-prefix guarantees on each branch for supergolden N_{n+9}, Tribonacci N_{n+2}, and supergolden N_{n+7}^2 primitive cycle counts; period-6 dense branch avoidance in canonical plastic numeration; positive-dimensional avoidance for rational p >= 1024 in pure cubics. Pisot degree >= 3 o(log n) suffix rigidity for degree >= 2 polynomial differences, giving effective finiteness of all full joint quadratic lists in supergolden, Tribonacci, and canonical plastic systems; exact Fibonacci monic quadratic classification n^2 + n +- 2; exact joint square list {1} in Fibonacci, supergolden, and Tribonacci.
 - Open problems: Exact cubic finite-elimination and zero-entropy spectra; cubic finite-depth example at p >= 5; effective sublinear suffix bound in higher Pisot degree.
 
-### 11. Growing prefix functions: algebraic rigidity, multiplier spectra and partition counts (12 pp, 2026-11-29)
+### 11. Growing prefix functions: algebraic rigidity, multiplier spectra and partition counts (13 pp, 2026-11-29)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/growing-prefix-functions/
 - PDF: https://nikitamgrimm.github.io/math/preprints/growing-prefix-functions/growing-prefix-functions.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/growing-prefix-functions/growing-prefix-functions.tex
 - Main results: Unconditional full floor(n^alpha) prefix counts Y^{1-alpha}/((1-alpha) ln b) + O(Y^{1-alpha-kappa}) for every fixed g > 0 (including unscaled decimal g = 1) in ordinary/distinct (alpha < 5/8), plane (alpha < 10/21), and s-th power (alpha < (s + 2^{-(s+1)})/(s+1)) partitions. Algebraic-multiplier infinitude decision theorem for superlinear polynomial targets; local Hausdorff dimension 1/r, infinite critical measure, gauge law at prescribed lengths, and positive physical (vs. zero inverse) Fourier dimension for polynomial and real-power pairs; exclusively transcendental even-radix dimension-1/2 set ((2n+1)^2, (2n+1)^3).
 - Open problems: Optimal target exponents for unscaled partition asymptotics; exact physical Fourier dimensions in the multiplier coordinate; effective bounds on sporadic irrational polynomial hits.
 
-### 12. Cross-base prefix words: exact return times, multiplier spectra and digit rigidity (10 pp, 2026-11-29)
+### 12. Cross-base prefix words: exact return times, multiplier spectra and digit rigidity (11 pp, 2026-11-29)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/
 - PDF: https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/cross-base-prefix-words.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/cross-base-prefix-words.tex
@@ -135,14 +135,14 @@ Checksums: https://nikitamgrimm.github.io/math/SHA256SUMS
 - Main results: Global all-base impossibility of n <= p_n <= p_{p_n} for every b >= 2 and n >= 1 (binary n = 1 unique for prefixing both iterates); sharp 3-edge integral polynomial rigidity across ordinary, Penney (-1+i), and Knuth (2i) radices (forcing translated monomials for infinitely many starts, with two-edge-only examples in every degree); exact geometric suffix lengths, q^{k-1} | s_0, local multiplier dimension d^{1-k}, positive physical vs. zero linearizing Fourier dimension, and integral-degree necessity for infinite chains of floor(g n^{p/q}).
 - Open problems: Infinitude of single prime edges n <= p_n at a fixed base; effective sporadic bounds on irrational two-edge polynomial branches; exact physical Fourier dimension of depth-k power sets.
 
-### 19. Indices at both ends of polynomial and exponential values (10 pp, 2026-11-29)
+### 19. Indices at both ends of polynomial and exponential values (11 pp, 2026-11-29)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/joint-prefix-suffix-words/
 - PDF: https://nikitamgrimm.github.io/math/preprints/joint-prefix-suffix-words/joint-prefix-suffix-words.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/joint-prefix-suffix-words/joint-prefix-suffix-words.tex
 - Main results: Algebraic-multiplier decision theorem for joint prefix-suffix hits of floor(g P(n)) (o(ell_b(n)) suffix for irrational algebraic g; decidable rational affine branches with delta log_b X + O(1) count); monomial recurrent algebraic multipliers are rational, dense above (d-1)^{d-1}, and absent at/below; real joint dimension 1 - 1/d with positive local Fourier dimension for d >= 2; palindromic allowed-band phase transition ((d-1)/(2d) vs. min(1/2, 1 - 3/(2d))); full-dimension Lebesgue-null log-log gauge law for floor(g b^{cn}).
 - Open problems: Exact physical Fourier dimensions; effective sporadic polynomial cutoffs; joint gauge law for exponential bases multiplicatively independent of b.
 
-### 20. Prime and perfect-power prefix posets (12 pp, 2026-11-29)
+### 20. Prime and perfect-power prefix posets (13 pp, 2026-11-29)
 - Landing page: https://nikitamgrimm.github.io/math/preprints/prime-and-power-prefix-posets/
 - PDF: https://nikitamgrimm.github.io/math/preprints/prime-and-power-prefix-posets/prime-and-power-prefix-posets.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/prime-and-power-prefix-posets/prime-and-power-prefix-posets.tex
