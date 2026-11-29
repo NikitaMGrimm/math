@@ -1,0 +1,77 @@
+import Paper12
+import Lean.Util.CollectAxioms
+import Lean.Elab.Command
+
+/- Fail the build if any public Paper12 theorem has a dependency outside the whitelist. -/
+run_cmd do
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let env ← Lean.getEnv
+  for (n, _) in env.constants.toList do
+    if (`Paper12).isPrefixOf n && Lean.wasOriginallyTheorem env n then
+      for dep in (← Lean.collectAxioms n) do
+        unless allowed.contains dep do
+          throwError "{n} depends on {dep}"
+
+#print axioms Paper12.missing_criterion
+#print axioms Paper12.missing_succ_iff
+#print axioms Paper12.one_matches
+#print axioms Paper12.one_not_missing
+#print axioms Paper12.count_eq_rotation
+#print axioms Paper12.density_decimal_bounds
+#print axioms Paper12.density_lower
+#print axioms Paper12.density_upper
+#print axioms Paper12.cons_bounds
+#print axioms Paper12.digits_head
+#print axioms Paper12.digits_of_word
+#print axioms Paper12.digits_prefix_div
+#print axioms Paper12.digits_spec
+#print axioms Paper12.digits_ten_binary
+#print axioms Paper12.digits_ten_decimal
+#print axioms Paper12.digits_valid
+#print axioms Paper12.digits_value
+#print axioms Paper12.exponent_unique
+#print axioms Paper12.value_append
+#print axioms Paper12.value_injective
+#print axioms Paper12.value_lt
+#print axioms Paper12.certified_log
+#print axioms Paper12.difference_eq
+#print axioms Paper12.enum_first
+#print axioms Paper12.enum_ge_index
+#print axioms Paper12.enum_mem
+#print axioms Paper12.enum_return
+#print axioms Paper12.enum_step
+#print axioms Paper12.enum_strict
+#print axioms Paper12.enum_surjective
+#print axioms Paper12.enum_unique
+#print axioms Paper12.first_four
+#print axioms Paper12.next_exists
+#print axioms Paper12.next_of_first
+#print axioms Paper12.three_gaps
+#print axioms Paper12.infinitely_nineteen
+#print axioms Paper12.infinitely_sixteen
+#print axioms Paper12.infinitely_three
+#print axioms Paper12.before_97
+#print axioms Paper12.difference_97
+#print axioms Paper12.first_difference
+#print axioms Paper12.initial_lengths
+#print axioms Paper12.zero_conventions
+#print axioms Paper12.not_eventually_periodic
+#print axioms Paper12.first_return
+#print axioms Paper12.first_return_partition
+#print axioms Paper12.gapAt_cases
+#print axioms Paper12.Rotation.above_implies
+#print axioms Paper12.Rotation.carry_balance
+#print axioms Paper12.Rotation.eventually_comparisons
+#print axioms Paper12.Rotation.eventually_gt
+#print axioms Paper12.Rotation.eventually_lt
+#print axioms Paper12.Rotation.eventually_tail_gt
+#print axioms Paper12.Rotation.eventually_tail_lt
+#print axioms Paper12.Rotation.exists_mantissa_between
+#print axioms Paper12.Rotation.growth
+#print axioms Paper12.Rotation.missing_iff
+#print axioms Paper12.Rotation.power_lt_two_scale
+#print axioms Paper12.Rotation.power_ne_two_pow
+#print axioms Paper12.Rotation.scale_le_power
+#print axioms Paper12.Rotation.tailCount_mono
+#print axioms Paper12.Rotation.tally_le
+#print axioms Paper12.Rotation.tally_mono

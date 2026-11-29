@@ -9,9 +9,9 @@ Public collection of AI-assisted mathematical preprints and supporting proof not
 
 These manuscripts were produced with AI assistance (research drafting, auditing, and orchestration across Gemini 4 Neon, GPT 6.2 Astra, and GPT 6.2 Sol, directed by Nikita Maximilian Grimm). Each preprint below has passed an independent adversarial LLM full-manuscript audit on the exact delivered `.tex`/`.pdf` pair, with byte-identical `pdflatex` rebuilds.
 
-- **Not yet human peer-reviewed or formally verified in Lean 4.** Unformalized proofs may still contain subtle errors; please open an issue if you find one.
+- **Not yet human peer-reviewed.** Paper 12 Section 1 (OEIS A341282 / A342363) is formally verified in zero-dependency Lean 4 ([lean/](lean/)); all remaining proofs are unformalized and may still contain subtle errors — please open an issue if you find one.
 - **Priority and attribution:** We defer completely to the mathematics community on priority, credit, and concurrent work. Known partial-access caveats and related literature are documented inside each paper and folder README.
-- **Lean 4:** Future formalizations will live under a shared top-level `lean/` Lake workspace as they are added.
+- **Lean 4:** Formalizations live in the shared top-level [lean/](lean/) Lake workspace (zero external dependencies).
 
 ## Preprints (20 manuscripts · 350 pages)
 
@@ -28,7 +28,7 @@ These manuscripts were produced with AI assistance (research drafting, auditing,
 | 9 | [Index prefixes of partitions, quasipolynomial sequences and factorials](preprints/partitions-quasipolynomial-factorial-prefixes/) | 11 | [PDF](preprints/partitions-quasipolynomial-factorial-prefixes/partitions-quasipolynomial-factorial-prefixes.pdf) · [TeX](preprints/partitions-quasipolynomial-factorial-prefixes/partitions-quasipolynomial-factorial-prefixes.tex) | Pending |
 | 10 | [Index prefixes of primitive cycles and joint prefix–suffix matches in Pisot numeration](preprints/cubic-pisot-cycles-and-joint-suffixes/) | 13 | [PDF](preprints/cubic-pisot-cycles-and-joint-suffixes/cubic-pisot-cycles-and-joint-suffixes.pdf) · [TeX](preprints/cubic-pisot-cycles-and-joint-suffixes/cubic-pisot-cycles-and-joint-suffixes.tex) | Pending |
 | 11 | [Growing prefix functions: algebraic rigidity, multiplier spectra and partition counts](preprints/growing-prefix-functions/) | 12 | [PDF](preprints/growing-prefix-functions/growing-prefix-functions.pdf) · [TeX](preprints/growing-prefix-functions/growing-prefix-functions.tex) | Pending |
-| 12 | [Cross-base prefix words: exact return times, multiplier spectra and digit rigidity](preprints/cross-base-prefix-words/) | 10 | [PDF](preprints/cross-base-prefix-words/cross-base-prefix-words.pdf) · [TeX](preprints/cross-base-prefix-words/cross-base-prefix-words.tex) | Pending |
+| 12 | [Cross-base prefix words: exact return times, multiplier spectra and digit rigidity](preprints/cross-base-prefix-words/) | 10 | [PDF](preprints/cross-base-prefix-words/cross-base-prefix-words.pdf) · [TeX](preprints/cross-base-prefix-words/cross-base-prefix-words.tex) | [Sec. 1](lean/) |
 | 13 | [Growing words in oscillating recurrences: harmonic resonances, prime indices and digit-sum peaks](preprints/oscillating-recurrence-prefixes/) | 12 | [PDF](preprints/oscillating-recurrence-prefixes/oscillating-recurrence-prefixes.pdf) · [TeX](preprints/oscillating-recurrence-prefixes/oscillating-recurrence-prefixes.tex) | Pending |
 | 14 | [Growing prefix words in combinatorial triangles and factorial sequences](preprints/triangles-and-factorial-prefixes/) | 16 | [PDF](preprints/triangles-and-factorial-prefixes/triangles-and-factorial-prefixes.pdf) · [TeX](preprints/triangles-and-factorial-prefixes/triangles-and-factorial-prefixes.tex) | Pending |
 | 15 | [Divisor words, prime-factor words and exponential digit sums as prefixes](preprints/divisor-and-digit-regular-prefixes/) | 16 | [PDF](preprints/divisor-and-digit-regular-prefixes/divisor-and-digit-regular-prefixes.pdf) · [TeX](preprints/divisor-and-digit-regular-prefixes/divisor-and-digit-regular-prefixes.tex) | Pending |

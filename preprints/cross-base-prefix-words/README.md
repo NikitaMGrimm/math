@@ -1,6 +1,6 @@
 # [Cross-base prefix words: exact return times, multiplier spectra and digit rigidity](cross-base-prefix-words.pdf)
 
-**Pages:** 10 · **Date:** 2026-11-29 · **Files:** [PDF](cross-base-prefix-words.pdf) · [TeX](cross-base-prefix-words.tex) · **Web page:** https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/
+**Pages:** 10 · **Date:** 2026-11-29 · **Files:** [PDF](cross-base-prefix-words.pdf) · [TeX](cross-base-prefix-words.tex) · **Lean 4 (Sec. 1):** [lean/](../../lean/) · **Web page:** https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/
 
 ## Abstract
 
@@ -8,7 +8,7 @@ The decimal word for $110$ begins its binary word $1101110$. We characterize the
 
 ## Verification & Open Questions
 
-- **Audit:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 10 pages, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.
+- **Audit & formalization:** Independent adversarial LLM full-manuscript audit passed on the delivered TeX/PDF pair (byte-identical four-pass `pdflatex` rebuilds across distinct time zones and source-date epochs, 10 pages, zero warnings/bad boxes). Section 1 (Proposition 1.2 & Theorem 1.1: OEIS A341282 / A342363) is formally verified in zero-dependency Lean 4.20 ([lean/](../../lean/), 63 public theorems, standard axioms only); Sections 2–5 are unformalized. Not yet human peer-reviewed.
 - **Attribution notes:** Credits OEIS A181929 (Latimer), A341282/A342363 (Schott, Diophante, Marcus), Cao–Yu, Beresnevich–Velani, Mosquera–Shmerkin, and Schlickewei's Subspace Theorem. Companion note: [arithmetic-function-prefix-words.md](../../notes/arithmetic-function-prefix-words.md).
 - **Open:** Infinitude of full unscaled binary-to-decimal hits in $n^4$, decimal necklaces, and balanced decimal words; exact physical Fourier dimension of actual necklace counts.
 

@@ -1,0 +1,49 @@
+# Paper 12 · Missing decimal lengths and their first differences
+
+The first gap of 16 in A342363 is the 97th difference, from 628 to 644. The Lean theorems below start with the decimal and binary digit lists of the **same positive integer**. They prove an exact test for a missing length, the three first-return intervals, infinitude of each gap, nonperiodicity, and the natural density of the missing lengths. The source is the missing-length part of Section 1 of [*Cross-base prefix words*](../preprints/cross-base-prefix-words/cross-base-prefix-words.tex).
+
+## Reproduce
+
+Use the Lean toolchain pinned in [lean-toolchain](lean-toolchain). Lake's [package manifest](lake-manifest.json) lists zero external packages. From this directory on the VPS run
+
+```sh
+export PATH="/opt/data/.elan/bin:$PATH"
+lake clean && lake build
+lake env lean CheckAxioms.lean > /tmp/paper12-axioms.txt
+diff -u axiom-report.txt /tmp/paper12-axioms.txt
+sha256sum --strict -c verification.sha256
+```
+
+With a normal elan installation on another machine, use its own bin directory on `PATH`. The default target imports every proof. It rejects a public theorem whose transitive dependencies exceed `propext`, `Classical.choice`, and `Quot.sound`. It also prints the dependencies of every named public theorem. The complete expected output is in [axiom-report.txt](axiom-report.txt). The two finite certificates use Lean kernel reduction. The toolchain and bundled Lean libraries suffice for the build.
+
+The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. Of the 63 public theorem reports, 44 list all three permitted dependencies, 15 list `propext` and `Quot.sound`, and four list only `propext`. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
+
+## Definitions and indexing
+
+[Spec.lean](Paper12/Spec.lean) contains the entire specification. In a valid radix, division produces the most significant digits recursively, then appends the remainder. Zero has the single digit 0. Bases below two return the empty list. `IsA181929` takes the positive part of Douglas Latimer's sequence, whose OEIS entry also includes zero. `IsA341282 k` requires positive length and excludes a match at every integer in the half-open decimal interval $[10^{k-1},10^k)$. Length one has the witness 1. [A181929](https://oeis.org/A181929) · [A341282](https://oeis.org/A341282)
+
+Both sequences use OEIS indexing from 1. The auxiliary values are `a341282 0 = 0` and `a342363 0 = 4`. The first OEIS values are 4 and 3, respectively. The length enumeration takes the least subsequent missing length. The proof establishes existence above every cutoff, strict increase, surjectivity, and uniqueness with the stated zero convention. The difference is ordinary natural subtraction of two strictly increasing entries. The count increments at $N+1$ exactly when that length is missing. Bernard Schott posed the pattern question from the differences of the first 75 lengths, tabulated by Michel Marcus. [A341282 record](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A341/A341282.seq) · [A342363 record](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A342/A342363.seq)
+
+## Theorem map
+
+All names below are in the `Paper12` namespace. [Paper12.lean](Paper12.lean) imports the complete formalization.
+
+| Paper or OEIS statement | Lean theorems | Source |
+|---|---|---|
+| Canonical digits, reconstruction, nonzero head and digit bounds | `digits_valid`, `digits_value`, `digits_head`, `digits_of_word`, `digits_ten_decimal`, `digits_ten_binary` | [Digits](Paper12/Digits.lean) |
+| Zero conventions and one-digit witness | `zero_conventions`, `one_matches`, `one_not_missing` | [Initial](Paper12/Initial.lean), [Criterion](Paper12/Criterion.lean) |
+| Proposition 1.2 specialized to the binary/decimal length test | `missing_criterion`, `missing_succ_iff` | [Criterion](Paper12/Criterion.lean) |
+| Theorem 1.1 exact next length in each of three intervals | `first_return`, `first_return_partition` with `FirstAfter` | [Returns](Paper12/Returns.lean) |
+| Unique increasing enumeration of A341282; all A342363 differences in the three-element set | `next_exists`, `enum_first`, `enum_step`, `enum_mem`, `enum_strict`, `enum_surjective`, `enum_unique`, `enum_return`, `difference_eq`, `three_gaps` | [Enumeration](Paper12/Enumeration.lean) |
+| Entries 1–5, 75, 97, 98 and first 16 exactly at 97 | `initial_lengths`, `first_difference`, `difference_97`, `before_97` | [Initial](Paper12/Initial.lean) |
+| Rational interval visits; 3, 16 and 19 each occur arbitrarily late | `Rotation.exists_mantissa_between`, `infinitely_three`, `infinitely_sixteen`, `infinitely_nineteen` | [Rotation](Paper12/Rotation.lean), [Infinite](Paper12/Infinite.lean) |
+| A342363 has no eventual period of any positive length | `not_eventually_periodic` | [Period](Paper12/Period.lean) |
+| A341282 has natural density $\log_2(10/9)$ | `count_eq_rotation`, `density_lower`, `density_upper`, `density_decimal_bounds` | [Density](Paper12/Density.lean) |
+
+For $P=10^{k-1}$ and $Q=2^{\lfloor\log_2 P\rfloor}$ the criterion is $5P\ge9Q$. At a missing length the next gap is 3 if $625P\ge1152Q$, 16 if $5^{16}P<2^{38}Q$, and 19 in the remaining interval. The finite return certificate proves the absence of every intervening missing length. The initial-term certificate supplies 97 proposed binary exponents and successor lengths. Each row checks the exponent bounds and the proved successor rule. Its conclusion transfers to the enumeration defined in the specification.
+
+The density proof counts how often multiplying two normalized powers crosses the next power of two. Summing the resulting changes of binary exponent in two orders gives the comparison for intervals with orbit endpoints. A pigeonhole argument supplies orbit endpoints on either side of a prescribed rational threshold. All these comparisons are over natural numbers. For every strict rational lower cut $p/q$ of $\log_2(10/9)$ the proof gives $pN<q\,\mathrm{count}(N)$ eventually, and for every strict upper cut it gives the reverse inequality. In particular $0.15200<\mathrm{count}(N)/N<0.15201$ eventually.
+
+The nonperiodicity proof uses a different consequence of normalization. A period of the gaps would put an infinite arithmetic progression inside the missing lengths. On such a progression the binary exponent would have a fixed increment. The resulting ratio of powers would eventually leave the missing interval because a positive power of ten cannot equal a power of two.
+
+[Build-time dependency check](CheckAxioms.lean) · [Source and verification hashes](verification.sha256)

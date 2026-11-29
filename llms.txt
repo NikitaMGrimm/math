@@ -1,6 +1,6 @@
 # NikitaMGrimm/math — Mathematical Preprints & Proof Notes
 
-> Public collection of AI-assisted mathematical preprints and reviewed proof notes in Diophantine approximation, digit expansions, shrinking targets, dynamical recurrence, and harmonic analysis. All twenty preprints passed independent adversarial LLM audits on the delivered TeX/PDF pairs (not yet human peer-reviewed or Lean-formalized).
+> Public collection of AI-assisted mathematical preprints and reviewed proof notes in Diophantine approximation, digit expansions, shrinking targets, dynamical recurrence, and harmonic analysis. All twenty preprints passed independent adversarial LLM audits on the delivered TeX/PDF pairs (not yet human peer-reviewed; Paper 12 Section 1 is formally verified in zero-dependency Lean 4 under lean/, while all other proofs are unformalized).
 
 Site: https://nikitamgrimm.github.io/math/
 Repository: https://github.com/NikitaMGrimm/math
@@ -89,6 +89,7 @@ Checksums: https://nikitamgrimm.github.io/math/SHA256SUMS
 - Landing page: https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/
 - PDF: https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/cross-base-prefix-words.pdf
 - TeX: https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/cross-base-prefix-words.tex
+- Lean 4 (Section 1, OEIS A341282 / A342363): https://github.com/NikitaMGrimm/math/tree/main/lean
 - Main results: Exact two-radix block criterion settling OEIS A342363 negatively: binary-decimal missing decimal lengths (A341282) have density log_2(10/9) and gaps {3, 16, 19} (first 16-step gap 628 -> 644), while successful binary-length blocks have density log_10(9/5) and gaps {3, 4, 7}. Power transition at d = log_a B with supercritical local dimension log_B a; exponential Hausdorff gauge laws and all-multiplier long consecutive partial-match runs for decimal necklaces; unbounded digit-run complexity at algebraic multipliers in independent radices; complete dependent-radix unscaled necklace lists (9^h for 3 -> 9; 16^h and 8*16^h for 4 -> 16; primitive lists {1}).
 - Open problems: Infinitude of unscaled binary-to-decimal hits in n^4, decimal necklaces, and balanced decimal words; exact physical Fourier dimension of actual necklace counts.
 

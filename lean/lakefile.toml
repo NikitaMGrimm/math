@@ -1,0 +1,9 @@
+name = "prefixWords"
+version = "0.1.0"
+defaultTargets = ["CheckAxioms"]
+
+[[lean_lib]]
+name = "Paper12"
+
+[[lean_lib]]
+name = "CheckAxioms"
