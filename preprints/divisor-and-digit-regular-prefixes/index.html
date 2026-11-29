@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divisor words, prime-factor words and exponential digit sums as prefixes</title>
+  <meta name="description" content="Irrational-vs-rational log_b(k^r) washout/dense-jump dichotomy for floor(tau_k(n)^r) prefixes (decimal tau(n) constant in (0.2374956,0.2374967), binary jump in (0.4751124,0.4751422)); omega/Omega sawtooth law and 6/pi^2 joint factor; exact binary Gould Fibonacci count F_{L+1}-1 and digit-entropy Hausdorff spectrum.">
+  <meta name="citation_title" content="Divisor words, prime-factor words and exponential digit sums as prefixes">
+  <meta name="citation_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/divisor-and-digit-regular-prefixes/divisor-and-digit-regular-prefixes.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 15 · 16 pages · 2026-11-29</p>
+      <h1>Divisor words, prime-factor words and exponential digit sums as prefixes</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="divisor-and-digit-regular-prefixes.pdf">Download PDF (16 pp)</a>
+      <a class="btn" href="divisor-and-digit-regular-prefixes.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/divisor-and-digit-regular-prefixes">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>In decimal, the number of integers through \(X\) beginning with their divisor count is asymptotic to \(cX/\sqrt{\ln X}\), where \(0.2374956&lt;c&lt;0.2374967\). In binary, two explicit sequences of cutoffs have limiting coefficients separated by a number between \(0.4751124\) and \(0.4751422\). Exactly \(F_{L+1}-1\) positive integers below \(2^L\) begin in binary with \(2^{s_2(n)}\), where \(s_2\) counts the ones. We obtain the arithmetic examples by separating the word from its rank. For powers of the \(k\)-fold divisor function this gives a constant law or a periodic law with dense jumps, according to the radix. For the distinct and total prime-factor counts we give a Gaussian transition and the squarefree factor for simultaneous prefixes. For exponential digit sums we compute a growth exponent at every multiplier in the aligned case, its Hausdorff spectrum for linear outputs, and power bounds for the binary-popcount word read in decimal.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$\#\{n\le X:\tau(n)\preceq_{10} n\}\sim c\frac{X}{\sqrt{\ln X}}\ (0.2374956<c<0.2374967);\qquad \text{binary jump}\in(0.4751124,0.4751422).$$
+      $$\#\{1\le n<2^L: 2^{s_2(n)}\preceq_2 n\}=F_{L+1}-1;\qquad \omega\ \&\ \Omega\text{ joint factor}=\frac{6}{\pi^2}.$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Credits Selberg, Erdős–Kac, Glaisher, Stolarsky, Eggleston, Chandee–Li–Pollack–Singha Roy, and OEIS A034843/A117771. Companion note: <a href="../../notes/luroth-denominator-prefixes.md"><code>luroth-denominator-prefixes.md</code></a>.</li>
+      <li><strong>Open:</strong> Exact growth exponent for classical binary-popcount Gould words read in decimal; completeness of Zucker's five decimal weights (A117771); rounded nonintegral divisor powers at rational-phase atoms.</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>f5a9c403f5b48964fcb22466ad80352b9732a5c1f6233cb43ee50b88bb794322  divisor-and-digit-regular-prefixes.tex
+172d67d0af6bd1e3dcaa40dbd0d925c6e2fd4917bfa5bc342d596cd6ad7e05d8  divisor-and-digit-regular-prefixes.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026DivisorDigitRegularPrefixes,
+  title        = {Divisor words, prime-factor words and exponential digit sums as prefixes},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/divisor-and-digit-regular-prefixes/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

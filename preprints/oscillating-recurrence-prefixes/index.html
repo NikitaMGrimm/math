@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growing words in oscillating recurrences: harmonic resonances, prime indices and digit-sum peaks</title>
+  <meta name="description" content="Base-5 (3+4i)^n and (3+4i)^(2n) never both start with 1 yet share floor(r log_5 n) leading 4s infinitely often for 0&lt;r&lt;2; closed countable rational/quadratic common-multiplier classification; negabase sign-flip dimension shift; almost-sure full prime words; b^L/L^(3/4) cosine-maximum digit-sum peak profile.">
+  <meta name="citation_title" content="Growing words in oscillating recurrences: harmonic resonances, prime indices and digit-sum peaks">
+  <meta name="citation_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/oscillating-recurrence-prefixes/oscillating-recurrence-prefixes.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 13 · 12 pages · 2026-11-29</p>
+      <h1>Growing words in oscillating recurrences: harmonic resonances, prime indices and digit-sum peaks</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="oscillating-recurrence-prefixes.pdf">Download PDF (12 pp)</a>
+      <a class="btn" href="oscillating-recurrence-prefixes.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/oscillating-recurrence-prefixes">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>Let \(u_n=\Re((3+4i)^n)\). In base five, \(|u_n|\) and \(|u_{2n}|\) never both begin with \(1\), yet both start with \(\lfloor r\log_5 n\rfloor\) consecutive fours infinitely often for every \(0&lt;r&lt;2\). We classify the common multipliers allowing arbitrarily deep simultaneous prefixes at a cosine and its second harmonic when each prescribed word is either a one followed by zeros or a run of maximal digits. The admissible multipliers form a closed countable subset of the positive reals consisting of rational and quadratic numbers. We determine the initial-phase, frequency and joint Hausdorff dimensions, including the change of exponent when a signed harmonic is negated in a negative radix. For each fixed positive multiplier and phase, every algebraic modulus \(R&gt;1\) gives an almost-sure full-prime-word count asymptotic to \(\ln\ln X/\ln b\) in the angular frequency. Finally, for digit-sum words in radix-aligned outputs, a Gaussian limit against the cosine density gives peaks of order \(b^L/L^{3/4}\) and their exact profile.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$|\operatorname{Re}((3+4i)^n)|,\ |\operatorname{Re}((3+4i)^{2n})|:\ \text{never both }1\text{ in base }5,\ \text{both }\lfloor r\log_5 n\rfloor\text{ fours i.o.}\ (0<r<2).$$
+      $$\text{Peak digit-sum count}\sim \frac{b^L}{\sqrt{MW}}\,K(u)\asymp \frac{b^L}{L^{3/4}},\qquad K(u)=\frac{\sqrt{2}}{\pi}\int_{-\infty}^u \frac{e^{-v^2/2}}{\sqrt{2\pi}\sqrt{u-v}}\,dv.$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Credits OEIS A066771 (Margolius), Berger–Eshun, Kim–Rams–Wang, Beresnevich–Velani, Baker–Wüstholz, and Brun–Titchmarsh. Companion note: <a href="../../notes/digit-sum-power-prime-prefixes.md"><code>digit-sum-power-prime-prefixes.md</code></a>.</li>
+      <li><strong>Open:</strong> Full-prime-word asymptotic at the specific angle of \(3+4i\); deterministic plateau endpoint \(r=2/3\); individual-frequency digit-sum peak profile.</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>c73c0cd8b3cf3457a1c2f1942854e685264211386178616a48f5fadee2855495  oscillating-recurrence-prefixes.tex
+e941c2a99dad3f0a9bdfcb9588d4bb31bc253a5563aa730d0a369156167e7d21  oscillating-recurrence-prefixes.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026OscillatingRecurrencePrefixes,
+  title        = {Growing words in oscillating recurrences: harmonic resonances, prime indices and digit-sum peaks},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/oscillating-recurrence-prefixes/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

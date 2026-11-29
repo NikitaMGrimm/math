@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime factors and radicals at the beginning of an integer},
+pdfauthor={Nikita Maximilian Grimm},pdfkeywords={largest prime factor, least prime factor, radical, prefix, smooth numbers}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\ind}{\mathbf{1}}
+\title[Prime factors and radicals as prefixes]{Prime factors and radicals at the beginning of an integer}
+\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\date{}
+\begin{document}
+\begin{abstract}
+In radix $b$, the entire largest prime factor begins its integer
+$\sim bX/((b-1)\ln X)$ times up to $X$. Appending only zeros to the prime
+accounts for this asymptotic. The radical begins its integer with at least
+one digit to spare with density $1/(\zeta(2)(b-1)\prod_{p\mid b}(p+1))$.
+Requiring both words retains $X/(b(b-1)\ln X)$ hits asymptotically in a
+squarefree radix and has a stretched-exponential saving in every other radix.
+For scaled powers we determine the multipliers of positive normalized mass
+and the transition at distance $1/X$ from a linear output. The transition
+has a square-root singularity. The least prime factor has a Lipschitz periodic
+cutoff profile with a dense set of derivative jumps and a separate contribution
+from prime inputs. For three simultaneous tests the cutoff factor comes from the
+least prime divisor of the radix.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Three words attached to an integer}\label{sec:main}
+For $n\ge2$ write $P^+(n)$ and $P^-(n)$ for its greatest and least
+prime factors and $R(n)=\Rad(n)=\prod_{p\mid n}p$ for its radical. These
+are A006530, A020639 and A007947, respectively~\cite{greatest,least,radical}.
+Fix an integer $b\ge2$. A positive integer $a$ prefixes $\lfloor Y\rfloor$,
+with at least $s_0$ digits following it, exactly when
+\begin{equation}\label{eq:cell}
+ a b^s\le Y<(a+1)b^s\qquad\text{for some integer }s\ge s_0.
+\end{equation}
+Here $Y>0$, the word of $a$ has no leading zeros, $s_0=0$ permits equality
+of words and $s_0=1$ gives a strict prefix. The cells for different $s$ are
+disjoint, including when consecutive cells share an endpoint. If $Y$ is an
+integer, the suffix consists entirely of zeros exactly at $Y=ab^s$.
+We include $s=0$ in this convention. For example, in decimal $2$ begins
+$20$, and $10=R(100)$ strictly begins $100$.
+
+All counts below are over integers $2\le n\le X$. Write $\pi(x)$ for the
+number of primes at most $x$, and $\ln$ for the natural logarithm. To give
+one error bound throughout, put $\mathcal E(X)=X\exp(-(\ln X)^{1/3}/2)$.
+All asymptotic statements are for $X\to\infty$ with the indicated parameters fixed.
+
+\begin{theorem}\label{th:main}
+For the output $Y=n$ the following counts hold.
+\begin{enumerate}
+\item The number of ordinary $P^+(n)$ prefixes is asymptotic to
+$\frac{b}{b-1}\frac{X}{\ln X}$. All but $O_b(\mathcal E(X))$ of the hits
+have $n=b^sP^+(n)$.
+\item For every $\epsilon>0$ the number of strict $R(n)$ prefixes is
+\[
+ \frac{X}{\zeta(2)(b-1)\prod_{p\mid b}(p+1)}+O_{b,\epsilon}(X^{1/2+\epsilon}).
+\]
+The density in decimal is $1/(27\pi^2)$.
+\item The number of simultaneous ordinary $P^+(n)$ and strict $R(n)$ prefixes
+is asymptotic to $X/(b(b-1)\ln X)$ if $b$ is squarefree. It is
+$O_b(\mathcal E(X))$ if $b$ is nonsquarefree.
+\end{enumerate}
+\end{theorem}
+
+The quotient $m=n/a$ is an integer for all three words. For the largest
+prime and the radical, division of~\eqref{eq:cell} by $a$ makes an equality
+$gm=b^s$ responsible for the main term when $Y=gn$.
+Sections~\ref{sec:classes}--\ref{sec:powers} give the mass of each such
+class, its response to perturbing the multiplier and the power, and
+bounds for the remaining ranks. For the least prime a positive proportion
+of ranks already have a fixed word. Section~\ref{sec:least} sums their
+prefix intervals and separates the prime inputs. Section~\ref{sec:joint}
+uses both mechanisms to count simultaneous hits.
+The analytic input on primes is the classical prime number theorem (PNT)
+$\pi(x)\sim x/\ln x$~\cite{zagier}. In particular, for $x\ge2$,
+\begin{equation}\label{eq:pnt}
+ \pi(x)\ll x/\ln(2x),\qquad
+ \sum_{p\le x}1/p\ll 1+\ln\ln(2x).
+\end{equation}
+The second bound follows by partial summation of the first. No remainder
+estimate in the PNT is needed for the stretched-exponential bounds.
+
+\section{Mass in a fixed cofactor class}\label{sec:classes}
+Let $D=P^+$ or $R$, put $m=n/D(n)$, and set $R(1)=P^+(1)=1$. Write
+\begin{equation}\label{eq:weights}
+ B_+(X)=X/\ln X,\quad w_+(m)=1/m,\qquad
+ B_R(X)=X,\quad w_R(m)=\frac{1}{\zeta(2)m\prod_{p\mid m}(p+1)}.
+\end{equation}
+We use the subscript $+$ for $D=P^+$.
+\begin{lemma}\label{lem:class}
+For fixed $m\ge1$ and an interval $I\subseteq[0,1]$, the count in the
+class $n/D(n)=m$ with $n/X\in I$, divided by $B_D(X)$, tends to
+$w_D(m)|I|$. For all $m$ and $T\ge1$ the radical classes satisfy
+\begin{align}
+ \#\{1\le n\le X:n/R(n)=m\}
+ &=Xw_R(m)+
+ O\left(2^{\omega(m)}\sqrt{X/(mR(m))}\right)
+ \quad (mR(m)\le X),\label{eq:raderr}\\
+ \sum_{m>T}\frac{1}{mR(m)}&\ll_\eta T^{-1+\eta}
+ \qquad (0<\eta<1).\label{eq:radtail}
+\end{align}
+Here $\omega(m)$ is the number of distinct prime factors of $m$.
+\end{lemma}
+\begin{proof}
+For $D=P^+$ the class is precisely $n=mp$ with $p$ prime and
+$p\ge P^+(m)$. At a fixed cutoff $0<t\le1$ the PNT gives
+$\pi(tX/m)\sim(t/m)X/\ln X$. Subtract the counts at the two endpoints.
+
+For $D=R$, factor $n$ prime by prime. Each prime dividing $m$ occurs
+one extra time in $n$, while the primes outside $m$ have exponent one
+if present. Thus $n=mR(m)h$ where $h$ is squarefree and $(h,m)=1$.
+Let $\mu$ be the M\"obius function. Up to $h\le y$, expand the squarefree
+indicator as $\sum_{a^2\mid h}\mu(a)$. Only $(a,m)=1$ contributes, and
+in $h=a^2l$ the number of $l\le y/a^2$ coprime to $m$ is
+$(y/a^2)\prod_{p\mid m}(1-1/p)+O(2^{\omega(m)})$ by inclusion-exclusion.
+Summing through $a\le\sqrt y$ and extending the absolutely convergent
+main series costs $O(2^{\omega(m)}\sqrt y)$ altogether when $y\ge1$.
+Its density is
+\[
+ \prod_{p\mid m}(1-1/p)\prod_{p\nmid m}(1-p^{-2})
+ =\frac1{\zeta(2)}\prod_{p\mid m}\frac p{p+1}.
+\]
+Take $y=X/(mR(m))$ to get~\eqref{eq:raderr}, hence the interval limit;
+the single excluded rank $n=1$ does not affect that limit.
+Finally
+\[
+ \sum_{m\ge1}\frac{m^{-\eta}}{R(m)}
+ =\prod_p\left(1+\frac1{p(p^\eta-1)}\right)<\infty .
+\]
+Multiplying each summand in the tail by $m^{-1+\eta}\le T^{-1+\eta}$
+gives~\eqref{eq:radtail}.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth}
+Put $L=\ln X$ and $y=\exp(L^{1/3})$. The number of integers $n\le X$
+whose prime divisors are all at most $y$ is $O(\mathcal E(X))$.
+\end{lemma}
+\begin{proof}
+With $\sigma=1-1/\ln y$, majorize $1$ at each such $n$ by
+$(X/n)^\sigma$ and sum to infinity. The upper bound is
+$X^\sigma\prod_{p\le y}(1-p^{-\sigma})^{-1}$, the elementary
+Rankin bound for smooth numbers~\cite{lichtman}. For large $X$,
+$\sigma\ge3/4$ and $p^{-\sigma}\le e/p$ on $p\le y$.
+By~\eqref{eq:pnt} the logarithm of the product is $O(1+\ln\ln y)$:
+the terms of order $p^{-2\sigma}$ have bounded sum.
+Since $X^{\sigma-1}=\exp(-L^{2/3})$, the assertion follows.
+\end{proof}
+
+\section{Multiplier and power near a linear output}\label{sec:transition}
+Fix a minimum suffix length $s_0\in\mathbb Z_{\ge0}$. Write $H_D(X;Y)$ for
+the count in~\eqref{eq:cell} with $a=D(n)$, allowing $Y$ to depend on $n,X$.
+The integer solutions of the exact multiplier equation form the set
+\[
+ \mathcal M(g)=\{m\ge1:gm=b^s\text{ for some integer }s\ge s_0\}.
+\]
+For a linear output and $m$ in this set, every member of the class is a hit
+at the left endpoint of its cell.
+
+\begin{theorem}\label{th:transition}
+Fix $g>0$ and $u,v\in\mathbb R$. Take
+\[
+ Y_X(n)=gn\exp\!\left(\frac{u+v\ln(n/X)}{X}\right).
+\]
+For $D=P^+,R$ one has
+\begin{align}
+ \frac{H_D(X;Y_X)}{B_D(X)}
+ &\longrightarrow \sum_{m\in\mathcal M(g)} w_D(m)K_m(u,v),
+ \label{eq:limit}\\
+ K_m(u,v)&=\left|\{0<t\le1:0\le u+v\ln t,\ t(u+v\ln t)<m\}\right|.
+ \label{eq:kernel}
+\end{align}
+Vertical bars denote length. In particular for $Y=gn$ the normalized
+limit is $\sum_{m\in\mathcal M(g)}w_D(m)$. It is positive exactly for the
+positive rationals whose reduced numerator divides a power of $b$.
+\end{theorem}
+
+The exponent of $n$ here is $1+v/X$ and $Y_X(X)/X=g\exp(u/X)$.
+The lower boundary of~\eqref{eq:kernel} matters even in the limit:
+$K_m(u,0)$ equals zero for $u<0$, one for $u=0$, and
+$\min(1,m/u)$ for $u>0$.
+
+\begin{proof}
+Write $t=n/X$ and $a=n/m$. The literal test is
+\begin{equation}\label{eq:scaled}
+ b^s\le mY_X(n)/n < b^s(1+m/n).
+\end{equation}
+On $\epsilon\le t\le1$, with $m$ fixed, the middle term tends uniformly to
+$gm$ and the relative width tends uniformly to zero. Only $s$ with
+$b^s=gm$ can contribute there for large $X$, since the relevant powers
+form a finite set. At such an $s$ the exact test is
+\[
+ 0\le u+v\ln t < X\ln(1+m/(Xt)).
+\]
+The upper threshold tends uniformly to $m/t$. Equality $t(u+v\ln t)=m$
+has at most two roots: its derivative is $u+v+v\ln t$, and in the
+constant-zero case $m>0$. The lower condition is already exact, including
+when $u=v=0$. Outside arbitrarily small neighborhoods of the upper
+equality points, the limiting test therefore decides the count for all
+large $X$. Apply Lemma~\ref{lem:class} on the resulting intervals.
+The ranks $t<\epsilon$ cost at most $\epsilon w_D(m)$ in normalized
+limsup. Sending $\epsilon$ to zero gives the summand
+in~\eqref{eq:limit}.
+
+For radicals, each class consists of multiples of $mR(m)$, so after
+division by $X$ its tail $m>M$ costs at most the sum in~\eqref{eq:radtail}.
+For largest primes the unrestricted class weights $1/m$ have a divergent
+sum. We bound the tail restricted to actual hits. Use $L,y$ from
+Lemma~\ref{lem:smooth}, and omit $p=P^+(n)\le y$ at cost $O(\mathcal E(X))$.
+At $n=mp$ let $z=b^s/g$. Uniformly on $2\le n\le X$ the exponential
+factor in $Y_X(n)/(gn)$ is $1+O_{u,v}(L/X)$. Thus at every hit with $p>y$,
+\begin{equation}\label{eq:near}
+ z\ll X/p,\qquad |m-z|\ll z(1/p+L/X).
+\end{equation}
+For a fixed $p$ the $O_{b,g}(1+L)$ possible $z$ are in geometric progression.
+The sum of the lengths of the intervals for $m$ is
+$O(X/p^2+L/p)$ by~\eqref{eq:near}. Counting their integer points adds
+$O_{b,g}(1+L)$ per prime. For any fixed $K>0$, the resulting number with
+$y<p\le K\sqrt X$ is
+\begin{equation}\label{eq:smallp}
+ O_{b,g,u,v,K}\bigl(X/y+\sqrt X(1+L)^2\bigr)=O_{b,g,u,v,K}(\mathcal E(X)).
+\end{equation}
+Here one can sum over integers for the $p^{-2}$ tail and use the harmonic
+sum for the $p^{-1}$ term.
+
+For $p>\sqrt X$ one has $m\le\sqrt X$ and $|m-z|\ll1$. For each $z$
+only boundedly many integers $m$ occur. For each such $m$ the PNT upper
+bound gives $\pi(X/m)\ll X/(m\ln X)$. When $M$ is large and $m>M$, the
+corresponding $z$ exceed $M-O(1)$ and $m\asymp z$. Summing their reciprocals
+over the geometric progression costs $O(1/M)$. This proves that the
+normalized limsup of the omitted tail tends to zero with $1/M$, justifying
+the sum over all $m$. All constants in this tail argument may depend on
+the fixed parameters.
+
+Finally if $gm=b^s$ then $g$ is rational and its reduced numerator
+divides $b^s$. Conversely for $g=A/B$ in lowest terms, any sufficiently
+large $s$ with $A\mid b^s$ gives $m=Bb^s/A\in\mathcal M(g)$.
+At $u=v=0$ its full weight appears.
+\end{proof}
+
+\begin{corollary}\label{cor:cusp}
+For the strict test at $g=1$, take $v=-2b$ and
+$u_*=2b(1-\ln 2)$. The limit in~\eqref{eq:limit} is constant just to
+the left of $u_*$. Its loss from that value at $u=u_*+h$ is
+\begin{equation}\label{eq:cusp}
+ w_D(b)\sqrt{h/b}+O_b(h)\qquad(h\downarrow0).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Here $m=b,b^2,\ldots$. Near $u_*>0$ the lower inequality holds on
+$(0,1]$. The function $f(t)=t(u-2b\ln t)$ reaches its unique maximum at
+$t=\exp(u/(2b)-1)$, where its value is $2bt$. At $u=u_*$ this is $b$
+at $t=1/2$. For nearby $u$ all $m\ge b^2$ are above the maximum.
+For $h>0$ small the lost length for $m=b$ lies between the two roots of
+$f(t)=b$. Putting $t=1/2+x$ gives
+\[
+ f(1/2+x)-b=h/2-2bx^2+O_b(h|x|+|x|^3).
+\]
+Both roots approach zero in the $x$ coordinate. The expansion first gives
+$x=O_b(\sqrt h)$ and then $x=\pm\sqrt{h/(4b)}+O_b(h)$, one on either
+side of the origin. Subtracting the roots gives~\eqref{eq:cusp}.
+\end{proof}
+
+\section{Nonlinear powers and the unscaled counts}\label{sec:powers}
+\begin{theorem}\label{th:powers}
+For $Y=gn^d$ with fixed $g,d>0$ and $d\ne1$, the largest-prime count is
+$O_{b,g,d}(\mathcal E(X))$ and the radical count is
+$O_{b,g,d,\epsilon}(X^{1/2+\epsilon})$ for every $\epsilon>0$.
+For $d=1$ and fixed rational $g>0$, the same respective bounds apply
+to the hits outside the exact classes $\mathcal M(g)$. The full radical
+count then equals
+\[
+ X\sum_{m\in\mathcal M(g)} w_R(m)+O_{b,g,\epsilon}(X^{1/2+\epsilon}).
+\]
+These bounds apply to either ordinary or strict prefixes.
+\end{theorem}
+\begin{proof}
+With $a=D(n)$ and $n=ma$, the hit at $s$ requires
+$1\le gm^da^{d-1}/b^s<1+1/a$. For $d\ne1$, put
+$z=(b^s/(gm^d))^{1/(d-1)}$. Then
+\[
+ 0\le(d-1)\ln(a/z)<\ln(1+1/a)\le1/a.
+\]
+Exponentiation gives $|a-z|\le a(\exp(1/(a|d-1|))-1)=O_d(1)$,
+valid also for $d<1$. Thus each $(m,s)$ permits only $O_d(1)$
+integer candidates $a$. For $D=P^+$ the choice $a\le y$ costs
+$O(\mathcal E(X))$ by Lemma~\ref{lem:smooth}. For $a>y$ there are at
+most $X/y$ choices of $m$ and $O_{b,g,d}(1+L)$ suffix lengths. This gives
+the first estimate. For radicals use the candidate count up to $m\le\sqrt X$,
+then bound the remainder by $X\sum_{m>\sqrt X}1/(mR(m))$.
+Equation~\eqref{eq:radtail} gives the claimed power bound by choosing
+$\eta$ sufficiently small.
+
+Now take $d=1$, $g=A/B$ in lowest terms. If a hit is outside the exact
+classes then $gm-b^s\ge1/B$. Its strict upper cell edge gives
+$gm-b^s<b^s/a$, hence $a<Bb^s\le Am$. For $a=p=P^+(n)$ this implies
+$p^2<An\le AX$, so Lemma~\ref{lem:smooth} and~\eqref{eq:smallp} with
+$u=v=0$, $K=\sqrt A$ settle the exceptional count. For the radical on
+$N/2<n\le N$ it implies $m>\sqrt{N/(2A)}$. Equation~\eqref{eq:radtail}
+bounds the number there by $O_{g,\epsilon}(N^{1/2+\epsilon})$ and summing
+over dyadic blocks proves the result.
+
+If $\mathcal M(g)$ is nonempty it is $m_0 b^j$ for $j\ge0$, starting with
+the first exponent $s\ge s_0$ such that $A\mid b^s$.
+All such $m$ have prime support in $m_0 b$. For $mR(m)\le X$ the errors
+in~\eqref{eq:raderr} sum to $O_{b,g}(\sqrt X)$ by the geometric progression
+(and the same estimate holds if $s_0$ is increased). For $j\ge1$ the support
+is fixed and $mR(m)$ increases geometrically; the sum of the discarded
+main terms for $mR(m)>X$ is $O_{b,g}(1)$. Equivalently one may bound
+$w_R(m)\le1/(mR(m))$ on these terms. Every rank in an exact class is
+counted, so this proves the radical formula.
+\end{proof}
+
+At $g=1$ the classes are $m=b^s$ for $s\ge s_0$. For the ordinary largest
+prime test their weights sum to $\sum_{s\ge0}b^{-s}=b/(b-1)$. These
+classes give exactly the zero suffixes, including the prime ranks at $s=0$.
+The PNT supplies the asymptotic for their count via
+Theorem~\ref{th:transition}. The bound on the nonzero suffixes comes from
+Theorem~\ref{th:powers}. For the strict radical test the sum starts at
+$s=1$, and the prime support of $b^s$ is that of $b$. Its weight sum is
+$1/(\zeta(2)(b-1)\prod_{p\mid b}(p+1))$. With $b=10$ the denominator
+is $9\cdot3\cdot6\,\zeta(2)=27\pi^2$. This proves the first two parts of
+Theorem~\ref{th:main}.
+
+\section{A periodic profile for the least prime}\label{sec:least}
+Let $N_-(X;g,d)$ count ordinary $P^-(n)$ prefixes of $\lfloor gn^d\rfloor$.
+For each prime $p$ define its class density and its directed, half-open
+arc on $\mathbb R/\mathbb Z$ by
+\begin{equation}\label{eq:roughweights}
+ c_p=\frac{1}{p}\prod_{q<p}(1-1/q),\qquad
+ I_p=[\log_b p,\log_b(p+1))\pmod1 .
+\end{equation}
+Products indexed by $q$ here are over primes. The arc has length
+$\log_b(1+1/p)$. Set $a=(\ln b)/d$, $\vartheta=\log_b(gX^d)$, and form
+the one-periodic functions
+\begin{equation}\label{eq:profile}
+ W(z)=\sum_p c_p\ind_{I_p}(z),\qquad
+ F(z)=\int_0^\infty a e^{-as} W(z-s)\,ds .
+\end{equation}
+
+\begin{theorem}\label{th:least}
+For every fixed $g,d>0$,
+\begin{equation}\label{eq:leastcount}
+ N_-(X;g,d)=X F(\vartheta)+
+ \ind_{\{d=1,\ g=b^k\text{ for an integer }k\ge0\}}\,\pi(X)
+ +O_{b,g,d}(\mathcal E(X)).
+\end{equation}
+The profile $F$ is Lipschitz, with period mean
+$\sum_p c_p\log_b(1+1/p)$. Its right derivative minus its left derivative at
+$z$ is
+\begin{equation}\label{eq:jump}
+ a\sum_p c_p\left(\ind_{\{z=\log_b p\bmod1\}}-
+                  \ind_{\{z=\log_b(p+1)\bmod1\}}\right).
+\end{equation}
+At each prime start $\log_b p\bmod1$ with $p\ge5$ and $(p,b)=1$, this
+jump is positive. Such starts are dense. The accumulation points of
+$N_-(X;g,d)/X$ form the nondegenerate closed interval $[\min F,\max F]$.
+\end{theorem}
+
+\begin{proof}
+A rank in the $p$-class is $ph$ with $h$ divisible by no prime $q<p$.
+First take $p\le y=\exp(L^{1/3})$, $L=\ln X$. In any interval of ranks
+of length $H$, inclusion-exclusion over these $q$ gives main term $Hc_p$.
+We need a single summable error bound across classes and intervals.
+
+Let $J=\lceil L^{1/3}\rceil$. Truncating the alternating inclusion-exclusion
+sum after subset sizes $2J$ and $2J+1$ gives upper and lower bounds. Indeed,
+for an $h$ divisible by $k>0$ of the smaller primes, the partial sum through
+size $l<k$ is $(-1)^l\binom{k-1}{l}$, and the full sum vanishes. Each
+subset of size $i$ counts multiples of $p$ times the product of its primes,
+giving the interval length divided by this modulus with endpoint error
+$O(1)$. The total endpoint error of either bound is
+$O((1+y)^{2J+2})$. The same truncations bracket the product in $c_p$,
+as one sees by applying the bounds to independent events of probabilities
+$1/q$. Their main terms differ by at most
+\[
+ \frac{H}{p}\frac{(\sum_{q<p}1/q)^{2J+1}}{(2J+1)!}
+ \ll \frac{H}{p}\exp(-cJ\ln J)
+\]
+for an absolute $c>0$ and sufficiently large $X$. This follows
+from~\eqref{eq:pnt}, $\ln\ln y=\ln(L^{1/3})$, and $k!\ge(k/e)^k$.
+
+For each $p$ take the admissible intervals
+\begin{equation}\label{eq:leastcells}
+ [(p b^s/g)^{1/d},((p+1)b^s/g)^{1/d}),\qquad s=0,1,\ldots,
+\end{equation}
+clipped at $X$. Use the actual inclusive right cutoff $n\le X$ for the
+integer counts; the interval endpoint bound covers either convention.
+Only $O_{b,g,d}(1+L)$ intervals matter for each $p$, and they are disjoint.
+Thus over $p\le y$ the total rounding cost is $\exp(O_{b,g,d}(L^{2/3}))$,
+and the density error is $O(X(1+\ln\ln y)e^{-cJ\ln J})$. Both fit in
+$O_{b,g,d}(\mathcal E(X))$. In the real lengths allow all $s\in\mathbb Z$:
+the added pieces lie below $((y+1)/g)^{1/d}$, and $\sum c_p\le1$ by
+telescoping the products over consecutive primes.
+
+For any $p$, the total real length of the all-suffix intervals up to $X$
+is $O_{b,d}(X/p)$. Their top left endpoint below $X$ is at most $X$, the
+relative width is $(1+1/p)^{1/d}-1=O_d(1/p)$, and successive lower
+intervals shrink by the ratio $b^{-1/d}$. Restoring the length terms with
+$p>y$ costs $O(X\sum_{p>y}p^{-2})=O(X/y)$. For a composite rank with
+least prime $p>y$, one has $p\le\sqrt X$. Counting multiples of $p$
+in~\eqref{eq:leastcells} bounds its class by $O_{b,g,d}(X/p^2+1+L)$.
+Summing these composite ranks costs $O_{b,g,d}(X/y+\sqrt X(1+L))$.
+
+It remains to account for prime ranks $n=p>y$. For $d=1$ the prime
+condition is $b^s\le g<b^s(1+1/p)$ with $s\ge0$. Every prime qualifies
+at $g=b^k$, $k\ge0$ integral. For any other fixed $g$, only finitely many
+primes can qualify since there are finitely many powers $b^s\le g$.
+For $d\ne1$ the logarithmic inequality in the proof of
+Theorem~\ref{th:powers}, with $m=1$, puts $p$ within $O_d(1)$ of
+$(b^s/g)^{1/(d-1)}$ for each of $O_{b,g,d}(1+L)$ suffixes.
+Thus the exceptional prime contribution is exactly the indicated $\pi(X)$
+up to an admissible error, including at most $y$ small primes already counted.
+
+Finally in the all-suffix length integral write the real rank as $Xt$,
+$0<t\le1$. The phase is $\vartheta+d\log_b t$. Setting $s=-d\log_b t$
+changes $dt$ to $ae^{-as}ds$ with the limits reversed. This identifies
+the summed lengths with $XF(\vartheta)$ and proves~\eqref{eq:leastcount}.
+
+The $c_p$ sum to one since the product of $1-1/p$ tends to zero, by the
+PNT and partial summation (or Euler's divergence of the prime reciprocal
+sum). Consequently the series for $W$ converges uniformly. It is right
+continuous with left limits and has total variation at most two.
+Integration over a period gives the mean in the theorem, since convolution
+with the exponential density preserves the mean. For $h>0$,
+\[
+ F(z+h)=e^{-ah}F(z)+\int_0^h a e^{-a(h-v)}W(z+v)\,dv .
+\]
+Boundedness gives Lipschitz continuity. This identity and its left-sided
+counterpart give $F'_\pm(z)=a(W(z\pm)-F(z))$. Evaluating the jumps of
+$W$ termwise gives~\eqref{eq:jump}.
+
+Fix a prime $p\ge5$ coprime to $b$. No other prime starts at its phase,
+since two such integers would differ by an integral power of $b$ as a
+ratio. If a prime $q$ ends there, $q+1=pb^j$ for an integer $j$.
+Coprimality excludes $j<0$, and $j=0$ gives the composite $p-1$.
+For $j\ge1$ and $q=pb^j-1$ prime, cancel the products
+in~\eqref{eq:roughweights} and retain at least the factor $1-1/p$. This gives
+\[
+ \frac{c_q}{c_p}\le\frac{p-1}{pb^j-1}<b^{-j}.
+\]
+The sum over such $j$ is less than one: $\sum_{j\ge1}b^{-j}=1/(b-1)$,
+and in binary already the $j=1$ contribution is strictly below its bound
+whether $2p-1$ is prime or composite. This proves positivity at these
+starts. Every open arc of phases contains such a start by the PNT in a
+fixed relative interval scaled by $b^k$, for all sufficiently large $k$.
+Thus $F$ is nonconstant. Finally $\vartheta$ tends to infinity with
+successive integer-cutoff increments tending to zero, so every phase is
+a subsequential limit. Divide~\eqref{eq:leastcount} by $X$ and use
+continuity to obtain the stated interval.
+\end{proof}
+
+\section{Two and three simultaneous words}\label{sec:joint}
+Throughout this section $g=d=1$. Let $J_2(X)$ count the joint largest-prime
+and strict radical hits of Theorem~\ref{th:main}, and let $J_3(X)$ impose
+also the ordinary least-prime test. Define the single-arc cutoff factor
+\begin{equation}\label{eq:triplekernel}
+ E_q(z)=\int_0^\infty(\ln b)b^{-s}\ind_{I_q}(z-s)\,ds .
+\end{equation}
+This is the kernel of~\eqref{eq:profile} for a single word $q$ at $d=1$.
+
+\begin{theorem}\label{th:joint}
+For squarefree $b$ put $q=P^-(b)$. Then
+\[
+ J_2(X)\sim\frac{X}{b(b-1)\ln X},\qquad
+ J_3(X)=\frac{X}{\ln X}\left(\frac{E_q(\log_b X)}{b(b-1)}+o(1)\right).
+\]
+For nonsquarefree $b$, both counts are $O_b(\mathcal E(X))$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{th:powers} we may remove the largest-prime hits outside
+$n=b^s p$, $p=P^+(n)$, at cost $O_b(\mathcal E(X))$. At $s=0$ the
+rank is prime and its radical fails the strict test. For $s>0$ one has
+$p\ge P^+(b)$, and the primes dividing $b$ contribute $O_b(1+\ln X)$
+ranks. Otherwise $R(n)=pR(b)$. Dividing its strict cell inequality by
+$p b^l$, where $l\ge1$ is its suffix length, gives
+\[
+ R(b)\le b^{s-l}<R(b)+1/p .
+\]
+Since $R(b)\ge2$, the exponent $s-l$ must be positive. The middle term
+is therefore an integer and equals $R(b)$. The only possible power of $b$
+in $[2,b]$ is $b$, so $R(b)=b$ and $s=l+1\ge2$. Conversely all
+$n=b^s p$ with $s\ge2$, $p>P^+(b)$ satisfy both tests if $b$ is squarefree.
+This gives the upper bounds for nonsquarefree $b$. In a squarefree radix
+the fixed-$s$ mass on the $X/\ln X$ scale is $b^{-s}$ by the PNT.
+
+For the additional least-prime condition these ranks have $P^-(n)=q$.
+For $p$ of at least the word length of $q$, its initial digits are
+preserved on appending $s$ zeros, so this condition is precisely that $q$
+prefix $p$. The finitely many smaller primes affect $O_b(1+\ln X)$ ranks.
+The number of primes $p\le Z$ beginning with the fixed word $q$ is
+\begin{equation}\label{eq:primeword}
+ \frac{Z}{\ln Z}\bigl(E_q(\log_b Z)+o(1)\bigr).
+\end{equation}
+Indeed the all-suffix real length up to $Z$, divided by $Z$, is exactly
+$E_q(\log_b Z)$ by the substitution leading to~\eqref{eq:profile}.
+The added negative suffixes lie in a bounded range. Fix $\epsilon>0$.
+The cells meeting $[\epsilon Z,Z]$ number $O_{b,\epsilon}(1)$.
+At every endpoint $vZ$ there, $\pi(vZ)/(Z/\ln Z)=v+o(1)$ uniformly for
+$\epsilon\le v\le1$, by the ordinary PNT. Counts and lengths on
+$[0,\epsilon Z]$ each contribute $O(\epsilon)$ in normalized limsup.
+Letting $\epsilon$ decrease proves~\eqref{eq:primeword}.
+
+Substitute $Z=X/b^s$. The phase $\log_b Z$ agrees with $\log_b X$ modulo
+one for each $s$. To sum the fixed-$s$ asymptotics for both counts,
+$\pi(X/b^s)\ll X/(b^s\ln X)$ for $b^s\le\sqrt X$, while
+$\sum_{b^s>\sqrt X}X/b^s\ll_b\sqrt X$. Truncate at a fixed $s$ first and
+then send the truncation to infinity. The sum of the weights is
+$\sum_{s\ge2}b^{-s}=1/(b(b-1))$. This proves the theorem and the remaining
+part of Theorem~\ref{th:main}.
+\end{proof}
+
+\section{Literal counts and the tangency check}\label{sec:data}
+Table~\ref{tab:counts} tests the actual radix spellings over all
+$2\le n\le50{,}000$. A prime $p$ visited in increasing order sets the least
+factor of each previously unassigned multiple, replaces the greatest factor
+of every multiple by $p$, and multiplies each multiple's radical by $p$.
+For each word, compare its digits with the initial digits of $n$.
+A second test loops over powers $b^s$ in~\eqref{eq:cell}, starting at one
+for a prime word and at $b$ for a strict radical word. The two tests agree
+in all $4\cdot3\cdot49{,}999=599{,}988$ comparisons.
+Each column headed \emph{zeros} counts hits at the lower cell edge for the
+word immediately to its left. The last columns count the intersections
+in Theorem~\ref{th:joint}.
+\begin{table}[htbp]
+\caption{Full words at integer ranks through $50{,}000$}\label{tab:counts}
+\centering
+\begin{tabular}{r r r r r r r r}
+\toprule
+$b$ & $P^-$ & $P^+$ & zeros & strict $R$ & zeros & $J_2$ & $J_3$\\
+\midrule
+2  & 26213 & 11720 & 11207 & 10157 & 10136 & 3411 & 2200\\
+4  & 17920 &  7520 &  7273 &  3390 &  3381 &   22 &    9\\
+6  & 12166 &  6656 &  6459 &   523 &   509 &  283 &   62\\
+10 & 12786 &  6049 &  5907 &   203 &   189 &  106 &   22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the cusp take $h=10^{-6}$, $u=2b(1-\ln2)+h$ and $v=-2b$.
+Let $\Delta_b$ be the removed length $1-K_b(u,v)$. To reproduce
+Table~\ref{tab:cusp}, bisect $t(u-2b\ln t)-b$ on $[0.25,0.5]$ and
+$[0.5,0.9]$ for 65 steps on each interval, then subtract the two root
+estimates. The width is displayed to ten decimal places and its ratio to
+eight. Each ratio is within $10^{-5}$ of one. The contribution to the loss
+of total mass is $w_D(b)\Delta_b$.
+\begin{table}[htbp]
+\caption{Width removed at the first strict cofactor, $m=b$}\label{tab:cusp}
+\centering
+\begin{tabular}{rcc}
+\toprule
+$b$ & $\Delta_b$ & $\Delta_b/\sqrt{h/b}$\\
+\midrule
+ 2 & 0.0007071069 & 1.00000018\\
+ 3 & 0.0005773503 & 1.00000012\\
+10 & 0.0003162278 & 1.00000004\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unscaled table leaves nonzero suffixes even in the largest-prime
+column. A matching asymptotic for those exceptions would require finer
+control of smooth cofactors in the short intervals above $b^s$.
+For the least-prime count it is also open here how much one can improve
+the error after subtracting the full periodic term and the prime ranks.
+
+\begin{thebibliography}{9}
+\bibitem{lichtman} J. D. Lichtman and C. Pomerance,
+\href{https://math.dartmouth.edu/~carlp/smoothfinal.pdf}{Explicit estimates for the distribution of numbers free of large prime factors},
+\emph{J. Number Theory} \textbf{183} (2018), 1--23.
+\bibitem{greatest} The OEIS Foundation,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A006/A006530.seq}{Greatest prime dividing \(n\)}, A006530,
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{least} The OEIS Foundation,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A020/A020639.seq}{Least prime dividing \(n\)}, A020639,
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{radical} The OEIS Foundation,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A007/A007947.seq}{Largest squarefree number dividing \(n\)}, A007947,
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\bibitem{zagier} D. Zagier,
+\href{https://people.mpim-bonn.mpg.de/zagier/files/doi/10.2307/2975232/fulltext.pdf}{Newman's short proof of the prime number theorem},
+\emph{Amer. Math. Monthly} \textbf{104} (1997), 705--708.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Consecutive full index words on doubly exponential orbits},
+pdfauthor={Nikita Maximilian Grimm},
+pdfkeywords={prefix words, polynomial iteration, shrinking targets, Hausdorff measure, Fermat numbers}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Full index words on doubly exponential orbits]{Consecutive full index words on doubly exponential orbits}
+\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\date{}
+\begin{document}
+\begin{abstract}
+An escaping positive quadratic orbit eventually has at most four consecutive terms whose
+indices prefix the terms after scaling by a fixed multiplier. The ceiling is three in
+every higher degree. For almost every multiplier, the ceiling is attained infinitely
+often on a residual null set of seeds of full local Hausdorff dimension. For a fixed quadratic in decimal,
+the multipliers for which every seed on its escaping tail has only finitely
+many runs of length four have local dimension $\log_{10}4$. A quadratic tangency changes
+the critical Hausdorff gauge by a logarithmic factor. We also give a zero--one test for
+the spacings between single hits. For the binary Fermat numbers each multiplier gives
+$\log_2 X+O_g(1+\log_2^*X)$ hits through time $X$. The error is bounded for algebraic
+multipliers, and the iterated-logarithm order is attained in every multiplier interval.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Run lengths and the Fermat count}\label{sec:intro}
+Fix an integer radix $b\ge2$. For an integer $T\ge1$ and a real $Y>0$, the
+entire base-$b$ word of $T$ prefixes $\lfloor Y\rfloor$, written $T\preceq_b Y$, exactly when
+\begin{equation}\label{eq:literal}
+ Tb^s\le Y<(T+1)b^s\qquad\text{for some integer }s\ge0.
+\end{equation}
+Fix an integer $d\ge2$. Consider either $x_n=C\theta^{d^n}$, where $C>0$ and the seed is $\theta>1$, or
+$x_{n+1}=P(x_n)$, where $P$ is a real polynomial of degree $d$ and
+leading coefficient $A>0$. In the latter case take $C=A^{-1/(d-1)}$ and the seed
+$x_0$ on a sufficiently large positive tail. Every such orbit escapes to $+\infty$.
+Fix $g>0$ and set $\kappa=gC$. A \emph{hit} is a time $n\ge1$ with $n\preceq_b gx_n$.
+A run of length $r$ starting at $n$ requires hits at each of $n,\ldots,n+r-1$.
+Local measure and dimension statements hold in every nonempty open subinterval
+of the specified seed or multiplier domain.
+
+\begin{theorem}\label{th:runs}
+Every orbit in these models eventually has runs of length at most four if $d=2$
+and at most three if $d\ge3$. For Lebesgue-almost every multiplier $g$, the set
+of seeds attaining the corresponding ceiling infinitely often is residual, has
+Lebesgue measure zero, and has local Hausdorff dimension one. For every fixed
+$g$ these same three conclusions hold for runs of length two, and also for runs
+of length three in degree two.
+
+For a fixed quadratic polynomial in radix ten, the set of $g>0$ for which
+\emph{every} seed on the escaping tail has only finitely many four-runs has
+local Hausdorff dimension $\log_{10}4$.
+\end{theorem}
+
+The proof starts with two hits. Their suffix exponents determine an integer $j$
+for which $n$ is within bounded distance of $q=\kappa b^{j/(d-1)}$. Each further
+hit imposes another interval on the first output. Their intersection determines
+the ceiling, and its width determines the size of the exceptional seed set.
+At one boundary the first-order intersection is a point, yet a second-order
+term gives infinitely many admissible four-runs.
+
+For the fixed orbit of Fermat numbers $F_n=2^{2^n}+1$~\cite{fermat}, set
+$N_g(X)=\#\{1\le n\le X:n\preceq_2 gF_n\}$. Here and throughout,
+$\log_2^*X$ is the least number of iterations of $\log_2$ required to reach a
+value at most one, for $X\ge1$.
+\begin{theorem}\label{th:fermat}
+For every $g>0$,
+\[
+ N_g(X)=\log_2 X+O_g(1+\log_2^*X).
+\]
+For algebraic $g$ the error is $O_g(1)$. The multipliers with unbounded deficit
+$\log_2 X-N_g(X)$ form a dense $G_\delta$ of Hausdorff dimension zero. In every
+open interval of positive multipliers there exists a $g$ with deficit
+$\gg\log_2^*X$ along a sequence $X\to\infty$.
+\end{theorem}
+The recurrence here is $F_{n+1}=1+(F_n-1)^2$. Its additive one can remove an
+entire binary length from the count. Section~\ref{sec:fermat} gives the exact
+interval of multipliers at which this happens. Section~\ref{sec:rigid} identifies
+the special polynomial form forced by a rational logarithmic escape phase on a
+rational orbit of bounded denominator.
+
+Aho and Sloane~\cite{aho} studied growth constants of doubly exponential
+sequences. Berger, Bunimovich and Hill~\cite{berger} proved Benford laws for
+nonlinear orbits near attracting fixed points, including infinity.
+Cai, Hildebrand and Li~\cite[Theorem~2.13 and Example~2.14]{cai} showed that
+the pure powers $2^{2^n}$ cannot have local Benford order two. In the present
+problem the two adjacent words are the indices themselves. Their widths shrink,
+and the difference of one between the indices enters their compatibility test.
+
+\section{Escape coordinates and single hits}\label{sec:escape}
+All logarithms without a subscript are natural. Write $\{v\}$ for the fractional
+part of $v$. An arc on $\mathbb R/\mathbb Z$ is directed and half open, and
+$|J|$ denotes its length.
+\begin{lemma}\label{lem:coordinate}
+There is a locally bi-Lipschitz coordinate $t$ on the seed tail such that
+\begin{equation}\label{eq:coordinate}
+ \log_b(gx_n)=\log_b\kappa+d^nt+O(\exp(-c d^n)).
+\end{equation}
+The estimate is uniform on each compact seed interval for some $c>0$.
+In the pure model it is exact with $t=\log_b\theta$.
+\end{lemma}
+\begin{proof}
+For the polynomial let $z=\ln(x/C)$ and $G(z)=\ln(P(Ce^z)/C)$.
+Then $G(z)=dz+e(z)$, with $e(z),e'(z)=O(e^{-z})$ by polynomial expansion.
+On a sufficiently large tail $G(z)\ge3z/2$ and $G'(z)>0$. With $G^j$ denoting
+iteration, telescoping gives
+\[
+ h(z)=\lim_{j\to\infty}d^{-j}G^j(z)
+     = z+\sum_{j\ge0}d^{-j-1}e(G^j(z))=z+O(e^{-z}).
+\]
+The derivatives of the approximants are
+$\prod_{l<j}(1+e'(G^l(z))/d)$. This product converges uniformly there to
+a continuous positive function bounded above and away from zero. Thus $h$ is
+locally bi-Lipschitz and $h(G(z))=dh(z)$. Applying the estimate for $h$
+at $G^n(z)$ first gives $G^n(z)\gg d^n$ on each compact interval, then
+$G^n(z)=d^nh(z)+O(\exp(-c d^n))$. Take $t=h(\ln(x_0/C))/\ln b$.
+\end{proof}
+
+\begin{lemma}\label{lem:arcs}
+For deterministic arcs $J_n$ and Lebesgue-almost every $t$, the number of
+$n\le X$ with $\{d^nt\}\in J_n$ is asymptotic to $S(X)=\sum_{n\le X}|J_n|$
+if this sum diverges, and is bounded if it converges.
+\end{lemma}
+\begin{proof}
+For uniform $t$ on the circle each indicator $I_n$ has mean $|J_n|$.
+Conditional on $\{d^nt\}$, the value $\{d^mt\}$ for $m<n$ is uniform on
+$d^{n-m}$ equally spaced preimages. Their fraction in $J_m$ differs from
+$|J_m|$ by at most $2d^{m-n}$. Hence
+\begin{equation}\label{eq:cov}
+ |\operatorname{Cov}(I_m,I_n)|\le 2d^{m-n}|J_n|.
+\end{equation}
+Summation bounds the variance on each time interval by a constant times its
+mean. For divergent $S$ take the first indices at which $S$ reaches $j^2$.
+Chebyshev's inequality makes the probabilities of any fixed relative error
+there summable in $j$. Borel--Cantelli and monotonicity between crossings
+give the asymptotic, since the overshoots are at most one. For convergent $S$
+use the first Borel--Cantelli lemma. Periodicity gives the result on the real line.
+\end{proof}
+
+In particular, fix $g$ and any deterministic sequence of positive integers $T_n$.
+Allowing all integral suffix exponents in~\eqref{eq:literal} gives the arc of
+length $\ell_n=\log_b(1+1/T_n)$ starting at $\log_b(T_n/\kappa)$ in the
+coordinate $\{d^nt\}$. On a compact seed interval, the errors
+in~\eqref{eq:coordinate} only affect neighborhoods of the endpoints with
+summable measures. If a negative suffix can contribute anywhere on this interval,
+then $T_n\gg\exp(c d^n)$, since the output is at least that large and a
+negative-suffix cell ends at or below $T_n$. On those indices the arc lengths
+are summable as well. Thus the literal and arc counts differ by $O(1)$ almost
+surely. Lemma~\ref{lem:arcs} gives their convergence or divergence law,
+by a countable exhaustion of the tail. For $T_n=n$ the sum telescopes to
+$\log_b(\lfloor X\rfloor+1)$. Each fixed multiplier therefore gives
+$\sim\log_b X$ single hits for almost every seed.
+\section{Compatibility of consecutive words}\label{sec:runs}
+Two prescribed words $U,V\ge1$ can occur at adjacent times for arbitrarily
+large choices of the first output in the pure model exactly when, for some
+integer $j$,
+\[
+ \kappa^{1-d}U^d<(V+1)b^j,\qquad Vb^j<\kappa^{1-d}(U+1)^d .
+\]
+Indeed, divide the first output by its suffix power. Its allowed values form
+$[U,U+1)$, and the scaled next output is its $d$th power times
+$\kappa^{1-d}$, up to a radix power. The two half-open intervals must
+overlap in positive length. Taking the first suffix sufficiently large
+makes the second suffix legal even if $j$ is negative.
+
+\subsection{From two indices to a finite interval intersection}
+If $n,n+1$ are hits, write their outputs as $(n+e)b^{s_0}$ and
+$(n+1+e')b^{s_1}$ with $0\le e,e'<1$. By~\eqref{eq:coordinate}, for
+$j=s_1-ds_0$,
+\[
+ \kappa^{1-d}(n+e)^d=b^j(n+1+e')(1+O(e^{-c d^n})).
+\]
+Taking the $(d-1)$st root after rearranging gives
+\begin{equation}\label{eq:grid}
+ q=\kappa b^{j/(d-1)}=n+O(1),\qquad u=n-q .
+\end{equation}
+In particular $q$ belongs to one of $d-1$ geometric sequences with ratio $b$.
+
+In the pure model write $q+w$ for the first output after division by $b^{s_0}$.
+Starting from $s_0$, normalize each subsequent output using the exponent
+$s_{i+1}=d s_i+j$. Since $\kappa^{1-d}q^{d-1}=b^j$, the result at time $n+i$ is
+$q(1+w/q)^{d^i}$. For fixed $r$, bounded $u,w$ and $0\le i<r$, it is
+$q+O_{d,r}(1)$. At large $q$ no different radix shift places it in
+$[n+i,n+i+1)$. The prescribed exponents are then nonnegative for seeds on
+each compact interval of the escaping tail.
+
+Set $E_i(v)=q((1+v/q)^{1/d^i}-1)$. The exact common condition on the first
+normalized output is
+\begin{equation}\label{eq:intersection}
+ \max_{0\le i<r} E_i(u+i)\ \le w <
+ \min_{0\le i<r} E_i(u+i+1).
+\end{equation}
+Applying $\log_b(q+w)$ gives its length on the first logarithmic circle,
+with zero length for an empty interval. For polynomial orbits use the pure
+coordinate of~\eqref{eq:coordinate} in this calculation. Each endpoint in $w$
+moves by at most $O_{d,r}(q e^{-c d^n})$ on a compact seed interval.
+Consequently an interval trimmed by this margin gives sufficient conditions
+for the actual run, and the enlarged interval gives necessary conditions.
+
+\begin{proposition}\label{pr:bands}
+The limiting intersection in~\eqref{eq:intersection} has positive width for
+exactly the following offsets:
+\begin{equation}\label{eq:bands}
+ \begin{aligned}
+ r=2:\quad &-1<u<2/(d-1),\\
+ r\ge3:\quad &-1+1/(d^2-1)<u<2-r+2/(d-1).
+ \end{aligned}
+\end{equation}
+On a compact subinterval of either open range the log width is $\asymp q^{-1}$.
+\end{proposition}
+\begin{proof}
+For bounded $v$, $E_i(v)=v/d^i+O_{d,r}(1/q)$. Comparing lower and upper
+endpoints at indices $i$ and $i+k$ in both orders gives
+\[
+ -i-1+\frac{k-1}{d^k-1}<u<-i+\frac{k+1}{d^k-1},
+ \qquad 1\le k<r,\quad 0\le i<r-k .
+\]
+For $r=2$ this is the first range. For $r\ge3$ the greatest lower bound is
+at $i=0,k=2$, since $(k-1)/(d^k-1)$ decreases from $k=2$ onward. For the
+least upper bound take $i=r-1-k$ and minimize $k+(k+1)/(d^k-1)$.
+The minimum occurs at $k=1$: when $d=2$, $k=2$ ties at three and all larger
+$k$ give more; when $d\ge3$, the value at one is at most two and the values
+at $k\ge2$ exceed two. This gives~\eqref{eq:bands}. Uniform convergence of the
+finitely many endpoints gives a positive lower bound on the mantissa width in
+each specified compact subinterval. Its log width is comparable to $1/q$.
+\end{proof}
+
+For $d=2,r=5$ and for $d\ge3,r=4$ the lower bound exceeds the upper bound by
+a positive constant. The endpoint errors tend to zero, proving the ceilings
+in Theorem~\ref{th:runs}. For any pair, \eqref{eq:grid} gives $O(1)$ candidate
+indices per geometric level and each phase arc has length $O(1/q)$.
+Summing over levels and applying Borel--Cantelli shows that almost every
+seed has only finitely many pairs for each fixed $g$.
+
+\subsection{Attaining the ceiling and resolving its boundary}
+For pairs at any degree and triples at $d=2$, the allowable offset interval
+has length greater than one. It contains a closed interval still longer than
+one. For each multiplier and each sufficiently large $q=\kappa b^m$ this
+gives an integer $n$ with $u=n-q$ in that closed interval.
+For the maximal run length at any given $d$, the corresponding open band in
+\eqref{eq:bands} contains a compact interval of positive length inside
+$(-1,0)$. For almost every $\kappa$, the fractional parts $\{\kappa b^m\}$
+land in its reflection at a positive lower density of levels $m$. Indeed
+take a radix cylinder inside that interval and use the strong law on disjoint
+digit blocks for Lebesgue measure on a unit interval. Taking $n=\lfloor q\rfloor$
+at those levels gives log width comparable to $1/q$.
+
+In degree two the limiting band for four hits is $-2/3<u<0$, so the exact
+endpoints matter even for rational multipliers. At $\kappa=1$, $q$ is an
+integer at all large levels. Only $u=0$ can survive to first order.
+The lower constraint at $i=1$ contradicts the upper one at $i=3$ because
+$(1+1/q)^4>1+4/q$. The gap in their logarithms is of order $q^{-2}$.
+Thus every seed eventually avoids four-runs.
+
+At $\kappa=2/3$ and $b\equiv1\bmod3$, each $q=(2/3)b^m$ has fractional
+part $2/3$. Only $u=-2/3$ can occur. The largest lower endpoint is at $i=2$
+and the smallest upper endpoint at $i=0$, with positive limiting slack in
+all the other comparisons. In~\eqref{eq:intersection} the two endpoints are
+\[
+ q\big((1+4/(3q))^{1/4}-1\big)=\frac13-\frac1{6q}+O(q^{-2}),
+ \qquad \frac13 .
+\]
+The positive log width at these levels is therefore
+\begin{equation}\label{eq:grazing}
+ \frac{1}{6q^2\ln b}+O_b(q^{-3}).
+\end{equation}
+The error from polynomial iteration is smaller than this second-order width,
+as it was smaller than the obstruction at $\kappa=1$.
+
+\section{The sizes of the seed and multiplier sets}\label{sec:dimension}
+For $k=1,2$ and $\eta\in\mathbb R$ put
+\[
+ f_{k,\eta}(t)=t(\ln(1/t))^k(\ln\ln(1/t))^{-\eta}
+ \qquad (t>0\ \text{sufficiently small}).
+\]
+Write $\mathcal H^f$ for Hausdorff measure with gauge $f$.
+\begin{theorem}\label{th:gauge}
+For each of the positive assertions about infinitely many runs in the first
+paragraph of Theorem~\ref{th:runs}, the corresponding seed set has locally
+infinite $\mathcal H^{f_{1,\eta}}$ measure for $\eta\le1$ and zero measure for
+$\eta>1$. For $d=2,\ \kappa=2/3,\ b\equiv1\bmod3$, the four-run seed set
+obeys the same law with $f_{2,\eta}$. This latter set too is residual and null
+and has local Hausdorff dimension one.
+\end{theorem}
+\begin{proof}
+The one-dimensional mass transference theorem~\cite[Theorem~2]{bv} states that
+if balls of radii $r_i\to0$, enlarged to radii $f(r_i)$ about the same centers,
+have full Lebesgue limsup measure in every interval, then the original limsup
+has full $\mathcal H^f$ measure there, provided $f$ is a dimension function
+and $f(t)/t$ is monotone. Our gauges satisfy these conditions near zero; each
+nonempty interval has infinite measure for these gauges. For the classical
+shrinking-target setting see Hill and Velani~\cite{hv}.
+
+Use $k=1$ at the positive-width offsets and $k=2$ in~\eqref{eq:grazing}.
+At each of the selected indices $n\asymp q$ take the middle half of its phase
+interval, of length $\asymp n^{-k}$. The inverse image in the escape coordinate
+$t$ is a grid of balls of radii $\asymp d^{-n}n^{-k}$ and spacing $d^{-n}$.
+On each compact seed interval the margin absorbs the errors
+in~\eqref{eq:coordinate}. After enlargement by $f_{k,\eta}$ the ratio of
+radius to grid spacing is comparable to $(\ln n)^{-\eta}$, since the logarithm
+of the inverse radius is $n\ln d+O(\ln n)$. These enlarged grids contain
+the preimages of arcs of lengths $\gg\min(1,(\ln n)^{-\eta})$. Use empty
+arcs at the unused times. At the selected times $\ln n\asymp m$, where $m$
+ranges over a set of levels of positive lower density. Partial summation gives
+divergence of the length sum for every $\eta\le1$, including equality.
+Lemma~\ref{lem:arcs} gives full Lebesgue measure, so mass transference gives
+the asserted infinite measure for the original balls.
+
+For the reverse inequality, all possible hits on a compact interval are
+covered by $O(d^n)$ balls of radii $O(d^{-n}n^{-k})$ for $O(1)$ candidate
+indices per level. Their total gauge cost is summable over levels when
+$\eta>1$. The coordinate change preserves zero and infinite measure since
+multiplication of the radii by a fixed constant changes these gauges by a
+bounded factor. Infinite gauge measure gives Hausdorff dimension one because
+$f_{k,\eta}(t)=o(t^s)$ for every $s<1$. Finally the tail unions of the
+unexpanded central open balls are dense, since their grid spacing tends to
+zero along the selected levels. Their limsup is a dense $G_\delta$ contained
+in the set of seeds giving infinitely many runs, which is consequently
+residual. This argument applies inside each compact subinterval of the open
+seed domain and hence on the whole domain by countable exhaustion.
+\end{proof}
+
+\begin{theorem}\label{th:mult}
+In degree two let $b\equiv1\bmod3$ and $a=2(b-1)/3$. The multipliers for
+which every escaping tail seed has only finitely many runs of length four
+have dimension $\ln(b-a)/\ln b$ in every nonempty open multiplier interval.
+\end{theorem}
+\begin{proof}
+Write $\tau=2/3=0.\overline{a}_b$. Use the canonical radix expansion of
+$\kappa=gC$ and set aside the countably many terminating expansions. Infinitely
+many digits below $a$ imply $0<\{\kappa b^m\}<a/b<\tau$ at infinitely many
+levels. If these values approach zero along a subsequence, follow each value
+until it first reaches $\epsilon$, where $0<\epsilon<a/b^2$. The first such
+iterate is at most $b\epsilon<\tau$, since there is no wrap before that step.
+Otherwise an infinite subsequence was already bounded away from zero.
+In either case there are infinitely many fractions in a compact subinterval
+of $(0,\tau)$. The offsets of $n=\lfloor q\rfloor$ are in the open four-run
+band. The grid and Baire argument in the proof of Theorem~\ref{th:gauge}
+gives seeds with infinitely many four-runs, even without positive density
+of these levels. Thus the exceptional $\kappa$ belong to a countable union
+of cylinders with all subsequent digits in $\{a,\ldots,b-1\}$, together
+with the terminating points. Counting the $(b-a)^m$ cylinders at depth $m$
+in each tail proves the upper bound.
+
+For the lower bound give the tail digits the independent uniform law on
+$\{a,\ldots,b-1\}$ after any fixed initial cylinder. The chance that the
+next $h$ digits at a given depth $m$ are all $a$, or all $b-1$, is at most
+$2(b-a)^{-h}$. Take $h=\lceil D\ln(m+2)\rceil$ with $D$ large.
+Borel--Cantelli shows that at all late depths the tail value exceeds $\tau$
+and is below one, each by at least $b^{-h-1}$. This follows by comparing with
+the constant minimal and maximal tails at the first differing digit.
+Thus both $u=-\{\kappa b^m\}$ and $u=1-\{\kappa b^m\}$ miss the closed band
+$[-\tau,0]$ by much more than $1/q$. All other offsets are farther away.
+The affine endpoint comparisons in Proposition~\ref{pr:bands}, with their
+$O(1/q)$ errors, rule out every late four-run.
+
+Up to a fixed factor the product law assigns mass $(b-a)^{-m}$ to every
+admissible depth-$m$ cylinder. An interval of length at most $b^{-m}$ meets
+at most three of them. Choosing $m=\lfloor\log_b(1/|I|)\rfloor$ bounds its
+mass by $O(|I|^{\ln(b-a)/\ln b})$. Summing over covers gives the same
+dimension lower bound on the full-measure subset just constructed. The
+initial cylinder can be chosen inside any prescribed multiplier interval
+after scaling by $C$. In decimal $a=6$, giving the last assertion of
+Theorem~\ref{th:runs}.
+\end{proof}
+\section{Spacing between single hits}\label{sec:spacing}
+The set of seeds giving infinitely many adjacent pairs is null. The following
+criterion determines how far apart to allow the two hits for infinitely many
+pairs to occur almost surely.
+\begin{theorem}\label{th:spacing}
+Fix $g>0$ and a deterministic sequence of integers $1\le H_j\le 2^j$. For
+almost every seed there are infinitely many $j$ admitting a hit $n$ in
+$[2^j,2^{j+1})$ and a hit $n+h$ with $1\le h\le H_j$ if and only if
+\begin{equation}\label{eq:test}
+ \sum_{j\ge1}H_j/2^j=\infty .
+\end{equation}
+In particular, for every $\epsilon>0$ the gap to the next hit eventually
+exceeds $n/(\ln n)^{1+\epsilon}$, while for every $c>0$ infinitely often
+it is less than $c n/\ln n$.
+\end{theorem}
+
+\begin{proof}
+Fix $B=2^j$. By Section~\ref{sec:escape}, almost surely the actual hits
+eventually agree with the events $\{d^nt\}\in J_n$, where
+$J_n=[\log_b(n/\kappa),\log_b((n+1)/\kappa))$ modulo one.
+For $B\le n<2B$ and $1\le h\le B$ both arcs have length $O_b(1/B)$.
+The inverse-grid bound~\eqref{eq:cov} gives joint probability
+$O_b(B^{-1}(B^{-1}+d^{-h}))$. If $h<\log_d B$, comparing the initial points
+of $d^h J_n$ and $J_{n+h}$ shows that a pair requires
+\[
+ \big\|(d^h-1)\log_b(n/\kappa)\big\|\ll_b(d^h+h)/B\ll_b d^h/B ,
+\]
+where $\|\cdot\|$ is distance to an integer. Here the displacement of the
+word start is $\log_b(1+h/n)=O_b(h/B)$. Dividing by $d^h-1$ and exponentiating
+puts $n$ within $O_b(1)$ of $\kappa b^{m/(d^h-1)}$ for an integer $m$.
+There are $O_b(d^h)$ such grid points near $[B,2B]$, by taking logarithms.
+Multiplying by the joint bound gives $O_b(1/B)$ for each short gap after
+summing over ranks. For $h\ge\log_d B$ the same sum is $O_b(1/B)$ over
+\emph{all} ranks in the block. The probability of any pair is therefore
+$O_b(H_j/B)$, which proves the convergence assertion.
+
+For divergence let $K=\lceil4\log_d B\rceil$ and
+$H=\min(H_j,\lfloor B/4\rfloor)$. At large $B$ this truncation changes the
+sum in~\eqref{eq:test} by at most a constant factor; blocks with $H<2K+2$
+contribute a finite sum and may be discarded. In each $J_n$ keep a single
+interval made of consecutive depth-$K$ radix-$d$ cells, of total length
+$\asymp_b 1/B$. One nonwrapping part of the arc has at least half its total
+length, and trimming its ends costs at most $2d^{-K}\le2B^{-4}$. Let $Z$
+count pairs of retained events with both starts in $[B,2B-K]$ and gap between
+$K$ and $H$. The digit windows of each pair are disjoint, so the $\asymp BH$
+available pairs give $\mathbb E Z\asymp H/B$. The only seed digits used in
+this block are at positions $B+1,\ldots,2B$.
+
+For $2\le l\le4$ distinct ordered starts $n_1<\cdots<n_l$ the joint
+probability is at most
+\[
+ \frac{C_b}{B}\prod_{i=1}^{l-1}
+ \left(\frac{C_b}{B}+2d^{-(n_{i+1}-n_i)}\right).
+\]
+Indeed condition on the phase at the second start to bound the first
+indicator averaged over its inverse images, then repeat. In the expansion
+of $Z^2$ there are boundedly many assignments of the distinct starts to
+the two pairs. For total span at most $2H$ at least one adjacent gap is
+$\ge K/3$, since the span of either pair is at least $K$. Summing this
+factor over gaps from $\lceil K/3\rceil$ through $2H$ costs
+$O(H/B+d^{-K/3})=O(H/B)$. Each other gap costs $O(1)$ when summed from
+one through $2H$. There are $O(B)$ choices of the first start, absorbed
+by the prefactor. If the total span exceeds $2H$, the pairs must be
+disjoint and ordered consecutively. Each internal gap then costs $O(H/B)$
+and the intervening gap costs $O(1)$ through $B$. This proves
+$\mathbb E Z^2\ll H/B$. Cauchy--Schwarz gives
+$\mathbb P(Z>0)\ge(\mathbb E Z)^2/\mathbb E Z^2\gg H/B$.
+Different dyadic blocks use disjoint digit positions and are independent.
+The second Borel--Cantelli lemma finishes the divergence proof.
+
+For the gap corollaries, $n$ lies between $B$ and $2B$. Choose $H_j$ of
+order $B/(\ln B)^{1+\epsilon}$ with a sufficiently large constant in the
+convergent case, and of order $cB/\ln B$ with a sufficiently small constant
+in the divergent case. The latter proof produces both hits inside the block,
+so some consecutive pair between them also qualifies. A countable
+intersection gives the conclusions for every positive $\epsilon,c$.
+\end{proof}
+
+\section{Missing binary lengths for Fermat numbers}\label{sec:fermat}
+\begin{proof}[Proof of Theorem~\ref{th:fermat}]
+Write $g=2^j c$ with $j\in\mathbb Z$, $1\le c<2$. This power of two merely
+shifts the output suffix at large $n$. For $2^L\le n<2^{L+1}$ the first
+$L+1$ binary digits of $gF_n$ represent
+\[
+ \left\lfloor c2^L\big(1+2^{-2^n}\big)\right\rfloor .
+\]
+Indeed $c(1+2^{-2^n})$ lies in $[1,2)$ eventually, uniformly on compact
+subintervals of $[1,2)$. Put $a=c2^L$, $t=\lfloor a\rfloor+1$ and
+$\Delta=t-a$. At all sufficiently large $L$, both $t-1$ and $t$ belong to
+the block and these are the only possible hits, since $a2^{-2^n}<1$.
+The first hits if $\Delta/a>2^{-2^{t-1}}$ and the second if
+$\Delta/a\le2^{-2^t}$. Thus the block has one hit except when
+\begin{equation}\label{eq:miss}
+ 2^{-2^t}<\Delta/a\le2^{-2^{t-1}},
+\end{equation}
+in which case it has none. In the variable $c$ the missing interval for
+this $t$ is
+\begin{equation}\label{eq:fermatinterval}
+ \left[\frac{t\,2^{-L}}{1+2^{-2^{t-1}}},
+       \frac{t\,2^{-L}}{1+2^{-2^t}}\right).
+\end{equation}
+
+For example, take $g=c$, $L=2$ and $t=5$. In this block the binary index words
+are $100,101,110,111$. Set
+\[
+ c_-=\frac{5}{4(1+2^{-16})},\qquad
+ c_+=\frac{5}{4(1+2^{-32})}.
+\]
+Table~\ref{tab:small} records the change between the words for four and five.
+It follows directly by comparing $4c(1+2^{-2^n})$ with $n$ and $n+1$
+for $4\le n\le7$. In particular an entire finite block is already lost
+at the left endpoint of the missing interval.
+\begin{table}[htbp]
+\caption{Hits among indices $4,5,6,7$ for the scaled Fermat numbers}\label{tab:small}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Normalized multiplier $c$ & $(1+c_-)/2$ & $c_-$ & $(c_-+c_+)/2$ & $c_+$ \\
+\midrule
+Indices with a hit & $4$ & none & none & $5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Suppose lengths $L$ and $L+j'$ both miss, $j'\ge1$. If $2^{j'}\Delta<1$,
+the integer $\lfloor 2^{j'}a\rfloor+1$ is $2^{j'}t$ and the relative
+difference is still $\Delta/a$. Its upper bound at the new length is at
+most $2^{-2^t}$, contradicting~\eqref{eq:miss}. Therefore $2^{j'}\Delta\ge1$,
+whence $j'\ge2^{t-1}-\log_2 a$. In particular successive missing lengths
+eventually increase at least exponentially. Iterating the logarithm shows
+that at most $O_g(1+\log_2^*L)$ lengths through $L$ can be missing.
+Up to an additive $O_g(1)$, allowing for the first blocks and one partial
+block, the deficit $\log_2 X-N_g(X)$ is the number of missing blocks.
+This proves the count for every multiplier.
+
+If $c$ is algebraic of degree $D$, its integer minimal polynomial evaluated
+at $t/2^L\ne c$ is nonzero and has absolute value at least $2^{-DL}$.
+The mean value theorem near $c$ gives $|t/2^L-c|\gg_c 2^{-DL}$, so
+\eqref{eq:miss} holds only finitely often. Every endpoint
+in~\eqref{eq:fermatinterval} is rational, and these endpoints can therefore
+belong to only finitely many missing blocks. Replacing the half-open gap
+intervals by their open interiors preserves their limsup. Every open
+subinterval inside $(1,2)$ eventually contains dyadic mesh points
+$t2^{-L}$ together with their nonempty gaps immediately to the left.
+The tail unions of the interiors are open and dense there. At each depth
+there are $O(2^L)$ intervals of diameter $O(2^{-2^{2^L}})$, with summable
+$s$-powers for every $s>0$. Baire's theorem and the Hausdorff covers give
+the claimed density and dimension zero. Taking the open intervals in all
+dyadic multiplier bands extends the dense $G_\delta$ to $(0,\infty)$;
+the band boundaries are themselves free of late misses.
+
+For sharpness choose a late missing interval strictly inside a prescribed
+normalized multiplier interval and keep its closed middle third. Its length
+is $\gg2^{-2^{t-1}}$, by subtracting the endpoints
+of~\eqref{eq:fermatinterval}. More explicitly, if $v=2^{-2^{t-1}}$, its
+full length is $t2^{-L}v(1-v)/((1+v)(1+v^2))$, hence at least $v/4$ for
+large $L$. A mesh of depth $L'=2^{t-1}+10$ has spacing $v/1024$, so several
+mesh points lie inside that middle third and away from its ends. The gap
+at depth $L'$ immediately to the left of such a point has width and
+distance to the point $o(2^{-L'})$. Its closed middle third is therefore
+contained in the preceding one. Iteration gives a multiplier in every
+selected gap. Since $t-1<2^{L+1}$, we have $L'\le 2^{2^{L+2}}$ eventually.
+Each step adds at most four to $\log_2^*L$. At the ends of the selected
+blocks the deficit is at least the number of steps minus a constant and
+$\log_2^*X\le\log_2^*L+O(1)$. This gives the stated lower bound along
+an unbounded sequence of cutoffs.
+\end{proof}
+
+\section{Rational escape phases}\label{sec:rigid}
+For Fermat numbers the change $x\mapsto x-1$ makes the escape coordinate
+a monomial coordinate. The following elementary criterion recovers the
+polynomial from the existence of a rational radix phase.
+\begin{theorem}\label{th:rigid}
+Let $P\in\mathbb Q[x]$ have degree $d\ge2$ and leading coefficient $A>0$.
+On the positive escaping tail put $\phi(x)=\lim_{l\to\infty}P^l(x)^{1/d^l}$,
+where $P^l$ denotes iteration. Suppose an escaping rational orbit $(x_n)$
+has bounded denominators and $\log_b\phi(x_n)$ is rational at some sufficiently
+late time. Then $P(x)=z+A(x-z)^d$ for some $z\in\mathbb Q$, and
+$\phi(x)=A^{1/(d-1)}(x-z)$ on the tail.
+\end{theorem}
+\begin{proof}
+Fix $e\ge1$. We first construct a rational Laurent polynomial
+$G(x)=x+c_0+\cdots+c_{e-1}x^{1-e}$ such that
+\[
+ G(P(x))-A G(x)^d=O(x^{d-e-1}).
+\]
+The leading terms match. At step $r=1,\ldots,e$, compare the coefficient of
+$x^{d-r}$ in the expansions at infinity. On the right the new unknown
+$c_{r-1}$ enters with coefficient $dA$. On the left its highest possible
+degree is $d(1-r)<d-r$, so the rational coefficient $c_{r-1}$ is uniquely
+determined. With $V=A^{1/(d-1)}G$ the log defect is
+$\ln V(P(x))-d\ln V(x)=O(x^{-e-1})$. On the tail $P(x)\ge2x$.
+Telescoping this estimate with weights $d^{-l-1}$ along iterates gives
+$\ln\phi(x)-\ln V(x)=O(x^{-e-1})$. In particular the limit exists:
+replacing $\ln V(y)$ by $\ln y$ in the final normalized iterate has
+vanishing effect, since $\ln V(y)-\ln y=O(1)$.
+
+Write $\log_b\phi(x_n)=p/q>0$ with positive integers $p,q$, and take
+$e=(d-1)q$. The polynomial part $S$ of $V^e=A^qG^e$ has rational
+coefficients and positive degree $e$. Since $V(x)\asymp x$, the log
+estimate gives $\phi(x)^e-S(x)=O(1/x)$. At each later iterate we have
+$\phi(x_{n+l})^e=b^{p(d-1)d^l}\in\mathbb Z$. The rational numbers
+$S(x_{n+l})$ have bounded denominators, so this approximation forces
+equality for all sufficiently large $l$. The infinitely many distinct
+orbit points give the polynomial identity $S(P)=S^d$.
+
+The nonempty finite complex root set $Z$ of $S$ satisfies $P^{-1}Z=Z$.
+The $d|Z|$ preimages counted with multiplicity occupy $|Z|$ points. Their
+total excess multiplicity is at most $d-1$, by the degree of $P'$. Hence
+$|Z|=1$. For its unique root $z$ this gives $P(x)=z+A(x-z)^d$.
+The coefficient of $x^{d-1}$ implies $z\in\mathbb Q$, and direct iteration
+gives the formula for $\phi$.
+\end{proof}
+
+In particular $x^2-x+1$ and $x^2-2$, the Sylvester and Lucas--Lehmer
+recurrences, have irrational escape phases on their escaping integer
+orbits in every integer radix. The spacing law of
+Theorem~\ref{th:spacing} concerns almost every seed; whether the phase of
+either specified integer orbit has the requisite shrinking-target
+distribution remains open here. Nguyen~\cite{nguyen} treats substantially
+broader algebraic-value questions for B\"ottcher coordinates.
+
+\begin{thebibliography}{9}
+\bibitem{aho} A. V. Aho and N. J. A. Sloane,
+\href{https://neilsloane.com/doc/Me20.pdf}{Some doubly exponential sequences},
+\emph{Fibonacci Quart.} \textbf{11} (1973), 429--437.
+\bibitem{berger} A. Berger, L. A. Bunimovich and T. P. Hill,
+\href{https://www.math.ualberta.ca/~aberger/papers/benford_oned_tams.pdf}{One-dimensional dynamical systems and Benford's law},
+\emph{Trans. Amer. Math. Soc.} \textbf{357} (2005), 197--219.
+\bibitem{bv} V. Beresnevich and S. Velani,
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n3-p06.pdf}{A mass transference principle and the Duffin--Schaeffer conjecture for Hausdorff measures},
+\emph{Ann. of Math.} (2) \textbf{164} (2006), 971--992.
+\bibitem{cai} Z. Cai, A. J. Hildebrand and J. Li,
+\href{https://arxiv.org/abs/1808.01496}{A local Benford law for a class of arithmetic sequences},
+\emph{Int. J. Number Theory} \textbf{15} (2019), 613--638.
+\bibitem{hv} R. Hill and S. Velani,
+\href{https://pure.york.ac.uk/portal/en/publications/the-ergodic-theory-of-shrinking-targets/}{The ergodic theory of shrinking targets},
+\emph{Invent. Math.} \textbf{119} (1995), 175--198.
+\bibitem{nguyen} K. D. Nguyen,
+\href{https://arxiv.org/abs/2112.14937}{Transcendence of polynomial canonical heights},
+arXiv:2112.14937 (2021).
+\bibitem{fermat} The OEIS Foundation,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A000/A000215.seq}{Fermat numbers},
+\emph{The On-Line Encyclopedia of Integer Sequences}, A000215.
+\end{thebibliography}
+\end{document}

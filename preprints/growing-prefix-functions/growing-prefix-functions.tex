@@ -1,0 +1,897 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Growing prefix functions: algebraic rigidity, multiplier spectra and partition counts},
+pdfauthor={Nikita Maximilian Grimm},pdfkeywords={prefix functions, partitions, algebraic
+approximation, Hausdorff measure, Fourier dimension}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\title[Growing prefix functions]{Growing prefix functions: algebraic rigidity, multiplier spectra and partition counts}
+\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\date{}
+\begin{document}
+\begin{abstract}
+For \(0<\alpha<5/8\), the entire decimal word for \(\lfloor n^\alpha\rfloor\)
+starts the ordinary partition number \(p(n)\) at
+\(Y^{1-\alpha}/((1-\alpha)\ln 10)+O(Y^{1-\alpha-\kappa})\) indices through \(Y\),
+for some \(\kappa>0\). We prove corresponding counts in every radix and at every
+positive multiplier for four partition families. In every even radix, the multipliers
+\(g>0\) for which \((2n+1)^2\) prefixes \(\lfloor g(2n+1)^3\rfloor\) infinitely often
+form an exclusively transcendental set of local Hausdorff dimension \(1/2\)
+and positive local Fourier dimension. For superlinear polynomial targets we
+decide infinitude at algebraic multipliers and determine the Hausdorff gauge law
+for real multipliers at prescribed lengths. The gauge law holds also for pairs of floored real powers. For countable
+intersections of bounded target exponent we obtain the exact Hausdorff dimension
+and positive Fourier dimension.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Two full-word phenomena}\label{sec:intro}
+
+Take the decimal expansions of \(\lfloor\sqrt n\rfloor\) and the partition
+number \(p(n)\). Through \(n=100{,}000\) the first word starts the second
+at 275 indices. The main term is \(2\sqrt{100{,}000}/\ln 10\).
+For a different pair, \((2n+1)^2\) and \(\lfloor g(2n+1)^3\rfloor\), even
+the existence of infinitely many decimal matches forces \(g\) to be transcendental.
+We ask throughout for the \emph{whole} specified word, including all its final digits.
+
+Fix an integer \(b\ge2\). For \(u\ge1\) let \([u]_b\) be its ordinary digit
+word with nonzero first digit. Write \(u\preceq_b v\) if \([u]_b\) is an
+initial segment of \([v]_b\), taking a nonpositive output as a miss.
+For \(y>0\) we have
+\begin{equation}\label{eq:cell}
+ u\preceq_b\lfloor y\rfloor
+ \quad\Longleftrightarrow\quad
+ b^k u\le y<b^k(u+1)\quad\text{for some }k\in\mathbb Z_{\ge0}.
+\end{equation}
+Indeed appending \(k\) digits adds an integer in \([0,b^k)\) to \(b^ku\).
+Both boundaries are integers and \(u+1\le bu\), so the half-open cells
+at different lengths \(k\) are disjoint, including at a radix boundary.
+All logarithms without a base are natural.
+
+\begin{theorem}[Full partition words]\label{th:part}
+Fix \(b\ge2\) and \(g>0\). Take \(U_n\) to count ordinary or distinct-part
+partitions, plane partitions, or partitions into \(s\)-th powers for a fixed
+integer \(s\ge2\). Set \(\alpha_0=5/8,\ 10/21,\ (s+2^{-(s+1)})/(s+1)\),
+respectively. For every \(0<\alpha<\alpha_0\) there is a \(\kappa>0\) such that
+\begin{equation}\label{eq:count}
+ N_g(Y):=\#\{1\le n\le Y:\lfloor n^\alpha\rfloor\preceq_b\lfloor gU_n\rfloor\}
+ =\frac{Y^{1-\alpha}}{(1-\alpha)\ln b}+O(Y^{1-\alpha-\kappa}).
+\end{equation}
+The error is uniform for \(g\) in a fixed compact subinterval of \((0,\infty)\).
+\end{theorem}
+
+\begin{theorem}[An exclusively transcendental multiplier set]\label{th:even}
+For every even radix \(b\), let \(E\) consist of the \(g>0\) for which
+\((2n+1)^2\preceq_b\lfloor g(2n+1)^3\rfloor\) infinitely often.
+Every member of \(E\) is transcendental. On every nonempty open interval
+\(J\subset(0,\infty)\), \(E\cap J\) has Hausdorff dimension \(1/2\), infinite
+\(\mathcal H^{1/2}\)-measure, and contains a compact set carrying a nonzero
+measure with power Fourier decay. These assertions hold even when the appended
+lengths must belong to an arbitrary prescribed infinite subset of the nonnegative integers.
+\end{theorem}
+
+The first theorem counts integer indices as a continuously varying inverse
+passes through a jump of the target floor. The second comes from examining
+the same cell in two other variables. At an algebraic scale its inverse lies
+within \(O(1/n)\) of a rationally shifted geometric progression, an approximation
+rigid enough to force exact equality. Varying the scale over the reals instead
+produces a mesh of narrow intervals. Sections~\ref{sec:arith}--\ref{sec:fourier}
+establish the decision and measure theorems and prove Theorem~\ref{th:even}.
+Section~\ref{sec:part} derives Theorem~\ref{th:part} from a transfer estimate
+for stretched exponentials.
+
+Earlier work on index prefixes gives digit-recurrence tests for polynomials
+with the identity target \cite[\S6]{prefix} and lower bounds for the number of
+leading index digits shared by partition sequences \cite{partitionprefix}.
+Benford distribution \cite{benford} and bounds for the first occurrence of a
+prescribed word with nonzero first digit \cite[Theorem~1.2]{iyer} concern
+fixed digit conditions. In \eqref{eq:count} both the word and its length
+vary with \(n\).
+
+\section{Arithmetic of algebraic multipliers}\label{sec:arith}
+
+Let \(P\in\mathbb Q[X]\) be eventually integer-valued and let \(Q\) have real
+algebraic coefficients. Assume positive leading coefficients and write
+\[
+ P(X)=pX^r(1+u/X+O(X^{-2})),\qquad
+ Q(X)=qX^{r+D}(1+v/X+O(X^{-2})),
+\]
+where \(r\ge2\) and \(D\ge1\) are integers. Put
+\[
+ L=q/p,\qquad s=(u-v)/D,\qquad H(X)=L(X-s)^D,\qquad R(X)=Q(X)-H(X)P(X).
+\]
+The two \emph{sign conditions} are \(R(X)\ge0\) and \(R(X)-H(X)<0\) for
+all sufficiently large \(X\). Identity and leading coefficient decide each condition.
+
+\begin{theorem}[Algebraic decision]\label{th:arith}
+Fix a positive algebraic \(g\). For \(0\le j<D\) set \(c_j=(b^j/(gL))^{1/D}\).
+If the sign conditions hold, the entire list of hits, up to finitely many
+exceptions, is
+\begin{equation}\label{eq:branch}
+ n=s+c_j b^m\in\mathbb Z,\qquad k=Dm+j,\qquad m\ge0,
+\end{equation}
+on the branches where both \(s,c_j\) are rational. Failure of either sign
+condition gives only finitely many hits. For each retained branch the set
+of admissible \(m\) is effectively eventually periodic. If \(\delta_j\)
+is its density, set to zero on excluded branches, the count through \(Y\)
+is \((\sum_j\delta_j)\log_b Y+O(1)\). In particular infinitude is decidable.
+\end{theorem}
+
+\begin{proof}
+At a hit \eqref{eq:cell} gives \(b^k=gQ(n)/(P(n)+t)\), \(0\le t<1\). Since
+\(r\ge2\) this yields, uniformly in \(t\),
+\[
+ b^k=gL n^D(1-Ds/n+O(n^{-2})),\qquad n=s+c_j b^m+O(b^{-m}).
+\]
+For the second equality we wrote \(k=Dm+j\) and took the positive root.
+
+First suppose \(s\in\mathbb Q\), of reduced denominator \(h\).
+The rational approximant \((n-s)/b^m\) to \(c_j\) has error \(O(b^{-2m})\)
+and reduced denominator \(d\mid h b^m\).
+Ridout's theorem \cite{ridout} says that for irrational algebraic \(\xi\),
+a fixed finite set of primes \(S\) and fixed \(\eta>0\), there are only
+finitely many reduced \(a/d\) with denominator supported on \(S\) and
+\(|\xi-a/d|<d^{-1-\eta}\). Take \(S\) to contain all primes dividing \(hb\)
+and \(\eta=1/2\). A bounded denominator cannot give approximants converging
+to an irrational number. Thus \(c_j\) is rational on every infinite branch.
+
+To treat arbitrary \(s\), use the rational-vector form of the \(S\)-adic
+Subspace Theorem \cite{schlickewei}. For primitive integral triples, take
+three independent algebraic linear forms at each place of \(S\), now including
+infinity. A product of the absolute values of all these forms less than
+\(\|\mathbf x\|_\infty^{-\eta}\), \(\eta>0\), puts the triples in finitely
+many proper rational subspaces. For \(\mathbf x=(b^m,n,1)\), use
+\(c_jX-Y+sZ,X,Z\) at infinity and the coordinate forms at primes dividing
+\(b\). The archimedean product is \(O(1)\), and the finite-place product is
+at most \(b^{-m}\) while \(\|\mathbf x\|_\infty\asymp b^m\). On any infinite
+branch some relation \(U b^m+Vn+W=0\) with a nonzero rational coefficient
+vector thus holds infinitely often. We have \(V\ne0\). Comparison of the
+leading and constant terms gives \(c_j=-U/V,\ s=-W/V\).
+
+Once \(s,c_j\) are rational the error \(n-s-c_j b^m\) lies in a fixed discrete
+lattice and hence eventually vanishes. Substitution in \eqref{eq:cell}
+gives \(b^k/g=H(n)\) and exactly the two sign conditions at \(n\).
+Clear a common denominator \(d\) in \(s,c_j\) and iterate \(b^m\bmod d\)
+until a residue repeats. This decides which classes supply integers.
+Each allowed residue class of period \(T\) supplies \(T^{-1}\log_bY+O(1)\)
+indices by \eqref{eq:branch}. Uniqueness of \(k\) prevents double counting.
+A general effective bound on the sporadic indices excluded by Diophantine
+approximation does not follow from this proof.
+\end{proof}
+
+\begin{corollary}\label{cor:scales}
+Some positive algebraic multiplier gives infinitely many hits exactly when the
+sign conditions hold, \(s\) is rational, and \(\gcd(\operatorname{den}(s),b)=1\).
+In this case the successful algebraic multipliers form a dense countable
+subset of \(L^{-1}\mathbb Q_{>0}\).
+\end{corollary}
+\begin{proof}
+A rational \(c_j\) gives \(g=b^j/(Lc_j^D)\). Eventually the reduced denominator
+of \(c_jb^m\) has no prime factor dividing \(b\), proving necessity by
+\eqref{eq:branch}. Conversely let \(s=a/h\) with \((h,b)=1\). In branch zero
+take \(c=t/(h b^\ell)>0\) with \(t\equiv-a\bmod h\). Infinitely many
+\(m\ge\ell\) satisfy \(b^{m-\ell}\equiv1\bmod h\), so \(s+c b^m\) is an integer.
+As \(\ell\) increases these choices are dense, as are the scales \(1/(Lc^D)\).
+\end{proof}
+
+For \(P=(2X+1)^r,\ Q=(2X+1)^{r+D}\) we have \(s=-1/2,\ R=0\).
+The denominator condition excludes all algebraic scales in even radices and
+allows a dense set in odd radices. For \(P=X^r,\ Q=X^{r+D}+aX^D+z\), the
+lower endpoint \(a=0\) passes exactly for \(z\ge0\) and the upper endpoint
+\(a=1\) exactly for \(z<0\). In particular a perturbation at lower order can
+decide a boundary hit. The algebraic output \(Q=X^3+\sqrt2\,X^2\) with
+\(P=X^2\) gives \(s=-\sqrt2\) and excludes all algebraic scales in every radix.
+
+\subsection{Two floored powers}
+\begin{theorem}\label{th:powers}
+Let \(1<\alpha<\delta\) be rational, \(g>0\) algebraic, and
+\(D=\delta-\alpha=A/B\) in lowest terms. Apart from finitely many indices,
+\(\lfloor n^\alpha\rfloor\preceq_b\lfloor gn^\delta\rfloor\) holds exactly
+at \(gn^D=b^k,\ k\ge0\). For \(0\le j<A\), retain rational
+\(c_j=(b^j/g)^{B/A}\) with denominator supported on primes dividing \(b\).
+Each such branch gives \(n=c_j b^{Bm}\), \(k=Am+j\) for all sufficiently
+large \(m\), contributing \(B^{-1}\log_bY+O(1)\) hits.
+\end{theorem}
+\begin{proof}
+At a hit \(gn^\delta/b^k=n^\alpha+O(1)\), so
+\(n=(b^k/g)^{1/D}+O(n^{1-\alpha})\). After division by \(b^{Bm}\) the
+error is \(O(b^{-Bm\alpha})\). Ridout's theorem with \(0<\eta<\alpha-1\)
+excludes an irrational \(c_j\) from an infinite branch. A rational \(c_j\)
+again forces equality by discreteness, and integrality then gives the
+denominator test. At equality \(gn^\delta/b^k=n^\alpha\), which lies in
+the cell based at \(\lfloor n^\alpha\rfloor\) even when \(n^\alpha\) is
+nonintegral. If \(g=1\), put \(e=\gcd_{p\mid b}v_p(b)\). Taking valuations
+shows that the admissible \(k\)'s are the multiples of \(A/\gcd(A,e)\), so
+the coefficient of \(\log_b Y\) is \(\gcd(A,e)/B\).
+\end{proof}
+
+\subsection{Ordinary and primitive necklaces}
+Take \(q=b^h\) letters, \(h\ge1\) integral. Write \(C_q(n)\) for the number
+of rotation classes of length-\(n\) words and \(I_q(n)\) for the number of
+classes of least period \(n\).
+\begin{proposition}\label{prop:neck}
+For rational \(\alpha>1\), the word for \(\lfloor n^\alpha\rfloor\) prefixes
+\(I_q(n)\) only finitely often. Its hits in \(C_q(n)\) are eventually exactly
+the indices with \(n^{1+\alpha}=b^j\). Writing \(1+\alpha=A/B\) in lowest
+terms, their count is \(\gcd(A,e)\log_bY/B+O(1)\) with \(e\) as above.
+The finite conclusion also holds for counts of monic irreducibles of
+degree \(n\) over \(\mathbb F_q\) when \(q\) is a prime power.
+\end{proposition}
+\begin{proof}
+Burnside's rotation average gives \(nC_q(n)=q^n+\sum_{i=1}^{n-1}q^{\gcd(i,n)}\). The correction for
+\(n>1\) is positive and at most \(nq^{n/2}\). The count
+\(nI_q(n)\) of primitive words is strictly below \(q^n\), with deficiency
+at most \(nq^{n/2}\) by counting words of proper periods dividing \(n\).
+Thus at a large hit \(j=hn-k\) gives
+\[
+ b^j(1+\varepsilon_n)/n=n^\alpha+O(1),\qquad
+ 0<|\varepsilon_n|\le nq^{-n/2}.
+\]
+We have \(b^j\asymp n^{1+\alpha}\) and \(n=b^{j/(1+\alpha)}+O(n^{1-\alpha})\).
+Splitting \(j\) modulo \(A\) and applying the approximation and discreteness
+argument of Theorem~\ref{th:powers} forces \(n^{1+\alpha}=b^j\) eventually.
+There \(n^\alpha=b^j/n\) is rational and has a positive integral power in
+\(\mathbb Z\), so it is an integer. The displacement \(n^\alpha\varepsilon_n\)
+is eventually smaller than one in absolute value. The positive correction
+therefore gives a hit and the negative one a miss, with \(hn-j\ge0\) eventually.
+The valuation count is as in Theorem~\ref{th:powers}. Finally the Frobenius
+orbits of degree-\(n\) elements have \(n\) members. The number of their
+orbits obeys the same divisor relation \(q^n=\sum_{d\mid n}d I_q(d)\)
+as the count of primitive necklaces, proving equality by induction.
+\end{proof}
+
+\section{A Hausdorff measure law at prescribed lengths}\label{sec:metric}
+
+Consider either of two tests. In the polynomial test the target is \(P(n)\)
+and the output is \(\lfloor gQ(n)\rfloor\), under the hypotheses of
+Section~\ref{sec:arith} with \(P,Q\) rational. In the power test the target is
+\(\lfloor n^r\rfloor\) and the output is \(\lfloor gn^{r+D}\rfloor\), where
+\(r>1,D>0\) are arbitrary real numbers. In the latter case set \(L=1,s=0\).
+Given an infinite set \(K\subset\mathbb Z_{\ge0}\), let \(E_K\) be the set of
+\(g>0\) with hits at infinitely many distinct \(k\in K\).
+
+\begin{theorem}\label{th:gauge}
+Let \(h\) be a continuous increasing dimension function, positive on positive
+arguments, with \(h(0)=0\) and \(h(t)/t\) nonincreasing in \(t\) near zero.
+For every nonempty open \(J\subset(0,\infty)\) we have
+\[
+ \mathcal H^h(E_K\cap J)=
+ \begin{cases}
+  0 & \text{if }\displaystyle\sum_{k\in K}b^{k/D}h(b^{-rk/D})<\infty,\\
+  \infty & \text{if }\displaystyle\sum_{k\in K}b^{k/D}h(b^{-rk/D})=\infty .
+ \end{cases}
+\]
+In particular the local dimension is \(1/r\) with infinite critical measure,
+however sparse \(K\) is. For all lengths, the gauge
+\(t^{1/r}(\log(1/t))^{-\lambda}\) has infinite measure exactly for \(\lambda\le1\).
+\end{theorem}
+\begin{proof}
+On a compact positive multiplier interval put \(N=N_k=b^{k/D}\).
+There are \(O(N)\) candidate indices \(n\asymp N\). Their cells have
+lengths comparable to \(N^{-r}\) by \eqref{eq:cell}. Tail covering gives
+the convergence assertion. The two monotonicities of \(h\) imply
+\(h(ct)\asymp_c h(t)\) for each fixed \(c>0\) near zero, so local
+bi-Lipschitz changes preserve zero and infinite measure.
+
+Use the inverse coordinate \(x=(gL)^{-1/D}\). The image of each cell
+contains a ball of radius \(cN^{-r}\) about the image of its midpoint,
+with uniform \(c>0\) after enlarging the working compact interval
+slightly. In the polynomial test this center is
+\[
+ \frac1N\left(\frac{Q(n)}{L(P(n)+1/2)}\right)^{1/D}
+   =\frac{n-s}{N}+O(N^{-2}).
+\]
+In the power test the center is
+\(N^{-1}(n^{r+D}/(\lfloor n^r\rfloor+1/2))^{1/D}=n/N+O(N^{-r})\).
+In either case the center displacement from \((n-s)/N\) is bounded
+by \(CN^{-\tau}\), with \(\tau=2\) or \(\tau=r\), respectively.
+
+For divergence enlarge the inner radius to \(h(cN^{-r})\). Discard levels
+where this is at most \(2CN^{-\tau}\). Their series contribution is finite
+as \(\tau>1\) and \(N_k\) grows geometrically. At each retained level the
+enlarged balls cover, on the original interval, the test
+\(\|N_kx+s\|<a_k\), where \(\|z\|\) denotes distance to the integers and
+\[
+ a_k=\min(1/4,N_k h(cN_k^{-r})/4).
+\]
+Set \(a_k=0\) at all other levels. Then \(\sum_k a_k=\infty\).
+Write \(I_k(x)\) for the indicator of this test. Its integral minus
+\(2a_k\) times the length of any interval is \(O(a_k/N_k)\), because
+complete periods cancel and there are at most two partial periods.
+On a fixed bounded interval the earlier test at level \(k\) is a union
+of \(O(N_k)\) intervals, giving for \(l>k\)
+\[
+ \left|\int (I_k-2a_k)(I_l-2a_l)\,dx\right|\ll a_l N_k/N_l .
+\]
+The diagonal integrals are \(O(a_k)\). The geometric ratio gives
+\(\int|\sum_{k\le m}(I_k-2a_k)|^2\ll\sum_{k\le m}a_k\). Chebyshev's
+inequality along a subsequence where the partial sums of \(a_k\) are
+asymptotic to \(j^2\), followed by Borel--Cantelli, gives infinitely many
+visits almost everywhere. This argument also covers nonintegral \(N_k\).
+
+The mass transference principle \cite[Theorem~2]{bv} now gives full
+\(h\)-measure on every interior interval for the limsup of the original
+inner balls. Its hypothesis is full Lebesgue measure for the limsup of
+the balls of radii \(h(cN^{-r})\) in each subinterval, as just proved.
+Divergence implies \(h(t)/t\to\infty\), since a bounded ratio would give
+a convergent geometric series. Thus full \(h\)-measure is infinite.
+Taking \(h(t)=t^u\), and then the indicated logarithmic gauge, gives the
+remaining conclusions.
+\end{proof}
+
+\section{Fourier dimension in the two coordinates}\label{sec:fourier}
+
+Write \(e(z)=\exp(2\pi iz)\), and use \(\widehat\mu(\xi)=\int e(-\xi x)\,d\mu(x)\).
+Positive local Fourier dimension means that every ambient open interval
+contains a compact subset of the given set supporting a nonzero finite
+positive measure with \(|\widehat\mu(\xi)|\ll(1+|\xi|)^{-\eta}\) for some \(\eta>0\).
+
+\begin{theorem}\label{th:fourier}
+For either test, every power-decaying finite positive measure gives the
+image of \(E_K\) in \(x=(gL)^{-1/D}\) mass zero. In \(g\) the set \(E_K\)
+has positive local Fourier dimension. For any nonempty finite or countable
+family of tests as in Section~\ref{sec:metric}, with possibly different
+radices and prescribed length sets, put \(R=\sup_i r_i\). If \(R<\infty\)
+the intersection of the multiplier sets has positive local Fourier dimension
+and local Hausdorff dimension \(1/R\). If \(R=\infty\) it is dense and has
+Hausdorff dimension zero. Each test may hit at its own indices and lengths.
+\end{theorem}
+
+\subsection{Exclusion in the inverse coordinate}
+From the center estimate and cell width in Theorem~\ref{th:gauge}, every
+hit in a compact inverse interval satisfies
+\(\|N_kx+s\|\ll N_k^{1-\min(\tau,r)}\). Put \(a=CN_k^{1-\min(\tau,r)}\).
+Periodizing a dilated smooth bump majorizes the target arc by a function
+of mean \(O(a)\) with Fourier coefficients \(O_H(a(1+a|l|)^{-H})\).
+Their absolute sum is bounded. For a measure with decay exponent \(\eta\),
+the whole majorant therefore has integral \(O(a+N_k^{-\eta})\), by the
+decay at frequencies \(lN_k\), \(l\ne0\). Summability gives zero mass
+to the limsup on each compact interval and hence on the positive axis.
+
+\subsection{Measures inside the digit cells}
+Fix a compact multiplier interval inside the prescribed open interval.
+At each level let \(y=n/N,\ N=b^{k/D}\) and use the following maps:
+\[
+ F_{N,t}(y)=
+ \begin{cases}
+ N^D(P(Ny)+t)/Q(Ny) &\text{in the polynomial test},\\
+ y^{-D}+tN^{-r}y^{-(r+D)} &\text{in the power test}.
+ \end{cases}
+\]
+For the polynomial test or integral \(r\) in the power test, choose a smooth
+nonnegative probability density \(w\) supported compactly in \((1/4,3/4)\)
+and put \(c_n=1\). For nonintegral \(r\) in the power test choose \(w\)
+supported compactly in \((-1/8,1/8)\) and put \(c_n=\chi(n^r)\), where
+\(\chi\) is nonnegative, smooth, one-periodic, of mean one, supported
+modulo one inside \((1/4,3/4)\). Thus every selected \(n^r+t\) lies
+strictly between \(\lfloor n^r\rfloor\) and \(\lfloor n^r\rfloor+1\).
+
+On a compact interval of positive \(y\), \(F_{N,t}\) converges in every
+fixed \(C^j\) norm uniformly in \(t\) to \(L^{-1}y^{-D}\). Choose the
+interval \(I\) so that its interior contains the preimages of the compact
+working multiplier interval for all large \(N\). For a smooth nonnegative
+density \(\psi\) supported there in the multiplier variable, define
+\begin{equation}\label{eq:mask}
+ \int f\,d\nu_N=\frac1N\sum_{n:\,n/N\in I} c_n
+     \int w(t)(f\psi)(F_{N,t}(n/N))\,|\partial_y F_{N,t}(n/N)|\,dt .
+\end{equation}
+The map in \(t\) is affine with positive slope comparable to \(N^{-r}\).
+Consequently \(\nu_N\) is smooth, nonnegative and supported on a compact
+subset of the intersection of the previous support and the strict digit cells.
+
+\begin{lemma}\label{lem:step}
+For tests with \(r\le R<\infty\), there is an \(\eta_R>0\), depending
+only on \(R\), such that along the allowed lengths
+\[
+ \sup_\xi(1+|\xi|)^{\eta_R}
+    |\widehat\nu_N(\xi)-\widehat\psi(\xi)|\longrightarrow0 .
+\]
+Moreover the \(t\)-energies of \(\nu_N\) converge to those of \(\psi\,dg\)
+for \(0<t<1/R\).
+\end{lemma}
+\begin{proof}
+In the nonintegral power case expand \(\chi\) in its Fourier series and
+truncate at \(|h|\le N\). For bounded test amplitudes the tail is
+\(O_A(N^{-A})\) for any fixed \(A\). In the other cases only the constant
+mode occurs. At that mode, Riemann summation has error
+\(O_\psi((1+|\xi|)/N)\) since the integral equals \(\widehat\psi(\xi)\)
+by change of variables. This suffices at \(|\xi|\le N^{1/2}\).
+At \(|\xi|\ge N^{R+1}\) integrate the original expression in \(t\) to
+bound \(\widehat\nu_N\) by \(O_{\psi,H}((N^r/|\xi|)^H)\) for every fixed \(H\).
+
+Consider the constant mode for \(N^{1/2}\le|\xi|\le N^{R+1}\), or a nonzero
+mode for any \(|\xi|\le N^{R+1}\). In both cases the oscillatory sum has
+a phase \(V G(n/N)\) with \(N^{1/2}\le V\le N^{R+1}\).
+For a test with \(c_n=1\) take only the zero mode. At mode zero use \(V=|\xi|\) and \(G=\pm F_{N,t}\).
+At nonzero \(h\), up to signs of coefficients,
+\[
+ VG(y)=\xi y^{-D}+hN^r y^r+\xi tN^{-r}y^{-(r+D)},\qquad
+ V=\max(|\xi|,|h|N^r).
+\]
+Choose an integer \(J>R+2\). For the constant mode the limiting monomial
+has a nowhere vanishing derivative of order \(J\). For the other modes,
+the matrix of derivatives of \(y^{-D}\) and \(y^r\) at orders \(J,J+1\)
+has determinant bounded away from zero on the compact interval. In fact
+both \(J\)-th derivatives are nonzero since \(r\) is nonintegral, and
+their logarithmic derivatives differ in absolute value by \((D+r)/y\).
+One normalized coefficient has modulus one and the last term after
+division by \(V\) is \(O(N^{-r})\) in every fixed derivative. Thus at
+least one of \(|G^{(J)}|,|G^{(J+1)}|\) is bounded below at each point.
+Upper bounds on subsequent derivatives give a partition into a bounded
+number of subintervals such that on a small enlargement of each the
+chosen derivative of order \(j\) has one sign and is bounded away from zero.
+Constants here may depend on the test and working interval.
+
+Write \(v=\log_N V\) and \(H=\lfloor N^{1-v/j}\rfloor\). Apply van der
+Corput differencing \(j-2\) times with shifts at most \(H\), extending
+the sum by zero outside the summation interval. The normalized squared sum
+at each step is bounded by \(O(1/H)\) plus a constant times the average
+of normalized difference sums \cite[Chs.~1--2]{gk}. Shifts smaller than
+\(HN^{-\epsilon}\) contribute \(O(N^{-\epsilon}+1/H)\) to each average.
+For the retained shifts \(h_i\), the second derivative of the differenced
+phase in the integer variable has absolute value comparable to \(Z/N^2\), where
+\[
+ Z=V\prod_i h_i/N^{j-2},\qquad
+ N^{2v/j-(j-2)\epsilon}\ll Z\ll N^{2v/j}.
+\]
+Indeed the differenced derivative averages \(G^{(j)}\) over translates
+by \(O(jH/N)=o(1)\). Since \(1/2\le v\le R+1<j\), choose \(\epsilon>0\)
+depending only on \(R,J\) so the two exponents are bounded away from \(0,2\)
+respectively. The second derivative test gives \(O(\sqrt Z/N+1/\sqrt Z)\)
+after normalization by \(N\), uniformly for partial intervals.
+Repeated square roots retain a fixed power saving \(N^{-\epsilon_R}\).
+Partial summation allows the amplitudes in \eqref{eq:mask}, which have
+uniformly bounded variation. Summing the selection modes costs at most
+\(\sum_h|\widehat\chi(h)|\). This progression argument is related to
+\cite[\S3]{fourierprefix}. The extra phase here maintains the strict floor boundaries.
+Combining the three frequency ranges with rapid decay of \(\widehat\psi\)
+proves the assertion for any sufficiently small
+\(\eta_R<\min(1/4,\epsilon_R/(2R+2))\).
+
+For the energy assertion, the first derivative bound separates the centers
+by \(\gg N^{-1}\). The \(O(N^{-r})\)-wide cells each have mass \(O_\psi(N^{-1})\)
+and density \(O_\psi(N^{r-1})\). A ball of radius \(u\) thus has mass
+\(O_\psi(u+N^{-1})\) for \(u\ge N^{-r}\), and \(O_\psi(uN^{r-1})\)
+for smaller \(u\). For \(N^{-r}<a<1\), integrating these bounds against
+\(tu^{-t-1}\) and including the boundary term at \(a\) bounds the integral
+of \(|g-g'|^{-t}\) over \(|g-g'|<a\) by
+\(O_{\psi,t}(a^{1-t}+N^{rt-1})\). At fixed \(a\), weak convergence,
+which follows from the Fourier estimate and compact support, gives
+convergence for the bounded continuous truncated kernel. Let \(a\downarrow0\).
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{th:fourier} and~\ref{th:even}]
+Start with a smooth probability in the prescribed open interval.
+Schedule the countable tests so that each recurs infinitely often.
+At stage \(l\) choose a new admissible length of the scheduled test so
+large that the weighted Fourier error in Lemma~\ref{lem:step} is below
+\(2^{-l-2}\), and each energy increase is below \(2^{-l}\) for the first
+\(l\) of a sequence \(0<t_j\uparrow1/R\). Iterate \eqref{eq:mask}.
+Compactness and the mass control at zero frequency give a nonzero weak
+limit along a subsequence. It is supported on every nested compact
+support and hence on infinitely many hit levels for each test. Summing the
+Fourier errors gives power decay. Lower semicontinuity gives finite
+\(t_j\)-energies. Restricting to a set of positive mass on which the
+\(t_j\)-potential is bounded gives ball masses \(O(u^{t_j})\) and
+Hausdorff dimension at least \(t_j\). Theorem~\ref{th:gauge} gives the
+matching upper bound. For unbounded exponents that upper bound tends
+to zero. The original strict cells at the allowed tail levels have dense
+open union by the mesh estimate, so Baire's theorem still gives density.
+Applying these results with \(r=2,D=1\) to the even-radix example following
+Corollary~\ref{cor:scales} proves Theorem~\ref{th:even}.
+\end{proof}
+
+\section{Full moving words in partition sequences}\label{sec:part}
+For a stretched exponential, consecutive changes of its logarithm tend to
+zero. A level of the logarithm determines a narrow interval of candidate
+indices. Its contribution depends on the position of that interval relative to the integers
+and the distance of the target to its next jump.
+We first count under a general sampled expansion, then verify it for the
+sequences of Theorem~\ref{th:part}.
+
+\begin{theorem}[Transfer at integer crossings]\label{th:transfer}
+
+Fix \(b\ge2,\ g>0,\ \nu>1,\ \theta=1/\nu\) and \(0<\alpha<1\). Assume that \(U_n>0\) eventually and that for some \(\lambda>0\),
+\begin{equation}\label{eq:model}
+\begin{aligned}
+ \log_b(U_n/n^\alpha)&=F(n)+O(n^{-\alpha-\lambda}),\\
+ F(x)&=az-c\ln z+d+\sum_{j=1}^D c_jz^{-j},\qquad z=x^{1/\nu},\quad a>0 .
+\end{aligned}
+\end{equation}
+The finite sum can be empty. Set \(m=\lceil\nu\rceil+1\), \(M=2^{m-2}\), and let \(\rho=m-\nu\) for
+noninteger \(\nu\) and \(\rho=2\) for integer \(\nu\). Define
+\[
+d_\nu=
+\begin{cases}
+(2-\nu)/3,&1<\nu\le5/4,\\
+\min\!\left(1/(2M),\rho/(4M-1)\right),&\nu>5/4.
+\end{cases}
+\]
+If \(c\ne0\), \eqref{eq:count} with some \(\kappa>0\) holds for all \(0<\alpha<1-\theta+\theta
+d_\nu\). The elementary dense range \(0<\alpha<\min(\theta,1-\theta)\) allows \(c=0\) and one can
+take
+\[
+\kappa=\min(1-\theta-\alpha,\theta-\alpha,\alpha,\lambda).
+\]
+
+\end{theorem}
+
+For example \eqref{eq:model} applies to \(\lfloor C x^p\exp(Ax^\theta)\rfloor\) sampled at integer
+\(x=n\), for \(A,C>0\), with \(c=\nu(\alpha-p)/\ln b\).
+
+\subsection{Inverse crossings and the target floor}
+Set \(m_n=\lfloor n^\alpha\rfloor\) and apply \eqref{eq:cell} to \(y=gU_n\).
+
+Put \(F_g=F+\log_b g\), let \(X=F_g^{-1}\) on its eventual increasing branch and let \(Q=X^\alpha\). Define
+\[
+w(t)=\frac{1}{(\ln b)Q(t)F_g'(X(t))},\qquad \beta=\nu\alpha,\qquad
+\Delta=\beta-\nu+1 .
+\]
+On \(K\le t\le 2K\) one has \(X\asymp K^\nu\), \(Q\asymp K^\beta\), \(F_g'(X)\asymp K^{1-\nu}\),
+\(w\asymp K^{-\Delta}\) and \(w'/w=O(1/K)\). At a hit, \eqref{eq:cell} first gives
+\(F_g(n)-k=O(n^{-\alpha})\). Thus \(n=X(k)+O(w(k))\) by inversion. In any fixed corridor
+\(|n-X(k)|\le Cw(k)\), Taylor expansion gives
+\begin{equation}\label{eq:taylor}
+n^\alpha=Q(k)+O(K^{-1}),\qquad
+\frac{gU_n}{b^k}=Q(k)+\frac{n-X(k)}{w(k)}+O(K^{-\xi}),\qquad
+\xi=\min(1,\beta,\nu\lambda)>0.
+\end{equation}
+Indeed \(X^{\alpha-1}w=O(K^{-1})\), the exponent in \(b^{F_g(n)-k}\) is \(O(K^{-\beta})\), and the
+sampled log error in \eqref{eq:model} contributes \(O(K^{-\nu\lambda})\) after multiplying by \(Q\).
+The quadratic error from expanding the exponential is \(O(K^{-\beta})\), and the curvature term of
+\(F_g\) contributes \(O(K^{-1-\beta})\).
+
+Outside \(\|Q(k)\|\le C_0/K\), with \(C_0\) large enough, the target floor is constant across the
+corridor. With \(q=\{Q(k)\}\) and \(e=C_1K^{-\xi}\), the actual hit count is bracketed by the
+integer counts in the intervals
+\begin{equation}\label{eq:bracket}
+X(k)+w(k)[-q+e,1-q-e),\qquad X(k)+w(k)[-q-e,1-q+e).
+\end{equation}
+These bounds follow from \eqref{eq:cell} and \eqref{eq:taylor} and retain the half-open convention.
+At every trial the corridor gives \(O(1+w)\) possible indices.
+
+For use in the crossing estimates, write \(Z(t)=X(t)^{1/\nu}\). For any fixed \(u>0\),
+\begin{equation}\label{eq:asym}
+Z(t)^u=a^{-u}t^u+uc a^{-u}t^{u-1}\ln t+d_u t^{u-1}
+                 +O(t^{u-2}\ln^2 t).
+\end{equation}
+The error has derivatives of every fixed order \(j\) bounded by \(O(t^{u-2-j}\ln^2 t)\). To see
+this, solve \(Z=(t+c\ln Z-d-\log_b g-\sum_j c_j Z^{-j})/a\) on a complex disk of radius a small
+fixed multiple of \(K\) about a positive \(t\asymp K\). In \(|Z-t/a|\le C\ln K\) the right side maps
+the disk in \(Z\) to itself and has derivative \(O(1/K)\). Uniform contraction gives an analytic
+inverse there. Substitution once gives \(Z=t/a+(c/a)\ln t+\text{constant}+O(\ln K/K)\), from which
+\eqref{eq:asym} and Cauchy's derivative bounds follow. If \(u\) is a positive integer and \(c\ne0\),
+the derivative of order \(u+1\) is asymptotic to \(-u!c a^{-u}t^{-2}\). For noninteger \(u\), the
+leading power gives the asymptotic at every fixed derivative order.
+
+\subsection{Differences and the mixed phase}
+
+We use bounds uniform on subintervals of \([K,2K]\), with \(K\) used as an upper bound on the
+length. If \(|L''|\asymp\Lambda>0\), the second derivative estimate for \(\sum e(L(k))\) is
+\(O(K\sqrt{\Lambda}+\Lambda^{-1/2})\). If instead \(|L^{(m)}|\asymp V K^{-\rho}\) for an integer
+\(m\ge3\), let \(J=m-2\), \(M=2^J\). After \(J\) van der Corput differences \cite[Chs.~1--2]{gk}
+with integer limits \(L_i\ll K\) and product \(P=\prod_i L_i\), it gives
+\begin{equation}\label{eq:diff}
+\left(K^{-1}\left|\sum e(L(k))\right|\right)^M
+\ll \sum_{i=1}^J L_i^{-2^{J-i}}
+   +(VP K^{-\rho})^{1/2}+K^{-1}(VP K^{-\rho})^{-1/2}.
+\end{equation}
+In each difference the derivative is integrated over its lag interval. The final second derivative
+has fixed sign and magnitude comparable to \(V K^{-\rho}\) times the product of the lags. Averaging
+the square roots and reciprocal square roots of the lags gives \eqref{eq:diff}, with the diagonal
+terms obtained by iterating Cauchy--Schwarz. Padding by zeros gives the same bound for any shorter
+subinterval.
+
+For \(1<\rho\le2\), take \(L_i\asymp B^{2^{i-1}}\). When \(V\ge K^{\rho-2+1/M}\), use
+\(B=(K^\rho/V)^{1/(2M-1)}\). When \(V<K^{\rho-2+1/M}\), use \(B=(K^{\rho-1}/V)^{1/(M-1)}\). In the
+first case the diagonal and the square-root term give the first term below, and the reciprocal term
+gives the second. In the second case \(VP K^{-\rho}\asymp K^{-1}\) and the diagonal is
+\(O(K^{-1/2})\) before taking roots. We obtain
+\begin{equation}\label{eq:exp}
+K^{-1}\left|\sum e(L(k))\right|
+ \ll (V K^{-\rho})^{1/(4M-2)}+K^{-1/(2M)}.
+\end{equation}
+Here \eqref{eq:exp} applies for \(1\ll V\ll K^{1/2}\), including \(V\) bounded below by a positive
+constant. The largest lag is \(O(K)\) in both choices. When \(\rho=2\) and \(M\ge4\) it is also
+\(O(K)\) for \(K^{-1/4}\le V\le1\), since in the second choice the exponent of \(K\) is at most
+\(5M/[8(M-1)]<1\). For \(\rho=2\), \(M=2\), and \(0<V<1\), taking \(L_1\asymp K\) in \eqref{eq:diff}
+instead gives a bound \(O(K^{-1/4}V^{-1/4})\) for the normalized sum.
+
+We need that few trials are near a jump of \(Q\). For fixed \(\beta>0\) and \(B_0=\lfloor
+K^\epsilon\rfloor\) with sufficiently small \(\epsilon>0\),
+\begin{equation}\label{eq:jump}
+\#\{K\le k\le2K:\|Q(k)\|\le C/B_0\}
+ \ll
+ \begin{cases}
+ K/B_0+K^\beta,&0<\beta<1,\\
+ K B_0^{-1/2}+B_0^{1/2},&\beta=1,\\
+ K/B_0+K^{1-\eta_\beta},&\beta>1
+ \end{cases}
+\end{equation}
+for fixed \(C\) and some \(\eta_\beta>0\). For \(\beta<1\), \(Q'\asymp K^{\beta-1}\) and each of the
+\(O(K^\beta)\) relevant integer targets has a preimage of length \(O(K^{1-\beta}/B_0)\). For
+\(\beta=1\), \eqref{eq:asym} gives \(|Q''|\asymp K^{-2}\). Use a smooth nonnegative periodized bump
+majorizing the arc \(\|q\|\le C/B_0\). Its Fourier coefficients are
+\(O_R(B_0^{-1}(1+|v|/B_0)^{-R})\). Summing the second derivative bound \(O(|v|^{1/2}+K|v|^{-1/2})\)
+against these coefficients gives \eqref{eq:jump}. For \(\beta>1\) take \(m'=\lceil\beta\rceil+1\).
+By \eqref{eq:asym} the derivative \(Q^{(m')}\) has fixed sign and magnitude \(\asymp K^{-\rho'}\),
+with \(1<\rho'<2\) for noninteger \(\beta\) and \(\rho'=2\) for integer \(\beta\). Apply
+\eqref{eq:diff} with all lags of order \(K^{(\rho'-1)/(m'-2)}\) to the phase \(vQ\). For
+\(1\le|v|\le K^{1/2}\) the diagonal and derivative terms each save a fixed power. The Fourier tail
+above \(K^{1/2}\) is negligible for sufficiently small \(\epsilon\). The assumption \(c\ne0\) is
+used in \eqref{eq:jump} at positive integer \(\beta\).
+
+For the sparse and critical range \(0\le\Delta<d_\nu\), we need the mixed estimate
+\begin{equation}\label{eq:mixed}
+\left|\sum_{k\in I}e(uX(k)+vQ(k))\right|\ll K^{1-\eta},\qquad \eta>\Delta,
+\end{equation}
+for integers \(u\ne0,v\) with \(|u|,|v|\le K^{d_\nu}\) on every subinterval \(I\subseteq[K,2K]\). If
+\(1<\nu\le5/4\), the \(X''\) term dominates the \(Q''\) term by \eqref{eq:asym} and
+\(\nu-\beta=1-\Delta>d_\nu\). The second derivative bound gives \eqref{eq:mixed} with
+\(\eta=d_\nu\). For other noninteger \(\nu\), the same dominance holds for the \(m\)-th derivative.
+Use \eqref{eq:exp} with \(V=|u|\), which gives \(\eta=d_\nu\) since \(d_\nu\le\rho/(4M-1)\). For
+integer \(\nu\) and \(\Delta=0\), \(\beta=\nu-1\) is an integer and \(Q^{(m)}=O(K^{-3})\) by
+\eqref{eq:asym}. Again \(X^{(m)}\) dominates and \eqref{eq:exp} gives \(\eta=d_\nu\).
+
+For integer \(\nu\) and \(0<\Delta<d_\nu\), the \(m\)-th derivatives can cancel. By \eqref{eq:asym},
+\(R(t)=Q^{(m)}(t)/X^{(m)}(t)\) is asymptotic to a nonzero constant times \(t^\Delta\), and \(R'\) is
+asymptotic to its derivative, so \(|R'|\asymp K^{\Delta-1}\) with fixed sign. For a fixed \(a_0>0\),
+the part where \(|u+vR(t)|<K^{-a_0}\) contains \(O(1+K^{1-\Delta-a_0})\) integers by monotonicity,
+and is empty for \(v=0\). Split the remainder into dyadic bands in \(|u+vR|\). Each band consists of
+at most two intervals and has effective \(V\) between \(K^{-a_0}\) and \(O(K^{d_\nu+\Delta})\) in
+\eqref{eq:diff}, with \(\rho=2\). For \(\nu\ge3\), take \(a_0=d_\nu\). Formula \eqref{eq:exp} gives
+a saving \(d_\nu\) on each band since \(d_\nu+\Delta<2d_\nu=1/M\). This proves \eqref{eq:mixed} with
+any \(\eta\) strictly between \(\Delta\) and \(d_\nu\), absorbing the logarithmic number of bands.
+For \(\nu=2\), take \(a_0=(1-4\Delta)/5\). For \(V<1\) the bound after \eqref{eq:exp} saves
+\((1-a_0)/4\), and \eqref{eq:exp} saves \(1/4\) for \(V\ge1\). Since
+\(\Delta+a_0=(1-a_0)/4=(1+\Delta)/5>\Delta\), there is again an \(\eta>\Delta\) after absorbing the
+logarithm.
+
+\subsection{Counting integers across a moving floor}
+
+In the dense range \(\Delta<0\), \eqref{eq:bracket} counts \(w(k)+O(1+w K^{-\xi})\) indices at each
+trial outside the floor jumps. When \(\beta<1\), use \(Q'\asymp K^{\beta-1}\) to count
+\(O(K^\beta)\) floor-jump trials at tolerance \(C_0/K\), since each relevant integer has a preimage
+of length \(O(K^{-\beta})\). On those trials the corridor gives \(O(w)\) indices. Thus the block
+error relative to \(K^{1-\Delta}\) is \(O(K^\Delta+K^{-\xi}+K^{\beta-1})\), giving the explicit
+dense error above. When \(\beta\ge1\), \eqref{eq:jump} gives a power saving for the number of
+floor-jump trials and the same argument gives a power saving in the count.
+
+In the sparse and critical range use \(B_0=\lfloor K^\epsilon\rfloor\) with \(\epsilon>0\)
+sufficiently small, \(\epsilon<\xi\) and \(\epsilon<d_\nu-\Delta\). Divide the trial block into
+\(O(B_0)\) consecutive subintervals of length \(O(K/B_0)\). On each, \(w(k)=w_*(1+O(B_0^{-1}))\) for
+one fixed \(w_*\asymp K^{-\Delta}\). Use a smooth periodic partition of unity \(\{\chi_i\}\) in
+\(q\), with \(O(B_0)\) pieces supported in arcs of length \(O(1/B_0)\) around equally spaced points
+\(q_i\). Such a partition is obtained by translating a fixed rescaled bump and normalizing by the
+sum of the translates. Each piece has Fourier absolute sum \(O(1)\) and a tail above \(H\) of
+\(O_R((H/B_0)^{-R})\) for \(H\ge B_0\).
+
+For a piece away from \(q=0\bmod1\), the trial count is bracketed by the periodized integer counts
+for \([-q_iw_*,(1-q_i)w_*)\) in the variable \(n-X(k)\), with the endpoints moved outward or inward
+by \(O(w_*/B_0)\). This follows from \eqref{eq:bracket} over the support of the piece. For the
+\(O(1)\) pieces at \(q=0\bmod1\), use zero below and the count in \([-C_2w_*,C_2w_*]\) above using
+the corridor. These latter pieces are supported inside \(\|Q\|\le C_3/B_0\).
+
+Smooth each upper and lower count by convolving the interval indicator with a smooth probability
+kernel of radius \(w_*/B_0\) before periodizing, allowing that radius by further expanding the upper
+interval and shrinking the lower one. These smooth counts still bracket the integer counts,
+including their endpoint values. The mean for the good pieces is \(w_*(1+O(B_0^{-1}))\). The Fourier
+coefficients in \(X\) of each smoothed count are bounded by
+\[
+O_R\big(\min(w_*,|u|^{-1})(1+|u|w_*/B_0)^{-R}\big),\qquad u\ne0 .
+\]
+Their absolute sum is \(O(\ln K)\), and the tail above \(H=K^{d_\nu}\) saves an arbitrary power by
+increasing \(R\), because \(H w_*/B_0\) grows as a power. Multiply by \(\chi_i(Q(k))\) and sum. For
+\(u=0\) keep the exact \(Q\)-weight. For \(u\ne0\) use \eqref{eq:mixed} after truncating both
+series. The total error from these nonzero \(X\) frequencies is \(O(B_0^2 K^{1-\eta}\ln K)\) over
+all pieces and subintervals. The \(u=0\) contributions of the bracketing sums equal \(\sum w(k)\) up
+to
+\[
+O\left(K^{1-\Delta}/B_0+
+ K^{-\Delta}\#\{K\le k\le2K:\|Q(k)\|\le C_3/B_0\}\right).
+\]
+This follows by summing \(\sum_i\chi_i=1\) for each \(k\) and bounding the mean losses or gains at
+the floor jumps. Equation~\eqref{eq:jump} and \(2\epsilon<\eta-\Delta\) now give a block count
+\(\sum w(k)+O(K^{1-\Delta-\eta_0})\) for some \(\eta_0>0\). The mixed bound with \(u\ne0\) suffices
+even in the critical square-root case.
+
+At \(\Delta=0\), \(w(k)=(a\theta\ln b)^{-1}(1+O(K^{-1}))\) by \eqref{eq:model}, so one may take a
+single subinterval. The mixed error then has factor \(B_0\) in place of \(B_0^2\). At \(\nu=2\) and
+\(\alpha=1/2\), take \(B_0=\lfloor K^{1/6}\rfloor\) and use \(\eta=1/4\) in \eqref{eq:mixed} and the
+\(\beta=1\) bound in \eqref{eq:jump}. The block error is \(O(K^{11/12}\ln K)\) if \(\xi>1/6\). At
+\(\nu=3/2\) and \(\alpha=1/3\), take \(B_0=\lfloor K^{3/28}\rfloor\). Now \eqref{eq:jump} with
+\(\beta=1/2\) and \eqref{eq:mixed} with \(\eta=3/14\) give \(O(K^{25/28}\ln K)\) if \(\xi>3/28\).
+
+\subsection{Summation and the main constant}
+The arguments apply equally to partial blocks, using the full-block upper estimates in the error.
+Summing geometrically through \(F_g(Y)\asymp Y^\theta\) preserves a power saving over the main term.
+Passing from a trial cutoff \(k\le F_g(Y)\) to the index cutoff \(n\le Y\) can affect only \(O(1)\)
+trials because any affected hit has \(n\asymp Y\) and \(|k-F_g(Y)|=O(Y^{-\alpha})\) by
+\eqref{eq:taylor} and monotonicity of \(F_g\). Their total count is \(O(1+w(F_g(Y)))\). The sum of
+\(w(k)\) differs from its integral by \(O(1+\int |w'(t)|\,dt+w(F_g(Y)))\), which is smaller by a
+power than the main term since \(w'/w=O(1/t)\). Substituting \(t=F_g(x)\) gives
+\[
+\int^{F_g(Y)} w(t)\,dt=\frac{1}{\ln b}\int^Y x^{-\alpha}\,dx
+ =\frac{Y^{1-\alpha}}{(1-\alpha)\ln b}+O(1).
+\]
+In the explicit dense range the block error exponents are positive. Since \(w(t)\asymp t^{-\Delta}\)
+with \(-\Delta>0\) and \(w'/w=O(t^{-1})\), the integral of \(|w'|\) through \(F_g(Y)\) is
+\(O(1+w(F_g(Y)))\). The cutoff and integral errors are therefore both \(O(1+Y^{1-\theta-\alpha})\),
+which is \(O(Y^{1-\alpha-\kappa})\) since \(\kappa\le\theta\). All constants can be taken uniformly
+for \(\log_b g\) in a fixed compact interval.
+
+\subsection{Classical partition sequences}
+\begin{proof}[Proof of Theorem~\ref{th:part}]
+Ordinary and distinct-part counts both have the form
+\(Cn^{-p}\exp(A\sqrt n)\), with \(p=1\) and \(3/4\), respectively.
+Rademacher's convergent series \cite{rademacher} and the expansion for the
+distinct-part product \(\prod_{j\ge1}(1+q^j)\) in \cite[\S1.3]{ngo}
+give an expansion through the first inverse square-root term with relative
+error \(O(n^{-1})\). Taking logs yields \eqref{eq:model}, with
+\(c=2(p+\alpha)/\ln b>0\) and \(\lambda=1-\alpha\).
+For plane partitions the leading form is
+\(Cn^{-25/36}\exp(A n^{2/3})\) with relative error \(O(n^{-2/3})\)
+\cite{wright,opr}. This gives \(\nu=3/2,\ c>0\) and
+\(\lambda=2/3-\alpha>0\) in the stated range.
+For partitions into \(s\)-th powers the expansion of
+Tenenbaum, Wu and Li \cite[Theorem~1]{twl} starts with
+\(Cn^{-(3s+1)/(2s+2)}\exp(A n^{1/(s+1)})\) and continues to arbitrary
+order in \(n^{-1/(s+1)}\). Thus \(\nu=s+1,\ c>0\) and enough terms give
+any required sampled error. For integral \(\nu\ge2\) the formula in
+Theorem~\ref{th:transfer} gives \(d_\nu=2^{-\nu}\). For \(\nu=3/2\)
+it gives \(3/14\). Inserting these in \(1-\theta+\theta d_\nu\) gives the
+three upper endpoints in Theorem~\ref{th:part}, including \(17/24\) and \(49/64\) for squares
+and cubes. At the constant-width exponents \(\alpha=1/2\) (ordinary or
+distinct) and \(1/3\) (plane), the corresponding errors obtained above
+are \(O(Y^{11/24}\ln Y)\) and \(O(Y^{25/42}\ln Y)\).
+\end{proof}
+\subsection{A resonant floor jump}
+
+Fix an integer \(D\ge3\), let \(\alpha=\theta=1/D\), and take \(U_n=\lfloor n^\theta
+b^{n^\theta}\rfloor\), \(g=1\). In \eqref{eq:model} the phase is \(F(x)=x^\theta\) with
+exponentially small sampled error and \(c=0\). Every trial has \(X(k)=k^D\), \(Q(k)=k\), and
+\(w(k)=D k^{D-2}/\ln b\). By \eqref{eq:taylor}, only indices within \(O(w)\) of \(k^D\) can hit. In
+the left half of that corridor the target is \(k-1\), and in the right half including the center it
+is \(k\). Equation~\eqref{eq:cell} brackets the left hit count by the counts on \([-w(1+o(1)),0)\)
+up to endpoint margins \(o(w)\) and \(O(1)\), using \(n-k^D\) as coordinate. The right count is
+similarly bracketed on \([0,w(1+o(1)))\). Each half contributes \(w+o(w)\), since \(w\to\infty\),
+and the center itself is an exact hit. Summation gives \(N_1(Y)\sim 2Y^{1-\alpha}/((1-\alpha)\ln
+b)\). Thus even in the dense regime the leading constant can double at persistent target jumps.
+
+With \(D=2\) and \(b=10\), the corridor width is \(w=2/\ln 10<1\). The same left and right tests
+exclude every nonzero integer displacement for all late trials, and the exact centers \(k^2\) all
+hit. Here \(N_1(Y)\sim \sqrt Y\), while the nonresonant formula would give \((2/\ln 10)\sqrt Y\).
+
+\subsection{Finite counts and endpoints}
+Table~\ref{tab:counts} records literal prefix counts. For ordinary
+partitions the coefficients of \(\prod_{j\ge1}(1-q^j)^{-1}\) may be
+obtained by Euler's pentagonal recurrence. Multiplication by
+\(\prod_{j\ge1}(1-q^{2j})\) yields the distinct-part series. Restricting the
+allowed part sizes in the ordinary product gives the power-partition counts.
+For the plane-partition product \(\prod_{j\ge1}(1-q^j)^{-j}\), logarithmic
+differentiation gives \(nU_n=\sum_{j=1}^n \sigma_2(j)U_{n-j}\), \(U_0=1\),
+where \(\sigma_2\) is the sum of the squares of the divisors.
+For rational \(\alpha=a/d\), compare the integer powers \(m^d\) and
+\((m+1)^d\) with \(n^a\) to obtain the exact word. For rational
+\(g\), \eqref{eq:cell} is then an integer comparison after clearing the
+denominator. In the resonant model the perfect cubes are evaluated exactly. At other sampled indices
+enclosing the real output between successive
+integers determines its floor.
+
+\begin{table}[htbp]\centering
+\caption{Counts of full moving words through \(Y\).}\label{tab:counts}
+\begin{tabular}{lrrrrr}
+\toprule Sequence & \(b\) & \(\alpha\) & \(g\) & \(Y\) & \(N_g(Y)\)\\ \midrule
+
+Unrestricted & 10 & \(1/2\) & \(1\) & 100,000 & 275 \\
+
+Unrestricted & 10 & \(1/2\) & \(7/3\) & 100,000 & 276 \\
+
+Unrestricted & 2 & \(3/5\) & \(1\) & 100,000 & 370 \\
+
+Distinct parts & 10 & \(3/5\) & \(1\) & 50,000 & 79 \\
+
+Plane & 10 & \(1/3\) & \(1\) & 4,000 & 157 \\
+
+Square parts & 10 & \(7/10\) & \(1\) & 50,000 & 42 \\
+
+Cube parts & 10 & \(19/25\) & \(1\) & 50,000 & 22 \\
+
+Resonant cubic model & 10 & \(1/3\) & \(1\) & 27,000 & 1,144 \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+The optimal upper endpoints for the partition asymptotic and the exact
+Fourier dimension in the multiplier coordinate remain open.
+
+\begin{thebibliography}{99}
+
+\bibitem{benford}
+T. C. Anderson, L. Rolen and R. Stoehr,
+\href{https://arxiv.org/abs/1009.0780}{Benford's law for coefficients of modular forms and partition functions},
+Proc. Amer. Math. Soc. \textbf{139} (2011), 1533--1541.
+
+\bibitem{bv}
+V. Beresnevich and S. Velani,
+\href{https://annals.math.princeton.edu/2006/164-3/p06}{A mass transference principle and the Duffin--Schaeffer conjecture for Hausdorff measures},
+Ann. of Math. (2) \textbf{164} (2006), 971--992.
+
+\bibitem{gk}
+S. W. Graham and G. Kolesnik,
+\href{https://doi.org/10.1017/CBO9780511661976}{\emph{Van der Corput's Method of Exponential Sums}},
+London Math. Soc. Lecture Note Ser. 126, Cambridge University Press, 1991.
+
+\bibitem{fourierprefix}
+N.~M. Grimm,
+\href{https://nikitamgrimm.github.io/math/preprints/fourier-prefix-phase-transitions/}{Fourier phase
+transitions for empty index-prefix windows}, preprint (2026).
+
+\bibitem{prefix}
+N. M. Grimm,
+\href{https://nikitamgrimm.github.io/math/preprints/self-prefix-seven-bases/}{Full index prefixes in combinatorial
+sequences and simultaneous digit windows}, preprint (2026).
+
+\bibitem{partitionprefix}
+N.~M. Grimm,
+\href{https://nikitamgrimm.github.io/math/preprints/partitions-quasipolynomial-factorial-prefixes/}{Index
+prefixes of partitions, quasipolynomial sequences and factorials}, preprint (2026).
+
+\bibitem{iyer}
+S. Iyer, \href{https://arxiv.org/abs/2602.07726}{On the digits of partition functions},
+Ann. Comb. (2026), doi:10.1007/s00026-026-00827-9.
+
+\bibitem{ngo}
+H. T. Ngo and R. C. Rhoades,
+\href{https://link.springer.com/article/10.1186/s40687-017-0102-4}{Integer partitions, probabilities and quantum modular forms},
+Res. Math. Sci. \textbf{4} (2017), article 17.
+
+\bibitem{opr}
+K. Ono, S. Pujahari and L. Rolen,
+\href{https://arxiv.org/abs/2201.01352}{Turán inequalities for the plane partition function},
+Adv. Math. \textbf{409} (2022), article 108692.
+
+\bibitem{rademacher}
+H. Rademacher, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1076871/?page=0}{A convergent series
+for the partition function \(p(n)\)},
+Proc. Nat. Acad. Sci. U.S.A. \textbf{23} (1937), 78--84.
+
+\bibitem{ridout}
+D. Ridout,
+\href{https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C}{Rational
+approximations to algebraic numbers},
+Mathematika \textbf{4} (1957), 125--131.
+
+\bibitem{schlickewei}
+H.~P. Schlickewei, \href{https://www.numdam.org/item/CM_1992__82_3_245_0/}{The quantitative subspace theorem for number fields},
+Compos. Math. \textbf{82} (1992), 245--273.
+
+\bibitem{twl}
+G. Tenenbaum, J. Wu and Y. Li,
+\href{https://arxiv.org/abs/1901.02234}{Power partitions and saddle-point method},
+J. Number Theory \textbf{204} (2019), 435--445.
+
+\bibitem{wright}
+E. M. Wright, Asymptotic partition formulae. I. Plane partitions,
+Quart. J. Math. Oxford Ser. \textbf{2} (1931), 177--189, doi:10.1093/qmath/os-2.1.177.
+
+\end{thebibliography}
+
+\end{document}

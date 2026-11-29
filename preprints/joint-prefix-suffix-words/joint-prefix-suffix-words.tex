@@ -1,0 +1,777 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,amsthm,mathrsfs,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=156mm,textheight=237mm,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Indices at both ends of polynomial and exponential values},
+ pdfauthor={Nikita Maximilian Grimm},
+ pdfkeywords={digit words, p-adic Subspace Theorem, palindromes, Hausdorff measure, Fourier dimension}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Indices at both ends]{Indices at both ends of polynomial\\ and exponential values}
+\thanks{Curated by Nikita Maximilian Grimm with AI assistance. Repository: \url{https://github.com/NikitaMGrimm/math}.}
+\date{}
+\begin{document}
+\begin{abstract}
+We ask when the base-$b$ word of $n$ begins and ends $\lfloor gP(n)\rfloor$.
+For $P(n)=n^d$ of integral degree $d\ge2$, the algebraic multipliers
+giving infinitely many such indices form a dense set of rationals above
+$(d-1)^{d-1}$ and none occur at or below this threshold.
+For every real $d>1$ the real multiplier set has local Hausdorff dimension
+$1-1/d$, with positive local Fourier dimension for $d\ge2$.
+For palindromic indices the dimension changes law at degrees two and three.
+At degrees $1+1/K$ with integral $K\ge1$, the allowed multiplier bands below one are indexed
+by base-$b$ palindromes. For the output $\lfloor g b^{cn}\rfloor$ with integer $c\ge1$, the multiplier set
+is null of full dimension and its Hausdorff measure at gauge
+$r\log(1/r)(\log\log(1/r))^{-\lambda}$ changes from infinity to zero at
+$\lambda=1$, with infinity at equality.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Two copies of the index}\label{sec:intro}
+Fix an integer $b\ge2$. For a positive integer $n$ let $L=\ell_b(n)$
+be its number of digits in ordinary notation, and set $N=b^L$.
+A \emph{joint hit} of a positive real value $V$ occurs when the whole word
+of $n$ begins and ends the word of $Y=\lfloor V\rfloor>0$. The two
+copies can overlap. In decimal, $11\cdot91^2=91091$ is a joint hit.
+For an integer $s\ge0$ and $q=b^s$, the exact conditions are
+\begin{equation}\label{eq:test}
+             nq\le V<(n+1)q,\qquad Y\equiv n\pmod N .
+\end{equation}
+The inequalities identify $s$ uniquely as the number of digits after the
+initial copy. They include equality of whole words when $s=0$.
+
+Write $E_d$ for the positive multipliers $g$ giving infinitely many joint
+hits of $V=gn^d$, and $S_d$ for the same set with $n$ required to be
+palindromic. A local dimension or measure on an open set below is taken
+on \emph{every} nonempty open subinterval of that set.
+
+\begin{theorem}[Algebraic threshold]\label{th:threshold}
+For every integer $d\ge2$, the real algebraic members of $E_d$ are
+rational and form a dense subset of $((d-1)^{d-1},\infty)$. Each positive algebraic
+multiplier at or below the endpoint gives only finitely many joint hits.
+Membership for algebraic $g>0$ is decidable.
+\end{theorem}
+
+\begin{theorem}[Real powers]\label{th:real}
+For every real $d>1$, $E_d$ has local Hausdorff dimension $1-1/d$
+and infinite Hausdorff measure at this dimension on $(0,\infty)$.
+It is Lebesgue null and contains a dense $G_\delta$. For $d\ge2$ it
+has positive local Fourier dimension.
+\end{theorem}
+Thus in every open interval below the algebraic threshold in integral
+degree the full dimension and Fourier conclusion hold on transcendental
+multipliers alone.
+
+\begin{theorem}[Palindromic indices]\label{th:pal}
+Put $K=1/(d-1)$. Set $\mathcal A=(0,\infty)$ unless $K$ is a positive
+integer, in which case set
+\begin{equation}\label{eq:bands}
+ \mathcal A=(1,\infty)\ \cup\
+ \bigcup_{\substack{v\ge1\\v\text{ palindromic in base }b}}
+            ((v+1)^{-1/K},\,v^{-1/K}).
+\end{equation}
+Then $S_d\subseteq\mathcal A$. On $\mathcal A$ its local dimension is
+\begin{equation}\label{eq:paldim}
+ \begin{cases}
+ (d-1)/(2d),&1<d\le2,\\
+ 1-3/(2d),&2<d<3,\\
+ 1/2,&d\ge3.
+ \end{cases}
+\end{equation}
+At degree two its local measure in dimension $1/4$ is infinite there.
+\end{theorem}
+For example, in decimal $S_2$ has dimension $1/4$ on $(1/12,1/11)$
+and misses $(1/13,1/12)$. Here it is the word of $11$ or $12$ that is
+tested for symmetry. The decimal palindromes are recorded in
+\cite{paloeis}.
+
+\begin{theorem}[Radix powers]\label{th:exp}
+Let $c\ge1$ be an integer. For infinitely many joint hits of $V=gb^{cn}$
+the multiplier set has dimension one and Lebesgue measure zero in every
+positive open interval. Put
+\[
+ h_\lambda(r)=r\log(1/r)(\log\log(1/r))^{-\lambda}\quad (r\to0).
+\]
+If the index lengths are restricted to an infinite set $\mathcal L$,
+the local $h_\lambda$-measure is infinite or zero according as
+$\sum_{L\in\mathcal L}\min(1,L^{-\lambda})$ diverges or converges.
+For all lengths the transition is at $\lambda=1$, with infinite
+measure at the endpoint.
+\end{theorem}
+
+The arithmetic argument uses both conditions in \eqref{eq:test}.
+The first locates $n$ within bounded distance of an algebraic multiple
+of a radix power. The second supplies a saving at primes dividing $b$.
+For real $g$, the same two conditions cut intervals of width comparable
+to $N^{-d}$ out of prefix intervals of width comparable to $N^{-1}$.
+When $s<L$, agreement on the overlap instead determines the entire
+output from its first $s$ letters. These descriptions give the changes
+of dimension in \eqref{eq:paldim}. For a radix exponential, $n$ selects
+the remote positions at which its own digits must recur.
+Throughout, $\log$ is the natural logarithm.
+\section{Algebraic multipliers of polynomials}\label{sec:arith}
+Let $P\in\mathbb Z[X]$ have degree $d\ge2$ and leading coefficient
+$A>0$. Fix $g>0$, put $D=d-1$, and write $s=Dm+j$, $0\le j<D$,
+$B=b^m$. At a prefix hit $b^s=gP(n)/(n+t)$ with $0\le t<1$.
+Taking the positive $D$th root gives, uniformly in $t$,
+\begin{equation}\label{eq:slope}
+ n=c_j B+O(1),\qquad c_j=\left(\frac{b^j}{gA}\right)^{1/D}.
+\end{equation}
+In particular $n,N,B$ are comparable for $g$ fixed.
+
+We use the following form of the $p$-adic Subspace Theorem of
+Schlickewei \cite{schlickewei,evertse}. At each place in a finite set $S$
+of rational places containing infinity, take $h$ independent linear
+forms in $h$ variables with algebraic coefficients in the corresponding
+algebraic closure. Normalize $|p|_p=p^{-1}$. If the product of all the
+local absolute values of the forms at a primitive integer vector
+$\mathbf x$ is less than $\|\mathbf x\|_\infty^{-\epsilon}$ for a fixed
+$\epsilon>0$, the solutions belong to finitely many proper rational
+linear subspaces.
+
+For a rational multiplier the floor contributes a remainder from a finite
+list. Each remainder gives its own polynomial congruence. For example,
+in the binary case $g=40/3$ below, the infinite row comes from a
+nonzero remainder.
+
+\begin{theorem}[Rational branches]\label{th:rational}
+Write $g=a/h$ in lowest terms, $a,h>0$. Apart from finitely many indices
+all joint hits of $gP(n)$ are given by the following rows.
+\begin{enumerate}
+\item Keep each rational $c_j$ in \eqref{eq:slope}, each integer
+$0\le e<h$, and each rational root $u$ of
+$F_e(X)=aP(X)-hX-e$. Set $n=c_jB+u$ and $q=b^{Dm+j}$.
+\item Find the fixed integer $l$ with
+$b^{l-1}B\le c_jB+u<b^lB$ for large $B$. Test
+$nq\le gP(n)<(n+1)q$ by eventual polynomial signs.
+\item In a row passing these signs retain the $m$ such that
+\[
+              c_jB+u\in\mathbb Z,\qquad
+        F_e(c_jB+u)/(h b^l B)\in\mathbb Z .
+\]
+These conditions are eventually periodic in $m$.
+\end{enumerate}
+If $\delta$ is the sum of the accepted exponent densities, the count
+through $X$ equals $\delta\log_b X+O(1)$. The rows decide infinitude;
+the proof is ineffective as to the last sporadic hit.
+\end{theorem}
+
+\begin{proof}
+At a joint hit, $e=aP(n)-h\lfloor gP(n)\rfloor$ selects a polynomial
+with $hN\mid F_e(n)$. Fix a prime $p\mid b$. Factoring $F_e$ over
+$\overline{\mathbb Q}_p$ shows that some root $\rho$ satisfies
+$|n-\rho|_p\ll p^{-v_p(b)L/d}$, including in the presence of repeated
+roots. For $(n,B,1)$ use the forms $X-c_jY,Y,Z$ at infinity,
+$X-\rho Z,Y,Z$ at $p$, and the coordinates at the remaining primes
+dividing $b$. By \eqref{eq:slope} the product is bounded by
+\[
+ C B \prod_{p'\mid b}|B|_{p'}\,p^{-v_p(b)L/d}
+ \ll B^{-\eta},\qquad \eta=\frac{v_p(b)\log p}{d\log b}.
+\]
+There are finitely many choices of forms. On a rational plane
+containing infinitely many of these vectors, the coefficient of $n$
+in the defining equation is nonzero, since $B$ grows without bound.
+It follows that $n=cB+u$ on the plane for rational $c,u$.
+Equation~\eqref{eq:slope} gives $c=c_j$. As $B\to0$ $p$-adically,
+$F_e(n)\to F_e(u)$ and the divisibility forces $F_e(u)=0$.
+
+Conversely the integer quotient in the third test gives the output
+$n+Nb'$ for an integer $b'$, with floor remainder $e/h$ in $gP(n)$.
+The second test supplies its prefix. The polynomial $F_e(c_jB+u)$ has
+zero constant term, so both integrality tests involve rational
+polynomials in $B$. Clear their fixed denominators and iterate $b^m$
+modulo a common multiple. Each surviving cycle contributes its density
+times $\log_b X$, with bounded error since $n=c_jb^m+u$. At one hit
+$s$ and $e$ are unique, hence so are $j,m,u$. This gives the count.
+\end{proof}
+
+With the weaker modulus $b^{\lfloor\theta L\rfloor}$, for fixed
+$0<\theta\le1$, the same proof gives the same candidate affine lines
+with exponent saving $\theta\eta$. Thus along prefix hits off those
+lines the common suffix length is $o(L)$.
+
+\begin{theorem}[Irrational algebraic multipliers]\label{th:irr}
+For $g>0$ algebraic irrational, the length of the common suffix of $n$
+and $\lfloor gP(n)\rfloor$ is $o(L)$ along full prefix hits as
+$n\to\infty$. In particular only finitely many joint hits occur.
+\end{theorem}
+
+\begin{proof}
+Suppose a fixed fraction $\theta>0$ of the final digits agrees
+infinitely often. Fix a recurring $j$ and write $c=c_j$, $u=n-cB=O(1)$,
+$R=\lfloor gP(n)\rfloor-n$. Then $b^{\lfloor\theta L\rfloor}\mid R$.
+The slope $c$ is algebraic irrational by $gAc^{d-1}=b^j$.
+
+Take the vector consisting of $n^iB^k$ for $i,k\ge0$, $i+k\le d$,
+together with $R$. It is primitive and its height is comparable to
+$B^d$. At infinity use $(n-cB)^i B^k$ for all those pairs and the
+last form $gP(n)-n-R$. The substitution $X\mapsto X-cY$ is invertible
+on the monomial coordinates, so the forms are independent. Use the
+coordinates at each prime dividing $b$. Each translated monomial is
+$O(B^k)$ at infinity, while the local product for its coordinate
+$n^i B^k$ is at most $B^{-k}$. The real floor error is bounded and
+the remaining local factor is $O(B^{-\theta})$. The Subspace Theorem
+gives finitely many relations
+\[
+       F(n,B)+a_0R=0,\qquad a_0\in\mathbb Q,\quad
+       F\in\mathbb Q[X,Y],\quad\deg F\le d ,
+\]
+with $(F,a_0)\ne(0,0)$. Fix one occurring infinitely often.
+
+If $a_0=0$, expand $F(cB+u,B)=0$ in powers of $B$.
+If $a_0\ne0$, put $E(X,Y)=gP(X)-X+F(X,Y)/a_0$; now
+$E(cB+u,B)=O(1)$. In this second expansion some positive power of $B$
+must have a coefficient that is a nonzero polynomial in $u$. Otherwise $E(X,Y)=e(X-cY)$ for a polynomial $e$.
+Its leading coefficient $e_d$ is irrational, since the coefficient of
+$X^d$ is $gA$ plus a rational. Each coefficient involving $Y$ in $E$
+is rational. The coefficients of $X^{d-1}Y$ and $X^{d-2}Y^2$ imply
+that $e_dc$ and $e_dc^2$ are both nonzero rationals, which forces $c$
+rational.
+
+In either expansion let $H(u)$ be the nonzero coefficient of the
+highest positive power of $B$ if such a power occurs. Bounded $u$
+gives $H(u)=O(B^{-1})$. An infinite sequence then requires $H$ to be
+nonconstant. Factoring it gives $u=v+O(B^{-1/\deg H})$ on a subsequence
+for a fixed real algebraic root $v$. In the remaining case $a_0=0$ the
+expansion is a nonzero polynomial in $u$ alone which vanishes, so the
+same conclusion holds with zero error. Thus $n=cB+v+O(B^{-\eta'})$
+infinitely often, for some $\eta'>0$. A second use of the Subspace
+Theorem, with $X-cY-vZ,Y,Z$ at infinity on $(n,B,1)$ and the
+coordinates at the radix primes, gives a recurrent rational plane.
+Its slope must equal $c$, contradicting the irrationality of $c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:threshold}]
+For $P(X)=X^d$, Theorem~\ref{th:irr} excludes irrational algebraic $g$.
+On a rational branch put $T=c_jB$, so $gT^D=q$. The normalized
+prefix error is
+\[
+         gn^d/q-n=(T+u)\big((1+u/T)^D-1\big).
+\]
+It has the sign of $u$ at large $T$ and tends to $Du$. At $u=1/D$
+the first binomial term alone makes the error exceed one.
+If $u=0$, the output $nq$ cannot end with $n$ for $s>0$ because
+$\gcd(q-1,N)=1$ and $0<n<N$. Consequently $0<u<1/D$, and the root
+equation $gu^d-u=e/h\ge0$ implies $g\ge u^{-D}>D^D$.
+
+For the converse choose $u=t/(b^v+1)$ with $t,v$ positive integers
+and $0<u<1/D$, and take $g=u^{-D}$. For $m$ an odd multiple of $v$,
+$n=u(b^m+1)$ is an integer, eventually smaller than $B=b^m$, so
+$N\mid B$. The output is $n(B+1)^D$, congruent to $n\bmod N$.
+With $q=B^D$ the prefix error tends to $Du\in(0,1)$. The grids of
+such $u$ are dense in $(0,1/D)$; their images give the required
+dense set above $D^D$. The decision follows from Theorem~\ref{th:rational}.
+\end{proof}
+
+\subsection{A finite palindrome test}
+On each retained affine row the palindrome condition is eventually
+periodic in $m$, and the same logarithmic count holds with the
+densities filtered accordingly. To see this write
+$n=(A_0b^m+V)/Q$ with fixed integers $A_0,Q>0$ and $V$ of either
+sign. Choose $h_0$ with $|V|<b^{h_0}$. For $V\ge0$ the numerator
+word is that of $A_0$, then $m-h_0$ zeros, then the padded
+$h_0$ digits of $V$. For $V<0$ use the word of $A_0-1$ (empty for
+zero), $m-h_0$ copies of $b-1$, and the padded word of $b^{h_0}+V$.
+
+Long division by $Q$ on the repeated letter has finitely many
+remainders. Split its run length modulo the eventual period. On each
+class the quotient has word $UW^jT$ with $U,W,T$ fixed and $|W|\ge1$;
+only boundedly many leading output zeros need removing. For large $j$
+the first and last $\max(|U|,|T|)+|W|$ letters stabilize at each end.
+Compare those ends with the reversed word. In the middle both strings
+are periodic of period $|W|$ with fixed phases, so checking one period
+decides agreement. For example, $(b-1)n^2+2n$ sends the repunit
+$n=(b^m-1)/(b-1)$ to the concatenation of two copies of its word.
+For $g=11$, $P(X)=X^2$ in decimal the only infinite row has
+$n=(10^m+1)/11$, $m$ odd, since the shifts are $0,1/11$.
+For $m\ge3$ odd its digits begin with $9$ and end in $1$.
+
+\subsection{Examples at fixed multipliers}
+For $g=1$ and $P(X)=X^2$, the prefix implies $n=q$; the suffix then
+leaves only $n=1$. The decimal indices satisfying the square suffix
+alone are the automorphic numbers \cite{autoeis}. Multiple polynomial
+roots can allow many residues at one length: $P(X)=X+X^2$ gives
+$2^{\lfloor L/2\rfloor}$ possible residues modulo $2^L$.
+
+For $g=1$ and $P(X)=X^3$, the complete list in prime-power radices
+besides $n=1$ consists of $(b,n)=(2,3),(3,2),(8,3)$. Indeed for
+$n\ge2$ the prefix implies $q>n$ and $0\le e'=n^2-q<q/n\le n$,
+so $N\mid q$. If the radix prime divides $n$, the valuation of
+$n^3-n$ equals that of $n$ and is too small. Otherwise $n$ is a unit
+modulo $N$, so the suffix gives $e'\equiv1\bmod N$, hence $e'=1$.
+The factors $n-1,n+1$ of $q$ are coprime when $n$ is even, forcing
+$n=2$, $q=3$. For odd $n$ they are powers of two differing by two,
+hence $n=3$, $q=8$. Direct substitution gives all three hits.
+The related sequence \cite{cubeoeis} allows the cube root to vary
+independently of the prescribed end word.
+
+At $b=2$, $g=40/3$, $P(X)=X^2$, the slope is $3/40$.
+The shifts at remainder $e=0$ are $0,3/40$; for the latter
+$3(B+1)/40$ fails integrality. At $e=1$ the shifts are $1/5,-1/8$,
+and at $e=2$ the discriminant $329$ is a nonsquare. The only
+surviving shift is $1/5$. There $N=B/8$ eventually and the two
+integrality tests are $(3B+8)/40$ and $(3B+13)/5$. They pass exactly
+when $m\equiv2\pmod4$ for large $m$, giving $\tfrac14\log_2 X+O(1)$
+hits. Table~\ref{tab:poly} illustrates the finite counts for three bases.
+Each column uses the literal floor; in the last, this is
+$\lfloor\sqrt{2n^6}\rfloor$.
+
+\begin{table}[htbp]\centering
+\caption{Joint hits among $1\le n\le10\,000$.}\label{tab:poly}
+\begin{tabular}{rrrrr}\toprule
+$b$ & $n^3$ & $n^4$ & $\lfloor40n^2/3\rfloor$ &
+   $\lfloor\sqrt2\,n^3\rfloor$\\\midrule
+2&2&1&4&2\\
+6&1&1&0&1\\
+10&1&1&0&1\\\bottomrule
+\end{tabular}
+\end{table}
+\section{Output intervals for real powers}\label{sec:cells}
+In the rest of the power problem $d>1$ is real and $D=d-1$.
+At fixed $n$, an output $Y$ specifies the half-open multiplier interval
+$[Y/n^d,(Y+1)/n^d)$. Work on a compact interval in $(0,\infty)$.
+Throughout a length block, $q\asymp N^D$ at relevant prefixes, giving
+$O(1)$ possible $s$ per $L$. If $s\ge L$, the permissible outputs are
+\begin{equation}\label{eq:cells}
+          Y=nq+n+jN,\qquad 0\le j<q/N,\quad j\in\mathbb Z .
+\end{equation}
+Their cells have lengths $\asymp N^{-d}$, with spacing $N/n^d$ inside
+the prefix interval $[qn^{-D},q(n+1)/n^d)$ of width $\asymp N^{-1}$.
+If $1\le s<L$, the word of $n$ must have period $s$: positions $s$
+apart agree. Conversely a first block of $s$ digits with nonzero
+initial digit gives exactly one index and one legal output by periodic
+continuation to lengths $L$ and $L+s$. In particular there are at most
+$q$ legal cells in this case. The omitted case $s=0$ occurs only at
+bounded levels on the chosen compact interval.
+
+For $1<d<2$ one eventually has $q<N$, giving $O(N^D)$ cells per
+level. At $d=2$ both constructions give $O(N)$ cells.
+For $d>2$, equation~\eqref{eq:cells} gives $O(N\cdot N^{d-2})$
+cells. Covering by those intervals of length $O(N^{-d})$ proves
+$\dim_H E_d\le D/d$ by geometric summation over $N=b^L$. If one uses
+only $\exp(o(L))$ possible indices of length $L$, then even the prefix
+intervals of width $O(N^{-1})$ give Hausdorff and Fourier dimensions
+zero. This applies to length-$L$ truncations of finitely many fixed
+$b$-adic roots, after discarding shorter words.
+
+\subsection{Choice of levels}
+Take $s\to\infty$ along a subsequence for which $\{s/D\}$ converges and
+put $L=\lfloor s/D\rfloor+l$. In the normalized input $x=n/N$ the
+prefix left endpoint is
+\begin{equation}\label{eq:map}
+       f_N(x)=(q/N^D)x^{-D},\qquad 1/b\le x\le1 .
+\end{equation}
+For fixed integer $l$ these maps converge smoothly to a positive
+multiple of $x^{-D}$; their derivatives are bounded away from zero in
+absolute value. As $l$ varies, the interiors of the limiting ranges
+tile the positive axis up to a discrete set of endpoints. Thus any open
+interval contains a smaller open interval $I$ with closure inside one
+range. In constructions on $I$ take the corresponding subsequence,
+keeping one parity of $L$ if necessary.
+
+\subsection{Critical Hausdorff measure}
+Use open balls centered at cell midpoints with radii $r$ equal to a
+quarter of the cell length. Their limsup consists of genuine joint
+hits. The one-dimensional mass transference principle
+\cite[Theorem~2]{bv} transfers full Lebesgue measure of the limsup
+enlarged to radii $r^\alpha$ on every subinterval to infinite
+$\alpha$-dimensional measure of the original limsup there,
+$0<\alpha<1$.
+
+Take $\alpha=D/d$, so $r^\alpha\asymp N^{-D}$. On each fixed interval
+$J$ compactly contained in $I$ it suffices to cover a fraction bounded
+below independently of $J$ at every sufficiently large chosen level.
+Then every tail union has this property, so does the decreasing limit
+of the tail unions, and the Lebesgue density theorem gives full measure.
+\begin{itemize}
+\item For $1<d<2$ let $w$ be the integer represented by the first
+$s$ digits. The infinite repeated block has normalized value $w/(q-1)$;
+truncation to $L$ digits changes it by at most $N^{-1}$, even when
+all digits are maximal. Consequently the legal centers are
+$f_N(w/(q-1))+O(N^{-1})$, $q/b\le w<q$. Since $q=o(N)$, successive
+centers have gaps comparable to $q^{-1}$. The enlarged balls cover a
+fixed fraction of $J$.
+\item For $d=2$ and $q\ge N$, take one cell from \eqref{eq:cells}
+per $n$. For $q<N$ put $u=L-s$ and $v=\lfloor n/q\rfloor$.
+The final $s$ letters must be $n\bmod q$, giving
+\begin{equation}\label{eq:overlap}
+          Y=nq+n-vq,\qquad n\equiv v\pmod{b^u}.
+\end{equation}
+The congruence follows by reducing $Y-n=(n-v)q$ modulo $N$.
+Here $u$ is bounded and constant at the chosen levels. Split the
+working range at the finitely many boundaries of $v$. In each interior
+range the eligible indices occupy a fixed residue class.
+The corresponding centers differ from $f_N(n/N)$ by $O(N^{-1})$.
+A sufficiently large fixed stride along this progression gives gaps
+comparable to $N^{-1}$. The same choice works with all $n$ when $q\ge N$.
+\item For $d>2$ select indices at a fixed stride large enough to make
+their prefix intervals disjoint, using the derivative bound in
+\eqref{eq:map}. There are $\gg |J|N$ selected intervals inside $J$.
+In each, the $q/N$ cells from \eqref{eq:cells} have spacing $\asymp
+N^{1-d}$. Enlargement covers a fixed fraction of each such interval.
+\end{itemize}
+This proves the lower dimension and critical measure in
+Theorem~\ref{th:real}. The unions of open cells over arbitrarily late
+levels are dense by these same constructions, giving the dense
+$G_\delta$ by Baire's theorem.
+
+\section{Symmetry and overlap}\label{sec:pal}
+We prove Theorem~\ref{th:pal}. A palindromic word of length $L$ is
+determined by its first $\lceil L/2\rceil$ letters. Write $h$ for this
+half-word as an integer and $M=b^{\lceil L/2\rceil}\asymp N^{1/2}$.
+Then $n/N=h/M+O(M^{-1})$ with every admissible $h$ occurring once.
+
+\subsection{Quadratic bands}
+At $d=2$, $n/q=1/g+O(N^{-1})$ at a hit. For $g<1$ away from
+reciprocal integers we have $q<N$ and $v=\lfloor1/g\rfloor=\lfloor
+n/q\rfloor$ eventually. The first $u=L-s$ digits of $n$ spell $v$.
+For a palindrome its last $u$ digits are their reversal, so
+\eqref{eq:overlap} holds exactly when $v$ is palindromic.
+For $g>1$ at large hits $n<q$, hence $q\ge N$. At $g=1/v$,
+$v\in\mathbb Z_{\ge1}$, the prefix requires $n\ge vq$ and
+$n^2<v(n+1)q$. Writing $n=vq+j$ excludes every $j\ge1$; $n=vq$
+gives $Y=nq$, which fails the suffix for $s>0$.
+
+There are $O(M)$ cells of size $O(N^{-2})$ at each level, yielding
+dimension at most $1/4$. In an allowed working interval take one
+legal output for each palindrome in the input range. Its center is
+$f_N(n/N)+O(N^{-1})$. Taking a sufficiently spaced subsequence of the
+successive half-words gives gaps comparable to $M^{-1}$. The enlarged
+radii $r^{1/4}\asymp M^{-1}$ meet the local covering criterion of
+Section~\ref{sec:cells}, proving infinite critical measure.
+
+\subsection{Two scales above degree two}
+For $d>2$, $O(M)$ prefix intervals of width $O(N^{-1})$ give the
+upper bound $1/2$, while $O(MN^{d-2})$ output cells of width
+$O(N^{-d})$ give $1-3/(2d)$. For the lower bound fix a smooth
+probability density $\psi$ compactly supported in a working interval.
+At each palindrome distribute weight $|f_N'(n/N)|/M$ equally among
+its $q/N$ legal cells, using smooth probability bumps on their closed
+middle halves with densities $O(N^d)$. Multiply the resulting density
+by $\psi(g)$ at the actual multiplier. Call this measure $\nu_N$.
+It is supported inside the preceding support. Replacing the evaluation
+point of a continuous test function times $\psi$ by $f_N(n/N)$ changes
+its integral by $o(1)$ since cell centers are within $O(N^{-1})$ of
+that point. The half-word Riemann sum and a change of variables then
+give $\nu_N\Rightarrow\psi(g)\,dg$.
+
+A ball of radius $v\ge N^{-1}$ meets $O(1+Mv)$ prefix intervals
+because each $n/N$ is within $M^{-1}$ of $h/M$. At smaller radii
+there are $O(1)$ such intervals and $O(1+vN^{d-1})$ relevant output
+cells per interval. Cell mass is $O_\psi(M^{-1}N^{2-d})$ and density
+is $O_\psi(M^{-1}N^2)$. Thus the mass of a ball is bounded, up to a
+constant depending on $\psi$, by
+\begin{equation}\label{eq:balls}
+ \begin{cases}
+ v,& M^{-1}\le v\le1,\\
+ M^{-1},&N^{-1}\le v<M^{-1},\\
+ M^{-1}Nv,&N^{1-d}\le v<N^{-1},\\
+ M^{-1}N^{2-d},&N^{-d}\le v<N^{1-d},\\
+ M^{-1}N^2v,&0<v<N^{-d}.
+ \end{cases}
+\end{equation}
+
+Write $I_t(\nu)=\iint |x-y|^{-t}\,d\nu(x)\,d\nu(y)$.
+For $0<t<\min(1/2,1-3/(2d))$, integrate \eqref{eq:balls} against
+$tv^{-1-t}\,dv$ up to $\epsilon$, with the boundary term
+$\epsilon^{-t}\nu(B(x,\epsilon))$. Uniformly in $x$, the contribution
+to the inner potential below distance $\epsilon$ is
+\[
+ O_{\psi,t}\!\left(\epsilon^{1-t}
+          +N^{t-1/2}+N^{dt+3/2-d}\right)
+\]
+for each fixed $\epsilon$ and all sufficiently large $N$.
+Weak convergence against the bounded continuous truncated kernel,
+followed by $\epsilon\downarrow0$, now gives
+$I_t(\nu_N)\to I_t(\psi\,dg)$. Normalize each $\nu_N$ by its mass,
+which tends to one. Iterate the procedure on successive levels
+so large that at step $j$ the energy increases by at most $2^{-j}$.
+The supports are nested, and a weak limit is a probability on the
+joint limsup of bounded $t$-energy by lower semicontinuity. Restricting
+to a positive-mass set on which the potential is bounded gives ball
+masses $O(v^t)$ and dimension at least $t$. Letting $t$ tend to the
+smaller upper bound proves \eqref{eq:paldim} above degree two.
+
+\subsection{Two palindromes below degree two}
+For $1<d<2$ we have $q=o(N)$. Let $r=L\bmod s$ and number the
+letters of the repeating $s$-block $w$ from zero. Its length-$L$
+continuation is palindromic precisely when
+\begin{equation}\label{eq:reflect}
+                w_i=w_{(r-1-i)\bmod s}\qquad(0\le i<s).
+\end{equation}
+This reflection reverses separately the first $r$ letters and the last
+$s-r$. Consequently $w$ consists of two palindromes, allowing an empty
+first one. There are $\lceil r/2\rceil+\lceil(s-r)/2\rceil=s/2+O(1)$
+free letters. Each admissible block yields a single cell of size
+$\asymp N^{-d}$, so the upper dimension is $D/(2d)$.
+
+If $K=1/D$ is nonintegral, $L=Ks+O(1)$ implies that $r$ and $s-r$
+both grow proportionally to $s$. Choose all free letters independently
+and uniformly, requiring the first to be nonzero. Every fixed initial
+segment eventually consists of free digits, so $n/N$ converges in law
+to normalized Lebesgue measure on $[1/b,1]$, as may be checked on each
+fixed radix cylinder. Moreover a prescribed initial $k$-letter word,
+$k\le s$, has probability $O(b^{-k/2})$ because each free letter
+occurs at most twice in the block.
+
+Place smooth bumps carrying these probabilities in the middle halves
+of the output cells. For $v\ge q^{-1}$ a ball of radius $v\le1$ has
+mass $O(v^{1/2})$. Indeed the centers are uniformly within $O(N^{-1})$
+of $f_N(w/(q-1))$; the latter maps have uniformly bounded derivative
+and inverse derivative with respect to their real input. The corresponding
+input interval meets boundedly many radix cylinders at depth
+$\lfloor\log_b(1/v)\rfloor$. The normalized block $w/q$ differs from
+$w/(q-1)$ by $O(q^{-1})$, which the same estimate absorbs.
+For $N^{-d}\le v<q^{-1}$ the separated integer blocks give mass
+$O(q^{-1/2})$. Below this range the density bound gives
+$O(q^{-1/2}N^dv)$. Multiply by the previous smooth density at the
+actual multiplier, and weight each input by $|f_N'(n/N)|$ times the
+length of its normalized input interval. Change of variables gives the
+same weak convergence as above. The inner potential at distances below
+$\epsilon$ is now $O_{\psi,t}(\epsilon^{1/2-t}+N^{dt-D/2})$ for
+$0<t<D/(2d)$ and large $N$. Normalizing and iterating as for
+\eqref{eq:balls} proves the lower bound.
+
+It remains to identify the available intervals when $K$ is an integer,
+here $K\ge2$. At hits, $L=Ks+l$ with $l$ bounded and
+$n/q^K=g^{-K}+O(N^{-1})$. For $g<1$ with $g^{-K}$ nonintegral, the fixed positive integer $v=\lfloor g^{-K}\rfloor$
+is eventually $\lfloor n/q^K\rfloor$. Thus $l=\ell_b(v)$ and the first
+palindrome in \eqref{eq:reflect} spells $v$. A nonpalindromic $v$
+excludes arbitrarily late hits. On an allowed band, fix those $l$
+letters. The remaining palindrome begins with arbitrarily many free
+digits. The normalized inputs converge to the uniform law on the
+cylinder of $v$, and fixing the first $l$ digits changes the
+$O(b^{-k/2})$ bound by at most a constant depending on $v$.
+The same energy argument applies. Above $g=1$ one takes $l\le0$
+on working intervals. For $l=0$ there is one long palindrome.
+For $l<0$ the first palindrome has length $s+l$ and the second has
+fixed length $-l$, again giving the uniform limit and the mass bounds.
+
+At a reciprocal endpoint $g=v^{-1/K}$ with integer $v\ge1$,
+the prefix forces $n=vq^K+j$ with $0\le j=O(1)$, by
+$1\le gn^{1/K}/q<1+1/n$. Now $L=Ks+\ell_b(v)$ eventually.
+The first $L-s$ letters have value $\lfloor n/q\rfloor=vq^{K-1}$,
+whereas the last $L-s$ have value $j$ for large $s$. This contradicts
+period $s$ even for unrestricted indices. Together with the quadratic
+endpoint argument, this completes Theorem~\ref{th:pal}.
+\section{Fourier decay for unrestricted multipliers}\label{sec:fourier}
+To finish Theorem~\ref{th:real} we construct, for $d\ge2$, a nonzero
+positive finite measure supported on $E_d\cap I$ for which
+$|\widehat\nu(\xi)|\ll(1+|\xi|)^{-\gamma}$ with some $\gamma>0$.
+This gives Fourier dimension at least $2\gamma$. The transform uses the
+kernel $\exp(-2\pi i\xi g)$.
+
+Use one legal output per eligible $n$ in the working interval. It can
+be written $(q+1)n-vq$ with $v=0$ in \eqref{eq:cells} and with $v$
+fixed on one of the subintervals in \eqref{eq:overlap}. The allowed
+indices form a progression of fixed step $a$. For $1/4<z<3/4$, put
+\[
+ F_{N,z}(x)=\frac{(q+1)Nx-vq+z}{(Nx)^d}.
+\]
+On a slightly enlarged compact input interval these maps converge, in
+every fixed derivative uniformly in $z$, to the limiting multiple of
+$x^{-D}$ from \eqref{eq:map}. Its positive-order derivatives have fixed
+sign and are bounded away from zero there.
+
+Take a smooth density $\psi\ge0$ compactly supported in $I$ and a
+smooth probability density $\omega$ compactly supported in $(1/4,3/4)$.
+On test functions the next measure is defined by
+\[
+ \int \varphi\,d\nu_N
+ =\frac aN\sum_{n}\int
+   (\varphi\psi)(F_{N,z}(n/N))\,
+   |\partial_xF_{N,z}(n/N)|\,\omega(z)\,dz ,
+\]
+summing on the indicated grid in the input interval, chosen to contain
+all preimages of the support for large $N$. Affine dependence on $z$
+gives a smooth density supported inside the preceding support and the
+legal cells. Riemann summation and change of variables bound
+$|\widehat\nu_N(\xi)-\widehat\psi(\xi)|$ by
+$O_\psi((1+|\xi|)/N)$. Repeated integration by parts in $z$, whose
+phase derivative has magnitude $\asymp |\xi|N^{-d}$, gives
+$|\widehat\nu_N(\xi)|\ll_{\psi,h}(N^d/|\xi|)^h$ at
+$|\xi|\ge N^{d+1}$ for every integer $h\ge1$.
+
+For the remaining frequencies $N^{1/2}\le|\xi|\le N^{d+1}$, partial
+summation removes the smooth amplitude by its uniformly bounded
+variation. Normalize the unweighted sums over subintervals by $N$.
+At frequency $N^{1/2}\le V\le N^{3/2}$ the second derivative of
+the phase in the progression index has magnitude $\asymp V/N^2$.
+The second derivative test \cite[\S3.1, Th.~1]{robert} thus gives
+$O(V^{1/2}/N+V^{-1/2})$. Above this range use van der Corput
+differencing \cite[\S3.3, (14)]{robert} with shifts up to
+$H=\lfloor N^{1/4}\rfloor$. The squared normalized sum is bounded by
+$O(1/H)$ plus a constant times the maximum normalized difference sum.
+For $1\le h\le H$ this difference has frequency $Vh/N$ between
+$N^{1/2}$ and $VN^{-3/4}$ and its new phase function is a fixed
+mesh factor times an average of the derivative of the preceding phase
+function. The translations in each average are of size $O(aH/N)$.
+Thus at each required order the derivative bounds and constant signs
+persist through a bounded number of rounds. Differencing uses the
+intersections of the translated index intervals; intervals shorter than
+$H$ already give a power saving by the trivial bound.
+Iterating to the second derivative range yields $O(N^{-\eta})$ for
+some $\eta=\eta(d)>0$.
+
+The three ranges and the rapid decay of $\widehat\psi$ give
+\[
+ \sup_\xi (1+|\xi|)^\gamma
+     |\widehat\nu_N(\xi)-\widehat\psi(\xi)|\longrightarrow0
+\]
+for $0<\gamma<\min(1/2,\eta/(d+1))$, taking $h>(d+1)\gamma$ in the
+high-frequency estimate. Start with mass one and iterate at levels
+large enough to make these errors summable with sum below $1/2$.
+A weak subsequential limit has positive mass, the required Fourier
+decay and support in the nested compact sets of joint hits.
+
+\section{Radix exponentials and a Fibonacci comparison}\label{sec:exp}
+\begin{proof}[Proof of Theorem~\ref{th:exp}]
+Write $g=b^h x$ with $h\in\mathbb Z$ and $1\le x<b$. Use the
+terminating expansion at radix rationals. For all sufficiently large
+$L$ there is exactly one possible prefix index of length $L$,
+\[
+       n=n_L=\lfloor b^{L-1}x\rfloor,\qquad k=cn+h,\qquad N=b^L.
+\]
+Indeed $\lfloor xb^k\rfloor$ consists of the first $k+1$ digits of
+$x$, including the one before the radix point. The cylinder in $x$
+for this $n$ divides into cells of length $r_n=b^{-k}$ with both
+cylinder endpoints multiples of $Nr_n$. In every successive group of
+$N$ cells exactly the one of residue $n$ supplies the suffix. The
+total length of hits in $1\le x<b$ equals $(b-1)/N$ at level $L$,
+which is summable. Since $n\asymp N$, we have
+\[
+            h_\lambda(r_n)/r_n\asymp N L^{-\lambda}.
+\]
+The cost of covering a level is therefore $O(L^{-\lambda})$, proving
+the convergence assertion.
+
+For divergence take the open balls of radius $r_n/4$ centered in hit
+cells. Enlarge their radii to $h_\lambda(r_n/4)$. For small fixed
+$C>0$ put $H_L=\lfloor C N\min(1,L^{-\lambda})\rfloor$. Inside a
+group of $N$ cells every $x$ with
+\[
+            |(\lfloor xb^k\rfloor\bmod N)-n|\le H_L
+\]
+is in the enlarged ball for that group's single hit, including the
+possible extra half-cell at the boundary. There are at least $H_L+1$
+such residues, including when $n=N-1$.
+
+Pass to a parity class of the prescribed lengths with divergent sum.
+For normalized Lebesgue measure in $[1,b)$, expose the integer digit
+and the fractional digits through position $c b^{L-2}+h$. For large
+$L$ this reveals $n_L$ and all events at earlier selected lengths.
+The last $L$ digits ending at position $cn_L+h$ lie entirely beyond
+the exposed digits, even for $n_L=b^{L-1}$. Conditionally, their value
+is uniform modulo $N$. The event above thus has conditional probability
+at least $(H_L+1)/N$. By iterated conditioning the probability of no
+event in any finite selected tail is at most the product of the
+complementary upper bounds. Divergence makes this product tend to
+zero. The enlarged limsup consequently has full Lebesgue measure in
+each decade in the $x$ coordinate.
+
+The ratio $h_\lambda(r)/r$ is monotone near zero and tends to infinity.
+Mass transference \cite[Theorem~2]{bv} gives infinite $h_\lambda$-measure
+on every subinterval of the original limsup. Scaling back by $b^h$
+changes this gauge by a bounded factor. Decade endpoints have zero
+gauge measure. In particular $h_1(r)=o(r^t)$ for every $0<t<1$,
+which yields full dimension.
+\end{proof}
+
+\begin{proposition}\label{pr:exprat}
+For rational $g>0$ the radix-exponential problem admits an eventual
+periodicity test in $L$ and its count through $X$ is
+$\delta\log_b X+O(1)$ with computable rational $\delta\ge0$.
+\end{proposition}
+\begin{proof}
+Write the canonical word of $x$ starting with the integer digit as
+$a_0a_1\ldots$. If the word is eventually periodic with a nonempty
+\emph{minimal} preperiod, arbitrarily long joint hits would reproduce
+its initial segment within the periodic tail. Some fixed tail phase
+would then agree with the entire word from its first digit. Thus
+only finitely many hits occur, including for terminating expansions.
+If the word from position zero is purely periodic of least period $t$,
+then for $L\ge t$ sufficiently large the necessary and sufficient test is
+\[
+                  c n_L+h-L+1\equiv0\pmod t .
+\]
+The left side is the position of the first digit of the final copy.
+Iterate $n_{L+1}=bn_L+a_L$ modulo $t$ together with $L\bmod t$;
+the finite cycle gives $\delta$. There is one eligible prefix index
+per length and $n_L\asymp b^L$. For example, $x=40/33=1.\overline{21}$
+in decimal repeats $12$ starting at position zero. With $c=1$ the test
+fails for both parities at $h=0$ and passes for both at $h=1$.
+\end{proof}
+
+For comparison, the Fibonacci sequence $F_0=0,F_1=1$ admits only the
+positive full suffix indices $1,5$ in every power-of-two radix. Both
+are fixed values and hence joint hits. The binary list was recorded by
+Alekseyev in \cite{fiboeis}; Deily studied decimal terminal
+coincidences \cite{deily}. For a direct proof use
+$M=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$.
+The identity $M^3=I+2M$ gives by successive squaring
+$M^{3\cdot2^j}\equiv I\bmod 2^{j+1}$. For distinct $n,m\ge0$
+congruent modulo three, their Fibonacci entries therefore obey
+$v_2(F_n-F_m)>v_2(n-m)$, with $v_2(0)=\infty$.
+Choose $m\in\{0,1,5\}$ in the class of $n$; $F_m=m$. Unless $n=m$ we
+obtain $v_2(F_n-n)=v_2(n-m)$. For $n>5$ the difference
+$0<n-m\le n<N$ precludes divisibility by $N$, a power of two.
+The values at $2,3,4$ fail directly.
+
+For a general exponential base, extra residue data can enter even when
+the base is coprime to $b$ \cite{holden}. For instance
+$1+3^j\to1$ in $\mathbb Z_3$, yet $2^{1+3^j}\equiv1\bmod3$ for
+every $j$, while $2^1\equiv2\bmod3$. The digit proof of
+Theorem~\ref{th:exp} uses the exact alignment of $b^{cn}$ with the
+radix positions.
+
+\begin{thebibliography}{10}
+\bibitem{bv} V. Beresnevich and S. Velani,
+\href{https://annals.math.princeton.edu/2006/164-3/p06}{A mass transference principle and the
+Duffin--Schaeffer conjecture for Hausdorff measures}, Ann. of Math. (2)
+\textbf{164} (2006), 971--992.
+\bibitem{deily} G. R. Deily,
+\href{https://www.fq.math.ca/Scanned/4-2/deily.pdf}{Terminal digit
+coincidences between Fibonacci numbers and their indices},
+Fibonacci Quart. \textbf{4} (1966), 151--156.
+\bibitem{evertse} J.-H. Evertse,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf}{The
+$p$-adic Subspace Theorem}, lecture notes, 2011, Theorem~1.1.
+\bibitem{holden} J. Holden and M. M. Robinson,
+\href{https://arxiv.org/abs/1105.5346}{Counting fixed points, two-cycles,
+and collisions of the discrete exponential function using $p$-adic
+methods}, J. Aust. Math. Soc. \textbf{92} (2012), 163--178.
+\bibitem{fiboeis} OEIS Foundation Inc.,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A000/A000350.seq}{A000350},
+indices whose Fibonacci value ends with the index; binary observation
+by M. Alekseyev (2009).
+\bibitem{paloeis} OEIS Foundation Inc.,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A002/A002113.seq}{A002113},
+decimal palindromes.
+\bibitem{autoeis} OEIS Foundation Inc.,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A003/A003226.seq}{A003226},
+decimal automorphic numbers.
+\bibitem{cubeoeis} OEIS Foundation Inc.,
+\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A077/A077751.seq}{A077751},
+least cube with a prescribed decimal word at both ends, or zero if absent.
+\bibitem{robert} O. Robert,
+\href{https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf}{On van der Corput's
+$k$-th derivative test for exponential sums}, Indag. Math. \textbf{27}
+(2016), 559--589.
+\bibitem{schlickewei} H. P. Schlickewei,
+\href{https://www.numdam.org/item/CM_1992__82_3_245_0/}{The quantitative
+subspace theorem for number fields}, Compos. Math. \textbf{82} (1992),
+245--273.
+\end{thebibliography}
+\end{document}

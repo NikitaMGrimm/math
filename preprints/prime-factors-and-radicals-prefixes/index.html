@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime factors and radicals at the beginning of an integer</title>
+  <meta name="description" content="Unscaled largest-prime prefix count ~ bX/((b-1)ln X) with stretched-exponential smooth-cofactor tail; strict radical density 1/(zeta(2)(b-1) prod_{p|b}(p+1)) (1/(27 pi^2) in decimal); squarefree-vs-nonsquarefree joint dichotomy; square-root cusp; Lipschitz periodic least-prime profile.">
+  <meta name="citation_title" content="Prime factors and radicals at the beginning of an integer">
+  <meta name="citation_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/prime-factors-and-radicals-prefixes/prime-factors-and-radicals-prefixes.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 17 · 8 pages · 2026-11-29</p>
+      <h1>Prime factors and radicals at the beginning of an integer</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="prime-factors-and-radicals-prefixes.pdf">Download PDF (8 pp)</a>
+      <a class="btn" href="prime-factors-and-radicals-prefixes.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/prime-factors-and-radicals-prefixes">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>In radix \(b\), the entire largest prime factor begins its integer \(\sim bX/((b-1)\ln X)\) times up to \(X\). Appending only zeros to the prime accounts for this asymptotic. The radical begins its integer with at least one digit to spare with density \(1/(\zeta(2)(b-1)\prod_{p\mid b}(p+1))\). Requiring both words retains \(X/(b(b-1)\ln X)\) hits asymptotically in a squarefree radix and has a stretched-exponential saving in every other radix. For scaled powers we determine the multipliers of positive normalized mass and the transition at distance \(1/X\) from a linear output. The transition has a square-root singularity. The least prime factor has a Lipschitz periodic cutoff profile with a dense set of derivative jumps and a separate contribution from prime inputs. For three simultaneous tests the cutoff factor comes from the least prime divisor of the radix.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$P^+(n)\preceq_b n:\ \sim\frac{b}{b-1}\frac{X}{\ln X};\qquad \text{strict }\operatorname{rad}(n)\preceq_b n:\ \text{density }\frac{1}{\zeta(2)(b-1)\prod_{p\mid b}(p+1)}\ \Bigl(\frac{1}{27\pi^2}\text{ in base }10\Bigr).$$
+      $$\text{Joint }P^+\ \&\ \text{strict rad}:\ \sim\frac{X}{b(b-1)\ln X}\ (b\text{ squarefree})\quad\text{vs.}\quad O_b\!\bigl(X\exp(-(\ln X)^{1/3}/2)\bigr)\ (\text{otherwise}).$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Credits Zagier, Lichtman–Pomerance (Rankin smooth-number bound), and OEIS A006530/A020639/A007947.</li>
+      <li><strong>Open:</strong> Exact order of nonzero-tail largest-prime prefix hits; optimal remainder for the least-prime periodic profile after subtracting the exceptional prime contribution.</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>8fd7f6a145756ec9accfa3fbc57648633ff15d31effcd3e83008a2e13063d61d  prime-factors-and-radicals-prefixes.tex
+2ea455acdd2ec1b71d011311947b0bc00830534310ac7397ad3ee6e78db4644d  prime-factors-and-radicals-prefixes.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026PrimeFactorRadicalPrefixes,
+  title        = {Prime factors and radicals at the beginning of an integer},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/prime-factors-and-radicals-prefixes/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

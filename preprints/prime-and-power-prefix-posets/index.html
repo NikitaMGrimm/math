@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime and perfect-power prefix posets</title>
+  <meta name="description" content="Comparable prime-pair asymptotic X log log X / ((log b) log X) and super-log-log height rays; perfect-power primitive height ~ log log N / log d, Pell-corrected square width, and resolution of Miller et al. sec. 4.1 mixed decimal-square walks; Farey prefix pairs with dense logarithmic cusps.">
+  <meta name="citation_title" content="Prime and perfect-power prefix posets">
+  <meta name="citation_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/prime-and-power-prefix-posets/prime-and-power-prefix-posets.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 20 · 12 pages · 2026-11-29</p>
+      <h1>Prime and perfect-power prefix posets</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="prime-and-power-prefix-posets.pdf">Download PDF (12 pp)</a>
+      <a class="btn" href="prime-and-power-prefix-posets.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/prime-and-power-prefix-posets">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>In every integer radix \(b\ge2\), the number of comparable prime pairs up to \(X\) is \(X\log\log X/((\log b)\log X)+O_b(X/\log X)\). The number of prime ancestors of a prime has normal order \(\log\log X/\log b\). Yet a locally full-dimensional set of digit sequences has prime-prefix count through length \(L\) growing faster than \(\log L\). For \(d\)th powers of integral degree \(d\ge2\) with roots at most \(N\), an extension is primitive if its appended block has positive value. On every nonempty periodic set of roots the primitive height is asymptotic to \(\log\log N/\log d\) and the primitive width deficit is \(N^{1/d+o(1)}\). The pair count has a continuous nonconstant periodic leading coefficient. With all roots allowed, we determine the eventual ordinary width, including the Pell correction for squares in nonsquare radices. Finally, counting reduced fractions whose numerator starts the denominator gives a periodic second term with explicit one-sided logarithmic cusps.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$\#\{p\prec_b q\le X:\text{prime}\}=\frac{X\log\log X}{(\log b)\log X}+O_b\!\left(\frac{X}{\log X}\right),\qquad \frac{H_b(X)}{\log\log X}\to\infty.$$
+      $$\text{Primitive }d\text{-th power height}\sim \frac{\log\log N}{\log d};\qquad \#\{a\prec_b q\le X:\gcd(a,q)=1\}=\frac{6}{\pi^2}X\log_b X+XP_b(\log_b X)+O_b(\sqrt{X}\log 2X).$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Credits Harman, Guth–Maynard, Ford, Maynard, Ridout, Schlickewei, Matveev, Miller et al. (Polymath REU §4.1), and OEIS A024770/A164840/A000010. Companion note: <a href="../../notes/joint-prefix-suffix-fourier-spectra.md"><code>joint-prefix-suffix-fourier-spectra.md</code></a>.</li>
+      <li><strong>Open:</strong> Sharp growth rate of longest prime prefix chains between super-\(\log\log X\) and \(O(\log X)\); sharp logarithmic order of prime width deficit; secondary term for unaligned primitive power height.</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>f5d39d40beaf7884f5daf23acb9177fb782d83a9798efa2fe0c8a3dfb14f11fa  prime-and-power-prefix-posets.tex
+41ddb6e29e3988bf3725b6f10f32c110a8586894e3d81e87b14fdf969883ca41  prime-and-power-prefix-posets.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026PrimePowerPrefixPosets,
+  title        = {Prime and perfect-power prefix posets},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/prime-and-power-prefix-posets/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growing prefix words in combinatorial triangles and factorial sequences</title>
+  <meta name="description" content="Binary/quaternary every-multiplier central Pascal row-index theorem; exact commensurate Gaussian q-binomial row count (log_b X)^2/(2u)+O(log X) (decimal four-digit rows 1111,1122,1123 with 2,2,1118 columns); unscaled full floor(n^alpha) counts for factorials/Bell/Euler/n^n (alpha&lt;10/29) and hyperfactorials/superfactorials (alpha&lt;89/588).">
+  <meta name="citation_title" content="Growing prefix words in combinatorial triangles and factorial sequences">
+  <meta name="citation_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/triangles-and-factorial-prefixes/triangles-and-factorial-prefixes.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 14 · 16 pages · 2026-11-29</p>
+      <h1>Growing prefix words in combinatorial triangles and factorial sequences</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="triangles-and-factorial-prefixes.pdf">Download PDF (16 pp)</a>
+      <a class="btn" href="triangles-and-factorial-prefixes.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/triangles-and-factorial-prefixes">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>In bases two and four, every positive multiplier gives infinitely many Pascal rows whose full index prefixes a scaled central or neighboring entry. A full column index occurs on every sufficiently large bit scale. In the decimal Gaussian triangle at \(q=10\), the only successful four-digit row indices are 1111, 1122 and 1123, with two, two and 1,118 columns respectively. For \(q=b^u\) with positive integral \(u\), we classify the successful columns and count \((\log_b X)^2/(2u)+O(\log X)\) successful rows through \(X\). For ordinary Pascal rows we determine the square-root threshold for coverage at the largest candidate suffix and the change in the multiplier moments at order two. For six factorial-scale sequences, including factorials and Bell numbers, the entire word \(\lfloor n^\alpha\rfloor\) prefixes the scaled output at \(X^{1-\alpha}/((1-\alpha)\ln b)\) indices through \(X\), up to a power-saving error, for \(0&lt;\alpha&lt;10/29\). For hyperfactorials and superfactorials the range is \(0&lt;\alpha&lt;89/588\). For the first six sequences we characterize compatible fixed shifts and, for \(0&lt;\alpha&lt;1/3\), give their counting function, including cutoffs inside a contributing interval.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$\text{Gaussian }q=b^u\text{ rows}\le X:\ \frac{(\log_b X)^2}{2u}+O(\log X);\qquad (q=b=10,\ 4\text{-digit}):\ \{1111\ (2),\,1122\ (2),\,1123\ (1118)\}.$$
+      $$N_g(X)=\frac{X^{1-\alpha}}{(1-\alpha)\ln b}+O(X^{1-\alpha-\kappa})\quad\bigl(\alpha<\tfrac{10}{29}\ \text{factorial/Bell/Euler},\ \alpha<\tfrac{89}{588}\ \text{hyper/superfactorial}\bigr).$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Builds on <a href="../self-prefix-seven-bases/">Paper 1</a>, <a href="../partitions-quasipolynomial-factorial-prefixes/">Paper 9</a>, and <a href="../growing-prefix-functions/">Paper 11</a>; credits Diaconis, Cai–Hildebrand–Li, Sargos/Rivat–Sargos, Robert, and OEIS A006099/A076219. Companion note: <a href="../../notes/continued-fraction-prefix-words.md"><code>continued-fraction-prefix-words.md</code></a>.</li>
+      <li><strong>Open:</strong> Every-multiplier central decimal Pascal full-row-index hits; optimal exponent ranges for factorial-scale full-word counts; full-index denominator asymptotic for Euler's \(e\).</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>39818da5d844530c8918040e131900c44a4662e4506f22b56bd4c2a164e8808d  triangles-and-factorial-prefixes.tex
+55cc9f6cebbd7557b6ea9c4f1bd7c96ab7f0894cf1421a4c9132fa84be881c4c  triangles-and-factorial-prefixes.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026TriangleFactorialPrefixes,
+  title        = {Growing prefix words in combinatorial triangles and factorial sequences},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/triangles-and-factorial-prefixes/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

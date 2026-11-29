@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-base prefix words: exact return times, multiplier spectra and digit rigidity</title>
+  <meta name="description" content="Exact cross-base return laws settling OEIS A342363 negatively (A341282 density log_2(10/9), gaps 3,16,19, first gap 16 at 628-&gt;644); power transition at d=log_a B with dimension log_B a; complete dependent-radix unscaled necklace lists.">
+  <meta name="citation_title" content="Cross-base prefix words: exact return times, multiplier spectra and digit rigidity">
+  <meta name="citation_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/cross-base-prefix-words.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 12 · 10 pages · 2026-11-29</p>
+      <h1>Cross-base prefix words: exact return times, multiplier spectra and digit rigidity</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="cross-base-prefix-words.pdf">Download PDF (10 pp)</a>
+      <a class="btn" href="cross-base-prefix-words.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/cross-base-prefix-words">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>The decimal word for \(110\) begins its binary word \(1101110\). We characterize the lengths admitting such an integer in every pair of radices. In binary and decimal the missing decimal lengths have density \(\log_2(10/9)\) and gaps \(3,16,19\). The first gap of \(16\), from \(628\) to \(644\), answers the question in OEIS A342363. Successful binary lengths have density \(\log_{10}(9/5)\) and gaps \(3,4,7\). For a base-\(a\) input word copied into radix \(B&gt;a\), we locate the full-word transition for power outputs at \(d=\log_a B\). We prove a Hausdorff gauge law for powers and for radix-exponential counts with irrational logarithmic drift. Ordinary and primitive decimal necklaces admit long consecutive runs of partial matches at every multiplier. In independent radices, at an algebraic multiplier, a positive copied fraction forces the input run count to tend to infinity for rational power outputs. The same holds for radix-exponential outputs with a rational negative power of the index, an algebraic leading constant and a power-saving relative error. For two dependent radix pairs we give the complete unscaled necklace lists.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$\text{Binary--decimal missing lengths (A341282): density }\log_2(10/9),\ \text{gaps }\{3,16,19\},\ 628\to 644.$$
+      $$d>\log_a B \implies \dim_H E_{a\to B}(n,gn^d)=\log_B a;\qquad (3\to 9)\text{ necklaces: }9^h;\ (4\to 16): 16^h,\,8\cdot 16^h.$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Credits OEIS A181929 (Latimer), A341282/A342363 (Schott, Diophante, Marcus), Cao–Yu, Beresnevich–Velani, Mosquera–Shmerkin, and Schlickewei. Companion note: <a href="../../notes/arithmetic-function-prefix-words.md"><code>arithmetic-function-prefix-words.md</code></a>.</li>
+      <li><strong>Open:</strong> Infinitude of full unscaled binary-to-decimal hits in \(n^4\), decimal necklaces, and balanced decimal words; exact physical Fourier dimension of actual necklace counts.</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>fd0e94a13ad9f41e7584ea95c6439f0fc09d3355867fb8c3b2f5b7ea9d4e042e  cross-base-prefix-words.tex
+42885c9fb43d3942f6cb4aad5c5cc5f64c959b2cd5f5f6134d7d9c4261b9b684  cross-base-prefix-words.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026CrossBasePrefixWords,
+  title        = {Cross-base prefix words: exact return times, multiplier spectra and digit rigidity},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/cross-base-prefix-words/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

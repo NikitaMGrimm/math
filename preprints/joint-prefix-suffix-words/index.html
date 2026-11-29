@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indices at both ends of polynomial and exponential values</title>
+  <meta name="description" content="Sharp (d-1)^(d-1) algebraic-multiplier threshold for joint prefix-suffix hits of floor(g n^d); real Hausdorff dimension 1-1/d with positive Fourier dimension for d&gt;=2; palindromic allowed-band phase transition; full-dimension log-log gauge law for floor(g b^(cn)).">
+  <meta name="citation_title" content="Indices at both ends of polynomial and exponential values">
+  <meta name="citation_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://nikitamgrimm.github.io/math/preprints/joint-prefix-suffix-words/joint-prefix-suffix-words.pdf">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../../math.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="meta"><a href="../../">&larr; All preprints</a> · Preprint 19 · 10 pages · 2026-11-29</p>
+      <h1>Indices at both ends of polynomial and exponential values</h1>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="joint-prefix-suffix-words.pdf">Download PDF (10 pp)</a>
+      <a class="btn" href="joint-prefix-suffix-words.tex">LaTeX source (.tex)</a>
+      <a class="btn" href="https://github.com/NikitaMGrimm/math/tree/main/preprints/joint-prefix-suffix-words">GitHub folder</a>
+    </div>
+
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>We ask when the base-\(b\) word of \(n\) begins and ends \(\lfloor gP(n)\rfloor\). For \(P(n)=n^d\) of integral degree \(d\ge2\), the algebraic multipliers giving infinitely many such indices form a dense set of rationals above \((d-1)^{d-1}\) and none occur at or below this threshold. For every real \(d&gt;1\) the real multiplier set has local Hausdorff dimension \(1-1/d\), with positive local Fourier dimension for \(d\ge2\). For palindromic indices the dimension changes law at degrees two and three. At degrees \(1+1/K\) with integral \(K\ge1\), the allowed multiplier bands below one are indexed by base-\(b\) palindromes. For the output \(\lfloor g b^{cn}\rfloor\) with integer \(c\ge1\), the multiplier set is null of full dimension and its Hausdorff measure at gauge \(r\log(1/r)(\log\log(1/r))^{-\lambda}\) changes from infinity to zero at \(\lambda=1\), with infinity at equality.</p>
+    </div>
+
+    <h2>Main Formulas</h2>
+    <div class="formula-block">
+      $$\text{Recurrent algebraic }g\text{ for }n^d:\ \text{dense in }\bigl((d-1)^{d-1},\infty\bigr)\cap\mathbb{Q},\ \text{none }\le (d-1)^{d-1}.$$
+      $$\dim_H E_d = 1-\frac1d;\qquad \dim_H E_d^{\mathrm{pal}} = \begin{cases}(d-1)/(2d),&1<d\le 2,\\ \min(\tfrac12,1-\tfrac{3}{2d}),&d>2.\end{cases}$$
+    </div>
+
+    <h2>Status, Attribution &amp; Open Questions</h2>
+    <ul>
+      <li><strong>Verification:</strong> Independent adversarial LLM full-manuscript audit passed on the exact delivered TeX/PDF pair (byte-identical four-pass <code>pdflatex</code> rebuilds across distinct time zones and epochs, zero warnings/bad boxes). Not yet human peer-reviewed or formalized in Lean 4.</li>
+      <li><strong>Prior art credited:</strong> Builds on <a href="../self-prefix-seven-bases/">Paper 1</a> and <a href="../cubic-pisot-cycles-and-joint-suffixes/">Paper 10</a>; credits Schlickewei, Beresnevich–Velani, Alekseyev, and Deily. Companion note: <a href="../../notes/digit-product-power-prefixes.md"><code>digit-product-power-prefixes.md</code></a>.</li>
+      <li><strong>Open:</strong> Exact physical Fourier dimension of real-power joint sets (further analyzed in <a href="../../notes/joint-prefix-suffix-fourier-spectra.md"><code>joint-prefix-suffix-fourier-spectra.md</code></a>); effective sporadic polynomial cutoffs; joint gauge law for exponential bases multiplicatively independent of \(b\).</li>
+    </ul>
+
+    <h2>SHA-256</h2>
+    <pre>96501ee75027fe2c35ab017f2e5c0eba63c7636676a3c1a45a7242dc12b6abf7  joint-prefix-suffix-words.tex
+0fff744c60b8ea54d16b916d30d24ba849ff5f96da406667410a1acf768bb0bd  joint-prefix-suffix-words.pdf</pre>
+
+    <div class="section-head">
+      <h2>BibTeX</h2>
+      <button class="copy-btn" type="button" data-copy-target="bibtex">Copy BibTeX</button>
+    </div>
+    <pre id="bibtex">@misc{Grimm2026JointPrefixSuffixWords,
+  title        = {Indices at both ends of polynomial and exponential values},
+  author       = {Nikita Maximilian Grimm},
+  year         = {2026},
+  month        = nov,
+  howpublished = {Preprint, \url{https://nikitamgrimm.github.io/math/preprints/joint-prefix-suffix-words/}}
+}</pre>
+
+    <footer>
+      <a href="../../">Index</a> · <a href="../../llms.txt">llms.txt</a> · <a href="https://github.com/NikitaMGrimm/math">GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>
