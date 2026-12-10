@@ -124,4 +124,25 @@ theorem three_gaps {i : Nat} (hi : 1 ≤ i) :
     a342363 i = 3 ∨ a342363 i = 16 ∨ a342363 i = 19 := by
   rw [difference_eq hi]; exact gapAt_cases _
 
+/-- Any two distinct missing decimal lengths are at least three apart. -/
+theorem missing_separation {k l : Nat} (hk : IsA341282 k) (hl : IsA341282 l)
+    (hkl : k < l) : 3 ≤ l - k := by
+  have hnext := first_return hk
+  have hbound := hnext.2.2 l hkl hl
+  rcases gapAt_cases k with hgap | hgap | hgap
+  · rw [hgap] at hbound
+    omega
+  · rw [hgap] at hbound
+    omega
+  · rw [hgap] at hbound
+    omega
+
+/-- For distinct missing decimal lengths, either directed difference is at least three. -/
+theorem missing_lengths_separated {k l : Nat} (hk : IsA341282 k) (hl : IsA341282 l)
+    (hne : k ≠ l) : 3 ≤ k - l ∨ 3 ≤ l - k := by
+  by_cases hkl : k < l
+  · exact Or.inr (missing_separation hk hl hkl)
+  · have hlk : l < k := by omega
+    exact Or.inl (missing_separation hl hk hlk)
+
 end Paper12

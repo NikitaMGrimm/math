@@ -24,6 +24,7 @@ run_cmd do
 #print axioms Paper12.digits_head
 #print axioms Paper12.digits_of_word
 #print axioms Paper12.digits_prefix_div
+#print axioms Paper12.digits_prefix_iff
 #print axioms Paper12.digits_spec
 #print axioms Paper12.digits_ten_binary
 #print axioms Paper12.digits_ten_decimal
@@ -47,6 +48,8 @@ run_cmd do
 #print axioms Paper12.next_exists
 #print axioms Paper12.next_of_first
 #print axioms Paper12.three_gaps
+#print axioms Paper12.missing_separation
+#print axioms Paper12.missing_lengths_separated
 #print axioms Paper12.infinitely_nineteen
 #print axioms Paper12.infinitely_sixteen
 #print axioms Paper12.infinitely_three

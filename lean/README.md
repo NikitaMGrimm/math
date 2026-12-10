@@ -1,6 +1,6 @@
 # Paper 12 · Missing decimal lengths and their first differences
 
-The first gap of 16 in A342363 is the 97th difference, from 628 to 644. The Lean theorems below start with the decimal and binary digit lists of the **same positive integer**. They prove an exact test for a missing length, the three first-return intervals, infinitude of each gap, nonperiodicity, and the natural density of the missing lengths. The source is the missing-length part of Section 1 of [*Cross-base prefix words*](../preprints/cross-base-prefix-words/cross-base-prefix-words.tex).
+The first gap of 16 in A342363 is the 97th difference, from 628 to 644. The Lean theorems below start with the decimal and binary digit lists of the **same positive integer**. They prove a generic digit-prefix cell equivalence, an exact test for a missing length, the three first-return intervals, infinitude of each gap, nonperiodicity, and the natural density of the missing lengths. The source is the missing-length part of Section 1 of [*Cross-base prefix words*](../preprints/cross-base-prefix-words/cross-base-prefix-words.tex).
 
 ## Reproduce
 
@@ -16,7 +16,7 @@ sha256sum --strict -c verification.sha256
 
 With a normal elan installation on another machine, use its own bin directory on `PATH`. The default target imports every proof. It rejects a public theorem whose transitive dependencies exceed `propext`, `Classical.choice`, and `Quot.sound`. It also prints the dependencies of every named public theorem. The complete expected output is in [axiom-report.txt](axiom-report.txt). The two finite certificates use Lean kernel reduction. The toolchain and bundled Lean libraries suffice for the build.
 
-The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. Of the 63 public theorem reports, 44 list all three permitted dependencies, 15 list `propext` and `Quot.sound`, and four list only `propext`. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
+The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. Of the 66 public theorem reports, 47 list all three permitted dependencies, 15 list `propext` and `Quot.sound`, and four list only `propext`. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
 
 ## Definitions and indexing
 
@@ -30,11 +30,11 @@ All names below are in the `Paper12` namespace. [Paper12.lean](Paper12.lean) imp
 
 | Paper or OEIS statement | Lean theorems | Source |
 |---|---|---|
-| Canonical digits, reconstruction, nonzero head and digit bounds | `digits_valid`, `digits_value`, `digits_head`, `digits_of_word`, `digits_ten_decimal`, `digits_ten_binary` | [Digits](Paper12/Digits.lean) |
+| Canonical digits, reconstruction, nonzero head, digit bounds and the generic prefix cell test | `digits_valid`, `digits_value`, `digits_head`, `digits_of_word`, `digits_prefix_iff`, `digits_ten_decimal`, `digits_ten_binary` | [Digits](Paper12/Digits.lean) |
 | Zero conventions and one-digit witness | `zero_conventions`, `one_matches`, `one_not_missing` | [Initial](Paper12/Initial.lean), [Criterion](Paper12/Criterion.lean) |
 | Proposition 1.2 specialized to the binary/decimal length test | `missing_criterion`, `missing_succ_iff` | [Criterion](Paper12/Criterion.lean) |
 | Theorem 1.1 exact next length in each of three intervals | `first_return`, `first_return_partition` with `FirstAfter` | [Returns](Paper12/Returns.lean) |
-| Unique increasing enumeration of A341282; all A342363 differences in the three-element set | `next_exists`, `enum_first`, `enum_step`, `enum_mem`, `enum_strict`, `enum_surjective`, `enum_unique`, `enum_return`, `difference_eq`, `three_gaps` | [Enumeration](Paper12/Enumeration.lean) |
+| Unique increasing enumeration of A341282; all A342363 differences in the three-element set; distinct missing lengths are separated by at least three | `next_exists`, `enum_first`, `enum_step`, `enum_mem`, `enum_strict`, `enum_surjective`, `enum_unique`, `enum_return`, `difference_eq`, `three_gaps`, `missing_separation`, `missing_lengths_separated` | [Enumeration](Paper12/Enumeration.lean) |
 | Entries 1–5, 75, 97, 98 and first 16 exactly at 97 | `initial_lengths`, `first_difference`, `difference_97`, `before_97` | [Initial](Paper12/Initial.lean) |
 | Rational interval visits; 3, 16 and 19 each occur arbitrarily late | `Rotation.exists_mantissa_between`, `infinitely_three`, `infinitely_sixteen`, `infinitely_nineteen` | [Rotation](Paper12/Rotation.lean), [Infinite](Paper12/Infinite.lean) |
 | A342363 has no eventual period of any positive length | `not_eventually_periodic` | [Period](Paper12/Period.lean) |
