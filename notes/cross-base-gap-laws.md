@@ -94,6 +94,25 @@ The number \(P\theta\) is irrational, so these phases are dense in the circle. T
 
 When \(\gamma=p/q\in\mathbb Q\) in lowest terms, the two phase sequences are periodic. The successful blocks and missing lengths are then periodic subsets of their respective exponent and length indices, which recovers the dependent-radix case in the companion preprint.
 
+The residue tests are explicit. Write \(m=pt+r\), \(0\le r<p\). Then
+\[
+ \frac{a^m}{B^{\lceil\beta m\rceil}}
+ =\frac{a^r}{B^{\lceil qr/p\rceil}},
+\]
+so \(m\in\mathcal S_{a,B}\) exactly when
+\[
+ \frac{a^r}{B^{\lceil qr/p\rceil}}>\frac{1+c}{2}.
+\tag{5}
+\]
+Likewise write \(H=qt+s\), \(0\le s<q\), and put \(r_s=\lfloor ps/q\rfloor\). The output length \(H+1\) is missing exactly when
+\[
+ \frac{a^{r_s}}{B^s}\le\frac{1+c}{2}.
+\tag{6}
+\]
+Thus the block pattern has period \(p\), the missing-length pattern has period \(q\), and their densities are the proportions of residues passing (5) and (6).
+
+For example, \(a=4\), \(B=8\) gives \(\gamma=3/2\), \(c=3/7\), and \((1+c)/2=5/7\). The successful blocks are exactly \(m\equiv0\pmod3\), while the missing output lengths are exactly those with \(H\equiv1\pmod2\).
+
 The return-time input is N. B. Slater, “Gaps and steps for the sequence \(n\theta\) mod 1,” *Proceedings of the Cambridge Philosophical Society* 63 (1967), 1115–1123.
 
 ## Binary-to-\(B\) checks
@@ -109,7 +128,7 @@ For \(H\ge1\), writing \(m_H=\lfloor\log_2(B^H)\rfloor\), the missing-length tes
  H+1\in\mathcal M_{2,B}
  \quad\Longleftrightarrow\quad
  2^{m_H+1}(B-1)\le B^{H+1}.
-\tag{5}
+\tag{7}
 \]
 This is an integer-only test. If \(B\ge4\) is a power of two, every length has a match and the missing set is empty.
 
@@ -135,7 +154,7 @@ For the listed bases, the first six missing lengths and the gap values seen befo
 | 12 | \(6,18,30,35,42,47\) | \(5,7,12\) |
 | 14 | \(17,22,27,43,48,53\) | \(5,16,21\) |
 
-For \(B=10\), (5) recovers the missing lengths in A341282 and the three gaps in A342363. The new general statement explains the same finite-gap phenomenon for every multiplicatively independent pair of radices.
+For \(B=10\), (7) recovers the missing lengths in A341282 and the three gaps in A342363. The new general statement explains the same finite-gap phenomenon for every multiplicatively independent pair of radices.
 
 ## Follow-up questions
 
