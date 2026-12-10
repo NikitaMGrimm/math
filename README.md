@@ -87,6 +87,7 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/f5-one-hit-excursions.md](notes/f5-one-hit-excursions.md) — Exact nominal one-hit transition paths for the binary \(F_5\) graph, including the longer \(010010\) and \(010011\) excursions.
 - [notes/log-square-multiplier-one.md](notes/log-square-multiplier-one.md) — Exact shrinking-target reduction and a conditional \(\log_{10}Y\) asymptotic for full multiplier-one prefixes of \(\lfloor n^{\ln n}\rfloor\), with certified finite data.
 - [notes/prime-prefix-width-deficit.md](notes/prime-prefix-width-deficit.md) — A three-form-sieve deduplication reduction for the prime-prefix width deficit and the conditional \(X\log\log X/(\log X)^2\) asymptotic.
+- [notes/critical-2-3-endpoint-reduction.md](notes/critical-2-3-endpoint-reduction.md) — Exact four-axis reduction at the \((2,3),(1,\sqrt2),\rho=4/3\) endpoint, dense \(G_\delta\) occupancy for one-base slices, and a measure-zero result for the full endpoint.
 
 ## License
 
