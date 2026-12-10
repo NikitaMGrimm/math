@@ -82,6 +82,20 @@ When \(b=2\) and \(k=1\), one of the forms is \(p,2p+1\), the Sophie Germain con
  D_b(X)\gg_b\frac{X}{(\log X)^{J_b}}.
 \]
 
+The Maynard construction can be counted without a multiplicity loss. Choose a fixed admissible tuple
+\[
+ T_j(z)=b^j(z+1)-1,\qquad 1\le j\le K,
+\]
+and take \(z\in[x,2x]\) with \(x=\lfloor X/(3b^K)\rfloor\). If two forms \(T_i(z)\) and \(T_j(z')\) with \(i<j\) were equal, then
+\[
+ z+1=b^{j-i}(z'+1)\ge2(x+1)>2x+1,
+\]
+contradicting \(z+1\le2x+1\). Hence \((z,j)\mapsto T_j(z)\) is injective on this interval. Maynard's theorem with \(m=2\) therefore gives
+\[
+ D_b(X)\gg_b\frac{X}{(\log X)^K}
+\]
+with no additional factor \(K\). The exponent \(K\) remains the fixed tuple size.
+
 ## Conditional asymptotic
 
 For \(B=b^k\ll\log X\), the expected number of prime descendants of a prime prefix is of order \(B/\log X\). There are \(X/(B\log X)\) prime prefixes, so the marked-prefix count at one scale is of order
