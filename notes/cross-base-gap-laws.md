@@ -65,9 +65,10 @@ this is equivalent to \(\Delta_{m,H}>0\), which gives the strict inequality in (
 
 For either phase interval \(I\) and rotation angle \(\theta\), define
 \[
+ \mathbb T=\mathbb R/\mathbb Z,\qquad
  A_r(I,\theta)=
  I\cap R_\theta^{-r}I
- \cap\bigcap_{1\le t<r}R_\theta^{-t}(I^c),
+ \cap\bigcap_{1\le t<r}R_\theta^{-t}(\mathbb T\setminus I),
  \qquad
  R_\theta(x)=x+\theta\pmod1.
 \]
@@ -84,7 +85,7 @@ Consequently,
 \tag{4}
 \]
 
-**Proof.** Equations (1) and (2) turn the two sequences into visits of irrational rotations to proper half-open intervals. Weyl equidistribution gives the two densities. The first-return map of an irrational rotation to a half-open interval has at most three return times. This is the classical three-return-time lemma, obtained by cutting the interval at the two closest-return orbit points from the continued-fraction induction. It is often called Slater's return-time theorem. The return atoms have constant return times, and minimality makes every nonempty atom recur infinitely often. This proves the gap assertions and the frequency formula (3). Kac's return-time identity gives (4).
+**Proof.** Equations (1) and (2) turn the two sequences into visits of irrational rotations to proper interval representatives. The successful interval is \((1-\delta,1)\), while the missing-length interval is \([\varepsilon,1)\). The endpoint congruence excludes orbit hits at either relevant boundary, so either half-open convention gives the same return sequence. Weyl equidistribution gives the two densities. The first-return map of an irrational rotation to an interval has at most three return times. This is the classical three-return-time lemma, obtained by cutting the interval at the two closest-return orbit points from the continued-fraction induction. It is often called Slater's return-time theorem. The return atoms have constant return times, and minimality makes every nonempty atom recur infinitely often. This proves the gap assertions and the frequency formula (3). Kac's return-time identity gives (4).
 
 If one of the gap sequences had an eventual period with total period \(P\), then a phase \(x\) at a sufficiently late visit would satisfy
 \[
@@ -92,7 +93,7 @@ If one of the gap sequences had an eventual period with total period \(P\), then
 \]
 The number \(P\theta\) is irrational, so these phases are dense in the circle. This would force \(I\) to be the whole circle, contradicting \(0<|I|<1\). \(\square\)
 
-When \(\gamma=p/q\in\mathbb Q\) in lowest terms, the two phase sequences are periodic. The successful blocks and missing lengths are then periodic subsets of their respective exponent and length indices, which recovers the dependent-radix case in the companion preprint.
+When \(\gamma=p/q\in\mathbb Q\) in lowest terms, \(B^q=a^p\). The exact block quotient \(a^m/B^{\lceil\beta m\rceil}\) is \(p\)-periodic in \(m\), and the fixed-output quotient \(a^{\lfloor\gamma H\rfloor}/B^H\) is \(q\)-periodic in \(H\). Hence \(\mathcal S_{a,B}\) and \(\mathcal M_{a,B}\) are periodic subsets of their respective indices. The fractional-part reformulation in (1) is restricted to the irrational case because \(m\beta\in\mathbb Z\) can occur.
 
 The residue tests are explicit. Write \(m=pt+r\), \(0\le r<p\). Then
 \[

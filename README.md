@@ -85,6 +85,8 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/cross-base-gap-laws.md](notes/cross-base-gap-laws.md) — General multiplicatively independent cross-base phase criteria, density laws, and an at-most-three-gap return law for successful blocks and missing output lengths.
 - [notes/unscaled-n4-prefix-obstruction.md](notes/unscaled-n4-prefix-obstruction.md) — A rigorous exclusion of every power-of-two input from the unscaled binary-to-decimal \(n^4\) prefix problem.
 - [notes/f5-one-hit-excursions.md](notes/f5-one-hit-excursions.md) — Exact nominal one-hit transition paths for the binary \(F_5\) graph, including the longer \(010010\) and \(010011\) excursions.
+- [notes/log-square-multiplier-one.md](notes/log-square-multiplier-one.md) — Exact shrinking-target reduction and a conditional \(\log_{10}Y\) asymptotic for full multiplier-one prefixes of \(\lfloor n^{\ln n}\rfloor\), with certified finite data.
+- [notes/prime-prefix-width-deficit.md](notes/prime-prefix-width-deficit.md) — A three-form-sieve deduplication reduction for the prime-prefix width deficit and the conditional \(X\log\log X/(\log X)^2\) asymptotic.
 
 ## License
 

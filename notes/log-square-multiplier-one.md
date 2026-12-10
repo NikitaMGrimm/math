@@ -1,0 +1,134 @@
+# Multiplier-one prefixes for \(\lfloor n^{\ln n}\rfloor\)
+
+Set
+\[
+ V_n=n^{\ln n}=\exp((\ln n)^2),\qquad U_n=\lfloor V_n\rfloor.
+\]
+The partition-prefix work leaves the full decimal multiplier-one problem open.
+
+## Exact shrinking-target reduction
+
+The decimal word of \(n\) prefixes the decimal word of \(U_n\) exactly when
+\[
+ n10^k\le U_n<(n+1)10^k
+\]
+for some \(k\ge0\). Since both endpoints are integers, the floor disappears:
+\[
+ n10^k\le U_n<(n+1)10^k
+ \quad\Longleftrightarrow\quad
+ n10^k\le V_n<(n+1)10^k.
+\]
+Define
+\[
+ F(x)=\log_{10}\frac{V_x}{x}
+ =\frac{(\ln x)^2-\ln x}{\ln 10},
+ \qquad
+ \lambda(x)=\log_{10}\left(1+\frac1x\right).
+\]
+The hit condition is
+\[
+ 0\le F(n)-k<\lambda(n).
+\tag{1}
+\]
+The inverse of \(F\) is
+\[
+ X_k=F^{-1}(k)
+ =\exp\left(\frac{1+\sqrt{1+4k\ln 10}}2\right).
+\tag{2}
+\]
+Let \(Y_k\) solve \(F(Y_k)-\lambda(Y_k)=k\). For all sufficiently large \(k\), monotonicity gives the exact candidate interval
+\[
+ X_k\le n<Y_k.
+\tag{3}
+\]
+Its width is
+\[
+ \tau_k=Y_k-X_k
+ =\frac1{\sqrt{1+4k\ln 10}}
+ +O\left(\frac1{X_k\sqrt{k}}\right).
+\tag{4}
+\]
+Since \(\tau_k<1\) eventually, there is at most one candidate integer. With
+\[
+ \rho_k=\lceil X_k\rceil-X_k,
+\]
+the exact test becomes
+\[
+ \boxed{\text{a full hit at level \(k\) occurs exactly when }\rho_k<\tau_k.}
+\tag{5}
+\]
+
+## Conditional asymptotic
+
+Let
+\[
+ D_N=\sup_{0\le t\le1}
+ \left|
+ \frac1N\#\{1\le k\le N:\rho_k<t\}-t
+ \right|
+\]
+be the star discrepancy of the shrinking-target centers.
+
+**Theorem.** If \(D_N=o(N^{-1/2})\), then the number \(N_1(Y)\) of full decimal hits with \(n\le Y\) satisfies
+\[
+ N_1(Y)\sim\log_{10}Y.
+\tag{6}
+\]
+
+On a fixed-ratio block \(K<k\le(1+\delta)K\), (4) makes \(\tau_k\) comparable to \(K^{-1/2}\). The discrepancy hypothesis counts the centers in the variable intervals \([0,\tau_k)\), with an error \(o(\sqrt K)\). A geometric block decomposition then gives
+\[
+ \#\{k\le K:\rho_k<\tau_k\}
+ \sim \sum_{k\le K}\tau_k
+ \sim \sqrt{\frac K{\ln10}}.
+\]
+Since
+\[
+ F(Y)=\frac{(\ln Y)^2-\ln Y}{\ln10},
+\]
+the conversion from the \(k\)-cutoff to the \(n\)-cutoff changes the count by \(O(1)\), and (6) follows.
+
+Ordinary equidistribution of \(\rho_k\) only gives \(D_N\to0\). The target length is \(N^{-1/2}\), so a quantitative discrepancy estimate at this scale is the remaining analytic problem.
+
+## Unconditional near-full progress
+
+The signed-crossing method from the growing-prefix work gives, for every fixed \(L>1\), \(\gg_L\ln T\) indices in every sufficiently large interval \([T,LT]\) that share
+\[
+ \ell_{10}(n)-\log_{10}\ln n-O_L(1)
+\]
+leading decimal digits with \(U_n\). The loss of \(\log_{10}\ln n+O(1)\) digits is the current gap between the crossing argument and the full condition (5).
+
+## Certified finite search
+
+Directed-rounding interval arithmetic at 220 and 260 decimal digits certified every candidate through \(k=10{,}000\). The hit levels are
+\[
+\begin{split}
+&0,2,3,5,13,16,17,44,76,90,161,221,281,301,406,425,499,554,557,693,\\
+&861,893,1002,1136,1534,1910,1919,2109,2154,2373,2629,2767,2791,3420,3426,\\
+&3529,3615,3702,3793,3903,4679,5375,5607,5647,5977,5991,6406,7028,7408,\\
+&8603,9394,9463,9605,9711.
+\end{split}
+\]
+There are 54 hits with \(n\ge3\), plus \(n=1\). The search reaches
+\[
+ \lfloor X_{10000}\rfloor
+ =
+1313795874650370824502031199455830761331856600982261420206595665526.
+\]
+At \(k=9711\), the certified candidate is
+\[
+144305205331206196076486786093013272530606807486334239493385490380,
+\]
+with
+\[
+F(n)-k\approx6.84\cdot10^{-67}
+ \quad\text{and}\quad
+\lambda(n)\approx3.01\cdot10^{-66}.
+\]
+At \(k=9978\), the candidate is a certified miss. Its margin from the endpoint is approximately \(2.41\cdot10^{-67}\).
+
+The natural conjecture remains
+\[
+ N_1(Y)\sim\log_{10}Y.
+\]
+The exact equivalence (5), the conditional theorem, the unconditional near-full bound, and the certified finite range isolate the missing input as a critical discrepancy estimate for the explicit sequence \(X_k\).
+
