@@ -88,6 +88,7 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/log-square-multiplier-one.md](notes/log-square-multiplier-one.md) — Exact shrinking-target reduction and a conditional \(\log_{10}Y\) asymptotic for full multiplier-one prefixes of \(\lfloor n^{\ln n}\rfloor\), with certified finite data.
 - [notes/prime-prefix-width-deficit.md](notes/prime-prefix-width-deficit.md) — A three-form-sieve deduplication reduction for the prime-prefix width deficit and the conditional \(X\log\log X/(\log X)^2\) asymptotic.
 - [notes/critical-2-3-endpoint-reduction.md](notes/critical-2-3-endpoint-reduction.md) — Exact four-axis reduction at the \((2,3),(1,\sqrt2),\rho=4/3\) endpoint, dense \(G_\delta\) occupancy for one-base slices, and a measure-zero result for the full endpoint.
+- [notes/central-binomial-joint-hits.md](notes/central-binomial-joint-hits.md) — A power-of-two obstruction for central-binomial joint prefix–suffix hits and exact exclusion through \(10^8\) in 17 prime-power bases.
 
 ## License
 
