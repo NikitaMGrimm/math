@@ -84,6 +84,7 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/joint-prefix-suffix-fourier-spectra.md](notes/joint-prefix-suffix-fourier-spectra.md) — Subquadratic physical Fourier positivity and upper bound $0<\dim_F E_d\le\min(1-1/d,2/d)$ for all $d>1$ (strict non-Salem for $d>3$ and palindromes $d>5/2$), inverse Fourier dimension $0$ through $d=3$, and exact $\log\log$-decay attainment series for $\lfloor gb^{\lfloor cn^a\rfloor}\rfloor$.
 - [notes/cross-base-gap-laws.md](notes/cross-base-gap-laws.md) — General multiplicatively independent cross-base phase criteria, density laws, and an at-most-three-gap return law for successful blocks and missing output lengths.
 - [notes/unscaled-n4-prefix-obstruction.md](notes/unscaled-n4-prefix-obstruction.md) — A rigorous exclusion of every power-of-two input from the unscaled binary-to-decimal \(n^4\) prefix problem.
+- [notes/f5-one-hit-excursions.md](notes/f5-one-hit-excursions.md) — Exact nominal one-hit transition paths for the binary \(F_5\) graph, including the longer \(010010\) and \(010011\) excursions.
 
 ## License
 
