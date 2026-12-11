@@ -25,6 +25,8 @@ run_cmd do
 #print axioms Paper12.digits_of_word
 #print axioms Paper12.digits_prefix_div
 #print axioms Paper12.digits_prefix_iff
+#print axioms Paper12.prefix_cell_unique
+#print axioms Paper12.digits_prefix_cell_exists_unique
 #print axioms Paper12.digits_spec
 #print axioms Paper12.digits_ten_binary
 #print axioms Paper12.digits_ten_decimal
