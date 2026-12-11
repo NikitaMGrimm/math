@@ -14,10 +14,10 @@ The selected OEIS-related cluster is the prime-prefix chain definitions and elem
 
 ## Reproduce
 
-Use the Lean toolchain pinned in [lean-toolchain](lean-toolchain). Lake's [package manifest](lake-manifest.json) lists zero external packages. From this directory on the VPS run
+Use the Lean toolchain pinned in [lean-toolchain](lean-toolchain). Lake's [package manifest](lake-manifest.json) lists zero external packages. With the persistent installation at `/home/nikita/.elan/bin`, run from this directory
 
 ```sh
-export PATH="/opt/data/.elan/bin:$PATH"
+export PATH="/home/nikita/.elan/bin:$PATH"
 lake clean && lake build
 lake env lean CheckAxioms.lean > /tmp/paper12-axioms.txt
 diff -u axiom-report.txt /tmp/paper12-axioms.txt
