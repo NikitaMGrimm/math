@@ -4,6 +4,7 @@ import PrimePrefix
 import ReversalMidpointSquares
 import ReciprocalDefects
 import DigitProductCheck
+import BernoulliPrefixes
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -13,7 +14,8 @@ run_cmd do
     ``Lean.ofReduceBool]
   let env ← Lean.getEnv
   let roots : List Lean.Name := [`Paper12, `CrossBase, `PrimePrefix,
-    `ReversalMidpointSquares, `ReciprocalDefects, `DigitProduct]
+    `ReversalMidpointSquares, `ReciprocalDefects, `DigitProduct,
+    `BernoulliPrefixes]
   for (n, _) in env.constants.toList do
     if roots.any (fun root => root.isPrefixOf n) && Lean.wasOriginallyTheorem env n then
       for dep in (← Lean.collectAxioms n) do
@@ -114,3 +116,9 @@ run_cmd do
 #print axioms DigitProduct.nonzero_completion_count_formula
 #print axioms DigitProduct.zeroless_exponents_up_to_5000
 #print axioms DigitProduct.known_ordinary_contribution_formula
+#print axioms BernoulliPrefixes.phase_hit_iff_prefix
+#print axioms BernoulliPrefixes.phase_cell_exponent_unique
+#print axioms BernoulliPrefixes.mem_vonStaudtSupport_iff_of_pos
+#print axioms BernoulliPrefixes.six_dvd_vonStaudtDenominator
+#print axioms BernoulliPrefixes.truncatedDenominator_period
+#print axioms BernoulliPrefixes.truncatedVonStaudt_period

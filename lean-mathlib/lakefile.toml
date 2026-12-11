@@ -1,6 +1,6 @@
 name = "prefixWordsMathlib"
 version = "0.1.0"
-defaultTargets = ["AnalysisExamples", "AnalysisExamplesTest"]
+defaultTargets = ["AnalysisExamples", "AnalysisExamplesTest", "BernoulliDenominators"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "AnalysisExamples"
 
 [[lean_lib]]
 name = "AnalysisExamplesTest"
+
+[[lean_lib]]
+name = "BernoulliDenominators"

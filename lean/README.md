@@ -12,6 +12,16 @@ The selected OEIS-related cluster is the prime-prefix chain definitions and elem
 
 [PrimePrefixCheck.lean](PrimePrefixCheck.lean) contains concrete decimal checks for the chain (3\prec_{10}31\prec_{10}313), the append composition law, and the quotient/remainder criterion. The focused target is included in the default Lake build.
 
+## Bernoulli denominator and phase exact cluster
+
+[BernoulliPrefixes.lean](BernoulliPrefixes.lean) formalizes the integer layer of the Bernoulli-prefix note. `phaseCell` and `phaseHit` encode a fixed positive rational multiplier `p/q`, a denominator prefix `d`, and the half-open suffix cell. `phase_hit_iff_prefix` identifies this cell test with the ordinary base-`b` prefix of `floor (p*n/q)`, while `phase_cell_lower_boundary`, `phase_cell_upper_boundary`, and `phase_cell_exponent_unique` record the endpoint convention and exponent uniqueness.
+
+The same module defines the finite von Staudt--Clausen support and product. It proves the support characterization, the cutoff bound for positive ranks, divisibility by six, the first six product values, and periodicity of every finite prime truncation under the least-common-multiple period. [BernoulliPrefixesCheck.lean](BernoulliPrefixesCheck.lean) exercises these results with concrete binary and decimal cells, boundary equalities, denominator products, and periods. Both targets are included in the default zero-dependency Lake build.
+
+[BernoulliDenominators.lean](../lean-mathlib/BernoulliDenominators.lean) uses Mathlib's rational Bernoulli numbers to check that the reduced denominator of `B_(2n)` equals the finite von Staudt--Clausen product for the first six positive ranks. The general identification of the actual Bernoulli denominator with this product remains informal beyond those finite checks.
+
+The analytic claims from [bernoulli-denominator-prefixes.md](../notes/bernoulli-denominator-prefixes.md) remain informal. These include the shifted-prime tail estimate and the resulting natural densities of denominator tuples, Euler's Bernoulli evaluation with the Stirling and zeta error bounds, factorial-phase equidistribution on progressions, the displacement estimate for fixed shifts, the single-hit density law, the continuous periodic profile for simultaneous hits, its nonconstancy, and the accumulation-interval conclusion.
+
 ## Reproduce
 
 Use the Lean toolchain pinned in [lean-toolchain](lean-toolchain). Lake's [package manifest](lake-manifest.json) lists zero external packages. With the persistent installation at `/home/nikita/.elan/bin`, run from this directory
@@ -26,7 +36,7 @@ sha256sum --strict -c verification.sha256
 
 With a normal elan installation on another machine, use its own bin directory on `PATH`. The default target imports every proof. It rejects a public theorem whose transitive dependencies exceed `propext`, `Classical.choice`, and `Quot.sound`. It also prints the dependencies of every named public theorem. The complete expected output is in [axiom-report.txt](axiom-report.txt). The two finite certificates use Lean kernel reduction. The toolchain and bundled Lean libraries suffice for the build.
 
-The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 94 public theorems across the exact prefix modules. Of these, 63 use `propext`, `Classical.choice` and `Quot.sound`, 25 use `propext` and `Quot.sound`, four use only `propext`, and two digit-product checks use the kernel's `Lean.ofReduceBool` native-computation axiom. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
+The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 100 public theorems across the exact prefix modules. Of these, 64 use `propext`, `Classical.choice` and `Quot.sound`, 30 use `propext` and `Quot.sound`, four use only `propext`, and two digit-product checks use the kernel's `Lean.ofReduceBool` native-computation axiom. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
 
 ## Definitions and indexing
 

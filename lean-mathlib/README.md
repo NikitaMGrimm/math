@@ -36,3 +36,8 @@ endpoint arithmetic used to remove a floor remain outside this lemma.
 the included lower endpoint, and exclusion of the upper endpoint. The zero-
 dependency project remains independent and can be checked with
 `cd ../lean && lake build`.
+
+[BernoulliDenominators.lean](BernoulliDenominators.lean) compares Mathlib's
+reduced denominators of `B_(2n)` with the finite von Staudt--Clausen product
+for ranks one through six. The existing project remains independent and can be
+checked with `cd ../lean && lake build`.

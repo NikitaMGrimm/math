@@ -95,3 +95,9 @@
  Classical.choice,
  Lean.ofReduceBool,
  Quot.sound]
+'BernoulliPrefixes.phase_hit_iff_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BernoulliPrefixes.phase_cell_exponent_unique' depends on axioms: [propext, Quot.sound]
+'BernoulliPrefixes.mem_vonStaudtSupport_iff_of_pos' depends on axioms: [propext, Quot.sound]
+'BernoulliPrefixes.six_dvd_vonStaudtDenominator' depends on axioms: [propext, Quot.sound]
+'BernoulliPrefixes.truncatedDenominator_period' depends on axioms: [propext, Quot.sound]
+'BernoulliPrefixes.truncatedVonStaudt_period' depends on axioms: [propext, Quot.sound]
