@@ -13,6 +13,16 @@ These manuscripts were produced with AI assistance (research drafting, auditing,
 - **Priority and attribution:** We defer completely to the mathematics community on priority, credit, and concurrent work. Known partial-access caveats and related literature are documented inside each paper and folder README.
 - **Lean 4:** Formalizations live in the shared top-level [lean/](lean/) Lake workspace (zero external dependencies).
 
+### Lean and Mathlib setup
+
+The optional [lean-mathlib/](lean-mathlib/) workspace uses a pinned Mathlib
+revision. Fresh worktrees must run `lake exe cache get` before `lake build` and
+verify that the cached Mathlib library contains roughly 6,400 `.olean` files.
+Use `LEAN_NUM_THREADS=8 nice -n 10 lake build` or `lake build -j8`, and avoid
+concurrent Lean builds. If the cache is unavailable, copy the package build
+from a sibling worktree with the same revisions. Compiling Mathlib from source
+requires explicit approval.
+
 ## Preprints (20 manuscripts · 358 pages)
 
 | # | Title | Pages | Files | Lean |
