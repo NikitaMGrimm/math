@@ -51,4 +51,34 @@ example : ¬ (∃ n, 4 ≤ n ∧ n < 8 ∧ rationalFloorHit 1 1 1 n) := by
     (by decide) (by decide) (by decide) (by decide) (by decide)).mp h
   omega
 
+example : dependentHit 2 2 1 3 2 8 := by
+  exact dependent_monomial_hit (ell := 2) (s := 1) (m := 3) (h := 2) (d := 1)
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
+example {n : Nat} (hhit : dependentHit 2 2 1 3 2 n) : n = 8 := by
+  obtain ⟨d, hdpos, hdlt, hdn⟩ := dependent_hit_classification
+    (a := 2) (ell := 2) (s := 1) (m := 3) (h := 2) (n := n)
+    (by decide) (by decide) hhit
+  have hd : d = 1 := by omega
+  simpa [hd] using hdn
+
+example {n : Nat} (hhit : dependentHit 2 2 1 3 2 n) : 2 = (3 + 1) / 2 := by
+  exact dependent_hit_prefix_length (a := 2) (ell := 2) (s := 1)
+    (m := 3) (h := 2) (n := n) (by decide) (by decide) hhit
+
+example : ∃ h n, dependentHit 2 2 1 3 h n := by
+  apply (dependent_radix_block_hit_iff (a := 2) (ell := 2) (s := 1) (m := 3)
+    (by decide) (by decide)).mpr
+  decide
+
+example : ¬(∃ h n, dependentHit 2 2 1 2 h n) := by
+  intro h
+  have hcrit := (dependent_radix_block_hit_iff
+    (a := 2) (ell := 2) (s := 1) (m := 2) (by decide) (by decide)).mp h
+  exact (by decide : ¬((2 + 1) % 2 = 0 ∧ 2 + 1 ≤ 2 * 2)) hcrit
+
+example : dependentHit 3 2 1 3 2 (2 * 3^3) := by
+  exact dependent_monomial_hit (ell := 2) (s := 1) (m := 3) (h := 2) (d := 2)
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+
 end CrossBase

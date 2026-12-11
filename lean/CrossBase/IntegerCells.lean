@@ -28,6 +28,17 @@ def rationalFloorHit (p q t n : Nat) : Prop :=
 def prefixValue (a B k n : Nat) : Nat :=
   value B (digitsBase a (n / a^k))
 
+/-- A hit with output base `a^ell` and integer multiplier `a^s`. -/
+def dependentHit (a ell s m h n : Nat) : Prop :=
+  inputBlock a m n ∧ h ≤ m ∧
+    rationalFloorHit (a^s) 1 (prefixValue a (a^ell) (m - h) n) n
+
+private theorem value_replicate_zero (b k : Nat) :
+    value b (List.replicate k 0) = 0 := by
+  induction k with
+  | zero => simp [value]
+  | succ k ih => simp [List.replicate, value, ih]
+
 /-- A positive base-`a` prefix is exactly a union of half-open integer cells. -/
 theorem prefix_cell_iff {a w n : Nat} (ha : 2 ≤ a) (hw : 0 < w) :
     digitsBase a w <+: digitsBase a n ↔ ∃ k, baseCell a w k n := by
@@ -74,12 +85,52 @@ theorem full_prefix_cell_iff {a h m w n : Nat}
   · intro hcell
     exact (prefix_cell_iff ha hwpos).mpr ⟨m - h, hcell⟩
 
+/-- Quotienting an input block by its suffix scale gives its full prefix cell. -/
+theorem input_block_prefix_cell {a h m n : Nat} (ha : 2 ≤ a) (hm : h ≤ m)
+    (hn : inputBlock a m n) :
+    prefixWord a h (n / a^(m - h)) ∧ baseCell a (n / a^(m - h)) (m - h) n := by
+  have hpow : 0 < a^(m - h) := Nat.pow_pos (by omega)
+  have hsum : h + (m - h) = m := by omega
+  have hsum' : (h + 1) + (m - h) = m + 1 := by omega
+  have hcell : baseCell a (n / a^(m - h)) (m - h) n := by
+    refine ⟨Nat.div_mul_le_self n (a^(m - h)), ?_⟩
+    exact (Nat.div_lt_iff_lt_mul hpow).mp (Nat.lt_succ_self (n / a^(m - h)))
+  have hwlo : a^h ≤ n / a^(m - h) := by
+    apply (Nat.le_div_iff_mul_le hpow).2
+    calc
+      a^h * a^(m - h) = a^m := by rw [← Nat.pow_add, hsum]
+      _ ≤ n := hn.1
+  have hwlt : n / a^(m - h) < a^(h + 1) := by
+    apply (Nat.div_lt_iff_lt_mul hpow).2
+    calc
+      n < a^(m + 1) := hn.2
+      _ = a^((h + 1) + (m - h)) := by rw [hsum']
+      _ = a^(h + 1) * a^(m - h) := by rw [Nat.pow_add]
+  exact ⟨⟨hwlo, hwlt⟩, hcell⟩
+
 /-- The prefix value is constant on a full base-`a` cell. -/
 theorem prefix_value_eq_of_cell {a B w k n : Nat} (hcell : baseCell a w k n) :
     prefixValue a B k n = value B (digitsBase a w) := by
   unfold prefixValue
   exact congrArg (fun x => value B (digitsBase a x))
     (Nat.div_eq_of_lt_le hcell.1 hcell.2)
+
+/-- The canonical base-`a` word of a number in block `m` has length `m+1`. -/
+theorem digits_length_of_block {a m n : Nat} (ha : 2 ≤ a)
+    (hn : inputBlock a m n) :
+    (digitsBase a n).length = m + 1 := by
+  have hnpos : 0 < n := Nat.lt_of_lt_of_le (Nat.pow_pos (by omega)) hn.1
+  obtain ⟨d, ds, hd, hdpos⟩ := digits_head ha hnpos
+  have hv := digits_valid ha n
+  have he := digits_value ha n
+  rw [hd] at hv he
+  have hb := cons_bounds ha hdpos hv
+  rw [he] at hb
+  have hlen : ds.length = m :=
+    exponent_unique (b := a) (n := n) (j := ds.length) (k := m)
+      (by omega) hb hn
+  rw [hd]
+  simp [hlen]
 
 /-- A positive denominator turns the rational inequalities into natural division. -/
 theorem rational_hit_iff_floor {p q t n : Nat} (hq : 0 < q) :
@@ -100,6 +151,258 @@ theorem rational_hit_iff_floor {p q t n : Nat} (hq : 0 < q) :
     have hlo' := (Nat.le_div_iff_mul_le hq).mp hlo
     have hhi' := (Nat.div_lt_iff_lt_mul hq).mp hhi
     exact ⟨by simpa [Nat.mul_comm] using hlo', by simpa [Nat.mul_comm] using hhi'⟩
+
+/-- A dependent-radix prefix value has base-`a` exponent exactly `ell*h`. -/
+theorem dependent_target_bounds {a ell h w : Nat} (ha : 2 ≤ a) (hell : 2 ≤ ell)
+    (hw : prefixWord a h w) :
+    a^(ell * h) ≤ value (a^ell) (digitsBase a w) ∧
+      value (a^ell) (digitsBase a w) < a^(ell * h + 1) := by
+  have hwpos : 0 < w := by
+    exact Nat.lt_of_lt_of_le (Nat.pow_pos (by omega)) hw.1
+  have hpowell : a ≤ a^ell := by
+    calc
+      a = a^1 := by simp
+      _ ≤ a^ell := Nat.pow_le_pow_right (by omega) (by omega)
+  have hbase : 2 ≤ a^ell := Nat.le_trans ha hpowell
+  obtain ⟨d, ds, hd, hdpos⟩ := digits_head ha hwpos
+  have hv := digits_valid ha w
+  rw [hd] at hv
+  have hvbase : Valid (a^ell) (d :: ds) := by
+    intro e he
+    exact Nat.lt_of_lt_of_le (hv e he) hpowell
+  have hlen := digits_length_of_block ha hw
+  rw [hd] at hlen
+  simp at hlen
+  have hdslen : ds.length = h := by omega
+  have hbounds := cons_bounds (b := a^ell) (d := d) (ds := ds)
+    hbase hdpos hvbase
+  have hbounds' :
+      (a^ell)^ds.length ≤ value (a^ell) (digitsBase a w) ∧
+        value (a^ell) (digitsBase a w) < (a^ell)^(ds.length + 1) := by
+    simpa [hd] using hbounds
+  have hlow : a^(ell * h) ≤ value (a^ell) (digitsBase a w) := by
+    calc
+      a^(ell * h) = (a^ell)^h := by rw [Nat.pow_mul]
+      _ = (a^ell)^ds.length := by rw [hdslen]
+      _ ≤ value (a^ell) (digitsBase a w) := hbounds'.1
+  have htailvalid : Valid (a^ell) ds := by
+    intro e he
+    exact hvbase e (List.mem_cons_of_mem _ he)
+  have htail := value_lt (show 0 < a^ell by omega) htailvalid
+  have htail' : value (a^ell) ds < (a^ell)^h := by
+    simpa [hdslen] using htail
+  have hdigit : d + 1 ≤ a := by
+    have hdlt : d < a := hv d (List.mem_cons_self ..)
+    omega
+  have hstep : d * (a^ell)^h + value (a^ell) ds < (d + 1) * (a^ell)^h := by
+    rw [Nat.add_mul]
+    omega
+  have hform :
+      value (a^ell) (digitsBase a w) =
+        d * (a^ell)^h + value (a^ell) ds := by
+    rw [hd]
+    simp [value, hdslen]
+  have hupp : value (a^ell) (digitsBase a w) < a^(ell * h + 1) := by
+    calc
+      value (a^ell) (digitsBase a w) < (d + 1) * (a^ell)^h := by
+        rw [hform]
+        exact hstep
+      _ ≤ a * (a^ell)^h := Nat.mul_le_mul_right _ hdigit
+      _ = a^(ell * h + 1) := by
+        rw [← Nat.pow_mul, Nat.pow_succ]
+        ac_rfl
+  exact ⟨hlow, hupp⟩
+
+/-- Base-`a^ell` interpretation is bounded by the same digits shifted in base `a`.
+
+The shift is the one forced by the leading digit position. -/
+theorem value_pow_shift_le {a ell d : Nat} {ds : List Nat}
+    (ha : 2 ≤ a) (hell : 2 ≤ ell) (hv : Valid a (d :: ds)) :
+    value (a^ell) (d :: ds) ≤
+      value a (d :: ds) * a^((ell - 1) * ds.length) := by
+  induction ds generalizing d with
+  | nil => simp [value]
+  | cons e es ih =>
+    have hv' : Valid a (e :: es) := by
+      intro x hx
+      exact hv x (List.mem_cons_of_mem _ hx)
+    have htail := ih hv'
+    have hpowone : 1 ≤ a^(ell - 1) := Nat.one_le_pow _ _ (by omega)
+    have hscale : a^((ell - 1) * es.length) ≤
+        a^((ell - 1) * es.length) * a^(ell - 1) := by
+      exact Nat.le_mul_of_pos_right _ (by omega)
+    have htail' : value (a^ell) (e :: es) ≤
+        value a (e :: es) * a^((ell - 1) * (es.length + 1)) := by
+      calc
+        value (a^ell) (e :: es) ≤
+            value a (e :: es) * a^((ell - 1) * es.length) := htail
+        _ ≤ value a (e :: es) *
+            (a^((ell - 1) * es.length) * a^(ell - 1)) :=
+          Nat.mul_le_mul_left _ hscale
+        _ = value a (e :: es) * a^((ell - 1) * (es.length + 1)) := by
+          rw [← Nat.pow_add]
+          congr 2
+    have hhead : d * (a^ell)^(es.length + 1) =
+        d * a^(es.length + 1) * a^((ell - 1) * (es.length + 1)) := by
+      calc
+        d * (a^ell)^(es.length + 1) =
+            d * a^(ell * (es.length + 1)) := by rw [← Nat.pow_mul]
+        _ = d * a^((es.length + 1) + (ell - 1) * (es.length + 1)) := by
+          have hexp : ell * (es.length + 1) =
+              (es.length + 1) + (ell - 1) * (es.length + 1) := by
+            calc
+              ell * (es.length + 1) = ((ell - 1) + 1) * (es.length + 1) := by
+                rw [Nat.sub_add_cancel (by omega)]
+              _ = (ell - 1) * (es.length + 1) + (es.length + 1) := by
+                rw [Nat.add_mul, Nat.one_mul]
+              _ = (es.length + 1) + (ell - 1) * (es.length + 1) := by ac_rfl
+          rw [hexp]
+        _ = d * (a^(es.length + 1) *
+            a^((ell - 1) * (es.length + 1))) := by rw [Nat.pow_add]
+        _ = d * a^(es.length + 1) *
+            a^((ell - 1) * (es.length + 1)) := by ac_rfl
+    calc
+      value (a^ell) (d :: e :: es) =
+          d * (a^ell)^(es.length + 1) + value (a^ell) (e :: es) := by
+        simp [value]
+      _ ≤ d * (a^ell)^(es.length + 1) +
+          value a (e :: es) * a^((ell - 1) * (es.length + 1)) :=
+        Nat.add_le_add_left htail' _
+      _ = value a (d :: e :: es) *
+          a^((ell - 1) * (e :: es).length) := by
+        rw [hhead]
+        simp only [List.length_cons]
+        change d * a^(es.length + 1) * a^((ell - 1) * (es.length + 1)) +
+            value a (e :: es) * a^((ell - 1) * (es.length + 1)) =
+          (d * a^(es.length + 1) + value a (e :: es)) *
+            a^((ell - 1) * (es.length + 1))
+        rw [Nat.add_mul]
+
+private theorem value_zero_transfer {a B : Nat} (ha : 0 < a) {ds : List Nat}
+    (hzero : value a ds = 0) : value B ds = 0 := by
+  induction ds with
+  | nil => simp [value]
+  | cons d ds ih =>
+    have hpow : 0 < a^ds.length := Nat.pow_pos ha
+    have hsum : d * a^ds.length + value a ds = 0 := by
+      simpa [value] using hzero
+    have htail : value a ds = 0 := Nat.eq_zero_of_add_eq_zero_left hsum
+    have hprod : d * a^ds.length = 0 := Nat.eq_zero_of_add_eq_zero_right hsum
+    have hdigit : d = 0 :=
+      (Nat.mul_eq_zero.mp hprod).resolve_right (Nat.ne_of_gt hpow)
+    have htail' := ih htail
+    simp [value, hdigit, htail']
+
+/-- A nonzero suffix makes the base-`a^ell` value strictly smaller. -/
+theorem value_pow_shift_lt {a ell d : Nat} {ds : List Nat}
+    (ha : 2 ≤ a) (hell : 2 ≤ ell) (hv : Valid a (d :: ds))
+    (hpos : 0 < value a ds) :
+    value (a^ell) (d :: ds) <
+      value a (d :: ds) * a^((ell - 1) * ds.length) := by
+  cases ds with
+  | nil => simp [value] at hpos
+  | cons e es =>
+    have hv' : Valid a (e :: es) := by
+      intro x hx
+      exact hv x (List.mem_cons_of_mem _ hx)
+    have htail := value_pow_shift_le ha hell hv'
+    have htailpos : 0 < value a (e :: es) := hpos
+    have hpowpos : 0 < a^((ell - 1) * es.length) := Nat.pow_pos (by omega)
+    have hpowgt : 1 < a^(ell - 1) := Nat.one_lt_pow (by omega) (by omega)
+    have hqstrict : a^((ell - 1) * es.length) <
+        a^((ell - 1) * es.length) * a^(ell - 1) := by
+      calc
+        a^((ell - 1) * es.length) =
+            a^((ell - 1) * es.length) * 1 := by simp
+        _ < a^((ell - 1) * es.length) * a^(ell - 1) :=
+          Nat.mul_lt_mul_of_pos_left hpowgt hpowpos
+    have htail' : value (a^ell) (e :: es) <
+        value a (e :: es) * a^((ell - 1) * (es.length + 1)) := by
+      calc
+        value (a^ell) (e :: es) ≤
+            value a (e :: es) * a^((ell - 1) * es.length) := htail
+        _ < value a (e :: es) *
+            (a^((ell - 1) * es.length) * a^(ell - 1)) :=
+          Nat.mul_lt_mul_of_pos_left hqstrict htailpos
+        _ = value a (e :: es) * a^((ell - 1) * (es.length + 1)) := by
+          rw [← Nat.pow_add]
+          congr 2
+    have hhead : d * (a^ell)^(es.length + 1) =
+        d * a^(es.length + 1) * a^((ell - 1) * (es.length + 1)) := by
+      calc
+        d * (a^ell)^(es.length + 1) =
+            d * a^(ell * (es.length + 1)) := by rw [← Nat.pow_mul]
+        _ = d * a^((es.length + 1) + (ell - 1) * (es.length + 1)) := by
+          have hexp : ell * (es.length + 1) =
+              (es.length + 1) + (ell - 1) * (es.length + 1) := by
+            calc
+              ell * (es.length + 1) = ((ell - 1) + 1) * (es.length + 1) := by
+                rw [Nat.sub_add_cancel (by omega)]
+              _ = (ell - 1) * (es.length + 1) + (es.length + 1) := by
+                rw [Nat.add_mul, Nat.one_mul]
+              _ = (es.length + 1) + (ell - 1) * (es.length + 1) := by ac_rfl
+          rw [hexp]
+        _ = d * (a^(es.length + 1) *
+            a^((ell - 1) * (es.length + 1))) := by rw [Nat.pow_add]
+        _ = d * a^(es.length + 1) *
+            a^((ell - 1) * (es.length + 1)) := by ac_rfl
+    calc
+      value (a^ell) (d :: e :: es) =
+          d * (a^ell)^(es.length + 1) + value (a^ell) (e :: es) := by
+        simp [value]
+      _ < d * (a^ell)^(es.length + 1) +
+          value a (e :: es) * a^((ell - 1) * (es.length + 1)) :=
+        Nat.add_lt_add_left htail' _
+      _ = value a (d :: e :: es) *
+          a^((ell - 1) * (e :: es).length) := by
+        rw [hhead]
+        simp only [List.length_cons]
+        change d * a^(es.length + 1) * a^((ell - 1) * (es.length + 1)) +
+            value a (e :: es) * a^((ell - 1) * (es.length + 1)) =
+          (d * a^(es.length + 1) + value a (e :: es)) *
+            a^((ell - 1) * (es.length + 1))
+        rw [Nat.add_mul]
+
+/-- Equality in the shifted comparison occurs exactly for a zero suffix. -/
+theorem value_pow_shift_eq_iff {a ell d : Nat} {ds : List Nat}
+    (ha : 2 ≤ a) (hell : 2 ≤ ell) (hv : Valid a (d :: ds)) :
+    value (a^ell) (d :: ds) =
+        value a (d :: ds) * a^((ell - 1) * ds.length) ↔
+      value a ds = 0 := by
+  constructor
+  · intro heq
+    by_cases hzero : value a ds = 0
+    · exact hzero
+    · have hlt := value_pow_shift_lt ha hell hv (Nat.pos_of_ne_zero hzero)
+      rw [heq] at hlt
+      exact False.elim (Nat.lt_irrefl _ hlt)
+  · intro hzero
+    have htail := value_zero_transfer (a := a) (B := a^ell) (by omega) hzero
+    have hhead : d * (a^ell)^ds.length =
+        d * a^ds.length * a^((ell - 1) * ds.length) := by
+      calc
+        d * (a^ell)^ds.length = d * a^(ell * ds.length) := by rw [← Nat.pow_mul]
+        _ = d * a^(ds.length + (ell - 1) * ds.length) := by
+          have hexp : ell * ds.length =
+              ds.length + (ell - 1) * ds.length := by
+            calc
+              ell * ds.length = ((ell - 1) + 1) * ds.length := by
+                rw [Nat.sub_add_cancel (by omega)]
+              _ = (ell - 1) * ds.length + ds.length := by
+                rw [Nat.add_mul, Nat.one_mul]
+              _ = ds.length + (ell - 1) * ds.length := by ac_rfl
+          rw [hexp]
+        _ = d * (a^ds.length * a^((ell - 1) * ds.length)) := by
+          rw [Nat.pow_add]
+        _ = d * a^ds.length * a^((ell - 1) * ds.length) := by ac_rfl
+    calc
+      value (a^ell) (d :: ds) = d * (a^ell)^ds.length + value (a^ell) ds := by
+        simp [value]
+      _ = d * (a^ell)^ds.length := by rw [htail]; simp
+      _ = d * a^ds.length * a^((ell - 1) * ds.length) := hhead
+      _ = (d * a^ds.length + value a ds) *
+          a^((ell - 1) * ds.length) := by rw [hzero]; simp
+      _ = value a (d :: ds) * a^((ell - 1) * ds.length) := by simp [value]
 
 /-- Ceiling division, used only for the finite-cell endpoint proof. -/
 def ceilDiv (x p : Nat) : Nat :=
@@ -259,5 +562,244 @@ theorem finite_input_cell_floor_hit_iff_endpoints
     obtain ⟨n, hL, hU, hhit⟩ := hcell.mpr hendpoints
     have hcell' : baseCell a w (m - h) n := ⟨hL, hU⟩
     exact ⟨n, cell_subset_input_block hw hm hcell', hcell', hhit⟩
+
+/-- Every dependent-radix hit satisfies the exact exponent equation. -/
+theorem dependent_hit_exponent {a ell s m h n : Nat}
+    (ha : 2 ≤ a) (hell : 2 ≤ ell)
+    (hhit : dependentHit a ell s m h n) :
+    m + s = ell * h := by
+  obtain ⟨hn, hm, hfloor⟩ := hhit
+  have hdata := input_block_prefix_cell ha hm hn
+  have hprefixval :
+      prefixValue a (a^ell) (m - h) n =
+        value (a^ell) (digitsBase a (n / a^(m - h))) :=
+    prefix_value_eq_of_cell hdata.2
+  have heq : a^s * n =
+      value (a^ell) (digitsBase a (n / a^(m - h))) := by
+    have hfloor' : a^s * n =
+        prefixValue a (a^ell) (m - h) n := by
+      simpa [rationalFloorHit] using hfloor
+    rw [hprefixval] at hfloor'
+    exact hfloor'
+  have ht := dependent_target_bounds ha hell hdata.1
+  have hlow : a^(m + s) ≤ a^s * n := by
+    calc
+      a^(m + s) = a^m * a^s := by rw [Nat.pow_add]
+      _ ≤ n * a^s := Nat.mul_le_mul_right _ hn.1
+      _ = a^s * n := by ac_rfl
+  have hupp : a^s * n < a^(m + s + 1) := by
+    calc
+      a^s * n = n * a^s := by ac_rfl
+      _ < a^(m + 1) * a^s :=
+        Nat.mul_lt_mul_of_pos_right hn.2 (Nat.pow_pos (by omega))
+      _ = a^((m + 1) + s) := by rw [← Nat.pow_add]
+      _ = a^(m + s + 1) := by congr 1 <;> omega
+  have htlow : a^(ell * h) ≤ a^s * n := by
+    rw [heq]
+    exact ht.1
+  have htupp : a^s * n < a^(ell * h + 1) := by
+    rw [heq]
+    exact ht.2
+  exact exponent_unique (b := a) (n := a^s * n)
+    (j := m + s) (k := ell * h) (by omega)
+    ⟨hlow, hupp⟩ ⟨htlow, htupp⟩
+
+/-- The output prefix length of a dependent-radix hit is forced by the exponent. -/
+theorem dependent_hit_prefix_length {a ell s m h n : Nat}
+    (ha : 2 ≤ a) (hell : 2 ≤ ell)
+    (hhit : dependentHit a ell s m h n) :
+    h = (m + s) / ell := by
+  have hexp : m + s = ell * h := dependent_hit_exponent ha hell hhit
+  rw [hexp, Nat.mul_comm]
+  exact (Nat.mul_div_cancel h (Nat.lt_of_lt_of_le (by decide) hell)).symm
+
+/-- Every dependent-radix hit is a leading digit times a base power. -/
+theorem dependent_hit_classification {a ell s m h n : Nat}
+    (ha : 2 ≤ a) (hell : 2 ≤ ell)
+    (hhit : dependentHit a ell s m h n) :
+    ∃ d, 1 ≤ d ∧ d < a ∧ n = d * a^m := by
+  have hexp : m + s = ell * h := dependent_hit_exponent ha hell hhit
+  obtain ⟨hn, hm, hfloor⟩ := hhit
+  have hdata := input_block_prefix_cell ha hm hn
+  obtain ⟨d, ds, hd, hdpos⟩ :=
+    digits_head ha (Nat.lt_of_lt_of_le (Nat.pow_pos (by omega)) hdata.1.1)
+  have hv := digits_valid ha (n / a^(m - h))
+  rw [hd] at hv
+  have hdslen := digits_length_of_block ha hdata.1
+  rw [hd] at hdslen
+  simp at hdslen
+  have hdslen' : ds.length = h := by omega
+  have hwa : value a (d :: ds) = n / a^(m - h) := by
+    simpa [hd] using (digits_value ha (n / a^(m - h)))
+  have hfloor' : a^s * n =
+      prefixValue a (a^ell) (m - h) n := by
+    simpa [rationalFloorHit] using hfloor
+  have hprefixval :
+      prefixValue a (a^ell) (m - h) n = value (a^ell) (d :: ds) := by
+    calc
+      prefixValue a (a^ell) (m - h) n =
+          value (a^ell) (digitsBase a (n / a^(m - h))) :=
+        prefix_value_eq_of_cell hdata.2
+      _ = value (a^ell) (d :: ds) := by rw [hd]
+  have heq : a^s * n = value (a^ell) (d :: ds) := by
+    rw [hprefixval] at hfloor'
+    exact hfloor'
+  have htotal : s + (m - h) + h = ell * h := by omega
+  have hellpow : ell * h = (ell - 1) * h + h := by
+    calc
+      ell * h = ((ell - 1) + 1) * h := by
+        rw [Nat.sub_add_cancel (by omega)]
+      _ = (ell - 1) * h + h := by rw [Nat.add_mul, Nat.one_mul]
+  have hshift : s + (m - h) = (ell - 1) * h := by omega
+  have hdecomp : n = (n / a^(m - h)) * a^(m - h) + n % a^(m - h) := by
+    simpa [Nat.mul_comm] using (Nat.div_add_mod n (a^(m - h))).symm
+  have hmain : a^s * ((n / a^(m - h)) * a^(m - h)) =
+      (n / a^(m - h)) * a^((ell - 1) * h) := by
+    calc
+      a^s * ((n / a^(m - h)) * a^(m - h)) =
+          (n / a^(m - h)) * (a^s * a^(m - h)) := by ac_rfl
+      _ = (n / a^(m - h)) * a^(s + (m - h)) := by rw [← Nat.pow_add]
+      _ = (n / a^(m - h)) * a^((ell - 1) * h) := by rw [hshift]
+  have hbase_le :
+      (n / a^(m - h)) * a^((ell - 1) * h) ≤ value (a^ell) (d :: ds) := by
+    calc
+      (n / a^(m - h)) * a^((ell - 1) * h) =
+          a^s * ((n / a^(m - h)) * a^(m - h)) := hmain.symm
+      _ ≤ a^s * ((n / a^(m - h)) * a^(m - h) + n % a^(m - h)) :=
+        Nat.mul_le_mul_left _ (Nat.le_add_right _ _)
+      _ = a^s * n := by rw [← hdecomp]
+      _ = value (a^ell) (d :: ds) := heq
+  have hshift_le := value_pow_shift_le ha hell hv
+  have hshift_le' : value (a^ell) (d :: ds) ≤
+      (n / a^(m - h)) * a^((ell - 1) * h) := by
+    calc
+      value (a^ell) (d :: ds) ≤
+          value a (d :: ds) * a^((ell - 1) * ds.length) := hshift_le
+      _ = (n / a^(m - h)) * a^((ell - 1) * h) := by
+        rw [hwa, hdslen']
+  have hteq : value (a^ell) (d :: ds) =
+      value a (d :: ds) * a^((ell - 1) * ds.length) := by
+    calc
+      value (a^ell) (d :: ds) =
+          (n / a^(m - h)) * a^((ell - 1) * h) :=
+        Nat.le_antisymm hshift_le' hbase_le
+      _ = value a (d :: ds) * a^((ell - 1) * ds.length) := by
+        rw [hwa, hdslen']
+  have htailzero : value a ds = 0 :=
+    (value_pow_shift_eq_iff ha hell hv).mp hteq
+  have hcancel :
+      (n / a^(m - h)) * a^(m - h) + n % a^(m - h) =
+        (n / a^(m - h)) * a^(m - h) := by
+    have hmul : a^s *
+          ((n / a^(m - h)) * a^(m - h) + n % a^(m - h)) =
+        a^s * ((n / a^(m - h)) * a^(m - h)) := by
+      calc
+        a^s * ((n / a^(m - h)) * a^(m - h) + n % a^(m - h)) =
+            a^s * n := by rw [← hdecomp]
+        _ = value (a^ell) (d :: ds) := heq
+        _ = (n / a^(m - h)) * a^((ell - 1) * h) :=
+          Nat.le_antisymm hshift_le' hbase_le
+        _ = a^s * ((n / a^(m - h)) * a^(m - h)) := hmain.symm
+    exact Nat.eq_of_mul_eq_mul_left (n := a^s) (Nat.pow_pos (by omega)) hmul
+  have hrem : n % a^(m - h) = 0 := by omega
+  have hnlow : n = (n / a^(m - h)) * a^(m - h) := by
+    simpa [hrem] using hdecomp
+  have hweq : n / a^(m - h) = d * a^h := by
+    calc
+      n / a^(m - h) = value a (d :: ds) := hwa.symm
+      _ = d * a^ds.length + value a ds := by simp [value]
+      _ = d * a^h := by rw [hdslen', htailzero]; simp
+  refine ⟨d, by omega, hv d (List.mem_cons_self ..), ?_⟩
+  calc
+    n = (n / a^(m - h)) * a^(m - h) := hnlow
+    _ = (d * a^h) * a^(m - h) := by rw [hweq]
+    _ = d * (a^h * a^(m - h)) := by rw [Nat.mul_assoc]
+    _ = d * a^m := by rw [← Nat.pow_add]; congr 2; omega
+
+/-- A permitted monomial gives a dependent-radix hit at the forced prefix. -/
+theorem dependent_monomial_hit {a ell s m h d : Nat}
+    (ha : 2 ≤ a) (hdpos : 1 ≤ d) (hdlt : d < a)
+    (hm : h ≤ m) (hexp : m + s = ell * h) :
+    dependentHit a ell s m h (d * a^m) := by
+  have hpow : 0 < a^(m - h) := Nat.pow_pos (by omega)
+  have hsum : h + (m - h) = m := by omega
+  have hnblock : inputBlock a m (d * a^m) := by
+    refine ⟨?_, ?_⟩
+    · simpa using Nat.mul_le_mul_right (a^m) hdpos
+    · calc
+        d * a^m < a * a^m := Nat.mul_lt_mul_of_pos_right hdlt (Nat.pow_pos (by omega))
+        _ = a^(m + 1) := by rw [Nat.pow_succ, Nat.mul_comm]
+  have hlow : (d * a^h) * a^(m - h) ≤ d * a^m := by
+    calc
+      (d * a^h) * a^(m - h) = d * (a^h * a^(m - h)) := by rw [Nat.mul_assoc]
+      _ ≤ d * a^m := by rw [← Nat.pow_add, hsum]; exact Nat.le_refl _
+  have hupp : d * a^m < (d * a^h + 1) * a^(m - h) := by
+    calc
+      d * a^m = (d * a^h) * a^(m - h) := by
+        rw [Nat.mul_assoc, ← Nat.pow_add, hsum]
+      _ < (d * a^h) * a^(m - h) + a^(m - h) :=
+        Nat.lt_add_of_pos_right hpow
+      _ = (d * a^h + 1) * a^(m - h) := by rw [Nat.add_mul, Nat.one_mul]
+  have hdiv : (d * a^m) / a^(m - h) = d * a^h :=
+    Nat.div_eq_of_lt_le hlow hupp
+  have hvalid : Valid a (d :: List.replicate h 0) := by
+    intro e he
+    rcases List.mem_cons.mp he with rfl | he
+    · exact hdlt
+    · have hezero := (List.mem_replicate.mp he).2
+      omega
+  have hdigit : digitsBase a (d * a^h) = d :: List.replicate h 0 := by
+    have hvalue : value a (d :: List.replicate h 0) = d * a^h := by
+      simp [value, value_replicate_zero]
+    have hdigits := digits_of_word ha hdpos hvalid
+    rw [hvalue] at hdigits
+    exact hdigits
+  have hpv : prefixValue a (a^ell) (m - h) (d * a^m) =
+      value (a^ell) (d :: List.replicate h 0) := by
+    unfold prefixValue
+    rw [hdiv, hdigit]
+  have htarget : value (a^ell) (d :: List.replicate h 0) =
+      d * (a^ell)^h := by
+    simp [value, value_replicate_zero]
+  have hhit : rationalFloorHit (a^s) 1
+      (prefixValue a (a^ell) (m - h) (d * a^m)) (d * a^m) := by
+    simp only [rationalFloorHit, Nat.div_one]
+    rw [hpv, htarget]
+    calc
+      a^s * (d * a^m) = d * (a^s * a^m) := by ac_rfl
+      _ = d * a^(s + m) := by rw [← Nat.pow_add]
+      _ = d * a^(ell * h) := by rw [Nat.add_comm s m, hexp]
+      _ = d * (a^ell)^h := by rw [Nat.pow_mul]
+  exact ⟨hnblock, hm, hhit⟩
+
+/-- A finite input block has a dependent-radix hit exactly at the stated congruence. -/
+theorem dependent_radix_block_hit_iff {a ell s m : Nat}
+    (ha : 2 ≤ a) (hell : 2 ≤ ell) :
+    (∃ h n, dependentHit a ell s m h n) ↔
+      (m + s) % ell = 0 ∧ m + s ≤ ell * m := by
+  constructor
+  · rintro ⟨h, n, hhit⟩
+    have hexp : m + s = ell * h := dependent_hit_exponent ha hell hhit
+    refine ⟨?_, ?_⟩
+    · exact Nat.mod_eq_zero_of_dvd ⟨h, hexp⟩
+    · exact hexp ▸ Nat.mul_le_mul_left ell hhit.2.1
+  · rintro ⟨hmod, hbound⟩
+    let h := (m + s) / ell
+    have hmul : m + s = ell * h := by
+      have hdiv := Nat.div_add_mod (m + s) ell
+      rw [hmod] at hdiv
+      dsimp [h]
+      omega
+    have hmul' : h * ell = m + s := by
+      rw [hmul, Nat.mul_comm]
+    have hmul_bound : h * ell ≤ m * ell := by
+      calc
+        h * ell = m + s := hmul'
+        _ ≤ ell * m := hbound
+        _ = m * ell := by rw [Nat.mul_comm]
+    have hle : h ≤ m := Nat.le_of_mul_le_mul_right hmul_bound (by omega)
+    refine ⟨h, 1 * a^m, ?_⟩
+    simpa using dependent_monomial_hit (ell := ell) (s := s) (m := m)
+      (h := h) (d := 1) ha (by decide) (by omega) hle hmul
 
 end CrossBase
