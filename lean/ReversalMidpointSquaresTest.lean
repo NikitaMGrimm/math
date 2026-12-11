@@ -34,6 +34,16 @@ example : prefixCell 10 4 3275 (5723^2) := by
 example : squareReversalPrefix 10 4 5723 := by
   change prefixValue 10 4 (5723^2) = reverseFixed 10 4 5723
   decide
+example :
+    reverseFixed 10 15 756028308875175 = 571578803820657 := by
+  decide
+example :
+    prefixValue 10 15 (756028308875175^2) = 571578803820657 := by
+  decide
+example : squareReversalPrefix 10 15 756028308875175 := by
+  change prefixValue 10 15 (756028308875175^2) =
+    reverseFixed 10 15 756028308875175
+  decide
 example : prefixCell 10 4 (reverseFixed 10 4 5723) (5723^2) := by
   exact (square_reversal_prefix_cell_iff (b := 10) (width := 4) (n := 5723) (by decide)).mp
     (by
