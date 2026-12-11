@@ -1,0 +1,54 @@
+import CrossBase.IntegerCells
+
+namespace CrossBase
+
+open Paper12
+
+example : digitsBase 2 3 <+: digitsBase 2 13 := by simp [digitsBase]
+
+example : baseCell 2 3 2 13 := by simp [baseCell]
+
+example :
+    digitsBase 2 3 <+: digitsBase 2 13 ↔ baseCell 2 3 (3 - 1) 13 := by
+  exact full_prefix_cell_iff (by decide) (by decide) (by simp [prefixWord])
+    (by decide) (by simp [inputBlock])
+
+example {k l : Nat} (hk : baseCell 2 3 k 13) (hl : baseCell 2 3 l 13) :
+    k = l := by
+  exact prefix_cell_disjoint (by decide) (by decide) hk hl
+
+example : ∀ n, ¬(baseCell 2 3 1 n ∧ baseCell 2 3 2 n) := by
+  exact positive_prefix_cells_disjoint (by decide) (by decide) (by decide)
+
+example : prefixValue 2 10 2 13 = value 10 (digitsBase 2 3) := by
+  exact prefix_value_eq_of_cell (by simp [baseCell])
+
+example : rationalFloorHit 1 2 1 3 := by simp [rationalFloorHit]
+
+example : rationalHit 1 2 1 3 := by
+  exact (rational_hit_iff_floor (by decide)).mpr (by simp [rationalFloorHit])
+
+example :
+    (∃ n, 4 ≤ n ∧ n < 8 ∧ rationalFloorHit 1 4 1 n) ↔
+      1 * 4 < 4 * (1 + 1) ∧ 4 * 1 ≤ 1 * (8 - 1) := by
+  exact floor_hit_in_interval_iff_endpoints (by decide) (by decide) (by decide)
+    (by decide) (by decide)
+
+example :
+    (∃ n, inputBlock 2 2 n ∧ baseCell 2 1 (2 - 0) n ∧
+      rationalFloorHit 1 4 (value 10 (digitsBase 2 1)) n) ↔
+      1 * (1 * 2^(2 - 0)) < 4 * (value 10 (digitsBase 2 1) + 1) ∧
+        4 * value 10 (digitsBase 2 1) ≤
+          1 * ((1 + 1) * 2^(2 - 0) - 1) := by
+  exact finite_input_cell_floor_hit_iff_endpoints
+    (by decide) (by decide) (by simp [prefixWord]) (by decide) (by decide) (by decide)
+    (by decide)
+
+example : ¬ (∃ n, 4 ≤ n ∧ n < 8 ∧ rationalFloorHit 1 1 1 n) := by
+  intro h
+  have hend := (floor_hit_in_interval_iff_endpoints
+    (p := 1) (q := 1) (t := 1) (L := 4) (U := 8)
+    (by decide) (by decide) (by decide) (by decide) (by decide)).mp h
+  omega
+
+end CrossBase
