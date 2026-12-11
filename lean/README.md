@@ -4,6 +4,14 @@ The first gap of 16 in A342363 is the 97th difference, from 628 to 644. The Lean
 
 The reusable exact-cell extensions are in [PrefixCells](Paper12/PrefixCells.lean), and the elementary-versus-analysis plan is in [ROADMAP.md](ROADMAP.md).
 
+## Prime-prefix exact cluster
+
+The selected OEIS-related cluster is the prime-prefix chain definitions and elementary comparable-pair identities. It has the strongest exact payoff among the available choices because the core statements are finite word and integer identities. The Bernoulli denominator density profile and the Fermat count reduction require analytic distribution arguments that remain informal.
+
+[PrimePrefix.lean](PrimePrefix.lean) defines the finite trial-division prime predicate, the proper word-prefix relation, and the prime-prefix relation. It proves the exact cell and append criteria, uniqueness of the suffix length and remainder, quotient/remainder recovery, composition of appended blocks, strict partial-order behavior, and prime-pair transitivity. Analytic estimates for comparable prime-pair counts, width deficits, and chain heights remain informal.
+
+[PrimePrefixCheck.lean](PrimePrefixCheck.lean) contains concrete decimal checks for the chain (3\prec_{10}31\prec_{10}313), the append composition law, and the quotient/remainder criterion. The focused target is included in the default Lake build.
+
 ## Reproduce
 
 Use the Lean toolchain pinned in [lean-toolchain](lean-toolchain). Lake's [package manifest](lake-manifest.json) lists zero external packages. From this directory on the VPS run
