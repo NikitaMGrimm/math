@@ -348,3 +348,8 @@ all exact checks passed
 The finite computation does not prove (10). The proof above supplies the
 infinite tail and the computation checks the endpoint conventions and the
 rational family against the original integer prefix inequalities.
+
+An independent audit extended the finite checks to 465 normalized rational
+multipliers, 10,740 safe blocks, 57,120 exact index comparisons, 33 missing-cell
+endpoint tests, and quadratic checks for \(\sqrt2\), \(\sqrt3\), \(\varphi\),
+and \((1+\sqrt3)/2\). It found no endpoint or cutoff defect.
