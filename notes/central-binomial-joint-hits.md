@@ -100,4 +100,3 @@ All fail the prefix test.
 The infinite suffix families \(p^{2s}-p^s\) are arithmetically understood in prime-power bases. The power-of-two family has the obstruction above. For odd prime powers, the prefix phase still requires a shrinking approximation involving \(\log_b4\), \(\log_b n_s\), and \(\log_b\pi\). Existing standalone prefix theorems do not control the intersection with this suffix congruence.
 
 The strongest current reduction is therefore the binary pair of conditions (1) and (3), together with the exact finite exclusion through \(10^8\). Infinitude or finiteness of all central-binomial joint hits remains open.
-

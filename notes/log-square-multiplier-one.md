@@ -241,4 +241,3 @@ and median 815.5. The maximum gap is the interval
 95th, and 99th percentiles are 275, 2050, 4087, 5848, and 9286. Exactly two
 gaps equal 1, namely \(2\to3\) and \(16\to17\), so the longest consecutive
 run of hit levels has length two.
-

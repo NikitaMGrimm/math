@@ -197,4 +197,3 @@ For fixed widths \(rQ^{-4/3}\), the same argument gives only an obstruction. Occ
  \liminf_{u\to\infty}\nu_{\min}(u)=0.
 \]
 The thick-level theorem gives infinitely many levels bounded away from zero, while the required cusp recurrence remains open. This identifies the fixed-constant endpoint problem as a shortest-vector recurrence question rather than a volume-counting problem.
-

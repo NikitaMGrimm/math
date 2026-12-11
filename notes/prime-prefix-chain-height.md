@@ -87,4 +87,3 @@ The Maynard family
 gives arbitrarily long finite saturated chains under Dickson-type hypotheses. The fixed-\(m\) Maynard theorem used in the repository gives the unconditional \(H_b(X)/\log\log X\to\infty\) result, with no quantitative rate as \(m\) grows.
 
 A logarithmic lower bound would require a uniform prime-chain construction with depth growing on the \(\log X/\log\log X\) scale. Fixed-length Maynard tuples do not supply that uniformity.
-

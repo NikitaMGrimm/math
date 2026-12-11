@@ -71,4 +71,3 @@ The nominal cutoff interval is
 The lower value \(15/11\) corresponds to the one-pulse pattern with \(d=3,j=1\), while \(18/13\) is the generic translated-cubic upper scale. The graph calculation supplies the finite nominal transition language needed for a bounded-count upper argument. The moving \(O(2^{-m})\) endpoint layer still requires the shadowing estimate from the preprint before the nominal graph can be promoted to the literal prefix system.
 
 The result is a finite combinatorial reduction of the open interval. It does not close the Fourier sieve at every transition denominator.
-

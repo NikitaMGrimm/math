@@ -124,4 +124,3 @@ is a hit.
 ## \(g>1\) boundary
 
 The crossing proof for \(0<g\le1\) uses that \(D(n)\) rises by at most one. That property fails for \(g>1\). For \((a,B)=(2,10)\), \(g=3/2\) has a phase-predicted successful block at \(m=2\), but \(n=4,5,6,7\) give no literal match. A separate theory is required above multiplier one.
-

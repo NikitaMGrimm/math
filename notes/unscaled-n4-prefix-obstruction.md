@@ -113,4 +113,3 @@ Exact arbitrary-precision searches found no hits for fixed weights \(2\le w\le5\
 | 5 | 58 | 5,006,386 | none |
 
 Any infinite unscaled binary-to-decimal \(n^4\) hit sequence must therefore leave every fixed run-count and fixed-weight family. The finiteness results are qualitative and ineffective.
-
