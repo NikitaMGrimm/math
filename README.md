@@ -9,9 +9,19 @@ Public collection of AI-assisted mathematical preprints and supporting proof not
 
 These manuscripts were produced with AI assistance (research drafting, auditing, and orchestration across Gemini 4 Neon, GPT 6.2 Astra, and GPT 6.2 Sol, directed by Nikita Maximilian Grimm). Each preprint below has passed an independent adversarial LLM full-manuscript audit on the exact delivered `.tex`/`.pdf` pair, with byte-identical `pdflatex` rebuilds.
 
-- **Not yet human peer-reviewed.** Paper 12 Section 1 (OEIS A341282 / A342363) is formally verified in zero-dependency Lean 4 ([lean/](lean/)); all remaining proofs are unformalized and may still contain subtle errors — please open an issue if you find one.
+- **Not yet human peer-reviewed.** Paper 12 Section 1 (OEIS A341282 / A342363) is formally verified in zero-dependency Lean 4 ([lean/](lean/)). The workspace also contains verified elementary clusters for Zeckendorf ranks, reversal-square cells and families, rational multiplier cells, prime-prefix identities, Bernoulli denominator phase cells, digit products, reciprocal defects and the binary (n^4) obstruction. An optional pinned Mathlib workspace contains the logarithmic prefix-cell and six-rank Bernoulli denominator checks. The analytic layers and the remaining paper-wide proofs are unformalized and may still contain subtle errors — please open an issue if you find one.
 - **Priority and attribution:** We defer completely to the mathematics community on priority, credit, and concurrent work. Known partial-access caveats and related literature are documented inside each paper and folder README.
 - **Lean 4:** Formalizations live in the shared top-level [lean/](lean/) Lake workspace (zero external dependencies).
+
+### Lean and Mathlib setup
+
+The optional [lean-mathlib/](lean-mathlib/) workspace uses a pinned Mathlib
+revision. Fresh worktrees must run `lake exe cache get` before `lake build` and
+verify that the cached Mathlib library contains roughly 6,400 `.olean` files.
+Use `LEAN_NUM_THREADS=8 nice -n 10 lake build` or `lake build -j8`, and avoid
+concurrent Lean builds. If the cache is unavailable, copy the package build
+from a sibling worktree with the same revisions. Compiling Mathlib from source
+requires explicit approval.
 
 ## Preprints (20 manuscripts · 358 pages)
 
@@ -71,6 +81,7 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/thresholds.md](notes/thresholds.md) — Closing the uniform one-base parabola fixed-target gap ($0\le\tau<1/2$) and narrowing the synchronized quadratic-triple threshold to $((1-\log_3 2)/2, 1/2)$.
 - [notes/reversal-endpoint-prefixes.md](notes/reversal-endpoint-prefixes.md) — Complete classification of full-length nonpalindromic reversal prefixes in the sharp $O(b^{2L/3})$ upper-endpoint window, plus infinite square-hit families.
 - [notes/reversal-midpoint-squares.md](notes/reversal-midpoint-squares.md) — Exact midpoint classification of reversal-square prefixes for $b\equiv 2\pmod 4$ (excluding the base-10 midpoint window and giving Pell bases $46,1538,\dots$).
+- [notes/reversal-square-length-17.md](notes/reversal-square-length-17.md) — Exhaustive decimal reversal-square search through length 17, including the new length-15 term \(756028308875175\) and the empty length 16.
 - [notes/central-binomial-suffixes.md](notes/central-binomial-suffixes.md) — Complete prime-power suffix classification of $\binom{2n}{n}^d$ on $p^a-p^b$ and unbounded exhaustive binary suffix / joint-exclusion classification through Hamming weight $7$.
 - [notes/logarithmic-words-several-radices.md](notes/logarithmic-words-several-radices.md) — Simultaneous multi-radix common-prefix exponent equal to the radix-log approximation exponent, and arbitrarily late $\gg n/\ln n$ consecutive binary-and-decimal runs of $\lfloor\ln n\rfloor$ prefixing $n$ and $p_n$.
 - [notes/arithmetic-function-prefix-words.md](notes/arithmetic-function-prefix-words.md) — Explicit nonconstant continuous periodic Euler-product leading coefficients for $\lfloor c(\ln n)^\alpha\rfloor$ prefixes in $\varphi(n)$ and $\sigma(n)$, plus unconditional prime-rank power-target counts for $p_j\#$ ($\alpha<1/3$) and $\operatorname{lcm}(1,\dots,p_j)$ ($\alpha<1/4$).
@@ -82,6 +93,22 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/bernoulli-denominator-prefixes.md](notes/bernoulli-denominator-prefixes.md) — Positive multiplier-independent natural density for reduced even Bernoulli denominators $D_n\preceq_b\lfloor gN_n\rfloor$, versus continuous nonconstant periodic cutoff profiles (no natural density) for adjacent pairs and fixed shift tuples.
 - [notes/digit-product-power-prefixes.md](notes/digit-product-power-prefixes.md) — Strict three-way separation of averaged ($Z(1)$), almost-everywhere typical, and Baire-residual maximum exponential growth bases for ordinary and nonzero digit-product prefixes of $\lfloor gn^d\rfloor$.
 - [notes/joint-prefix-suffix-fourier-spectra.md](notes/joint-prefix-suffix-fourier-spectra.md) — Subquadratic physical Fourier positivity and upper bound $0<\dim_F E_d\le\min(1-1/d,2/d)$ for all $d>1$ (strict non-Salem for $d>3$ and palindromes $d>5/2$), inverse Fourier dimension $0$ through $d=3$, and exact $\log\log$-decay attainment series for $\lfloor gb^{\lfloor cn^a\rfloor}\rfloor$.
+- [notes/cross-base-gap-laws.md](notes/cross-base-gap-laws.md) — General multiplicatively independent cross-base phase criteria, density laws, and an at-most-three-gap return law for successful blocks and missing output lengths.
+- [notes/unscaled-n4-prefix-obstruction.md](notes/unscaled-n4-prefix-obstruction.md) — A rigorous exclusion of every power-of-two input from the unscaled binary-to-decimal \(n^4\) prefix problem.
+- [notes/f5-one-hit-excursions.md](notes/f5-one-hit-excursions.md) — Exact nominal one-hit transition paths for the binary \(F_5\) graph, including the longer \(010010\) and \(010011\) excursions.
+- [notes/log-square-multiplier-one.md](notes/log-square-multiplier-one.md) — Exact shrinking-target reduction and a conditional \(\log_{10}Y\) asymptotic for full multiplier-one prefixes of \(\lfloor n^{\ln n}\rfloor\), with 634 certified hits through level \(10^6\).
+- [notes/fermat-prefix-finite-criterion.md](notes/fermat-prefix-finite-criterion.md) — Exact finite-cell criterion and explicit algebraic cutoff for binary Fermat prefixes, including the eventual one-hit law for \(g=\sqrt2\).
+- [notes/prime-prefix-width-deficit.md](notes/prime-prefix-width-deficit.md) — A three-form-sieve deduplication reduction for the prime-prefix width deficit and the conditional \(X\log\log X/(\log X)^2\) asymptotic.
+- [notes/critical-2-3-endpoint-reduction.md](notes/critical-2-3-endpoint-reduction.md) — Exact four-axis reduction at the \((2,3),(1,\sqrt2),\rho=4/3\) endpoint, dense \(G_\delta\) occupancy for one-base slices, and a measure-zero result for the full endpoint.
+- [notes/central-binomial-joint-hits.md](notes/central-binomial-joint-hits.md) — A power-of-two obstruction for central-binomial joint prefix–suffix hits and exact exclusion through \(10^8\) in 16 prime-power bases.
+- [notes/fixed-multiplier-cross-base.md](notes/fixed-multiplier-cross-base.md) — Exact block and output-length criteria for \(0<g\le1\), the complete \(g=a^{-r}\) family, and the obstruction to extending the phase law directly above \(g=1\).
+- [notes/prime-prefix-chain-height.md](notes/prime-prefix-chain-height.md) — A conditional \(H_b(X)\gg\log X/\log\log X\) theorem from Cramér-type prime-gap bounds and the finite-chain barriers to an unconditional rate.
+- [notes/g-positive-cross-base-memo.md](notes/g-positive-cross-base-memo.md) — Exact rational-multiplier cell and residue criteria above \(g=1\), a complete dependent-radix family, and a counterexample to a universal three-gap law.
+- [notes/prime-prefix-height-certificate.md](notes/prime-prefix-height-certificate.md) — Exact exhaustive heights \(H_2(10^9)=16\), \(H_3(10^9)=12\), and \(H_{10}(10^9)=8\), with reproducible C++ source and explicit chains.
+- [notes/growing-tuple-prime-chains.md](notes/growing-tuple-prime-chains.md) — Growing-tuple Hardy–Littlewood and random-prime hypotheses that together predict \(H_b(X)\sim\log X/\log\log X\).
+
+- [notes/g-positive-cross-base-scan.md](notes/g-positive-cross-base-scan.md) — Exhaustive \((2,3,5/3)\) scan through input block 32, with five observed gap sizes and a new gap of 8.
+- [notes/oeis-and-sequence-findings.md](notes/oeis-and-sequence-findings.md) — Durable summary of the OEIS-linked exact results, finite confirmations, asymptotic laws and open sequence problems.
 
 ## License
 

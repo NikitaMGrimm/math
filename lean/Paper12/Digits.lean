@@ -120,6 +120,68 @@ theorem digits_prefix_div {b : Nat} (hb : 2 ≤ b) (t n : Nat) (hn : 0 < n/b^t) 
     conv => rhs; rw [digitsBase, dif_pos hb, dif_neg hnb]
     exact h.trans ⟨[n%b], rfl⟩
 
+/-- A positive base-\(b\) word is a prefix exactly when its value is the
+    quotient after deleting a suffix of some base-\(b\) word. -/
+theorem digits_prefix_iff {b a n : Nat} (hb : 2 ≤ b) (ha : 0 < a) :
+    digitsBase b a <+: digitsBase b n ↔
+      ∃ k, a * b^k ≤ n ∧ n < (a + 1) * b^k := by
+  constructor
+  · intro hprefix
+    obtain ⟨ds, hds⟩ := hprefix
+    have hvn := digits_valid hb n
+    rw [← hds] at hvn
+    have hvds : Valid b ds := fun d hd => hvn d (List.mem_append_right _ hd)
+    have hlt := value_lt (show 0 < b by omega) hvds
+    have he : a * b^ds.length + value b ds = n := by
+      calc
+        a * b^ds.length + value b ds = value b (digitsBase b a ++ ds) := by
+          rw [value_append, digits_value hb a]
+        _ = value b (digitsBase b n) := by rw [hds]
+        _ = n := digits_value hb n
+    refine ⟨ds.length, ?_, ?_⟩
+    · omega
+    · rw [Nat.add_mul]
+      omega
+  · rintro ⟨k, hlo, hhi⟩
+    have hq : n / b^k = a := Nat.div_eq_of_lt_le hlo hhi
+    have hqpos : 0 < n / b^k := by simpa [hq] using ha
+    simpa [hq] using (digits_prefix_div hb k n hqpos)
+
+/-- The interval cells for a fixed positive prefix are pairwise disjoint. -/
+theorem prefix_cell_unique {b a n k l : Nat} (hb : 2 ≤ b) (ha : 0 < a)
+    (hk : a * b^k ≤ n ∧ n < (a + 1) * b^k)
+    (hl : a * b^l ≤ n ∧ n < (a + 1) * b^l) :
+    k = l := by
+  have sep : ∀ {i j : Nat}, i < j → (a + 1) * b^i ≤ a * b^j := by
+    intro i j hij
+    have hpow : b^i * 2 ≤ b^j := by
+      calc
+        b^i * 2 ≤ b^i * b := Nat.mul_le_mul_left _ hb
+        _ = b^(i + 1) := by rw [Nat.pow_succ]
+        _ ≤ b^j := Nat.pow_le_pow_right (by omega) (by omega)
+    have ha' : a + 1 ≤ 2 * a := by omega
+    calc
+      (a + 1) * b^i ≤ (2 * a) * b^i := Nat.mul_le_mul_right _ ha'
+      _ = a * (b^i * 2) := by ac_rfl
+      _ ≤ a * b^j := Nat.mul_le_mul_left _ hpow
+  by_cases h : k = l
+  · exact h
+  · rcases Nat.lt_or_gt_of_ne h with hkl | hlk
+    · have hsep := sep hkl
+      omega
+    · have hsep := sep hlk
+      omega
+
+/-- A positive prefix has exactly one suffix length in the cell characterization. -/
+theorem digits_prefix_cell_exists_unique {b a n : Nat} (hb : 2 ≤ b) (ha : 0 < a)
+    (hprefix : digitsBase b a <+: digitsBase b n) :
+    ∃ k, (a * b^k ≤ n ∧ n < (a + 1) * b^k) ∧
+      ∀ l, (a * b^l ≤ n ∧ n < (a + 1) * b^l) → l = k := by
+  obtain ⟨k, hk⟩ := (digits_prefix_iff hb ha).mp hprefix
+  refine ⟨k, hk, ?_⟩
+  intro l hl
+  exact (prefix_cell_unique (k := k) (l := l) hb ha hk hl).symm
+
 theorem digits_ten_decimal : digitsBase 10 10 = [1, 0] := by simp [digitsBase]
 theorem digits_ten_binary : digitsBase 2 10 = [1, 0, 1, 0] := by simp [digitsBase]
 
