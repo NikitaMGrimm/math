@@ -91,6 +91,7 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/central-binomial-joint-hits.md](notes/central-binomial-joint-hits.md) — A power-of-two obstruction for central-binomial joint prefix–suffix hits and exact exclusion through \(10^8\) in 16 prime-power bases.
 - [notes/fixed-multiplier-cross-base.md](notes/fixed-multiplier-cross-base.md) — Exact block and output-length criteria for \(0<g\le1\), the complete \(g=a^{-r}\) family, and the obstruction to extending the phase law directly above \(g=1\).
 - [notes/prime-prefix-chain-height.md](notes/prime-prefix-chain-height.md) — A conditional \(H_b(X)\gg\log X/\log\log X\) theorem from Cramér-type prime-gap bounds and the finite-chain barriers to an unconditional rate.
+- [notes/growing-tuple-prime-chains.md](notes/growing-tuple-prime-chains.md) — Growing-tuple Hardy–Littlewood and random-prime hypotheses that together predict \(H_b(X)\sim\log X/\log\log X\).
 
 ## License
 
