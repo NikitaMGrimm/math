@@ -4,6 +4,12 @@ The first gap of 16 in A342363 is the 97th difference, from 628 to 644. The Lean
 
 The reusable exact-cell extensions are in [PrefixCells](Paper12/PrefixCells.lean), and the elementary-versus-analysis plan is in [ROADMAP.md](ROADMAP.md).
 
+## Paper 3 exact power-sum core
+
+[RothPowerSums.lean](RothPowerSums.lean) formalizes the elementary identities used by the power-sum and shifted-ratio sections of [*Rational approximation to power-sum quotients and simultaneous recurrence*](../preprints/roth-power-sums-recurrence/roth-power-sums-recurrence.tex). It covers two-root power sums and their second-order recurrence over `Nat` and `Int`, degree-two and degree-three binomial expansions, the finite geometric factorization of `a^n - 1`, strict base monotonicity of that geometric sum, and the resulting cross-multiplied inequality for shifted power ratios.
+
+[RothPowerSumsCheck.lean](RothPowerSumsCheck.lean) checks concrete instances for the roots `2` and `3`, including the shifted-ratio inequality. The module stops at exact integer identities and finite inequalities. Roth estimates, the Subspace Theorem, logarithmic forms, approximation exponents, recurrence dimensions, and real analysis remain outside this zero-dependency core.
+
 ## Prime-prefix exact cluster
 
 The selected OEIS-related cluster is the prime-prefix chain definitions and elementary comparable-pair identities. It has the strongest exact payoff among the available choices because the core statements are finite word and integer identities. The Bernoulli denominator density profile and the Fermat count reduction require analytic distribution arguments that remain informal.

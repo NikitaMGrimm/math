@@ -9,6 +9,7 @@ import ReciprocalDefects
 import DigitProductCheck
 import BernoulliPrefixes
 import Paper9Check
+import RothPowerSums
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -20,7 +21,7 @@ run_cmd do
   let roots : List Lean.Name := [`Paper12, `CrossBase, `SelfPrefixSevenBases,
     `FermatPrefix, `PrimePrefix, `PrimeRadical,
     `ReversalMidpointSquares, `ReciprocalDefects, `DigitProduct,
-    `BernoulliPrefixes, `Paper9]
+    `BernoulliPrefixes, `Paper9, `RothPowerSums]
   for (n, _) in env.constants.toList do
     if roots.any (fun root => root.isPrefixOf n) && Lean.wasOriginallyTheorem env n then
       for dep in (← Lean.collectAxioms n) do
@@ -164,3 +165,12 @@ run_cmd do
 #print axioms Paper9.digits_prefix_iff_floorPrefixCell
 #print axioms Paper9.floorDiv_eq_iff_integerCell
 #print axioms Paper9.factorialPrefixHit_iff_digits
+#print axioms RothPowerSums.powerSum_succ
+#print axioms RothPowerSums.powerSum_recurrence
+#print axioms RothPowerSums.intPowerSum_recurrence
+#print axioms RothPowerSums.binomial_square_expansion
+#print axioms RothPowerSums.binomial_cube_expansion
+#print axioms RothPowerSums.geometricSum_succ
+#print axioms RothPowerSums.power_sub_one_eq
+#print axioms RothPowerSums.geometricSum_strict_mono
+#print axioms RothPowerSums.shifted_power_cross_lt
