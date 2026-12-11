@@ -28,6 +28,11 @@ def rationalFloorHit (p q t n : Nat) : Prop :=
 def prefixValue (a B k n : Nat) : Nat :=
   value B (digitsBase a (n / a^k))
 
+/-- The `T_r(n)` value obtained by reading the first `r` base-`a` digits of
+`n` in base `B`. -/
+def prefixValueAt (a B r n : Nat) : Nat :=
+  value B ((digitsBase a n).take r)
+
 /-- A hit with output base `a^ell` and integer multiplier `a^s`. -/
 def dependentHit (a ell s m h n : Nat) : Prop :=
   inputBlock a m n ∧ h ≤ m ∧
@@ -38,6 +43,129 @@ private theorem value_replicate_zero (b k : Nat) :
   induction k with
   | zero => simp [value]
   | succ k ih => simp [List.replicate, value, ih]
+
+private theorem value_zero_iff_replicate_zero {b : Nat} (hb : 0 < b)
+    {ds : List Nat} (hv : Valid b ds) :
+    value b ds = 0 ↔ ds = List.replicate ds.length 0 := by
+  induction ds with
+  | nil => simp [value]
+  | cons d ds ih =>
+    have hv' : Valid b ds := by
+      intro e he
+      exact hv e (List.mem_cons_of_mem _ he)
+    constructor
+    · intro hzero
+      have hsum : d * b^ds.length + value b ds = 0 := by
+        simpa [value] using hzero
+      have htail : value b ds = 0 := Nat.eq_zero_of_add_eq_zero_left hsum
+      have hprod : d * b^ds.length = 0 := Nat.eq_zero_of_add_eq_zero_right hsum
+      have hdigit : d = 0 :=
+        (Nat.mul_eq_zero.mp hprod).resolve_right (Nat.ne_of_gt (Nat.pow_pos hb))
+      have htail' := (ih hv').mp htail
+      calc
+        d :: ds = 0 :: List.replicate ds.length 0 := by
+          rw [hdigit]
+          exact congrArg (fun tail => 0 :: tail) htail'
+        _ = List.replicate (ds.length + 1) 0 := by rw [List.replicate_succ]
+        _ = List.replicate (d :: ds).length 0 := by
+          rw [hdigit]
+          simp
+    · intro hrep
+      rw [hrep]
+      exact value_replicate_zero b _
+
+/-- The appended block has exactly the power-multiplier behavior of a zero
+block. Positivity and validity make its value smaller than the next power,
+which forces the integer factor to be exact. -/
+theorem value_append_power_iff {B j n : Nat} {xs ys : List Nat}
+    (hB : 0 < B) (hvalid : Valid B ys) (hys : ys.length = j) :
+    value B (xs ++ ys) = B^j * n ↔
+      value B xs = n ∧ ys = List.replicate j 0 := by
+  have hyslt : value B ys < B^j := by
+    have hlt := value_lt hB hvalid
+    simpa [hys] using hlt
+  constructor
+  · intro heq
+    have hrel : value B xs * B^j + value B ys = B^j * n := by
+      calc
+        value B xs * B^j + value B ys = value B (xs ++ ys) := by
+          rw [value_append, hys]
+        _ = B^j * n := heq
+    have hle_mul : value B xs * B^j ≤ n * B^j := by
+      calc
+        value B xs * B^j ≤ value B xs * B^j + value B ys :=
+          Nat.le_add_right _ _
+        _ = B^j * n := hrel
+        _ = n * B^j := by ac_rfl
+    have hle : value B xs ≤ n :=
+      Nat.le_of_mul_le_mul_right hle_mul (Nat.pow_pos hB)
+    have hrel' : n * B^j = value B xs * B^j + value B ys := by
+      calc
+        n * B^j = B^j * n := by ac_rfl
+        _ = value B xs * B^j + value B ys := hrel.symm
+    have hdiff : (n - value B xs) * B^j = value B ys := by
+      calc
+        (n - value B xs) * B^j = n * B^j - value B xs * B^j := by
+          rw [Nat.sub_mul]
+        _ = (value B xs * B^j + value B ys) - value B xs * B^j := by
+          rw [hrel']
+        _ = value B ys := Nat.add_sub_cancel_left _ _
+    have hdiffzero : n - value B xs = 0 := by
+      by_cases hzero : n - value B xs = 0
+      · exact hzero
+      · have hpos : 0 < n - value B xs := Nat.pos_of_ne_zero hzero
+        have hp_le : B^j ≤ (n - value B xs) * B^j := by
+          calc
+            B^j = 1 * B^j := by simp
+            _ ≤ (n - value B xs) * B^j :=
+              Nat.mul_le_mul_right _ (by omega)
+        omega
+    have hxn : value B xs = n := by omega
+    have hyzero : value B ys = 0 := by
+      rw [← hdiff, hdiffzero]
+      simp
+    have hyszero := (value_zero_iff_replicate_zero hB hvalid).mp hyzero
+    exact ⟨hxn, by simpa [hys] using hyszero⟩
+  · rintro ⟨hxn, hyszero⟩
+    calc
+      value B (xs ++ ys) = value B xs * B^ys.length + value B ys :=
+        value_append B xs ys
+      _ = value B xs * B^j := by
+        rw [hys, hyszero, value_replicate_zero]
+        simp
+      _ = B^j * n := by rw [hxn]; ac_rfl
+
+/-- A power multiplier reaches a longer copied prefix exactly when the
+shorter prefix already equals the input integer and the intervening digits
+are zero. -/
+theorem prefix_value_power_iff {a B r j n : Nat}
+    (ha : 2 ≤ a) (hBa : a ≤ B)
+    (hwidth : r + j ≤ (digitsBase a n).length) :
+    prefixValueAt a B (r + j) n = B^j * n ↔
+      prefixValueAt a B r n = n ∧
+        ((digitsBase a n).drop r).take j = List.replicate j 0 := by
+  let ds := digitsBase a n
+  let xs := ds.take r
+  let ys := (ds.drop r).take j
+  have hvalidA : Valid a ds := by
+    exact digits_valid ha n
+  have hvalidB : Valid B ds := by
+    intro d hd
+    exact Nat.lt_of_lt_of_le (hvalidA d hd) hBa
+  have hjle : j ≤ (ds.drop r).length := by
+    simp [ds, List.length_drop]
+    omega
+  have hyslen : ys.length = j := by
+    dsimp [ys]
+    rw [List.length_take, Nat.min_eq_left hjle]
+  have hvalidY : Valid B ys := by
+    intro d hd
+    exact hvalidB d (List.mem_of_mem_drop (List.mem_of_mem_take hd))
+  have htake : ds.take (r + j) = xs ++ ys := by
+    exact List.take_add
+  have hlist := value_append_power_iff (B := B) (j := j) (n := n)
+    (xs := xs) (ys := ys) (by omega) hvalidY hyslen
+  simpa [prefixValueAt, ds, xs, ys, htake] using hlist
 
 /-- A positive base-`a` prefix is exactly a union of half-open integer cells. -/
 theorem prefix_cell_iff {a w n : Nat} (ha : 2 ≤ a) (hw : 0 < w) :

@@ -23,6 +23,27 @@ example : ∀ n, ¬(baseCell 2 3 1 n ∧ baseCell 2 3 2 n) := by
 example : prefixValue 2 10 2 13 = value 10 (digitsBase 2 3) := by
   exact prefix_value_eq_of_cell (by simp [baseCell])
 
+example :
+    value 3 ([1, 0, 1] ++ [0]) = 3^1 * 10 := by
+  apply (value_append_power_iff (B := 3) (j := 1) (n := 10)
+    (xs := [1, 0, 1]) (ys := [0]) (by decide) (by simp [Valid]) (by decide)).mpr
+  decide
+
+example :
+    prefixValueAt 2 3 (3 + 1) 10 = 3^1 * 10 ↔
+      prefixValueAt 2 3 3 10 = 10 ∧
+        ((digitsBase 2 10).drop 3).take 1 = List.replicate 1 0 := by
+  exact prefix_value_power_iff (a := 2) (B := 3) (r := 3) (j := 1) (n := 10)
+    (by decide) (by decide) (by simp [digitsBase])
+
+example : ¬ prefixValueAt 2 3 (3 + 1) 11 = 3^1 * 11 := by
+  intro h
+  have hzero := (prefix_value_power_iff (a := 2) (B := 3) (r := 3) (j := 1)
+    (n := 11) (by decide) (by decide) (by simp [digitsBase])).mp h
+  have hne : ¬(((digitsBase 2 11).drop 3).take 1 = List.replicate 1 0) := by
+    simp [digitsBase]
+  exact hne hzero.2
+
 example : rationalFloorHit 1 2 1 3 := by simp [rationalFloorHit]
 
 example : rationalHit 1 2 1 3 := by
