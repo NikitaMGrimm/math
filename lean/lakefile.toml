@@ -1,9 +1,15 @@
 name = "prefixWords"
 version = "0.1.0"
-defaultTargets = ["CheckAxioms"]
+defaultTargets = ["CheckAxioms", "ReversalMidpointSquaresTest"]
 
 [[lean_lib]]
 name = "Paper12"
 
 [[lean_lib]]
 name = "CheckAxioms"
+
+[[lean_lib]]
+name = "ReversalMidpointSquares"
+
+[[lean_lib]]
+name = "ReversalMidpointSquaresTest"
