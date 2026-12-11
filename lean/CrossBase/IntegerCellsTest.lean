@@ -81,4 +81,27 @@ example : dependentHit 3 2 1 3 2 (2 * 3^3) := by
   exact dependent_monomial_hit (ell := 2) (s := 1) (m := 3) (h := 2) (d := 2)
     (by decide) (by decide) (by decide) (by decide) (by decide)
 
+example : ∃ h n, dependentHit 3 2 0 2 h n := by
+  apply (dependent_radix_block_hit_iff (a := 3) (ell := 2) (s := 0) (m := 2)
+    (by decide) (by decide)).mpr
+  decide
+
+example : ¬(∃ h n, dependentHit 3 2 0 1 h n) := by
+  intro h
+  have hcrit := (dependent_radix_block_hit_iff
+    (a := 3) (ell := 2) (s := 0) (m := 1) (by decide) (by decide)).mp h
+  exact (by decide : ¬((1 + 0) % 2 = 0 ∧ 1 + 0 ≤ 2 * 1)) hcrit
+
+example {n : Nat} (hhit : dependentHit 3 2 0 2 1 n) :
+    n = 9 ∨ n = 18 := by
+  obtain ⟨d, hdpos, hdlt, hdn⟩ := dependent_hit_classification
+    (a := 3) (ell := 2) (s := 0) (m := 2) (h := 1) (n := n)
+    (by decide) (by decide) hhit
+  have hd : d = 1 ∨ d = 2 := by omega
+  rcases hd with h1 | h2
+  · left
+    simpa [h1, Nat.pow_succ] using hdn
+  · right
+    simpa [h2, Nat.pow_succ] using hdn
+
 end CrossBase
