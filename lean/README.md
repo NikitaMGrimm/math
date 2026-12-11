@@ -14,6 +14,12 @@ The reusable exact-cell extensions are in [PrefixCells](Paper12/PrefixCells.lean
 
 [Paper14.lean](Paper14.lean) defines Pascal's triangle and factorial tails over `Nat`. It proves the Pascal recurrence, vanishing above the diagonal, edge values, row symmetry, the factorial tail decomposition, and half-open prefix-cell endpoint and symmetry identities. [Paper14Check.lean](Paper14Check.lean) certifies selected entries from rows 8 and 10 in decimal and binary cells. The scope is finite arithmetic over natural numbers. Asymptotic row counts, discrepancy, and analytic number theory remain outside the development.
 
+## Paper 5 elementary integer core
+
+[Paper5.lean](Paper5.lean) formalizes the integer algebra used by the hyperbolic-toral-Fourier-targets paper. `Matrix2` is an explicit integer 2 by 2 matrix with natural powers, determinant, trace, multiplication associativity, determinant multiplicativity, determinant powers, trace cyclicity for two factors, the Cayley–Hamilton identity, and the induced second-order power recurrence. `Vector2` and `Matrix2.orbit` record the integer lattice action, and the cat matrix gives coordinate recurrences for its forward orbit. [Paper5Check.lean](Paper5Check.lean) checks concrete cat powers, determinants, orbit values, and recurrence instances. `Paper5Check` is included in the default zero-dependency Lake build.
+
+The formalized scope ends with exact integer identities and finite recurrence calculations. The paper's hyperbolicity, eigenvalue estimates, toral shrinking-target dynamics, oscillatory integrals, Fourier decay, measure constructions, and Hausdorff or Fourier dimension statements remain outside this module.
+
 ## Prime-prefix exact cluster
 
 The selected OEIS-related cluster is the prime-prefix chain definitions and elementary comparable-pair identities. It has the strongest exact payoff among the available choices because the core statements are finite word and integer identities. The Bernoulli denominator density profile and the Fermat count reduction require analytic distribution arguments that remain informal.

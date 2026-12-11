@@ -34,3 +34,9 @@ The current Paper 12 development covers the exact digit layer. The new
 reused by Papers 9, 11, 12, 14, 18, and 19. The analytic layers remain
 roadmap items until the workspace has the corresponding real, measure, and
 Fourier libraries.
+
+Paper 5 now has an elementary core in [`Paper5.lean`](Paper5.lean). It stops
+at integer 2 by 2 matrix algebra, power recurrences, and cat-map lattice
+orbits. Hyperbolicity, toral shrinking-target dynamics, oscillatory
+integrals, Fourier decay, measures, and dimensions remain outside this
+zero-dependency development.

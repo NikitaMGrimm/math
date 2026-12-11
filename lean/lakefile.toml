@@ -1,6 +1,6 @@
 name = "prefixWords"
 version = "0.1.0"
-defaultTargets = ["CheckAxioms", "ReversalMidpointSquaresTest", "CrossBase", "FermatPrefixCheck", "PrimePrefixCheck", "PrimeRadicalCheck", "ReciprocalDefectsTest", "DigitProductCheck", "BernoulliPrefixesCheck", "SelfPrefixSevenBasesCheck", "Paper9Check", "RothPowerSumsCheck", "Paper14Check"]
+defaultTargets = ["CheckAxioms", "ReversalMidpointSquaresTest", "CrossBase", "FermatPrefixCheck", "PrimePrefixCheck", "PrimeRadicalCheck", "ReciprocalDefectsTest", "DigitProductCheck", "BernoulliPrefixesCheck", "SelfPrefixSevenBasesCheck", "Paper9Check", "RothPowerSumsCheck", "Paper14Check", "Paper5Check"]
 
 [[lean_lib]]
 name = "Paper12"
@@ -43,6 +43,12 @@ name = "Paper14"
 
 [[lean_lib]]
 name = "Paper14Check"
+
+[[lean_lib]]
+name = "Paper5"
+
+[[lean_lib]]
+name = "Paper5Check"
 
 [[lean_lib]]
 name = "CheckAxioms"
