@@ -40,9 +40,47 @@ The middle expression is an integer, so it must equal zero. That would give
 \]
 which is impossible for \(m\ge1\) because the right side is divisible by \(5\) and the left side is not. \(\square\)
 
-The same calculation explains why this family does not provide an obvious source of hits. The full-prefix window has relative width \(10^{-m}\), while the nearest distinct integer comparison after clearing denominators is already separated at a larger exponential scale.
+## Certified block search
+
+The binary reinterpretation can be updated exactly by
+\[
+ R(1)=1,\qquad
+ R(n+1)=R(n)+10^t-\frac{10^t-1}{9},
+ \qquad t=v_2(n+1).
+\]
+Using arbitrary-precision integer interval bounds for each binary prefix block, the exact prefix test found only \(n=1\) in
+\[
+ 1\le n\le10^8,
+\]
+in every block \(2^m\le n<2^{m+1}\) for \(m\le1000\), and in the isolated block \(2^{5000}\le n<2^{5001}\). The block certificate covers every integer below
+\[
+2^{1001}\approx2.14\cdot10^{301}
+\]
+without enumerating the individual integers.
+
+For \(2^m\le n<2^{m+1}\), writing \(x=n/2^m\) and \(F_m=R(n)/10^m\), the exact condition is
+\[
+ 0\le \frac{(8/5)^m}{10^k}x^4-F_m<10^{-m}.
+\]
+This exposes the coupled shrinking-target structure. The phase drift is \(\log_{10}(8/5)\), while \(F_m\) depends on the entire binary word.
+
+## Fixed sparse binary words
+
+The power-of-two obstruction extends to every fixed binary word followed by a long zero tail. Fix \(E\ge1\), put \(A=R(E)\), and let \(n=E2^t\). Then \(R(n)=A10^t\). A full hit would imply
+\[
+ 0\le E^48^t-A5^t10^k<\frac{10^k}{2^t}.
+\]
+The lower inequality gives
+\[
+ \frac{10^k}{2^t}\le\frac{E^4}{A}\left(\frac45\right)^t.
+\]
+For sufficiently large \(t\), the right side is below \(1\), forcing
+\[
+ E^48^t=A5^t10^k.
+\]
+The \(5\)-adic valuations of the two sides are incompatible once \(t>4v_5(E)\). Thus every fixed binary prefix followed by an arbitrarily long zero tail gives only finitely many \(n^4\) hits.
 
 ## A broader sparse-family question
 
-For a fixed binary word \(w\) repeated with a long zero tail, its decimal reinterpretation has the form \(C10^m+D\), while the corresponding integer is \(E2^m+F\). A similar argument may exclude many such families by comparing the first nonzero integer gap after clearing denominators. The remaining \(n^4\) problem requires binary words whose nonzero positions vary with \(m\).
+The general cross-base Subspace-Theorem argument already shows that an infinite \(n^4\) hit sequence with a bounded number of binary digit runs is impossible. Consequently, any infinite sequence of hits must have binary run count tending to infinity. The remaining problem requires binary words whose nonzero positions vary with \(m\), with no fixed finite-run template.
 
