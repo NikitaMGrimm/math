@@ -30,13 +30,16 @@ The hit condition is
  0\le F(n)-k<\lambda(n).
 \tag{1}
 \]
-The inverse of \(F\) is
+The increasing-branch inverse of \(F\) is
 \[
  X_k=F^{-1}(k)
  =\exp\left(\frac{1+\sqrt{1+4k\ln 10}}2\right).
 \tag{2}
 \]
-Let \(Y_k\) solve \(F(Y_k)-\lambda(Y_k)=k\). For all sufficiently large \(k\), monotonicity gives the exact candidate interval
+For integer \(n\ge1\), the lower branch contributes only \(n=1\) at
+\(k=0\). Indeed, \(F(1)=0\), \(F(2)<0\), and \(F(n)>0\) for \(n\ge3\).
+Let \(Y_k\) solve \(F(Y_k)-\lambda(Y_k)=k\). On the increasing branch,
+monotonicity gives the exact candidate interval
 \[
  X_k\le n<Y_k.
 \tag{3}
@@ -52,7 +55,7 @@ Since \(\tau_k<1\) eventually, there is at most one candidate integer. With
 \[
  \rho_k=\lceil X_k\rceil-X_k,
 \]
-the exact test becomes
+the exact upper-branch test becomes
 \[
  \boxed{\text{a full hit at level \(k\) occurs exactly when }\rho_k<\tau_k.}
 \tag{5}
@@ -136,14 +139,26 @@ The exact equivalence (5), the conditional theorem, the unconditional near-full 
 
 The implication in (6) is conditional on the quantitative hypothesis
 \(D_N=o(N^{-1/2})\). The variable target lengths in the proof can be handled
-by a fixed-ratio sandwich. For \(K<k\le(1+\delta)K\), the expansion (4)
-places every \(\tau_k\) between the minimum and maximum endpoint lengths on
-that block. Applying discrepancy at those two fixed lengths gives upper and
-lower bounds with error \(o(\sqrt K)\). The endpoint main terms differ by
-\(O(\delta\sqrt K)\). First letting \(K\to\infty\) at fixed \(\delta\), and
-then letting \(\delta\downarrow0\), gives the claimed block asymptotic and
-then (6). This argument supplies no estimate for \(D_N\) itself, so (6) is
-not an unconditional asymptotic.
+by a fixed-ratio sandwich. Write \(M=\lfloor(1+\delta)K\rfloor\) and
+\(C_N(t)=\#\{1\le k\le N:\rho_k<t\}\). If
+\(\tau_-=\min_{K<k\le M}\tau_k\) and
+\(\tau_+=\max_{K<k\le M}\tau_k\), then the strict endpoint convention gives
+
+\[
+C_M(\tau_-)-C_K(\tau_-)
+\le \#\{K<k\le M:\rho_k<\tau_k\}
+\le C_M(\tau_+)-C_K(\tau_+).
+\]
+
+The discrepancy hypothesis makes each fixed-length difference equal to
+\((M-K)t+o(\sqrt K)\). From (4), the endpoint lengths differ by
+\(O(\delta K^{-1/2})\), so their main terms differ by
+\(O(\delta^2\sqrt K)\), while the block mass is comparable to
+\(\delta\sqrt K\). Thus, first letting \(K\to\infty\) at fixed
+\(\delta\), and then letting \(\delta\downarrow0\), gives the block
+\asymptotic. Summing a geometric block decomposition then gives (6). This
+argument supplies no estimate for \(D_N\) itself, so (6) is not an
+unconditional asymptotic.
 
 ## Certified extension
 
@@ -194,4 +209,36 @@ separate \(n=1\) hit, the reported finite total is 634 hits. The run reached
 
 This is a finite certificate only. It gives no lower bound beyond the
 certified range and does not establish the conjectural asymptotic.
+
+## Finite hit-level and gap statistics
+
+For the certified upper-branch list, write
+
+\[
+0=h_0<h_1<\cdots<h_{632}=992609,
+\qquad g_i=h_i-h_{i-1}\quad(1\le i\le632).
+\]
+
+The cumulative counts obtained from the output line named hit_levels= are
+
+| cutoff \(K\) | \(\#\{i:h_i\le K\}\) |
+|---:|---:|
+| \(10\) | 4 |
+| \(100\) | 10 |
+| \(1{,}000\) | 22 |
+| \(10{,}000\) | 54 |
+| \(100{,}000\) | 209 |
+| \(1{,}000{,}000\) | 633 |
+
+The 632 gaps have minimum 1, maximum 15,460, arithmetic mean
+
+\[
+\frac{992609}{632}=1570.583860759494\ldots,
+\]
+
+and median 815.5. The maximum gap is the interval
+\(884902\to900362\). Using nearest-rank quantiles, the 25th, 75th, 90th,
+95th, and 99th percentiles are 275, 2050, 4087, 5848, and 9286. Exactly two
+gaps equal 1, namely \(2\to3\) and \(16\to17\), so the longest consecutive
+run of hit levels has length two.
 
