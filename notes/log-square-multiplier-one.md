@@ -132,3 +132,66 @@ The natural conjecture remains
 \]
 The exact equivalence (5), the conditional theorem, the unconditional near-full bound, and the certified finite range isolate the missing input as a critical discrepancy estimate for the explicit sequence \(X_k\).
 
+## Audit of the conditional implication
+
+The implication in (6) is conditional on the quantitative hypothesis
+\(D_N=o(N^{-1/2})\). The variable target lengths in the proof can be handled
+by a fixed-ratio sandwich. For \(K<k\le(1+\delta)K\), the expansion (4)
+places every \(\tau_k\) between the minimum and maximum endpoint lengths on
+that block. Applying discrepancy at those two fixed lengths gives upper and
+lower bounds with error \(o(\sqrt K)\). The endpoint main terms differ by
+\(O(\delta\sqrt K)\). First letting \(K\to\infty\) at fixed \(\delta\), and
+then letting \(\delta\downarrow0\), gives the claimed block asymptotic and
+then (6). This argument supplies no estimate for \(D_N\) itself, so (6) is
+not an unconditional asymptotic.
+
+## Certified extension
+
+The reproducible script
+[`log_square_multiplier_one_search.py`](log_square_multiplier_one_search.py)
+uses Arb ball arithmetic through the pinned `python-flint==0.9.0` package. At
+each level it certifies the integer \(n=\lceil X_k\rceil\) by proving
+\(n-1<X_k\le n\). It then evaluates
+
+\[
+ A=F(n)-k,\qquad
+ \lambda=\log_{10}(1+1/n)
+\]
+
+as balls. A hit is recorded only after the endpoint inequalities prove
+\(0\le A<\lambda\). A miss is recorded only after they prove
+\(A\ge\lambda\). Ambiguous intervals trigger a precision doubling, and an
+unresolved level aborts the run.
+
+The scan does not omit a second candidate at a small level. For \(X_k\ge e\),
+on \([X_k,X_k+1]\) one has
+\[
+ F'(x)\ge\frac1{(X_k+1)\ln 10}
+ >\log_{10}\left(1+\frac1{X_k+1}\right).
+\]
+Consequently \(Y_k<X_k+1\), so \(\lceil X_k\rceil\) is the only possible
+integer for every scanned upper-branch level, including \(k=0\). Here
+\(F-\lambda\) is increasing on \([e,\infty)\), which gives the stated
+ordering of \(Y_k\).
+
+The command
+
+```text
+uv run notes/log_square_multiplier_one_search.py --max-k 1000000
+```
+
+certified every upper-branch level \(0\le k\le10^6\). It found 633 levels
+with \(n\ge3\), including the 54 levels already listed through \(10{,}000\),
+and 579 additional levels above \(10{,}000\). The first additional level is
+\(10189\), the last hit in the certified range is \(k=992609\), and the
+candidate at the terminal level has 660 decimal digits. Together with the
+separate \(n=1\) hit, the reported finite total is 634 hits. The run reached
+2351 Arb bits and produced the hit-level SHA-256 digest
+
+```text
+4f0dc4bcef2e441427824402f7757682d75e68e3ba7ee1be335c2dde3a27e058
+```
+
+This is a finite certificate only. It gives no lower bound beyond the
+certified range and does not establish the conjectural asymptotic.
+
