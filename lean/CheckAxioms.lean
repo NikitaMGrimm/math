@@ -2,6 +2,7 @@ import Paper12
 import CrossBase
 import PrimePrefix
 import ReversalMidpointSquares
+import ReciprocalDefects
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -10,7 +11,7 @@ run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   let env ← Lean.getEnv
   let roots : List Lean.Name := [`Paper12, `CrossBase, `PrimePrefix,
-    `ReversalMidpointSquares]
+    `ReversalMidpointSquares, `ReciprocalDefects]
   for (n, _) in env.constants.toList do
     if roots.any (fun root => root.isPrefixOf n) && Lean.wasOriginallyTheorem env n then
       for dep in (← Lean.collectAxioms n) do
@@ -103,3 +104,5 @@ run_cmd do
 #print axioms ReversalMidpointSquares.decimal_two_square_window_empty
 #print axioms ReversalMidpointSquares.decimal_three_square_window_iff
 #print axioms ReversalMidpointSquares.decimal_midpoint_palindrome_exclusion
+#print axioms ReciprocalDefects.defectAt_iff_pronic_power
+#print axioms ReciprocalDefects.defectAt_pronic_base
