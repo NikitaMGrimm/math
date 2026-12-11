@@ -10,8 +10,8 @@ open Nat Finset
 Mathlib supplies the recursively defined rational Bernoulli numbers.  The
 finite product below is the von Staudt--Clausen denominator candidate.  The
 theorems check the identity against the actual rational denominator for the
-first six positive even ranks.  A general von Staudt--Clausen theorem is not
-claimed here.
+first twelve positive even ranks.  A general von Staudt--Clausen theorem is
+not claimed here.
 -/
 
 /-- The reduced denominator of the even Bernoulli number `B_(2n)`. -/
@@ -48,6 +48,30 @@ theorem bernoulli_even_denominator_six :
     bernoulliEvenDenominator 6 = finiteVonStaudtProduct 6 := by
   native_decide
 
+theorem bernoulli_even_denominator_seven :
+    bernoulliEvenDenominator 7 = finiteVonStaudtProduct 7 := by
+  native_decide
+
+theorem bernoulli_even_denominator_eight :
+    bernoulliEvenDenominator 8 = finiteVonStaudtProduct 8 := by
+  native_decide
+
+theorem bernoulli_even_denominator_nine :
+    bernoulliEvenDenominator 9 = finiteVonStaudtProduct 9 := by
+  native_decide
+
+theorem bernoulli_even_denominator_ten :
+    bernoulliEvenDenominator 10 = finiteVonStaudtProduct 10 := by
+  native_decide
+
+theorem bernoulli_even_denominator_eleven :
+    bernoulliEvenDenominator 11 = finiteVonStaudtProduct 11 := by
+  native_decide
+
+theorem bernoulli_even_denominator_twelve :
+    bernoulliEvenDenominator 12 = finiteVonStaudtProduct 12 := by
+  native_decide
+
 theorem finiteVonStaudtProduct_one : finiteVonStaudtProduct 1 = 6 := by
   native_decide
 
@@ -64,6 +88,24 @@ theorem finiteVonStaudtProduct_five : finiteVonStaudtProduct 5 = 66 := by
   native_decide
 
 theorem finiteVonStaudtProduct_six : finiteVonStaudtProduct 6 = 2730 := by
+  native_decide
+
+theorem finiteVonStaudtProduct_seven : finiteVonStaudtProduct 7 = 6 := by
+  native_decide
+
+theorem finiteVonStaudtProduct_eight : finiteVonStaudtProduct 8 = 510 := by
+  native_decide
+
+theorem finiteVonStaudtProduct_nine : finiteVonStaudtProduct 9 = 798 := by
+  native_decide
+
+theorem finiteVonStaudtProduct_ten : finiteVonStaudtProduct 10 = 330 := by
+  native_decide
+
+theorem finiteVonStaudtProduct_eleven : finiteVonStaudtProduct 11 = 138 := by
+  native_decide
+
+theorem finiteVonStaudtProduct_twelve : finiteVonStaudtProduct 12 = 2730 := by
   native_decide
 
 end PrefixWordsMathlib

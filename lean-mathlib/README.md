@@ -39,5 +39,7 @@ dependency project remains independent and can be checked with
 
 [BernoulliDenominators.lean](BernoulliDenominators.lean) compares Mathlib's
 reduced denominators of `B_(2n)` with the finite von Staudt--Clausen product
-for ranks one through six. The existing project remains independent and can be
-checked with `cd ../lean && lake build`.
+for ranks one through twelve using reproducible `native_decide` checks. These
+are finite computations and do not establish the general von Staudt--Clausen
+theorem. The existing project remains independent and can be checked with
+`cd ../lean && lake build`.
