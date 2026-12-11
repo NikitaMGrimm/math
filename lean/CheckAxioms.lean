@@ -1,4 +1,7 @@
 import Paper12
+import CrossBase
+import PrimePrefix
+import ReversalMidpointSquares
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -6,8 +9,10 @@ import Lean.Elab.Command
 run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
   let env ← Lean.getEnv
+  let roots : List Lean.Name := [`Paper12, `CrossBase, `PrimePrefix,
+    `ReversalMidpointSquares]
   for (n, _) in env.constants.toList do
-    if (`Paper12).isPrefixOf n && Lean.wasOriginallyTheorem env n then
+    if roots.any (fun root => root.isPrefixOf n) && Lean.wasOriginallyTheorem env n then
       for dep in (← Lean.collectAxioms n) do
         unless allowed.contains dep do
           throwError "{n} depends on {dep}"
@@ -86,3 +91,15 @@ run_cmd do
 #print axioms Paper12.Rotation.tailCount_mono
 #print axioms Paper12.Rotation.tally_le
 #print axioms Paper12.Rotation.tally_mono
+#print axioms CrossBase.prefix_cell_iff
+#print axioms CrossBase.rational_hit_in_interval_iff_endpoints
+#print axioms CrossBase.finite_input_cell_floor_hit_iff_endpoints
+#print axioms PrimePrefix.primePrefix_iff_append
+#print axioms PrimePrefix.primePrefix_iff_quotient_remainder
+#print axioms PrimePrefix.suffix_length_unique
+#print axioms PrimePrefix.append_compose
+#print axioms PrimePrefix.primePrefix_trans
+#print axioms ReversalMidpointSquares.square_reversal_prefix_cell_iff
+#print axioms ReversalMidpointSquares.decimal_two_square_window_empty
+#print axioms ReversalMidpointSquares.decimal_three_square_window_iff
+#print axioms ReversalMidpointSquares.decimal_midpoint_palindrome_exclusion
