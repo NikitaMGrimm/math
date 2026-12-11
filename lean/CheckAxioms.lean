@@ -110,6 +110,8 @@ run_cmd do
 #print axioms ReversalMidpointSquares.decimal_midpoint_palindrome_exclusion
 #print axioms ReciprocalDefects.defectAt_iff_pronic_power
 #print axioms ReciprocalDefects.defectAt_pronic_base
+#print axioms ReciprocalDefects.defectAt_one_iff_pronic
+#print axioms ReciprocalDefects.not_defectAt_zero
 #print axioms DigitProduct.decimal_product_prefix_iff
 #print axioms DigitProduct.binary_nonzero_product_cell
 #print axioms DigitProduct.ordinary_completion_count_formula
