@@ -62,9 +62,9 @@ See [the iterated-prefix preprint](../preprints/iterated-prefix-chains/README.md
 
 ### A059795
 
-For the decimal reversal-square prefix problem, the exhaustive search recovers all 12 nonpalindromic terms through length 14. It also checks four much larger b-file entries directly. The global infinitude question remains open.
+For the decimal reversal-square prefix problem, the exact search recovers all 12 nonpalindromic terms through length 14, finds the new length-15 term \(756028308875175\), finds no length-16 term, and recovers the two length-17 b-file entries. Four later b-file entries are also checked directly. The global infinitude question remains open.
 
-See [the reversal-square note](reversal-midpoint-squares.md).
+See [the midpoint note](reversal-midpoint-squares.md) and [the length-17 certificate](reversal-square-length-17.md).
 
 ### A352463
 
@@ -112,9 +112,9 @@ See [the divisor and digit preprint](../preprints/divisor-and-digit-regular-pref
 
 ### A000215
 
-For binary Fermat numbers, every fixed positive multiplier gives about \(\log_2 X\) prefix hits through index \(X\). The error is of iterated-logarithm size in general and bounded for algebraic multipliers.
+For binary Fermat numbers, every fixed positive multiplier gives about \(\log_2 X\) prefix hits through index \(X\). The error is of iterated-logarithm size in general and bounded for algebraic multipliers. The finite-cell theorem gives an eventual exact one-hit block law for algebraic \(g=2^j c\), and for \(\sqrt2\) the cutoff is \(L=2\), with hits \(1,5,11,\ldots\) and \(\lvert N_g(X)-\log_2X\rvert\le2\) for \(X\ge4\).
 
-See [the Fermat-orbit preprint](../preprints/doubly-exponential-orbit-prefixes/README.md).
+See [the Fermat-orbit preprint](../preprints/doubly-exponential-orbit-prefixes/README.md) and [the finite criterion](fermat-prefix-finite-criterion.md).
 
 ### A027641 and A027642
 
@@ -142,9 +142,9 @@ For right-truncatable-prime-style prefix posets, the number of comparable prime 
 \frac{X\log\log X}{(\log b)(\log X)}.
 \]
 
-A typical prime has about \(\log\log X/\log b\) prime ancestors. The sharp order of the longest prime-prefix chain remains open. The natural conditional prediction is \(\log X/\log\log X\).
+A typical prime has about \(\log\log X/\log b\) prime ancestors. Exact exhaustive certificates give \(H_2(10^9)=16\), \(H_3(10^9)=12\), and \(H_{10}(10^9)=8\). The sharp order of the longest prime-prefix chain remains open. The natural conditional prediction is \(\log X/\log\log X\).
 
-See [the prime-prefix preprint](../preprints/prime-and-power-prefix-posets/README.md).
+See [the prime-prefix preprint](../preprints/prime-and-power-prefix-posets/README.md) and [the \(10^9\) certificate](prime-prefix-height-certificate.md).
 
 ## Similar sequence problems with partial progress
 
@@ -152,13 +152,13 @@ See [the prime-prefix preprint](../preprints/prime-and-power-prefix-posets/READM
 
 - For the independent example \((a,B,g)=(2,3,5/3)\), exhaustive scanning through block 32 gives successful blocks \(0,1,7,10,15,18,26,29\). The gaps are \(1,6,3,5,3,8,3\), so five distinct gap sizes occur and a universal three-gap law above multiplier one is false. The eventual gap set for this example is still unknown.
 
-- Reversal-square prefixes have explicit infinite families in several bases. Every base divisible by four has a nonpalindromic hit at every sufficiently large odd length, and bases congruent to three modulo four have analogous even-length families from base 7 onward. The decimal sequence A059795 is finite-confirmed through length 14, with four further b-file entries checked directly, while global infinitude remains open.
+- Reversal-square prefixes have explicit infinite families in several bases. Every base divisible by four has a nonpalindromic hit at every sufficiently large odd length, and bases congruent to three modulo four have analogous even-length families from base 7 onward. The decimal sequence A059795 is now exhaustively certified through length 17, with a new length-15 term and no length-16 term, while global infinitude remains open.
 
 - Binary-to-decimal prefixes of \(n^4\) have only the trivial hit \(n=1\) below \(2^{1001}\). Fixed sparse binary families and every fixed run-count family have only finitely many hits. The all-integer question remains open. See [the \(n^4\) note](unscaled-n4-prefix-obstruction.md).
 
 - Central-binomial prefix-suffix joint hits are absent through \(10^8\) in sixteen prime-power bases. Infinitude remains open. See [the central-binomial note](central-binomial-joint-hits.md).
 
-- The sequence \(\lfloor n^{\ln n}\rfloor\) has an exact shrinking-target formulation. A certified search through level 10000 finds 54 hits with \(n\ge3\), plus the trivial hit at 1. The conjectural asymptotic is \(\log_{10}X\). See [the multiplier-one note](log-square-multiplier-one.md).
+- The sequence \(\lfloor n^{\ln n}\rfloor\) has an exact shrinking-target formulation. Certified Arb searches find 54 upper-branch hits through level 10000 and 633 through level \(10^6\), plus the trivial hit at 1. The last certified level is 992609. The conjectural asymptotic is \(\log_{10}X\). See [the multiplier-one note](log-square-multiplier-one.md).
 
 - A universal three-gap law for fixed multipliers above one is false. The example \((a,B,g)=(2,3,5/3)\) has five observed gap sizes, including 8, in the exhaustive scan through block 32. See [the positive-multiplier scan](g-positive-cross-base-scan.md).
 
