@@ -50,4 +50,26 @@ theorem defectAt_pronic_base (n : Nat) :
   apply defectAt_iff_pronic_power.mpr
   simp [Nat.mul_comm]
 
+/-- At the first positive level, the defect bases are exactly the pronics. -/
+theorem defectAt_one_iff_pronic {b n : Nat} :
+    defectAt b n 1 ↔ b = n * (n + 1) := by
+  rw [defectAt_iff_pronic_power]
+  simp
+
+/-- The zeroth power cannot lie in a reciprocal defect window. -/
+theorem not_defectAt_zero {b n : Nat} :
+    ¬ defectAt b n 0 := by
+  intro h
+  have hpow := (defectAt_iff_pronic_power.mp h)
+  simp at hpow
+  cases n with
+  | zero => omega
+  | succ n =>
+      have hprod : 2 ≤ (n + 1) * (n + 2) := by
+        have hmul := Nat.mul_le_mul (show 1 ≤ n + 1 by omega)
+          (show 2 ≤ n + 2 by omega)
+        simpa using hmul
+      have hpow' : 1 = (n + 1) * (n + 2) := by simpa using hpow
+      omega
+
 end ReciprocalDefects
