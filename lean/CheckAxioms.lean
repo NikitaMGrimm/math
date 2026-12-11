@@ -3,6 +3,7 @@ import CrossBase
 import SelfPrefixSevenBases
 import FermatPrefix
 import PrimePrefix
+import PrimeRadical
 import ReversalMidpointSquares
 import ReciprocalDefects
 import DigitProductCheck
@@ -15,7 +16,8 @@ run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound,
     ``Lean.ofReduceBool]
   let env ← Lean.getEnv
-  let roots : List Lean.Name := [`Paper12, `CrossBase, `SelfPrefixSevenBases, `FermatPrefix, `PrimePrefix,
+  let roots : List Lean.Name := [`Paper12, `CrossBase, `SelfPrefixSevenBases,
+    `FermatPrefix, `PrimePrefix, `PrimeRadical,
     `ReversalMidpointSquares, `ReciprocalDefects, `DigitProduct,
     `BernoulliPrefixes]
   for (n, _) in env.constants.toList do
@@ -127,6 +129,14 @@ run_cmd do
 #print axioms PrimePrefix.suffix_length_unique
 #print axioms PrimePrefix.append_compose
 #print axioms PrimePrefix.primePrefix_trans
+#print axioms PrimeRadical.mem_primeFactors_iff
+#print axioms PrimeRadical.mem_primeFactors_iff_of_pos
+#print axioms PrimeRadical.primeFactors_nodup
+#print axioms PrimeRadical.radical_pos
+#print axioms PrimeRadical.squarefree_iff_support
+#print axioms PrimeRadical.squarefree_iff_prime_square_not_dvd_of_pos
+#print axioms PrimeRadical.radicalStrictPrefix_iff_cell
+#print axioms PrimeRadical.radicalStrictPrefix_iff_append
 #print axioms ReversalMidpointSquares.square_reversal_prefix_cell_iff
 #print axioms ReversalMidpointSquares.decimal_two_square_window_empty
 #print axioms ReversalMidpointSquares.decimal_three_square_window_iff

@@ -12,6 +12,10 @@ The selected OEIS-related cluster is the prime-prefix chain definitions and elem
 
 [PrimePrefixCheck.lean](PrimePrefixCheck.lean) contains concrete decimal checks for the chain (3\prec_{10}31\prec_{10}313), the append composition law, and the quotient/remainder criterion. The focused target is included in the default Lake build.
 
+## Prime-factor and radical finite core
+
+[PrimeRadical.lean](PrimeRadical.lean) formalizes the finite Paper 17 layer over `Nat`. `primeFactors` is a bounded, duplicate-free list with an exact membership theorem for prime divisibility. `radical` is its finite support product, and `Squarefree` is characterized by the absence of prime-square divisors. `radicalStrictPrefix_iff_cell` and `radicalStrictPrefix_iff_append` reduce strict radical prefixes to the same half-open integer cells used by the other prefix modules. [PrimeRadicalCheck.lean](PrimeRadicalCheck.lean) checks support, radical, squarefree, and decimal `R(100)=10` certificates. Prime-distribution asymptotics, smooth cofactors, density, and real analysis remain outside this module. The focused target is included in the default Lake build.
+
 ## Bernoulli denominator and phase exact cluster
 
 [BernoulliPrefixes.lean](BernoulliPrefixes.lean) formalizes the integer layer of the Bernoulli-prefix note. `phaseCell` and `phaseHit` encode a fixed positive rational multiplier `p/q`, a denominator prefix `d`, and the half-open suffix cell. `phase_hit_iff_prefix` identifies this cell test with the ordinary base-`b` prefix of `floor (p*n/q)`, while `phase_cell_lower_boundary`, `phase_cell_upper_boundary`, and `phase_cell_exponent_unique` record the endpoint convention and exponent uniqueness.
@@ -36,7 +40,7 @@ sha256sum --strict -c verification.sha256
 
 With a normal elan installation on another machine, use its own bin directory on `PATH`. The default target imports every proof. It rejects a public theorem whose transitive dependencies exceed `propext`, `Classical.choice`, and `Quot.sound`. It also prints the dependencies of every named public theorem. The complete expected output is in [axiom-report.txt](axiom-report.txt). The two finite certificates use Lean kernel reduction. The toolchain and bundled Lean libraries suffice for the build.
 
-The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 107 public theorems across the exact prefix modules. Of these, 69 use `propext`, `Classical.choice` and `Quot.sound`, 32 use `propext` and `Quot.sound`, four use only `propext`, and two digit-product checks use the kernel's `Lean.ofReduceBool` native-computation axiom. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
+The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 115 public theorems across the exact prefix modules. Of these, 72 use `propext`, `Classical.choice` and `Quot.sound`, 37 use `propext` and `Quot.sound`, four use only `propext`, and two digit-product checks use the kernel's `Lean.ofReduceBool` native-computation axiom. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
 
 ## Definitions and indexing
 
