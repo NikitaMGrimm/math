@@ -36,7 +36,7 @@ sha256sum --strict -c verification.sha256
 
 With a normal elan installation on another machine, use its own bin directory on `PATH`. The default target imports every proof. It rejects a public theorem whose transitive dependencies exceed `propext`, `Classical.choice`, and `Quot.sound`. It also prints the dependencies of every named public theorem. The complete expected output is in [axiom-report.txt](axiom-report.txt). The two finite certificates use Lean kernel reduction. The toolchain and bundled Lean libraries suffice for the build.
 
-The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 102 public theorems across the exact prefix modules. Of these, 66 use `propext`, `Classical.choice` and `Quot.sound`, 30 use `propext` and `Quot.sound`, four use only `propext`, and two digit-product checks use the kernel's `Lean.ofReduceBool` native-computation axiom. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
+The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 107 public theorems across the exact prefix modules. Of these, 69 use `propext`, `Classical.choice` and `Quot.sound`, 32 use `propext` and `Quot.sound`, four use only `propext`, and two digit-product checks use the kernel's `Lean.ofReduceBool` native-computation axiom. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
 
 ## Definitions and indexing
 
@@ -66,6 +66,10 @@ For $P=10^{k-1}$ and $Q=2^{\lfloor\log_2 P\rfloor}$ the criterion is $5P\ge9Q$. 
 The density proof counts how often multiplying two normalized powers crosses the next power of two. Summing the resulting changes of binary exponent in two orders gives the comparison for intervals with orbit endpoints. A pigeonhole argument supplies orbit endpoints on either side of a prescribed rational threshold. All these comparisons are over natural numbers. For every strict rational lower cut $p/q$ of $\log_2(10/9)$ the proof gives $pN<q\,\mathrm{count}(N)$ eventually, and for every strict upper cut it gives the reverse inequality. In particular $0.15200<\mathrm{count}(N)/N<0.15201$ eventually.
 
 The nonperiodicity proof uses a different consequence of normalization. A period of the gaps would put an infinite arithmetic progression inside the missing lengths. On such a progression the binary exponent would have a fixed increment. The resulting ratio of powers would eventually leave the missing interval because a positive power of ten cannot equal a power of two.
+
+## Fermat-prefix finite core
+
+[FermatPrefix.lean](FermatPrefix.lean) defines the Fermat numbers, binary index blocks, and cross-multiplied integer cells for the multiplier `2^j * p / 2^q`. `fermatPrefixHit_iff_prefix` connects the cell definition to the binary prefix of the floored rational output. For normalized dyadic data `2^q ≤ p < 2^(q+1)` and `q ≤ L`, `dyadic_block_hit_iff_of_normalized` proves that every index in the level-`L` block hits exactly when it equals `p * 2^(L-q)`. The more general `dyadic_block_hit_iff_of_candidate_cells` exposes the finite candidate-cell hypotheses directly. [FermatPrefixCheck.lean](FermatPrefixCheck.lean) checks the first Fermat values, cell construction, and dyadic examples. Real algebraic cutoffs and log-star asymptotics remain in the companion note.
 
 ## Digit-product finite core
 

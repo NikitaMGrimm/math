@@ -1,5 +1,6 @@
 import Paper12
 import CrossBase
+import FermatPrefix
 import PrimePrefix
 import ReversalMidpointSquares
 import ReciprocalDefects
@@ -13,7 +14,7 @@ run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound,
     ``Lean.ofReduceBool]
   let env ← Lean.getEnv
-  let roots : List Lean.Name := [`Paper12, `CrossBase, `PrimePrefix,
+  let roots : List Lean.Name := [`Paper12, `CrossBase, `FermatPrefix, `PrimePrefix,
     `ReversalMidpointSquares, `ReciprocalDefects, `DigitProduct,
     `BernoulliPrefixes]
   for (n, _) in env.constants.toList do
@@ -99,6 +100,11 @@ run_cmd do
 #print axioms CrossBase.prefix_cell_iff
 #print axioms CrossBase.rational_hit_in_interval_iff_endpoints
 #print axioms CrossBase.finite_input_cell_floor_hit_iff_endpoints
+#print axioms FermatPrefix.fermatPrefixHit_iff_prefix
+#print axioms FermatPrefix.dyadic_candidate_mem_block
+#print axioms FermatPrefix.candidate_cell_of_normalized
+#print axioms FermatPrefix.dyadic_block_hit_iff_of_candidate_cells
+#print axioms FermatPrefix.dyadic_block_hit_iff_of_normalized
 #print axioms PrimePrefix.primePrefix_iff_append
 #print axioms PrimePrefix.primePrefix_iff_quotient_remainder
 #print axioms PrimePrefix.suffix_length_unique
