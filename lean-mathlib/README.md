@@ -15,6 +15,24 @@ lake update
 lake build
 ```
 
-[AnalysisExamples.lean](AnalysisExamples.lean) imports `Mathlib` and verifies a
-real floor calculation and a logarithm identity. The existing project remains
-independent and can be checked with `cd ../lean && lake build`.
+[AnalysisExamples.lean](AnalysisExamples.lean) imports `Mathlib` and proves
+`real_prefix_cell_iff_log`. It identifies the positive real cell
+
+```text
+a * b^k ≤ x < (a + 1) * b^k
+```
+
+with its logarithmic interval. In the paper's notation, setting `a = T`,
+`b = B`, and `x = gU_n` gives the logarithmic form of its cell condition when
+these quantities are positive. The result is only the local analytic order
+calculation. It does not formalize
+the paper's digit maps, integer block enumeration, floor-output construction,
+the transition parameter `log_a B`, return-time or density arguments,
+irrational phase dynamics, Hausdorff gauge laws, or asymptotic error estimates.
+It also assumes positive `a`, `b`, and `x`, so zero outputs and the discrete
+endpoint arithmetic used to remove a floor remain outside this lemma.
+
+[AnalysisExamplesTest.lean](AnalysisExamplesTest.lean) checks an interior point,
+the included lower endpoint, and exclusion of the upper endpoint. The zero-
+dependency project remains independent and can be checked with
+`cd ../lean && lake build`.

@@ -1,6 +1,6 @@
 name = "prefixWordsMathlib"
 version = "0.1.0"
-defaultTargets = ["AnalysisExamples"]
+defaultTargets = ["AnalysisExamples", "AnalysisExamplesTest"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.20.0"
 
 [[lean_lib]]
 name = "AnalysisExamples"
+
+[[lean_lib]]
+name = "AnalysisExamplesTest"
