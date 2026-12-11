@@ -31,21 +31,25 @@ Then, for every fixed base \(b\),
 \tag{2}
 \]
 
-To prove this, let \(p\) have base-\(b\) length \(l\). Choose
+To prove this, let \(p\) have base-\(b\) length \(l\). Choose an integer \(K\) with
 \[
- k=A\log_b l+O_b(1)
+ b^K>C(2\log b)^A,
 \]
-so that
+and put
 \[
- b^k>C\bigl(\log(b^kp)\bigr)^A.
+ k_l=\left\lceil A\log_b l+K\right\rceil.
 \]
-The interval
+For sufficiently large \(l\), \(k_l\le l\), and
 \[
- [b^kp,b^k(p+1))
+ b^{k_l}>C\bigl(\log(b^{k_l}p)\bigr)^A.
 \]
-then has length \(b^k\) and contains a prime \(q\) by (1). Its base-\(b\) word begins with the word for \(p\), so \(p\prec_bq\). The child length satisfies
+With \(B=b^{k_l}\), the interval
 \[
- \ell_b(q)\le l+A\log_b l+O_b(1).
+ [Bp,B(p+1))
+\]
+has length \(B\) and contains a prime \(q\) by (1). The lower endpoint \(Bp\) is composite, while the strict upper bound gives \(q<B(p+1)\). Hence \(p\prec_bq\), and
+\[
+ \ell_b(q)=l+k_l.
 \]
 Iterating this bound from a fixed starting prime gives
 \[
@@ -53,6 +57,18 @@ Iterating this bound from a fixed starting prime gives
  \left(\frac1A-o(1)\right)\frac{\log X}{\log\log X}.
 \]
 The usual Cramér scale \(A=2\) predicts the coefficient \(1/2\).
+
+A stronger hypothesis
+\[
+\pi(y+h)-\pi(y)\gg_\eta \frac h{\log y}
+\quad\text{for all large \(y\) and }h\ge(\log y)^{1+\eta}
+\]
+would give
+\[
+ \liminf_{X\to\infty}
+ \frac{H_b(X)\log\log X}{\log X}\ge\frac1{1+\eta}.
+\]
+Taking this for every fixed \(\eta>0\) would yield a lower coefficient of \(1\).
 
 The argument uses a prime in the half-open prefix interval. An endpoint prime at \(b^k(p+1)\) belongs to the next prefix cell, so choosing the interval as \([b^kp,b^k(p+1))\) preserves the strict prefix relation.
 

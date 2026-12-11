@@ -40,7 +40,7 @@ For \(B_k=b^k\), define
 \]
 Let \(M_k(X)\) be the set of prime \(p\) for which \(I_k(p)\cap[1,X)\) contains a prime.
 
-Assume the standard uniform upper-bound sieve for three affine linear forms. For \(j\le k\le K\), it gives
+Assume the standard uniform upper-bound sieve for nondegenerate triples of affine linear forms. For \(j<k\le K\), and after removing the cases where the two descendant forms coincide, it gives
 \[
  \sum_{r<B_j}\sum_{s<B_k}
  \#\{p\le X/B_k:
@@ -49,6 +49,7 @@ Assume the standard uniform upper-bound sieve for three affine linear forms. For
 \tag{1}
 \]
 The average local factors over \(r,s\) are bounded. Fixed-divisor cases contribute only zero or finitely many small exceptions.
+The diagonal cases \(j=k\) or \(r=s\) contain only two distinct forms and are handled separately by the two-linear-form sieve, contributing \(O_b(X/(\log X)^2)\).
 
 Same-scale multiple children and cross-scale overlaps therefore contribute
 \[
