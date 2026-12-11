@@ -1,5 +1,6 @@
 import Paper12
 import CrossBase
+import SelfPrefixSevenBases
 import FermatPrefix
 import PrimePrefix
 import ReversalMidpointSquares
@@ -14,7 +15,7 @@ run_cmd do
   let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound,
     ``Lean.ofReduceBool]
   let env ← Lean.getEnv
-  let roots : List Lean.Name := [`Paper12, `CrossBase, `FermatPrefix, `PrimePrefix,
+  let roots : List Lean.Name := [`Paper12, `CrossBase, `SelfPrefixSevenBases, `FermatPrefix, `PrimePrefix,
     `ReversalMidpointSquares, `ReciprocalDefects, `DigitProduct,
     `BernoulliPrefixes]
   for (n, _) in env.constants.toList do
@@ -100,6 +101,22 @@ run_cmd do
 #print axioms CrossBase.prefix_cell_iff
 #print axioms CrossBase.rational_hit_in_interval_iff_endpoints
 #print axioms CrossBase.finite_input_cell_floor_hit_iff_endpoints
+#print axioms SelfPrefixSevenBases.binomial_succ_succ
+#print axioms SelfPrefixSevenBases.binomial_pos_of_le
+#print axioms SelfPrefixSevenBases.binomial_eq_zero_of_lt
+#print axioms SelfPrefixSevenBases.binomial_succ_one
+#print axioms SelfPrefixSevenBases.centralBinomial_pos
+#print axioms SelfPrefixSevenBases.shiftedBinomial_pos
+#print axioms SelfPrefixSevenBases.central_prefix_iff_cell
+#print axioms SelfPrefixSevenBases.shifted_prefix_iff_cell
+#print axioms SelfPrefixSevenBases.central_prefix_iff_quotient
+#print axioms SelfPrefixSevenBases.shifted_prefix_iff_quotient
+#print axioms SelfPrefixSevenBases.paper_radices_nodup
+#print axioms SelfPrefixSevenBases.paper_radices_mem
+#print axioms SelfPrefixSevenBases.central_binomial_four
+#print axioms SelfPrefixSevenBases.central_binomial_seventeen
+#print axioms SelfPrefixSevenBases.central_binary_certificate
+#print axioms SelfPrefixSevenBases.central_binary_seventeen_certificate
 #print axioms FermatPrefix.fermatPrefixHit_iff_prefix
 #print axioms FermatPrefix.dyadic_candidate_mem_block
 #print axioms FermatPrefix.candidate_cell_of_normalized

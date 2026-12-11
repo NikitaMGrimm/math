@@ -75,6 +75,22 @@
 'CrossBase.prefix_cell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossBase.rational_hit_in_interval_iff_endpoints' depends on axioms: [propext, Quot.sound]
 'CrossBase.finite_input_cell_floor_hit_iff_endpoints' depends on axioms: [propext, Quot.sound]
+'SelfPrefixSevenBases.binomial_succ_succ' does not depend on any axioms
+'SelfPrefixSevenBases.binomial_pos_of_le' depends on axioms: [propext, Quot.sound]
+'SelfPrefixSevenBases.binomial_eq_zero_of_lt' depends on axioms: [propext, Quot.sound]
+'SelfPrefixSevenBases.binomial_succ_one' depends on axioms: [propext, Quot.sound]
+'SelfPrefixSevenBases.centralBinomial_pos' depends on axioms: [propext, Quot.sound]
+'SelfPrefixSevenBases.shiftedBinomial_pos' depends on axioms: [propext, Quot.sound]
+'SelfPrefixSevenBases.central_prefix_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPrefixSevenBases.shifted_prefix_iff_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPrefixSevenBases.central_prefix_iff_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPrefixSevenBases.shifted_prefix_iff_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPrefixSevenBases.paper_radices_nodup' does not depend on any axioms
+'SelfPrefixSevenBases.paper_radices_mem' depends on axioms: [propext]
+'SelfPrefixSevenBases.central_binomial_four' does not depend on any axioms
+'SelfPrefixSevenBases.central_binomial_seventeen' does not depend on any axioms
+'SelfPrefixSevenBases.central_binary_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPrefixSevenBases.central_binary_seventeen_certificate' depends on axioms: [propext]
 'FermatPrefix.fermatPrefixHit_iff_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FermatPrefix.dyadic_candidate_mem_block' depends on axioms: [propext, Quot.sound]
 'FermatPrefix.candidate_cell_of_normalized' depends on axioms: [propext, Quot.sound]
