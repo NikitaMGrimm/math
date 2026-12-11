@@ -118,7 +118,7 @@ See [the Fermat-orbit preprint](../preprints/doubly-exponential-orbit-prefixes/R
 
 ### A027641 and A027642
 
-For Bernoulli-number denominators, single prefix hits have positive natural density for every fixed multiplier. Simultaneous hits at adjacent ranks have a periodic oscillating normalized profile and generally have no natural density.
+For Bernoulli-number denominators, single prefix hits have positive natural density for every fixed multiplier. Simultaneous hits at adjacent ranks have a periodic oscillating normalized profile and generally have no natural density. The exact rational phase-cell reduction, finite von Staudt--Clausen support, divisibility by six, truncation periodicity, and the first six denominator values are formalized in Lean. The density and equidistribution arguments remain analytic.
 
 See [the Bernoulli denominator note](bernoulli-denominator-prefixes.md).
 
