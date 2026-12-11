@@ -119,4 +119,10 @@ extension. The two length-17 values agree with the current final two terms of
 the OEIS record. The scan does not classify later lengths, and it makes no
 claim about global infinitude or finiteness of A059795.
 
+An independent audit reproduced the length-15, length-16, and length-17
+outputs, checked the crossover split for lengths 1 through 18, and verified
+the reversal inversion identity exhaustively through length 6 with randomized
+checks through length 17. The audit also confirmed the exact squares and
+nonzero terminal digits of all three nontrivial hits.
+
 The current OEIS record is [A059795](https://oeis.org/A059795).
