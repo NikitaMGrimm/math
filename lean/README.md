@@ -26,7 +26,7 @@ sha256sum --strict -c verification.sha256
 
 With a normal elan installation on another machine, use its own bin directory on `PATH`. The default target imports every proof. It rejects a public theorem whose transitive dependencies exceed `propext`, `Classical.choice`, and `Quot.sound`. It also prints the dependencies of every named public theorem. The complete expected output is in [axiom-report.txt](axiom-report.txt). The two finite certificates use Lean kernel reduction. The toolchain and bundled Lean libraries suffice for the build.
 
-The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 88 public theorems across the exact prefix modules. Of these, 59 list all three permitted dependencies, 25 list `propext` and `Quot.sound`, and four list only `propext`. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
+The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. The axiom report now covers 94 public theorems across the exact prefix modules. Of these, 63 use `propext`, `Classical.choice` and `Quot.sound`, 25 use `propext` and `Quot.sound`, four use only `propext`, and two digit-product checks use the kernel's `Lean.ofReduceBool` native-computation axiom. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
 
 ## Definitions and indexing
 
@@ -56,5 +56,11 @@ For $P=10^{k-1}$ and $Q=2^{\lfloor\log_2 P\rfloor}$ the criterion is $5P\ge9Q$. 
 The density proof counts how often multiplying two normalized powers crosses the next power of two. Summing the resulting changes of binary exponent in two orders gives the comparison for intervals with orbit endpoints. A pigeonhole argument supplies orbit endpoints on either side of a prescribed rational threshold. All these comparisons are over natural numbers. For every strict rational lower cut $p/q$ of $\log_2(10/9)$ the proof gives $pN<q\,\mathrm{count}(N)$ eventually, and for every strict upper cut it gives the reverse inequality. In particular $0.15200<\mathrm{count}(N)/N<0.15201$ eventually.
 
 The nonperiodicity proof uses a different consequence of normalization. A period of the gaps would put an infinite arithmetic progression inside the missing lengths. On such a progression the binary exponent would have a fixed increment. The resulting ratio of powers would eventually leave the missing interval because a positive power of ten cannot equal a power of two.
+
+## Digit-product finite core
+
+The separate [`DigitProduct` library](DigitProduct.lean) formalizes the finite combinatorial portion of the digit-product note. [`DigitProduct/Cells.lean`](DigitProduct/Cells.lean) defines both product conventions and specializes the generic prefix-cell criterion to decimal ordinary products and binary products of nonzero digits. [`DigitProduct/Ternary.lean`](DigitProduct/Ternary.lean) enumerates ternary suffix words and proves the binomial completion identities for ordinary and nonzero digit products.
+
+[`DigitProductCheck.lean`](DigitProductCheck.lean) contains executable output and theorem checks. The native-checked search through exponent 5000 returns `[0, 1, 2, 3, 4, 15]`, with data `[(1, 0), (1, 0), (2, 2), (2, 1), (3, 3), (10, 9)]`. The theorem `known_ordinary_contribution_formula` checks the resulting contribution formula from the note. The analytic growth claims, the general base-$b$ identity, the published $2\cdot3^{45}$ completeness range, and the decimal sequence enumeration are outside this finite formalization.
 
 [Build-time dependency check](CheckAxioms.lean) · [Source and verification hashes](verification.sha256)

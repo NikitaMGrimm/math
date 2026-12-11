@@ -86,3 +86,12 @@
 'ReversalMidpointSquares.decimal_midpoint_palindrome_exclusion' depends on axioms: [propext, Quot.sound]
 'ReciprocalDefects.defectAt_iff_pronic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ReciprocalDefects.defectAt_pronic_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitProduct.decimal_product_prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitProduct.binary_nonzero_product_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitProduct.ordinary_completion_count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitProduct.nonzero_completion_count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitProduct.zeroless_exponents_up_to_5000' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'DigitProduct.known_ordinary_contribution_formula' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]

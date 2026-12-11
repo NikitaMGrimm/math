@@ -3,15 +3,17 @@ import CrossBase
 import PrimePrefix
 import ReversalMidpointSquares
 import ReciprocalDefects
+import DigitProductCheck
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
 /- Fail the build if any public Paper12 theorem has a dependency outside the whitelist. -/
 run_cmd do
-  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let allowed : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound,
+    ``Lean.ofReduceBool]
   let env ← Lean.getEnv
   let roots : List Lean.Name := [`Paper12, `CrossBase, `PrimePrefix,
-    `ReversalMidpointSquares, `ReciprocalDefects]
+    `ReversalMidpointSquares, `ReciprocalDefects, `DigitProduct]
   for (n, _) in env.constants.toList do
     if roots.any (fun root => root.isPrefixOf n) && Lean.wasOriginallyTheorem env n then
       for dep in (← Lean.collectAxioms n) do
@@ -106,3 +108,9 @@ run_cmd do
 #print axioms ReversalMidpointSquares.decimal_midpoint_palindrome_exclusion
 #print axioms ReciprocalDefects.defectAt_iff_pronic_power
 #print axioms ReciprocalDefects.defectAt_pronic_base
+#print axioms DigitProduct.decimal_product_prefix_iff
+#print axioms DigitProduct.binary_nonzero_product_cell
+#print axioms DigitProduct.ordinary_completion_count_formula
+#print axioms DigitProduct.nonzero_completion_count_formula
+#print axioms DigitProduct.zeroless_exponents_up_to_5000
+#print axioms DigitProduct.known_ordinary_contribution_formula

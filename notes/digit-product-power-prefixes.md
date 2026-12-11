@@ -267,4 +267,24 @@ The endpoint decimals below are exact rational bounds for the three roots. In ba
 
 To certify a bracket, put $C=\ln b-\mu$ for the almost-everywhere root or $C=\ln b$ for the maximal root, and compare $\lambda$ with $\sum_{a\in A}\exp(-(\ln\lambda)(\ln w(a))/C)$ at both rational endpoints. The sum decreases with $\lambda$. For rational logarithm bounds, reduce the argument to $1\le x\le2$ by powers of two. At $r=(x-1)/(x+1)$, the first 14 terms of $2\sum_{i\ge0}r^{2i+1}/(2i+1)$ give a lower bound, with tail at most $2r^{29}/(29(1-r^2))$. This also bounds $\ln2$. For $0\le v<34$, sum the series of $e^v$ through degree 32 and bound the tail by $v^{33}/(33!(1-v/34))$. Applying these rational bounds to the logarithms and taking reciprocals of the positive exponential bounds gives the two strict endpoint comparisons in each bracket.
 
+## Lean formalization of the finite core
+
+The exact radix-cell statements and the ternary completion identity are formalized in the standalone [`DigitProduct` library](../lean/DigitProduct.lean). [`DigitProduct/Cells.lean`](../lean/DigitProduct/Cells.lean) defines the ordinary product, the product of nonzero digits, and the zero-free input predicate. Its `prefix_cell_iff` theorem specializes the integer prefix-cell criterion, `decimal_product_prefix_iff` gives the decimal ordinary-product form, `decimal_product_cell_unique` proves uniqueness of the suffix length, and `binary_nonzero_product_prefix` together with `binary_nonzero_product_cell` handles the binary nonzero-product convention.
+
+[`DigitProduct/Ternary.lean`](../lean/DigitProduct/Ternary.lean) defines the ternary power word, its length and number of twos, explicit binary and ternary suffix-word enumerators, and a standard-library binomial coefficient. The theorems `binary_suffix_count` and `ternary_suffix_count` prove the two completion counts. `ordinary_completion_count_formula` and `nonzero_completion_count_formula` give the summands in (9), while `ordinary_ternary_count_formula` and `nonzero_ternary_count_formula` assemble the finite word-level count over all exponents relevant at length $L$.
+
+[`DigitProductCheck.lean`](../lean/DigitProductCheck.lean) runs the executable zeroless-power scan and rechecks its result with `native_decide`. The verified list through exponent $5000$ is
+
+$$
+0,1,2,3,4,15,
+$$
+
+and the checked data $(t_s,s-\omega_s)$ are
+
+$$
+(1,0),(1,0),(2,2),(2,1),(3,3),(10,9).
+$$
+
+The theorem `known_ordinary_contribution_formula` proves (10) for the contribution of these six exponents for every $L\ge1$. It does not assert that the six exponents are complete through $2\cdot3^{45}$, so the global validity of (10) still depends on Saye's finite verification and Sloane's conjectural completeness statement. The generic identity (8), the analytic growth laws, multiplier averaging, almost-everywhere estimates, residual maximal-growth results, Hausdorff-dimension bounds, and the decimal A352463 enumeration remain informal.
+
 [Repository](https://github.com/nikitamgrimm/math)
