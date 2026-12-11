@@ -119,33 +119,45 @@ private theorem ten_pow_lt_two_pow_of_four_mul_lt {m k : Nat}
   rw [hpow] at hbase
   exact Nat.lt_of_le_of_lt hbase (Nat.pow_lt_pow_right (by decide : 1 < 2) h)
 
+/-- A lower cell endpoint and a strict upper endpoint force equality when the
+remaining tail is smaller than the scaling factor. -/
+theorem prefix_cell_endpoint_eq {q a b k : Nat}
+    (hba : b ≤ a)
+    (hupper : 2^q * a < 2^q * b + 10^k)
+    (hsmall : 10^k < 2^q) : a = b := by
+  have hgap : 2^q * (a - b) < 10^k := by
+    rw [Nat.mul_sub_left_distrib]
+    have hprod : 2^q * b ≤ 2^q * a := Nat.mul_le_mul_left _ hba
+    omega
+  have hgap_le : 2^q * (a - b) < 2^q :=
+    Nat.lt_of_lt_of_le hgap (Nat.le_of_lt hsmall)
+  have hgap_lt_one : a - b < 1 :=
+    Nat.lt_of_mul_lt_mul_left (by simpa using hgap_le)
+  have hz : a - b = 0 := Nat.lt_one_iff.mp hgap_lt_one
+  exact Nat.le_antisymm (Nat.sub_eq_zero_iff_le.mp hz) hba
+
 private theorem upper_gap_zero {m k : Nat} (hfour : 4*k < m)
     (hlo : 10^(m+k) ≤ 2^(4*m))
     (hhi : 2^(4*m) < (10^m + 1) * 10^k) :
     8^m - 5^m * 10^k = 0 := by
   have hscaled := lower_scaled hlo
-  have hgap : 2^m * (8^m - 5^m * 10^k) < 10^k := by
-    have hdecomp : 2^(4*m) = 2^m * 8^m := pow_four_mul m
-    have hterm : (10^m + 1) * 10^k = 2^m * (5^m * 10^k) + 10^k := by
-      calc
-        (10^m + 1) * 10^k = 10^m * 10^k + 10^k := by
-          rw [Nat.add_mul, Nat.one_mul]
-        _ = (2^m * 5^m) * 10^k + 10^k := by
-          rw [show (10:Nat)^m = 2^m * 5^m by
-            rw [show (10:Nat) = 2*5 by decide, Nat.mul_pow]]
-        _ = 2^m * (5^m * 10^k) + 10^k := by ac_rfl
-    rw [hdecomp] at hhi
-    rw [hterm] at hhi
-    rw [Nat.mul_sub_left_distrib]
-    have hscaled' : 2^m * (5^m * 10^k) ≤ 2^m * 8^m :=
-      Nat.mul_le_mul_left _ hscaled
-    omega
   have hsmall : 10^k < 2^m := ten_pow_lt_two_pow_of_four_mul_lt hfour
-  have hgap_le : 2^m * (8^m - 5^m * 10^k) < 2^m :=
-    Nat.lt_of_lt_of_le hgap (Nat.le_of_lt hsmall)
-  have hgap_lt_one : 8^m - 5^m * 10^k < 1 :=
-    Nat.lt_of_mul_lt_mul_left (by simpa using hgap_le)
-  exact Nat.lt_one_iff.mp hgap_lt_one
+  have hdecomp : 2^(4*m) = 2^m * 8^m := pow_four_mul m
+  have hterm : (10^m + 1) * 10^k = 2^m * (5^m * 10^k) + 10^k := by
+    calc
+      (10^m + 1) * 10^k = 10^m * 10^k + 10^k := by
+        rw [Nat.add_mul, Nat.one_mul]
+      _ = (2^m * 5^m) * 10^k + 10^k := by
+        rw [show (10:Nat)^m = 2^m * 5^m by
+          rw [show (10:Nat) = 2*5 by decide, Nat.mul_pow]]
+      _ = 2^m * (5^m * 10^k) + 10^k := by ac_rfl
+  have hupper : 2^m * 8^m < 2^m * (5^m * 10^k) + 10^k := by
+    calc
+      2^m * 8^m = 2^(4*m) := hdecomp.symm
+      _ < (10^m + 1) * 10^k := hhi
+      _ = 2^m * (5^m * 10^k) + 10^k := hterm
+  have heq := prefix_cell_endpoint_eq hscaled hupper hsmall
+  simp [heq]
 
 /-- The exact endpoint interval for a decimal prefix `10^m` is empty at
 `2^(4*m)` for every positive `m`. The strict upper endpoint is included. -/
@@ -256,30 +268,26 @@ private theorem sparse_upper_gap_zero {E A t k : Nat} (hsmall : 10^k < 2^t)
     (hhi : E^4 * 2^(4*t) < (A * 10^t + 1) * 10^k) :
     E^4 * 8^t - A * 5^t * 10^k = 0 := by
   have hscaled := sparse_lower_scaled hlo
-  have hgap : 2^t * (E^4 * 8^t - A * 5^t * 10^k) < 10^k := by
-    have hdecomp : E^4 * 2^(4*t) = 2^t * (E^4 * 8^t) := by
-      rw [pow_four_mul]
-      ac_rfl
-    have hterm : (A * 10^t + 1) * 10^k =
-        2^t * (A * 5^t * 10^k) + 10^k := by
-      calc
-        (A * 10^t + 1) * 10^k = A * 10^t * 10^k + 10^k := by
-          rw [Nat.add_mul, Nat.one_mul]
-        _ = 2^t * (A * 5^t * 10^k) + 10^k := by
-          rw [show (10:Nat)^t = 2^t * 5^t by
-            rw [show (10:Nat) = 2*5 by decide, Nat.mul_pow]]
-          ac_rfl
-    rw [hdecomp] at hhi
-    rw [hterm] at hhi
-    rw [Nat.mul_sub_left_distrib]
-    have hscaled' : 2^t * (A * 5^t * 10^k) ≤ 2^t * (E^4 * 8^t) :=
-      Nat.mul_le_mul_left _ hscaled
-    omega
-  have hgap_le : 2^t * (E^4 * 8^t - A * 5^t * 10^k) < 2^t :=
-    Nat.lt_of_lt_of_le hgap (Nat.le_of_lt hsmall)
-  have hgap_lt_one : E^4 * 8^t - A * 5^t * 10^k < 1 :=
-    Nat.lt_of_mul_lt_mul_left (by simpa using hgap_le)
-  exact Nat.lt_one_iff.mp hgap_lt_one
+  have hdecomp : E^4 * 2^(4*t) = 2^t * (E^4 * 8^t) := by
+    rw [pow_four_mul]
+    ac_rfl
+  have hterm : (A * 10^t + 1) * 10^k =
+      2^t * (A * 5^t * 10^k) + 10^k := by
+    calc
+      (A * 10^t + 1) * 10^k = A * 10^t * 10^k + 10^k := by
+        rw [Nat.add_mul, Nat.one_mul]
+      _ = 2^t * (A * 5^t * 10^k) + 10^k := by
+        rw [show (10:Nat)^t = 2^t * 5^t by
+          rw [show (10:Nat) = 2*5 by decide, Nat.mul_pow]]
+        ac_rfl
+  have hupper : 2^t * (E^4 * 8^t) <
+      2^t * (A * 5^t * 10^k) + 10^k := by
+    calc
+      2^t * (E^4 * 8^t) = E^4 * 2^(4*t) := hdecomp.symm
+      _ < (A * 10^t + 1) * 10^k := hhi
+      _ = 2^t * (A * 5^t * 10^k) + 10^k := hterm
+  have heq := prefix_cell_endpoint_eq hscaled hupper hsmall
+  simp [heq]
 
 private theorem five_dvd_mul_eight_pow_iff (t a : Nat) :
     5 ∣ a * 8^t ↔ 5 ∣ a := by
@@ -412,6 +420,50 @@ private theorem sparse_n4_expand (E t : Nat) :
     (E * 2^t)^4 = E^4 * (2^t)^4 := Nat.mul_pow E (2^t) 4
     _ = E^4 * 2^(t*4) := by rw [← Nat.pow_mul]
     _ = E^4 * 2^(4*t) := by congr 2 <;> omega
+
+/-- A finite support sum is the exact sum of the indicated radix powers. -/
+def sparsePowerSum (b : Nat) : List Nat → Nat
+  | [] => 0
+  | e :: es => b^e + sparsePowerSum b es
+
+private theorem sparsePowerSum_shift (b : Nat) (es : List Nat) (t : Nat) :
+    sparsePowerSum b (es.map (fun e => e + t)) = sparsePowerSum b es * b^t := by
+  induction es with
+  | nil => simp [sparsePowerSum]
+  | cons e es ih =>
+    simp only [List.map_cons, sparsePowerSum]
+    rw [Nat.pow_add, ih, Nat.add_mul]
+
+private theorem sparsePowerSum_pos {b e : Nat} {es : List Nat} (hb : 0 < b) :
+    0 < sparsePowerSum b (e :: es) := by
+  have hp : 0 < b^e := Nat.pow_pos hb
+  simp only [sparsePowerSum]
+  omega
+
+/-- A distinct nonempty offset list describes a fixed support shape. After a
+common shift, its support size stays fixed, and the exact prefix cell is
+eventually empty. -/
+theorem fixed_support_shift_eventually_no_hit
+    (es : List Nat) (_hNodup : es.Nodup) (hne : es ≠ []) :
+    ∃ T, ∀ t, T ≤ t →
+      ¬ ∃ k,
+        sparsePowerSum 10 (es.map (fun e => e + t)) * 10^k ≤
+            (sparsePowerSum 2 (es.map (fun e => e + t)))^4 ∧
+          (sparsePowerSum 2 (es.map (fun e => e + t)))^4 <
+            (sparsePowerSum 10 (es.map (fun e => e + t)) + 1) * 10^k := by
+  cases es with
+  | nil => simp at hne
+  | cons e es =>
+    have hE : 0 < sparsePowerSum 2 (e :: es) := sparsePowerSum_pos (by decide)
+    have hA : 0 < sparsePowerSum 10 (e :: es) := sparsePowerSum_pos (by decide)
+    obtain ⟨T, hT⟩ := fixed_sparse_zero_tail_eventually_no_hit hE hA
+    refine ⟨T, ?_⟩
+    intro t ht
+    intro h
+    apply hT t ht
+    rw [sparsePowerSum_shift, sparsePowerSum_shift] at h
+    rw [sparse_n4_expand] at h
+    exact h
 
 /-- Every fixed binary word followed by a zero tail gives only finitely many
 fourth-power prefix hits. Here the prefix is the actual decimal reading of
