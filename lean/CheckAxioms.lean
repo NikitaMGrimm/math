@@ -27,6 +27,12 @@ run_cmd do
 #print axioms Paper12.digits_prefix_iff
 #print axioms Paper12.prefix_cell_unique
 #print axioms Paper12.digits_prefix_cell_exists_unique
+#print axioms Paper12.floorDiv_eq_iff
+#print axioms Paper12.prefix_cell_remainder_iff
+#print axioms Paper12.digits_prefix_remainder_iff
+#print axioms Paper12.digits_prefix_floor_iff
+#print axioms Paper12.prefix_floor_cell_unique
+#print axioms Paper12.digits_prefix_floor_cell_exists_unique
 #print axioms Paper12.digits_spec
 #print axioms Paper12.digits_ten_binary
 #print axioms Paper12.digits_ten_decimal

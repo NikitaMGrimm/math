@@ -2,6 +2,8 @@
 
 The first gap of 16 in A342363 is the 97th difference, from 628 to 644. The Lean theorems below start with the decimal and binary digit lists of the **same positive integer**. They prove a generic digit-prefix cell equivalence, an exact test for a missing length, the three first-return intervals, infinitude of each gap, nonperiodicity, and the natural density of the missing lengths. The source is the missing-length part of Section 1 of [*Cross-base prefix words*](../preprints/cross-base-prefix-words/cross-base-prefix-words.tex).
 
+The reusable exact-cell extensions are in [PrefixCells](Paper12/PrefixCells.lean), and the elementary-versus-analysis plan is in [ROADMAP.md](ROADMAP.md).
+
 ## Reproduce
 
 Use the Lean toolchain pinned in [lean-toolchain](lean-toolchain). Lake's [package manifest](lake-manifest.json) lists zero external packages. From this directory on the VPS run
@@ -16,7 +18,7 @@ sha256sum --strict -c verification.sha256
 
 With a normal elan installation on another machine, use its own bin directory on `PATH`. The default target imports every proof. It rejects a public theorem whose transitive dependencies exceed `propext`, `Classical.choice`, and `Quot.sound`. It also prints the dependencies of every named public theorem. The complete expected output is in [axiom-report.txt](axiom-report.txt). The two finite certificates use Lean kernel reduction. The toolchain and bundled Lean libraries suffice for the build.
 
-The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. Of the 68 public theorem reports, 48 list all three permitted dependencies, 16 list `propext` and `Quot.sound`, and four list only `propext`. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
+The clean build on the aarch64 VPS took 20.425 seconds with zero warnings or errors. Of the 74 public theorem reports, 52 list all three permitted dependencies, 18 list `propext` and `Quot.sound`, and four list only `propext`. An independent integer scan through decimal length 644 reproduced all 97 certificate rows. A literal decimal/binary word comparison also reproduced the criterion at each length from 1 through 16.
 
 ## Definitions and indexing
 
@@ -31,6 +33,7 @@ All names below are in the `Paper12` namespace. [Paper12.lean](Paper12.lean) imp
 | Paper or OEIS statement | Lean theorems | Source |
 |---|---|---|
 | Canonical digits, reconstruction, nonzero head, digit bounds, the generic prefix cell test and unique suffix length | `digits_valid`, `digits_value`, `digits_head`, `digits_of_word`, `digits_prefix_iff`, `prefix_cell_unique`, `digits_prefix_cell_exists_unique`, `digits_ten_decimal`, `digits_ten_binary` | [Digits](Paper12/Digits.lean) |
+| Remainder decomposition of a prefix cell and exact cells for floored rational outputs | `floorDiv_eq_iff`, `prefix_cell_remainder_iff`, `digits_prefix_remainder_iff`, `digits_prefix_floor_iff`, `prefix_floor_cell_unique`, `digits_prefix_floor_cell_exists_unique` | [PrefixCells](Paper12/PrefixCells.lean) |
 | Zero conventions and one-digit witness | `zero_conventions`, `one_matches`, `one_not_missing` | [Initial](Paper12/Initial.lean), [Criterion](Paper12/Criterion.lean) |
 | Proposition 1.2 specialized to the binary/decimal length test | `missing_criterion`, `missing_succ_iff` | [Criterion](Paper12/Criterion.lean) |
 | Theorem 1.1 exact next length in each of three intervals | `first_return`, `first_return_partition` with `FirstAfter` | [Returns](Paper12/Returns.lean) |
