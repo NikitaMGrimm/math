@@ -154,3 +154,47 @@ and the mixed inequalities. Ordinary bounded-type discrepancy controls consecuti
 
 A concrete next theorem would assert that every open interval contains a full four-axis component at infinitely many levels. The reduction above isolates the arithmetic obstruction while proving dense \(G_\delta\) occupancy for both one-base slices and measure zero for the synchronized endpoint.
 
+## Thick levels and enlarged windows
+
+The synchronized lattice admits a stronger partial result. With
+\[
+ \beta=p'-\sqrt2p,\qquad
+ \gamma=q'-\sqrt2q,\qquad
+ h=Mp-Nq,
+\]
+the critical coordinates are
+\[
+ t=\frac h{Q^{2/3}},\qquad
+ x=Q^{1/3}\beta,\qquad
+ y=Q^{1/3}\gamma.
+\]
+The four-axis intersection is described by a fixed six-inequality polytope in \((t,x,y)\), while the transformed lattice has bounded covolume after passing to the \(\mathbb Z[\sqrt2]\)-module coordinates.
+
+Let \(\nu_{\min}(u)\) be the shortest normalized lattice-vector value for this transformed lattice. A determinant argument in \(\mathbb Z[\sqrt2]\) shows that two independent short vectors satisfy
+\[
+ \nu(a)\nu(a')\ge\frac14.
+\]
+Pulling a short vector from level \(u+1\) back to level \(u\), then using the Pell-unit growth along a fixed line, implies that every interval \([u,2u)\) contains a level with
+\[
+ \nu_{\min}(u)\ge\eta_1
+\]
+for an explicit constant \(\eta_1>0\).
+
+Minkowski's second theorem and a covering-radius bound then give a uniform relative-density statement. At infinitely many levels, after fixed anisotropic rescaling, every target in a bounded interval is within the four-axis window whenever the normalized width is at least a fixed \(\kappa\). The resulting component gap is bounded by
+\[
+ L_\kappa=\frac{\mu_1^4}{\sqrt2\,\kappa^3}+o(1),
+\]
+where \(\mu_1\) is the explicit covering-radius constant.
+
+Consequently, if all four widths are enlarged from \(Q^{-4/3}\) to
+\[
+ \psi(u)Q^{-4/3},\qquad \psi(u)\to\infty,
+\]
+the enlarged symmetric and strict right-sided limsup sets are dense \(G_\delta\) sets in every open parameter interval. If \(\log\psi(u)=o(u)\), their Hausdorff dimension remains zero by comparison with every exponent below \(4/3\).
+
+For fixed widths \(rQ^{-4/3}\), the same argument gives only an obstruction. Occupancy near zero for every fixed \(r>0\) would force
+\[
+ \liminf_{u\to\infty}\nu_{\min}(u)=0.
+\]
+The thick-level theorem gives infinitely many levels bounded away from zero, while the required cusp recurrence remains open. This identifies the fixed-constant endpoint problem as a shortest-vector recurrence question rather than a volume-counting problem.
+
