@@ -72,6 +72,13 @@
 'Paper12.Rotation.tailCount_mono' depends on axioms: [propext, Quot.sound]
 'Paper12.Rotation.tally_le' depends on axioms: [propext, Quot.sound]
 'Paper12.Rotation.tally_mono' depends on axioms: [propext, Quot.sound]
+'Paper14.factorial_add_eq_mul_tail' depends on axioms: [propext, Quot.sound]
+'Paper14.pascal_recurrence' does not depend on any axioms
+'Paper14.binomial_eq_zero_of_lt' depends on axioms: [propext, Quot.sound]
+'Paper14.binomial_self' depends on axioms: [propext, Quot.sound]
+'Paper14.binomial_one' depends on axioms: [propext]
+'Paper14.binomial_symm' depends on axioms: [propext, Quot.sound]
+'Paper14.binomialPrefixCell_symm' depends on axioms: [propext, Quot.sound]
 'CrossBase.prefix_cell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CrossBase.rational_hit_in_interval_iff_endpoints' depends on axioms: [propext, Quot.sound]
 'CrossBase.finite_input_cell_floor_hit_iff_endpoints' depends on axioms: [propext, Quot.sound]

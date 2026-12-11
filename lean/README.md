@@ -10,6 +10,10 @@ The reusable exact-cell extensions are in [PrefixCells](Paper12/PrefixCells.lean
 
 [RothPowerSumsCheck.lean](RothPowerSumsCheck.lean) checks concrete instances for the roots `2` and `3`, including the shifted-ratio inequality. The module stops at exact integer identities and finite inequalities. Roth estimates, the Subspace Theorem, logarithmic forms, approximation exponents, recurrence dimensions, and real analysis remain outside this zero-dependency core.
 
+## Paper 14 finite core
+
+[Paper14.lean](Paper14.lean) defines Pascal's triangle and factorial tails over `Nat`. It proves the Pascal recurrence, vanishing above the diagonal, edge values, row symmetry, the factorial tail decomposition, and half-open prefix-cell endpoint and symmetry identities. [Paper14Check.lean](Paper14Check.lean) certifies selected entries from rows 8 and 10 in decimal and binary cells. The scope is finite arithmetic over natural numbers. Asymptotic row counts, discrepancy, and analytic number theory remain outside the development.
+
 ## Prime-prefix exact cluster
 
 The selected OEIS-related cluster is the prime-prefix chain definitions and elementary comparable-pair identities. It has the strongest exact payoff among the available choices because the core statements are finite word and integer identities. The Bernoulli denominator density profile and the Fermat count reduction require analytic distribution arguments that remain informal.
