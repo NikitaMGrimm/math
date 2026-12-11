@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -n "${LEAN_NUM_THREADS:-}" ]]; then
+    if [[ ! "$LEAN_NUM_THREADS" =~ ^[1-9][0-9]*$ ]]; then
+        printf 'LEAN_NUM_THREADS must be a positive integer\n' >&2
+        exit 2
+    fi
+    threads="$LEAN_NUM_THREADS"
+else
+    cpu_threads=$(( $(nproc) - 2 ))
+    (( cpu_threads < 1 )) && cpu_threads=1
+
+    available_memory_kib=$(awk '/^MemAvailable:/ { print $2; exit }' /proc/meminfo)
+    memory_threads=$(( available_memory_kib / (3 * 1024 * 1024) ))
+    (( memory_threads < 1 )) && memory_threads=1
+
+    threads=$cpu_threads
+    (( memory_threads < threads )) && threads=$memory_threads
+fi
+
+lock_dir="${XDG_RUNTIME_DIR:-$HOME/.cache/mathlib}"
+mkdir -p "$lock_dir"
+exec 9>"$lock_dir/mathlib-lake-build.lock"
+flock 9
+
+export LEAN_NUM_THREADS="$threads"
+
+lake_dir=.
+if [[ ! -f lakefile.lean && ! -f lakefile.toml ]]; then
+    for candidate in lean-mathlib lean; do
+        if [[ -f "$candidate/lakefile.lean" || -f "$candidate/lakefile.toml" ]]; then
+            lake_dir="$candidate"
+            break
+        fi
+    done
+fi
+cd "$lake_dir"
+exec nice -n 10 lake build "$@"
