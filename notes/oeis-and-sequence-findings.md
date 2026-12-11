@@ -148,12 +148,18 @@ See [the prime-prefix preprint](../preprints/prime-and-power-prefix-posets/READM
 
 ## Similar sequence problems with partial progress
 
+- For a dependent pair of radices \(B=a^\ell\) and multiplier \(g=a^s\), the successful input blocks are exactly the integers \(m\) satisfying \(m+s\equiv0\pmod\ell\) and \(m+s\le \ell m\). Every hit is \(n=d a^m\) with \(1\le d<a\), and its output prefix length is \((m+s)/\ell\). Thus the eventual block sequence is an arithmetic progression with gap \(\ell\). This is an exact sequence law, including the endpoint case \(g=1\).
+
+- For the independent example \((a,B,g)=(2,3,5/3)\), exhaustive scanning through block 32 gives successful blocks \(0,1,7,10,15,18,26,29\). The gaps are \(1,6,3,5,3,8,3\), so five distinct gap sizes occur and a universal three-gap law above multiplier one is false. The eventual gap set for this example is still unknown.
+
+- Reversal-square prefixes have explicit infinite families in several bases. Every base divisible by four has a nonpalindromic hit at every sufficiently large odd length, and bases congruent to three modulo four have analogous even-length families from base 7 onward. The decimal sequence A059795 is finite-confirmed through length 14, with four further b-file entries checked directly, while global infinitude remains open.
+
 - Binary-to-decimal prefixes of \(n^4\) have only the trivial hit \(n=1\) below \(2^{1001}\). Fixed sparse binary families and every fixed run-count family have only finitely many hits. The all-integer question remains open. See [the \(n^4\) note](unscaled-n4-prefix-obstruction.md).
 
 - Central-binomial prefix-suffix joint hits are absent through \(10^8\) in sixteen prime-power bases. Infinitude remains open. See [the central-binomial note](central-binomial-joint-hits.md).
 
 - The sequence \(\lfloor n^{\ln n}\rfloor\) has an exact shrinking-target formulation. A certified search through level 10000 finds 54 hits with \(n\ge3\), plus the trivial hit at 1. The conjectural asymptotic is \(\log_{10}X\). See [the multiplier-one note](log-square-multiplier-one.md).
 
-- A universal three-gap law for fixed multipliers above one is false. The example \((a,B,g)=(2,3,5/3)\) has gap sizes 1, 6, 3 and 5. See [the positive-multiplier memo](g-positive-cross-base-memo.md).
+- A universal three-gap law for fixed multipliers above one is false. The example \((a,B,g)=(2,3,5/3)\) has five observed gap sizes, including 8, in the exhaustive scan through block 32. See [the positive-multiplier scan](g-positive-cross-base-scan.md).
 
 The OEIS references A164840, A000010, A006530, A020639, A007947, A067928, A038606, A007097, A000350, A002113, A003226, A077751, A028232 and A000110 also occur as source or comparison sequences. The repository uses them for context and related data rather than claiming a complete new classification for each one.

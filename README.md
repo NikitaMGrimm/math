@@ -91,10 +91,10 @@ Reviewed companion notes not yet folded into a full preprint:
 - [notes/central-binomial-joint-hits.md](notes/central-binomial-joint-hits.md) — A power-of-two obstruction for central-binomial joint prefix–suffix hits and exact exclusion through \(10^8\) in 16 prime-power bases.
 - [notes/fixed-multiplier-cross-base.md](notes/fixed-multiplier-cross-base.md) — Exact block and output-length criteria for \(0<g\le1\), the complete \(g=a^{-r}\) family, and the obstruction to extending the phase law directly above \(g=1\).
 - [notes/prime-prefix-chain-height.md](notes/prime-prefix-chain-height.md) — A conditional \(H_b(X)\gg\log X/\log\log X\) theorem from Cramér-type prime-gap bounds and the finite-chain barriers to an unconditional rate.
-- [notes/g-positive-cross-base-memo.md](notes/g-positive-cross-base-memo.md) — Exact rational-multiplier cell and residue criteria above \(g=1\), a complete dependent-radix family, and a four-gap counterexample to a universal three-gap law.
+- [notes/g-positive-cross-base-memo.md](notes/g-positive-cross-base-memo.md) — Exact rational-multiplier cell and residue criteria above \(g=1\), a complete dependent-radix family, and a counterexample to a universal three-gap law.
 - [notes/growing-tuple-prime-chains.md](notes/growing-tuple-prime-chains.md) — Growing-tuple Hardy–Littlewood and random-prime hypotheses that together predict \(H_b(X)\sim\log X/\log\log X\).
 
-- [notes/g-positive-cross-base-scan.md](notes/g-positive-cross-base-scan.md) — Exhaustive \((2,3,5/3)\) scan through input block 28, with five observed gap sizes and a new gap of 8.
+- [notes/g-positive-cross-base-scan.md](notes/g-positive-cross-base-scan.md) — Exhaustive \((2,3,5/3)\) scan through input block 32, with five observed gap sizes and a new gap of 8.
 - [notes/oeis-and-sequence-findings.md](notes/oeis-and-sequence-findings.md) — Durable summary of the OEIS-linked exact results, finite confirmations, asymptotic laws and open sequence problems.
 
 ## License
