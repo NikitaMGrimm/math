@@ -84,3 +84,33 @@ The \(5\)-adic valuations of the two sides are incompatible once \(t>4v_5(E)\). 
 
 The general cross-base Subspace-Theorem argument already shows that an infinite \(n^4\) hit sequence with a bounded number of binary digit runs is impossible. Consequently, any infinite sequence of hits must have binary run count tending to infinity. The remaining problem requires binary words whose nonzero positions vary with \(m\), with no fixed finite-run template.
 
+More precisely, for every fixed run count \(r\), only finitely many hits have at most \(r\) binary runs. The same holds for every fixed Hamming weight \(w\). Writing
+\[
+ n=\sum_{i=1}^{w}2^{e_i},\qquad
+ R(n)=\sum_{i=1}^{w}10^{e_i},
+\]
+the prefix inequalities produce a bounded-length \(S\)-unit relation for \(S=\{2,5\}\). The Subspace Theorem and the finiteness of nondegenerate \(S\)-unit equations give the result, uniformly over moving support positions \(e_i\).
+
+The same method handles every two-parameter family
+\[
+ U\,0^s\,1^\ell\,V
+\]
+with fixed binary words \(U,V\) and variable \(s,\ell\). If \(u=[U]_2\), \(v=[V]_2\), \(A=[U]_{10}\), and \(C=[V]_{10}\), then with \(h=s+|V|\) and \(M=h+\ell\),
+\[
+ n=(u+1)2^M-2^h+v,
+\qquad
+ 9R(n)=(9A+1)10^M-10^h+9C.
+\]
+These formulas again yield a bounded-length \(S\)-unit relation. Fixed \(\ell\) admits an additional elementary modular obstruction, so only finitely many values of \(s\) can hit.
+
+Exact arbitrary-precision searches found no hits for fixed weights \(2\le w\le5\) over the following ranges:
+
+| Weight | Largest binary exponent tested | Words tested | Hits |
+|---:|---:|---:|---:|
+| 2 | 2000 | 2,001,000 | none |
+| 3 | 160 | 682,640 | none |
+| 4 | 60 | 521,855 | none |
+| 5 | 58 | 5,006,386 | none |
+
+Any infinite unscaled binary-to-decimal \(n^4\) hit sequence must therefore leave every fixed run-count and fixed-weight family. The finiteness results are qualitative and ineffective.
+
