@@ -187,6 +187,57 @@ theorem reverseFixed_lt_pow {b width n : Nat} (hb : 0 < b) (hn : n < b^width) :
     simp only [reverseFixed, Nat.pow_succ]
     omega
 
+/- The padded reversal is an involution on words that fit the requested width. -/
+theorem reverseFixed_involutive {b width n : Nat} (hb : 0 < b) (hn : n < b^width) :
+    reverseFixed b width (reverseFixed b width n) = n := by
+  induction width generalizing n with
+  | zero =>
+    simp [reverseFixed] at hn ⊢
+    omega
+  | succ width ih =>
+    let q := n / b
+    let r := n % b
+    have hq : q < b^width := by
+      apply (Nat.div_lt_iff_lt_mul hb).2
+      simpa [q, Nat.pow_succ, Nat.mul_comm] using hn
+    have hr : r < b := Nat.mod_lt n hb
+    have hdecomp : n = q * b + r := by
+      dsimp [q, r]
+      calc
+        n = b * (n / b) + n % b := (Nat.div_add_mod n b).symm
+        _ = (n / b) * b + n % b := by rw [Nat.mul_comm]
+    have hrevq : reverseFixed b width q < b^width := reverseFixed_lt_pow hb hq
+    have hfirst := reverseFixed_block hb (by simpa using hr)
+      (low := 1) (high := width) (a := q) (c := r)
+    have hsecond := reverseFixed_block hb hrevq (low := width) (high := 1)
+      (a := r) (c := reverseFixed b width q)
+    have hone : reverseFixed b 1 r = r := by
+      simp [reverseFixed, Nat.mod_eq_of_lt hr, Nat.div_eq_of_lt hr]
+    have hwidth : width + 1 = 1 + width := by omega
+    have hfirst' : reverseFixed b (width + 1) n =
+        reverseFixed b 1 r * b^width + reverseFixed b width q := by
+      calc
+        reverseFixed b (width + 1) n =
+            reverseFixed b (width + 1) (q * b + r) := by rw [hdecomp]
+        _ = reverseFixed b 1 r * b^width + reverseFixed b width q := by
+          simpa [Nat.pow_one] using hfirst
+    have hsecond' : reverseFixed b (width + 1)
+        (r * b^width + reverseFixed b width q) =
+        reverseFixed b width (reverseFixed b width q) * b^1 +
+          reverseFixed b 1 r := by
+      simpa [hwidth] using hsecond
+    calc
+      reverseFixed b (width + 1) (reverseFixed b (width + 1) n) =
+          reverseFixed b (width + 1)
+            (reverseFixed b 1 r * b^width + reverseFixed b width q) := by
+        rw [hfirst']
+      _ = reverseFixed b (width + 1)
+            (r * b^width + reverseFixed b width q) := by rw [hone]
+      _ = reverseFixed b width (reverseFixed b width q) * b^1 +
+            reverseFixed b 1 r := hsecond'
+      _ = q * b^1 + reverseFixed b 1 r := by rw [ih hq]
+      _ = n := by simp [hone, Nat.pow_one, hdecomp]
+
 private theorem complement_block {b B r v : Nat}
     (hb : 1 ≤ b) (hB : 0 < B) (hr : r < b) (hv : v < B) :
     (b - 1 - r) * B + (B - 1 - v) = B * b - 1 - (r * B + v) := by

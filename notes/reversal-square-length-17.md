@@ -119,6 +119,21 @@ extension. The two length-17 values agree with the current final two terms of
 the OEIS record. The scan does not classify later lengths, and it makes no
 claim about global infinitude or finiteness of A059795.
 
+## Lean certificate
+
+The length-16 exclusion is formalized in
+[`lean/A059795Exhaustive.lean`](../lean/A059795Exhaustive.lean). The module
+proves the fixed-width reversal decomposition, its involution law, the two
+square-quotient formulas, and the interval candidate reduction used by the
+scan. Sixteen independent `native_decide` chunk certificates cover the full
+high-block range, and `scan16_no_candidate` joins them in Lean. The theorem
+`exhaustive_length16` connects that Boolean scan to the stated hit predicate.
+Build the certificate from `lean/` with
+
+```sh
+../scripts/lake-build A059795Certificate
+```
+
 An independent audit reproduced the length-15, length-16, and length-17
 outputs, checked the crossover split for lengths 1 through 18, and verified
 the reversal inversion identity exhaustively through length 6 with randomized
