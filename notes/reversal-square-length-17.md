@@ -39,13 +39,13 @@ Write every $L$-digit candidate uniquely as
 $$
 n=aB+c,
 \qquad 10^{s-1}\le a<10^s,
-\qquad 0\le c<B.
+\qquad 0\le c\lt B.
 $$
 
 Set $u=R_r(c)$ and $v=R_s(a)$. The padded reversal is
 
 $$
-R_L(n)=uC+v. \tag{1}
+R_L(n)=uC+v. \qquad(1)
 $$
 
 An $L$-digit square has either $2L-1$ or $2L$ digits. On either
@@ -53,7 +53,7 @@ regime let $D$ be $10^{L-1}$ or $10^L$, respectively. The prefix
 condition is the exact integer equality
 
 $$
-\left\lfloor\frac{n^2}{D}\right\rfloor=uC+v. \tag{2}
+\left\lfloor\frac{n^2}{D}\right\rfloor=uC+v. \qquad(2)
 $$
 
 For fixed $a$ and fixed $D$, the left side of (2) is increasing in
@@ -62,7 +62,7 @@ $n$. If the current part of the block is $x\le n\le y$, every hit has
 $$
 \left\lfloor\frac{x^2}{DC}\right\rfloor
 \le u\le
-\left\lfloor\frac{y^2}{DC}\right\rfloor. \tag{3}
+\left\lfloor\frac{y^2}{DC}\right\rfloor. \qquad(3)
 $$
 
 For every integer $u$ in (3), the fixed-width reversal is an involution,
